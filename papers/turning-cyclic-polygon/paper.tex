@@ -1,0 +1,136 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{The first variation of a turning cyclic polygon}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+Rotate a second copy of an inscribed polygon about its circumcentre and take the convex hull of both copies. The initial area gained per radian is one quarter of the sum of the squared side lengths. We give the exact formula up to the first vertex crossing and a second-order expansion for an arbitrary compact set on the circle. The angular measure of the set contributes to the quadratic coefficient.
+\end{abstract}
+\maketitle
+
+\section{Area before the first crossing}
+Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\theta_j$ are the successive angular gaps of a cyclic polygon \cite{Q}. Elkies had given an algebraic proof of the underlying identities in the earlier discussion~\cite{E}. The companion expression $\frac{1}{2}\sum_j\sin(2\theta_j)$ gives its area up to scale. The two quantities can be read from the same moving figure. One measures its initial area and the other its initial growth.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\footnotesize]
+  \draw[black!28] (0,0) circle (1.55);
+  \foreach \a/\n in {8/A,123/B,231/C}{
+    \coordinate (\n) at (\a:1.55);
+    \coordinate (\n p) at ({\a+18}:1.55);}
+  \fill[folioteal!14] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+  \fill[white] (A)--(B)--(C)--cycle;
+  \draw[folioteal!80!black] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+  \draw[black,semithick] (A)--(B)--(C)--cycle;
+  \draw[foliored,densely dashed] (Ap)--(Bp)--(Cp)--cycle;
+  \foreach \a/\n in {8/A,123/B,231/C}{\fill (\n) circle (1.6pt);
+    \fill[foliored] (\n p) circle (1.6pt);}
+  \draw[->,black!65] (8:.75) arc[start angle=8,end angle=26,radius=.75];
+  \node at (18:.96) {$t$};
+\end{tikzpicture}
+
+{\footnotesize The dashed triangle has turned through $t$. The shaded strips give the area gained.}
+\end{center}
+
+
+\principalresult
+\begin{theorem}
+Let $P$ be a convex polygon inscribed in a circle, with successive chord lengths $\ell_j$. Write $A(t)=|\operatorname{conv}(P\cup R_tP)|$, where $R_t$ rotates through $t$ radians about the centre. Set $D=\frac{1}{4}\sum_j\ell_j^2$. If the least angular gap is $u_*$, then
+\[
+ A(t)=A(0)\cos t+D\sin t\qquad(0\leq t\leq u_*).
+\]
+For a sequence of positive successive gaps $u_j$ summing to $2\pi$, take the closed hull of the vertices at their partial sums, including the starting point. Then the same formula holds with error $o(t^2)$ as $t\downarrow0$. In particular $A'_+(0)=D$ in both cases.
+\end{theorem}
+
+\begin{proof}
+Normalize the circle to diameter one. Area and squared lengths have the same scaling. A gap $u$ cuts off a circular segment of area $(u-\sin u)/8$, valid also when the gap exceeds a semicircle. The segments have disjoint interiors and fill the part of the disc outside the polygon. Consequently
+\[
+ 8A(0)=\sum_j\sin u_j,\qquad 8D=\sum_j(1-\cos u_j).
+\]
+For a finite polygon each gap $u_j$ splits into $t$ and $u_j-t$ before the first crossing. Thus $8A(t)=\sum_j(\sin t+\sin(u_j-t))$. Expanding the sine gives the claimed equality. Rotation through $-t$ gives the same area, so the derivative asserted is one-sided.
+
+
+The infinite assertion follows from the more general result below, with angular measure zero.
+\end{proof}
+
+\newpage
+\section{Arbitrary compact sets of vertices}
+Let $E$ be a nonempty compact subset of $\mathbb R/2\pi\mathbb Z$. Use the same letter for the corresponding points on a circle of radius $R$, let $P$ be their closed convex hull, and write $\lambda(E)$ for angular Lebesgue measure. The open complementary arcs are countable. Write $u_j$ for their lengths and put
+\[
+ c=R^2/2,\qquad D=c\sum_j(1-\cos u_j),\qquad A_0=|P|.
+\]
+The series converges, since $1-\cos u\le u$ for $u\ge0$. If $\ell_j=2R\sin(u_j/2)$ is the chord spanning the $j$th gap, then $D=\frac{1}{4}\sum_j\ell_j^2$.
+
+\begin{theorem}\label{general}
+Let $A(t)=|\operatorname{conv}(E\cup R_tE)|$. As $t\downarrow0$,
+\[
+ A(t)=A_0\cos t+D\sin t+c\,\lambda(E)(1-\cos t)+o(t^2).
+\]
+In particular $A'_+(0)=D$. The angular measure of $E$ is determined by the next coefficient,
+\[
+ \lim_{t\downarrow0}\frac{2(A(t)-A_0-Dt)}{t^2}
+                   =c\,\lambda(E)-A_0 .
+\]
+\end{theorem}
+\begin{proof}
+For each angular position $x$, let $\delta_E(x)$ be zero on $E$ and otherwise the angular distance from the left endpoint of the complementary gap containing $x$. Removing from the disc the circular segments cut off by the gaps gives
+\[
+ A_0=c\Bigl(\lambda(E)+\sum_j\sin u_j\Bigr)
+    =c\int_0^{2\pi}\cos\delta_E(x)\,dx .
+\]
+Indeed the segment cut off by a gap $u$ has area $c(u-\sin u)$ and $\lambda(E)+\sum u_j=2\pi$. Countable additivity applies to the disjoint open segments, whose union is the complement of the hull inside the disc up to its boundary. To see the covering, separate any exterior point from the hull by a line. The open circular arc on its side of that line lies in a single gap, whose circular segment contains that side's disc cap. The same integral calculation gives
+\[
+ D=c\int_0^{2\pi}\sin\delta_E(x)\,dx ,
+\]
+since on a gap the integral of the sine is $1-\cos u_j$.
+
+Write $\delta_t=\delta_{E\cup(E+t)}$. On $E$, $\delta_t=0$, so the difference $\cos\delta_t-\cos(\delta_E-t)$ equals $1-\cos t$. Outside $E$, if $\delta_E(x)\ge t$, the preceding endpoint moves forward by $t$ and no original or moved vertex lies between its new position and $x$. There $\delta_t=\delta_E-t$. On the rest of the complement we have $0\le\delta_t\le\delta_E<t$ and $|\delta_E-t|\le t$. For $t<\pi$ the absolute difference of the two cosines is thus at most $1-\cos t$. The measure of this last set is $\sum_j\min(t,u_j)$. Subtracting the cosine subtraction formula inside the integrals yields
+\begin{align*}
+ \big|A(t)-A_0\cos t-D\sin t-c\,\lambda(E)(1-\cos t)\big|
+  &\le c(1-\cos t)\sum_j\min(t,u_j).
+\end{align*}
+The sum tends to zero by domination by the summable gap lengths. This gives the expansion. The two limits follow from the Taylor expansions of sine and cosine.
+\end{proof}
+
+A compact set of angular measure zero has the same second-order formula as the finite polygons, even if its vertices accumulate at uncountably many points. At the opposite extreme, if $E$ is the whole circle then $D=0$ and $c\,\lambda(E)=A_0$, as it must since rotation preserves the hull exactly. The remainder estimate also gives a quantitative question in between. If the total length of the gaps truncated at $t$ is $O(t^\alpha)$ for some $0<\alpha\le1$, the error is $O(t^{2+\alpha})$. Determining when crossings attain this bound requires information about the order of the gaps along the circle.
+
+\newpage
+\section{Comparison with the tangent polygon}
+
+Hardy's suggested comparison was the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j(u_j/2)<\pi/2$. For a circle of diameter one, put $\theta_j=u_j/2$. The usual triangle-area formulas \cite{AF} give
+\[
+ \frac{|Q|-|P|}{\sum_j\sin^2\theta_j}
+ =\frac{1}{4}\frac{\sum_j\sin^2\theta_j\tan\theta_j}{\sum_j\sin^2\theta_j}
+ \leq \frac{1}{4}\tan h .
+\]
+The ratio goes to zero under mesh refinement. The squared-chord sum is recovered exactly by the rotating hull at first order.
+
+\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningHull.lean}{The finite certificate} sorts the combined vertex list and computes the resulting shoelace area. Its derivative is expressed directly through Cartesian squared side lengths. \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CompactTurningHull.lean}{A second proof} treats a closed lift of the angle set. For each point outside that set the two integrands agree for all sufficiently small turns. After the contribution on the set itself is subtracted, the error divided by $t^2$ is bounded and tends pointwise to zero. Dominated convergence gives the compact expansion directly from the angular integral. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningGapLengths.lean}{gap calculation} recovers the squared-chord sum by integrating on each complementary arc.
+
+\begin{thebibliography}{9}
+\bibitem{Q} M. Hardy, \href{https://mathoverflow.net/q/409028}{Trigonometry and plane geometry}, MathOverflow (2021).
+\bibitem{A} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/518260}{Answer to M. Hardy}, MathOverflow (2026).
+\bibitem{E} N. D. Elkies, answer in \href{https://mathoverflow.net/q/71691}{Geometric meaning of a trigonometric identity}, MathOverflow (2011).
+\bibitem{AF} J. Acz\'el and L. Fuchs, \href{https://www.numdam.org/item/CM_1951__8__61_0/}{A minimum-problem on areas of inscribed and circumscribed polygons of a circle}, Compositio Math. \textbf{8} (1951), 61--67.
+\end{thebibliography}
+\end{document}

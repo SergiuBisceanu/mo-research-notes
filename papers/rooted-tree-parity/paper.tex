@@ -1,0 +1,88 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Even counts of rooted trees in checkerboard plane graphs}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+For every even $n\ge4$ we construct a plane multigraph on $n+1$ vertices with $n$ clockwise triangular black faces and exactly $16\cdot3^{(n-4)/2}$ directed spanning trees oriented away from a specified root. The construction disproves a proposed parity rule for such graphs. Five vertices suffice for the first example.
+\end{abstract}
+\maketitle
+
+Consider a connected plane multigraph with a checkerboard colouring of its faces, with its outer face white. Orient each edge so that its black face lies on its right. A tree directed away from $r$ contains a unique directed path from $r$ to each vertex. The question in~\cite{Q} asks whether the number of these trees must be odd if there are $n+1$ vertices and the black faces are $n$ nondegenerate triangles, with $n$ even. Parallel edges, which in the original problem can bound white bigons, play a role in the following examples.
+
+\principalresult
+\begin{theorem}
+For every integer $k\ge0$ there is such a rooted graph with $4+2k$ black triangles, $5+2k$ vertices and $16\cdot3^k$ directed spanning trees oriented away from its root.
+\end{theorem}
+
+\section{Five vertices}
+Start with a triangular bipyramid having equator $014$ and apices $2,3$. Double the edges $12,14,34$ in the plane embedding, reserving a bigon between the two copies of each. Colour $012,124,134,034$ black. Colour $024,013$ and all three bigons white. Each formerly shared edge of two black triangles is precisely one of the doubled edges, so the colouring is a checkerboard colouring. Choose $024$ as the outer face and choose the orientation of the plane so that the four black boundary walks are
+\[
+ 0\to2\to1\to0,\qquad 1\to2\to4\to1,
+ \qquad 1\to4\to3\to1,\qquad 0\to3\to4\to0 .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.75cm,
+ arr/.style={line width=.66pt,->,>=stealth,shorten >=5.5pt},
+ dot/.style={circle,draw=black!75,fill=white,inner sep=1.7pt,font=\small}]
+\coordinate (0) at (-3,0);\coordinate (2) at (0,4.7);\coordinate (4) at (3,0);
+\coordinate (1) at (-.43,1.9);\coordinate (3) at (-.08,.72);
+\foreach \a/\b/\c in {0/1/2,1/2/4,1/3/4,0/3/4}{\fill[folioteal!13] (\a)--(\b)--(\c)--cycle;}
+\foreach \a/\b in {0/2,1/0,2/4,3/1,0/3,4/0}{\draw[arr] (\a)--(\b);}
+\foreach \a/\b in {1/2,1/4,3/4}{
+  \fill[white] (\a) to[bend right=8] (\b) to[bend right=8] (\a)--cycle;
+  \draw[arr] (\a) to[bend right=8] (\b);\draw[arr] (\b) to[bend right=8] (\a);}
+\foreach \a in {0,1,2,3,4}{\node[dot] at (\a) {$\a$};}
+\end{tikzpicture}
+\end{center}
+The four shaded faces have their boundary arrows clockwise. Each thin white lens lies between opposite arrows. The outer boundary is the triangle $024$.
+
+\section{Two counts of the base trees}
+For an arc multiplicity $a_{ij}$ from $i$ to $j$, let the diagonal of $Q$ be given by $Q_{ii}=\sum_j a_{ji}$, with $Q_{ij}=-a_{ji}$ off the diagonal. The directed matrix-tree theorem counts outward trees rooted at $0$ by the principal cofactor of $Q$ at $0$. In the order $1,2,3,4$ the reduced matrix is
+\[
+ \begin{pmatrix}
+ 3&-1&-1&-1\\ -1&2&0&0\\ 0&0&2&-1\\ -1&-1&-1&3
+ \end{pmatrix}.
+\]
+Its determinant is $16$. There is also a count using only parents. Write $p_i$ for the vertex supplying the unique incoming edge to $i$. The possible parents are
+\[
+\begin{array}{c|cccc}
+ i&1&2&3&4\\ \hline
+ p_i&2,3,4&0,1&0,4&1,2,3
+\end{array}
+\]
+Fixing $p_2,p_3$ leaves nine choices for $(p_1,p_4)$. If $p_2=p_3=0$, only the cycle $1\leftrightarrow4$ is forbidden, giving eight trees. If $p_2=1$ and $p_3=0$, then $p_1=3$ permits any of the three choices for $p_4$, while $p_1=4$ forces $p_4=3$. This gives four. The reflected case $p_2=0$, $p_3=4$ gives four more. With $p_2=1$, $p_3=4$, the root has no child. The sum is $8+4+4+0=16$. One can also see its evenness directly from Petrov's cut observation in~\cite{Q}. For the cut $\{1,4\}\mid\{0,2,3\}$ each vertex has an even number of outgoing arcs across the cut. Accordingly the reduced matrix has a nonzero left null vector modulo two, with entries $(1,0,0,1)$.
+
+\section{Adding two faces}
+For an additional block, double all three edges of a triangle on vertices $r,a,b$. Colour the three bigons white and the two triangles black. The two triangle boundaries give opposite directed circuits. A tree out of $r$ chooses a parent for $a$ and one for $b$. There are four pairs of choices, of which just one contains the directed cycle $a\leftrightarrow b$. The block therefore has three rooted trees.
+
+Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. The outer white faces merge. Each block adds two vertices and two black triangles. A rooted tree restricts to a rooted tree in each block, since the common root is the only point of attachment. Conversely such trees have a union which is again a rooted tree. Their numbers therefore multiply. This proves the theorem.\hfill$\square$
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/RootedTreeParity.lean}{Lean proof} implements this multiplication as a bijection. A valid parent assignment chooses an incoming arc at each nonroot vertex and reaches the root after finitely many iterations from every starting vertex. Restricting parents to either side of the common root recovers exactly the two smaller assignments. The resulting product formula holds for all $k$; only the counts of the two elementary blocks use finite enumeration. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CheckerboardEmbedding.lean}{rotation systems} also record the white face boundaries, including the bigons. Splicing the two rotations at the root joins the marked white faces and preserves Euler characteristic two.
+
+\begin{thebibliography}{9}
+\bibitem{Q} user174224, \href{https://mathoverflow.net/q/386263}{Parity of oriented rooted trees}, MathOverflow, question 386263 (2021), with the cut criterion in a comment by F. Petrov.
+\bibitem{MO} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/514343}{Answer to \emph{Parity of oriented rooted trees}}, MathOverflow (2026).
+\end{thebibliography}
+\end{document}

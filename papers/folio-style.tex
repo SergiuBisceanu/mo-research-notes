@@ -1,0 +1,79 @@
+% Short mathematical papers. Interior typography follows the public M390C
+% notes of Arun Debray (Spring 2016); marginal numerals recall the short
+% passages in Vakil's 2017 notes. Drawings and layout code are original.
+% Load after the document's font, theorem, geometry and link declarations.
+\RequirePackage[T1]{fontenc}
+\RequirePackage[sc]{mathpazo}
+\RequirePackage{geometry}
+\geometry{letterpaper,left=1in,right=1in,top=1in,bottom=.92in,
+          headheight=14pt,headsep=10pt,footskip=23pt}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+\definecolor{foliored}{RGB}{164,49,48}
+\definecolor{folioteal}{RGB}{0,101,113}
+\makeatletter
+\@ifpackageloaded{hyperref}{%
+  \hypersetup{colorlinks=true,linkcolor=foliored,citecolor=foliored,urlcolor=folioteal}%
+}{}
+% Keep section destinations, names and counters. On paper the first line of
+% a numbered passage carries a small locator in the far margin. The nearer
+% margin remains available for the principal-result mark.
+\let\folio@originalsection\section
+\newcommand{\folio@passagestart}{%
+  \par\addpenalty{\@secpenalty}\addvspace{1.5ex plus .35ex minus .25ex}}
+\newcommand{\folio@passagenumber}{%
+  \nointerlineskip\vbox to 0pt{%
+    \kern.12\baselineskip
+    \hbox{\llap{\normalfont\small\bfseries\color{black!72}\thesection.
+      \kern2.1em}}\vss}\nointerlineskip}
+\newcommand{\folio@passageend}{\nobreak\@afterindentfalse\@afterheading}
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}{%
+    \ifboolexpr{test {\ifstrequal{#3}{References}}
+      or test {\ifstrequal{#3}{Bibliography}}
+      or test {\ifstrequal{#3}{\refname}}
+      or test {\ifstrequal{#3}{\bibname}}}
+      {\folio@originalsection*{#3}}
+      {\folio@passagestart
+       \@ifpackageloaded{hyperref}{\phantomsection}{}%
+       \addcontentsline{toc}{section}{#3}%
+       \def\@currentlabelname{#3}\folio@passageend}%
+  }{%
+    \folio@passagestart
+    \refstepcounter{section}%
+    \def\@currentlabelname{#3}%
+    \IfNoValueTF{#2}{\def\folio@tocname{#3}}{\def\folio@tocname{#2}}%
+    \addcontentsline{toc}{section}{\protect\numberline{\thesection}\folio@tocname}%
+    \folio@passagenumber\folio@passageend}%
+}
+% Bourbaki's traditional bare curved Z (Unicode U+2621, caution sign).
+% Here the author assigns it to a small number of principal results.
+\DeclareRobustCommand{\BourbakiBend}{%
+  \begin{tikzpicture}[x=.80em,y=.80em,baseline=.01em]
+    \draw[line width=.95pt,line cap=round,line join=round]
+      (.02,.96) -- (.60,.96)
+      .. controls (.89,.96) and (.95,.77) .. (.73,.55)
+      -- (.31,.14) .. controls (.15,-.02) and (.24,-.17) .. (.48,-.17)
+      -- (.98,-.17);
+  \end{tikzpicture}}
+\newif\iffolio@principal
+\newcommand{\principalresult}{\global\folio@principaltrue}
+\newcommand{\folio@principalmark}{%
+  \iffolio@principal
+    \global\folio@principalfalse
+    \llap{\normalfont\BourbakiBend\hspace{.65em}}%
+  \fi}
+\@ifundefined{deferred@thm@head}{}{%
+  \let\folio@theoremhead\deferred@thm@head
+  \def\deferred@thm@head#1{\folio@theoremhead{\folio@principalmark#1}}}
+% A short paper needs only a folio, centered below the text on every page.
+\def\ps@folio{\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\normalfont\footnotesize\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\let\ps@plain\ps@folio
+\AtBeginDocument{\pagestyle{folio}}
+\AddToHook{cmd/maketitle/after}{\thispagestyle{folio}}
+\providecommand{\qedsymbol}{}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\setlength{\emergencystretch}{1.6em}
+\makeatother

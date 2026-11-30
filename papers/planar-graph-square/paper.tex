@@ -1,0 +1,91 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{A planar graph whose square loses the fixed vertex property}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a connected planar graph $G$ on nine vertices such that every endomorphism fixes a vertex, whereas $G\times G$ admits a fixed-point-free endomorphism. The two pentagonal wheels in $G$ force each endomorphism to preserve their hubs as a set or collapse them to one hub. A fold of the wheels makes it possible to remove the last fixed point in the square.
+\end{abstract}
+\maketitle
+
+A simple undirected graph has the \emph{fixed vertex property} if every edge-preserving self-map fixes a vertex. Adjacent vertices have distinct images. The categorical product has coordinatewise adjacency, so $(x,y)$ and $(x',y')$ are adjacent exactly when $x\sim x'$ and $y\sim y'$. Schr\"oder recorded the product question for connected graphs \cite[p.~546]{schroder}. He returned to it in~\cite{graphpaper} and announced a computational resolution for the direct product in June 2017~\cite{talk}. The announcement does not specify whether the two factors coincide. Later that year van der Zypen asked if even the square of a graph with the property must retain it \cite{question}. The construction below gives an explicit planar square counterexample.
+
+\principalresult
+\begin{theorem}
+There is a connected planar graph $G$ on nine vertices with the fixed vertex property whose categorical square has a fixed-point-free endomorphism.
+\end{theorem}
+
+\section{Two wheels on a common path}
+Take two pentagons with respective rims $abcdu$ and $abcdv$, written in cyclic order. Join their vertices to hubs $p$ and $q$, respectively. Add a vertex $z$ with exactly the four neighbours $a,d,u,v$. There are no further edges. One may glue the two wheel disks along the path $abcd$, leaving a face bounded by $audv$. Placing $z$ in this face and joining it to its four corners gives a planar triangulation \cite{answer}.
+
+\begin{center}
+\begin{tikzpicture}[x=1.00cm,y=.75cm,every node/.style={inner sep=1.6pt}]
+\coordinate (a) at (-2,0); \coordinate (b) at (-.7,0);
+\coordinate (c) at (.7,0); \coordinate (d) at (2,0);
+\coordinate (u) at (0,1.9); \coordinate (p) at (0,.8);
+\coordinate (v) at (0,-1.9); \coordinate (q) at (0,-.8);
+\coordinate (z) at (3.15,0);
+\draw (a)--(b)--(c)--(d)--(u)--(a) (a)--(v)--(d);
+\foreach \n in {a,b,c,d,u}{\draw (p)--(\n);}
+\foreach \n in {a,b,c,d,v}{\draw (q)--(\n);}
+\foreach \n in {d,u,v}{\draw (z)--(\n);}
+\draw (a) .. controls (-3,3.8) and (3.5,4.5) .. (z);
+\foreach \n in {a,b,c,d,u,p,v,q,z}{\node[fill=white] at (\n) {$\n$};}
+\end{tikzpicture}
+\end{center}
+
+The open neighbourhoods are short enough to read directly from the drawing. For instance $N(z)$ has cyclic order $a,u,d,v$. The rim of a wheel is the only odd cycle of length five one sees when standing at its hub.
+
+Write $N(w)$ for the open neighbourhood of $w$ with its induced edges. In this triangulation the neighbourhoods of $p,q$ are pentagons. Those of $a,d$ are hexagons, and those of $b,c,u,v,z$ are quadrilaterals. For example, the hexagon at $a$ has cyclic order $b,p,u,z,v,q$. Every endomorphism $h$ restricts to a homomorphism $N(w)\to N(h(w))$. A pentagon cannot map to an even cycle, since pulling back its two-colouring would two-colour the pentagon. Hence $h(p),h(q)\in\{p,q\}$.
+
+If either hub is fixed we are done. Otherwise they are interchanged. A homomorphism between two pentagons is an isomorphism. A walk of length five closing in a pentagon must go five steps in the same cyclic direction. Thus the restrictions to $N(p)$ and $N(q)$ are isomorphisms. Their four shared vertices $a,b,c,d$ must map bijectively to the four shared vertices, and the path they span maps to itself, possibly reversed. In particular $h$ preserves $\{a,d\}$ and interchanges $u,v$. It follows that $h(z)$ is a common neighbour of $a,d,u,v$. Their only common neighbour is $z$. This proves the fixed vertex property. In fact every endomorphism fixes at least one of $p,q,z$.
+
+One can count the endomorphisms from the same argument. If the two hub images are distinct, there are two choices for the image of the shared path, according to its direction. These determine both rim images and the image of $z$. If both hubs map to $p$, the shared path can map to any three-edge path in $N(p)$, giving ten choices. Both $u$ and $v$ must then map to the missing rim vertex $w$. The allowable images of $z$ are the common neighbours of $w$ and its two cyclic neighbours. The target hub $p$ always occurs. For each of $w=b,c$, both orientations also allow the other hub $q$. For $w=u$, both orientations allow $z$. These give $10+4+2=16$ maps. Exchanging the wheels gives the same count when both hubs map to $q$. Altogether there are $2+2+16+16=36$ endomorphisms.
+
+\section{Removing one fixed point in the square}
+Let $r$ fold the second wheel onto the first, sending $v$ to $u$ and $q$ to $p$, and fixing all other vertices. It carries each rim edge and spoke to an edge of the first wheel, and the neighbours of $z$ into $N(z)$. The involution
+\[
+                      s=(a\ d)(b\ c)(u\ v)(p\ q)
+\]
+is an automorphism whose only fixed vertex is $z$. Therefore $H(x,y)=(r(y),s(y))$ is an endomorphism of $G\times G$. At a fixed point, $y=s(y)$ forces $y=z$ and then $x=r(z)=z$.
+
+Change the image of $(z,z)$ from $(z,z)$ to $(p,z)$. Each neighbour $(x,y)$ of $(z,z)$ has $y\in N(z)$, so
+\[
+                  r(y)\in r(N(z))=\{a,d,u\}\subset N(p),
+                       \qquad s(y)\in N(z).
+\]
+Every edge is preserved, and all $81$ vertices move.\hfill$\square$
+
+\section{The local modification}
+The last step has a short general form. Suppose $r,s:G\to G$ are endomorphisms of a loopless graph, $s$ has a unique fixed vertex $z$, and $r(z)=z$. If a vertex $t\ne z$ satisfies $r(N(z))\subseteq N(t)$, the same modification sends $(z,z)$ to $(t,z)$ and makes the square endomorphism fixed-point-free. No two neighbours of $(z,z)$ need be compared anew, since their images have stayed the same. In the example $t=p$. The fold matters because the four neighbours of $z$ have no common neighbour other than $z$, whereas their three images under $r$ do.
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PlanarGraphSquare.lean}{Lean proof} checks the universal fixed-vertex statement directly from the adjacency relation, and checks the square endomorphism on all its edges. A second certificate gives integer coordinates for a straight-line drawing. For two disjoint edges it verifies a strict half-plane separation, and then proves that their closed real line segments are disjoint.
+
+\begin{thebibliography}{9}
+\bibitem{schroder} B. S. W. Schr\"oder, \href{https://doi.org/10.1007/s40065-012-0049-7}{The fixed point property for ordered sets}, Arab J. Math. \textbf{1} (2012), 529--547.
+\bibitem{talk} B. S. W. Schr\"oder, \href{https://scicol.shu.edu.cn/info/1003/4136.htm}{Seminar on the fixed vertex property for graphs}, Shanghai University, 27 June 2017, abstract.
+\bibitem{graphpaper} B. S. W. Schr\"oder, \href{https://doi.org/10.1007/s11083-014-9337-5}{The fixed vertex property for graphs}, Order \textbf{32} (2015), 363--377.
+\bibitem{question} D. van der Zypen, \href{https://mathoverflow.net/q/284533}{\emph{Fixed point property for simple undirected graphs}}, MathOverflow, 27 October 2017.
+\bibitem{answer} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515432}{answer to \emph{Fixed point property for simple undirected graphs}}, MathOverflow, 21 September 2026.
+\end{thebibliography}
+\end{document}

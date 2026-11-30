@@ -1,0 +1,91 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{A Hamming obstruction to a permutation equation}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+For every $n$ divisible by three we construct conjugate involutions $\sigma,\tau\in S_n$ such that $x^2\sigma$ and $\tau x$ disagree on at least $n/9$ points for every $x\in S_n$. This disproves Thom's conjecture on approximate solutions. The obstruction comes from the action of an involution on the three cycles obtained by cubing a nine-cycle.
+\end{abstract}
+\maketitle
+
+When $\sigma,\tau\in S_n$ commute, putting $x=\tau\sigma^{-1}$ gives $x^2\sigma=\tau x$, as R\"uping observed in the discussion of Thom's question \cite{thom}. Thom asked whether arbitrary $\sigma$ and $\tau$ at least admit a solution away from $o(n)$ points, uniformly over the two permutations as $n\to\infty$. Write $d(g,h)=|\{i:g(i)\ne h(i)\}|$, and compose from right to left.
+
+\principalresult
+\begin{theorem}
+For each $k\ge1$ there are conjugate involutions $\sigma,\tau\in S_{3k}$ such that
+\[
+                  d(x^2\sigma,\tau x)\ \ge\ \frac{3k}{9}
+                  \qquad\text{for all }x\in S_{3k}.
+\]
+\end{theorem}
+
+On each of $k$ disjoint triples $(a_i,b_i,c_i)$ let $\sigma$ exchange $b_i,c_i$ and let $\tau$ exchange $a_i,b_i$. Their product $p=\tau\sigma$ is a three-cycle on each triple. Every one of these triples is preserved setwise by $\sigma$. We use this last property to recognize where an approximate solution must fail \cite{answer}.
+
+\section{What happens on three letters}
+Already on one triple, the equation has no exact solution. Indeed $x^2\sigma=\tau x$ would give $x\sigma=x^{-1}\tau x$, hence $\sigma x\sigma=x^{-1}$. Substituting $\tau=x^2\sigma x^{-1}$ gives $\tau\sigma=x^3$. But the cube of an element of $S_3$ is either the identity or a transposition, whereas $\tau\sigma$ is a three-cycle. Taking disjoint unions does not by itself prove a linear bound. A permutation on nine letters can have a cube consisting of three disjoint three-cycles. A prospective solution could therefore mix triples to remove the obstruction seen on a single one. The relation with $\sigma$ is what prevents this from happening on most triples at once.
+
+\section{Replacing an approximate involution}
+Let $x\in S_n$, where $n=3k$, and put $\delta=d(x^2\sigma,\tau x)$. For an exact solution, $x\sigma$ would equal the involution $x^{-1}\tau x$. Define
+\[
+                     u=x^{-1}\tau x\sigma.
+\]
+The Hamming distance is invariant under multiplication on either side. Consequently $d(x,u)=\delta$, while $u\sigma=x^{-1}\tau x$ is an involution exactly. In particular $\sigma u\sigma=u^{-1}$. Putting $w=u\sigma$, we have
+\[
+                   p=xwx^{-1}\sigma,\qquad u^3=uwu^{-1}\sigma .
+\]
+For the second identity use $\sigma u^{-1}\sigma=u$. Insert $uwx^{-1}$ between $xwx^{-1}$ and $uwu^{-1}$. The first comparison costs $d(x,u)$ by right invariance. The second costs $d(x^{-1},u^{-1})=d(x,u)$ by left invariance and invariance under inversion. Therefore
+\begin{equation}\label{comparison}
+                              d(p,u^3)\le2\delta.
+\end{equation}
+
+\newpage
+\section{Counting the triples that survive}
+If a three-cycle of $u^3$ lies on a cycle of $u$ of length $m$, its length is $m/\gcd(m,3)$. Thus $m=9$, and this nine-cycle splits into three triples under $u^3$. Suppose $\sigma$ preserves one of the triples. The relation $\sigma u\sigma=u^{-1}$ implies that $\sigma$ also preserves its entire $u$-orbit. Number this orbit by $\mathbb Z/9$ so that $u$ adds one. For some $b$ the restriction of $\sigma$ is then $j\mapsto b-j$. It has exactly one fixed point, since $2j=b$ has one solution modulo nine. An involution preserving a set of three points has a fixed point there, so at most one of the three triples can be preserved by $\sigma$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+  \draw[black!28] (0,0) circle (1.30);
+  \foreach \j in {0,...,8}{\coordinate (p\j) at ({90-40*\j}:1.30);}
+  \draw[folioteal,semithick] (p0)--(p3)--(p6)--cycle;
+  \draw[foliored,densely dashed] (p1)--(p4)--(p7)--cycle (p2)--(p5)--(p8)--cycle;
+  \draw[black!45,dotted] (0,-1.47)--(0,1.50);
+  \foreach \j in {0,...,8}{\fill (p\j) circle (1.5pt);\node at ({90-40*\j}:1.55) {$\j$};}
+\end{tikzpicture}
+
+{\footnotesize The reflection $j\mapsto-j$ fixes $0$, preserves the solid triple, and exchanges the two dashed triples.}
+\end{center}
+
+
+At most $n/9$ triples in $u^3$ can therefore be preserved by $\sigma$. If $p$ and $u^3$ agree at all three points of an original triple, that triple is among them. Each of the remaining triples contributes a disagreement, giving
+\[
+                 d(p,u^3)\ge\frac{n}{3}-\frac{n}{9}=\frac{2n}{9}.
+\]
+In integer form, if $g$ original triples survive, then $9g\le 3k$ and $k-g\le d(p,u^3)$. In particular even a nine-cycle containing one surviving triple cannot absorb two more surviving triples. Together with \eqref{comparison} this proves the theorem. Choosing any $\varepsilon<1/9$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
+
+\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PermutationEquation.lean}{The Lean proof} keeps the distance integral throughout. Its final inequality is $3k\le 9\,d(x^2\sigma,\tau x)$ on a set of $3k$ letters.
+
+\begin{thebibliography}{9}
+\bibitem{thom} A. Thom, \href{https://mathoverflow.net/q/497686}{\emph{Equations in the permutation group}}, MathOverflow, 14 July 2025, with a comment by H. R\"uping.
+\bibitem{answer} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/514994}{answer to \emph{Equations in the permutation group}}, MathOverflow, 7 September 2026.
+\end{thebibliography}
+\end{document}

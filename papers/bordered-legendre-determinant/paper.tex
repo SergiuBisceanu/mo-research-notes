@@ -1,0 +1,135 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{The square factor in a bordered Legendre determinant}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $p=4m+1=x^2+4y^2$ be prime, with $y>0$. For a quadratic nonresidue $d$, Sun conjectured that the absolute determinant of the matrix
+$[\chi(i^2+dj^2)]_{0\le i,j\le 2m}$ is $2^{2m}y$ times an integer square. We complete Sawin's character diagonalization by dividing the nonexceptional eigenvalues by $2(z-1)$. The resulting values agree on inverse roots of unity, and their product over inverse pairs is a rational integer. The square root is divisible by $m$. Its quotient by $m$ is the absolute value of a resultant of two integer polynomials.
+\end{abstract}
+\maketitle
+
+\section{The bordered matrix}
+For $p=5$ and $d=2$ the determinant is
+\[
+ \det\begin{pmatrix}0&-1&-1\\1&-1&1\\1&1&-1\end{pmatrix}=-4.
+\]
+The lower right block is singular. The border couples its constant mode to one extra coordinate and leaves every other Fourier mode intact.
+
+Write $\chi$ for the quadratic character modulo $p$, extended by $\chi(0)=0$, and put
+\[
+ T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le(p-1)/2}.
+\]
+The zero index is essential. For a nonresidue $d$ the matrix obtained by deleting the zero row and column has vanishing determinant~\cite{Sun}. In 2019 Sun proposed the following square factorization for the bordered matrix~\cite{Q}.
+
+\principalresult
+\begin{theorem}
+Let $p=4m+1=x^2+4y^2$ be prime, with $x,y$ positive integers. There is a positive integer $t(p)$, divisible by $m$, such that for every quadratic nonresidue $d$ modulo $p$,
+\[
+ |T(d,p)|=2^{2m}y\,t(p)^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a primitive root $g$ modulo $p$. Each nonresidue $d$ is $g$ times a square, so the passage from $g$ to $d$ permutes the columns of the matrix and preserves the absolute determinant. Write $N=2m$ and
+\[
+ a_k=\chi(g^{2k}+g),\qquad F(z)=\sum_{k=0}^{N-1}a_kz^k,
+ \qquad \zeta=e^{2\pi i/N}.
+\]
+Read subscripts of $a$ modulo $N$. The element $-g$ is a nonresidue, so all $a_k$ are $1$ or $-1$. Since
+$g^{2(1-k)}+g=g^{1-2k}(g^{2k}+g)$, we have $a_{1-k}=-a_k$. Consequently
+\[
+ F(1)=0,\qquad F(z^{-1})=-z^{-1}F(z)\quad(z^N=1).
+\]
+
+Order the nonzero square indices of the rows and columns as $1,g^2,\ldots,g^{2(N-1)}$. The inner block now has $(i,j)$ entry $a_{i-j}$. Its Fourier vectors are eigenvectors with eigenvalues $F(\zeta^j)$, up to reversing their order. The nonconstant modes have coordinate sum zero and are unaffected by the border. On the span of the border vector and the vector constant on the inner indices, the action is given by $\left(\begin{smallmatrix}0&-N\\1&0\end{smallmatrix}\right)$. This gives Sawin's reduction~\cite{Sawin}
+\begin{equation}
+ T(g,p)=N\prod_{j=1}^{N-1}F(\zeta^j).\label{eq:saw}
+\end{equation}
+
+Set $D(z)=(z^N-1)/(z+1)$. All coefficients of $D$ are odd and $D(1)=0$. Thus $(F-D)/2$ is an integer polynomial vanishing at $1$, and
+\[
+ F(z)=D(z)+2(z-1)H(z),\qquad H\in\mathbb Z[z].
+\]
+At every $N$th root $z\ne\pm1$, the symmetry of $F$ gives $H(z^{-1})=H(z)$. Put $q=\prod_{j=1}^{m-1}H(\zeta^j)$, interpreting an empty product as $1$. The product takes one value from each inverse pair. Every cyclotomic automorphism permutes these pairs, so $q$ is a rational algebraic integer and hence lies in $\mathbb Z$. Moreover,
+\[
+ \prod_{\substack{z^N=1\\z\ne\pm1}}(z-1)
+   = \left.(1+u^2+\cdots+u^{2m-2})\right|_{u=1}=m.
+\]
+It follows that the product of the nonexceptional factors $F(z)$ in~\eqref{eq:saw} is $2^{2m-2}m q^2$.
+
+The outstanding mode is $z=-1$. Pairing the nonzero elements of $\mathbb F_p$ as $\pm g^k$, $0\le k<N$, gives
+\[
+ 2F(-1)=\sum_{u\in\mathbb F_p}\chi\bigl(u(u^2+g)\bigr)=\pm4y.
+\]
+Here the final equality is Jacobsthal's evaluation, in the nonresidue case recorded by Lehmer~\cite[p.~105, (13)]{Lehmer}. Substitution in~\eqref{eq:saw} yields
+$|T(g,p)|=2^{2m}y(mq)^2$. Sun's formula $\chi(T(g,p))=1$~\cite[(1.17)]{Sun} guarantees $T(g,p)\ne0$, so $t(p)=m|q|$ is positive.
+\end{proof}
+
+\section{Why the determinant cannot vanish}
+There is a short way to recover the nonvanishing needed above. Reduce the bordered matrix modulo $p$ and write $v_i=i^2$, $w_j=dj^2$ in $\mathbb F_p$, with $0\le i,j\le N$. Euler's criterion turns the entry at $(i,j)$ into $(v_i+w_j)^N$, including when its argument is zero. Its binomial expansion factors the matrix into the Vandermonde matrix on the $v_i$, the diagonal with entries $\binom{N}{h}$, and the transposed Vandermonde matrix on the $w_j$ with its rows reversed. Since $d$ is nonzero modulo $p$, both lists have distinct elements. The binomial coefficients are nonzero modulo $p$ because $N<p$. All three factors are invertible, so even the reduction of $T(d,p)$ is nonzero.
+
+\section{The exceptional Fourier mode}
+The absolute value in Jacobsthal's formula can also be recovered from a quartic character. Choose $\rho$ on $\mathbb F_p$ with $\rho(g)=i$, extended by $\rho(0)=0$, and form
+\[
+           K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g).
+\]
+Substitution $t=-gs$ gives $K=\rho(-g)\chi(g)J(\rho,\chi)$, where $J(\rho,\chi)=\sum_s\rho(s)\chi(1-s)$. The characters $\rho$, $\chi$ and $\rho\chi$ are nontrivial. The Jacobi-sum norm identity therefore gives $|K|^2=p$.
+The real part of $K$ picks out the even powers $t=g^{2j}$, each with coefficient $(-1)^j$, so $\Re K=F(-1)$. It is a sum of $2m$ signs and is even. Writing $K=B+iA$, we obtain two representations $A^2+B^2=x^2+(2y)^2=p$ with $B$ and $2y$ even.
+
+For completeness, put $d=2y$. Reduction modulo $p$ gives $p\mid(Ad-Bx)(Ad+Bx)$. Both factors are even, and each has absolute value at most $p$ by Cauchy--Schwarz. The factor divisible by the odd prime $p$ must therefore vanish. Squaring the resulting equation and using the two representations gives $pB^2=pd^2$, hence $|F(-1)|=2y$.
+
+\section{Computing the square root over the integers}
+The proof gives a smaller integer determinant that computes $q$ without choosing complex roots. Define $V_0=1$, $V_1=S$ and $V_{r+1}=SV_r-V_{r-1}$. These polynomials are monic, and for $0<\theta<\pi$ the recurrence gives
+\[
+ V_{m-1}(2\cos\theta)=\frac{\sin(m\theta)}{\sin\theta}.
+\]
+Its roots are the distinct traces $s_j=\zeta^j+\zeta^{-j}$ for $1\le j<m$.
+
+Reduce $H(Z)$ modulo $Z^2-SZ+1$, treating $S$ as an indeterminate. Write the remainder as $A(S)+ZB(S)$, where $A,B\in\mathbb Z[S]$. At $S=s_j$ the two values $Z=\zeta^j$ and $Z=\zeta^{-j}$ are distinct, yet they give the same value of $H$. Subtraction gives $B(s_j)=0$ and $H(\zeta^j)=A(s_j)$. Consequently
+\[
+ q=\operatorname{Res}(V_{m-1},A).
+\]
+Equivalently, $q$ is the determinant of multiplication by $A$ on the free abelian group $\mathbb Z[S]/(V_{m-1})$. Indeed, evaluation at the $m-1$ distinct roots diagonalizes that multiplication after extension to $\mathbb C$. The empty determinant for $m=1$ is $1$. This gives a second proof that $q$ is an integer.
+
+For $p=13$, $g=2$, the reduced polynomial $A\bmod V_2$ is the constant $-1$. Thus $q=1$ and $T(2,13)=-576$. Already at $p=29$ the reduced square root contains a factor beyond $m$. The following computations use integer polynomial division followed by the multiplication determinant just described.
+\[
+\begin{array}{c|rrrrrr}
+p&5&13&17&29&37&41\\
+g&2&2&3&2&2&6\\
+m&1&3&4&7&9&10\\
+q&1&1&1&-13&-9&18
+\end{array}
+\]
+For an odd prime $\ell$, the resultant formula tests $\ell\mid q$ by asking whether $V_{m-1}$ and $A$ have a common root over $\overline{\mathbb F}_\ell$. This makes the common factors that occur as $p$ varies a natural object of study. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunConjecture.lean}{Lean development} starts with the entries of the bordered Legendre matrix. It reindexes by the square classes, diagonalizes the circulant in a Vandermonde basis, and constructs the Galois action on the traces $z+z^{-1}$. Each trace has exactly two nonexceptional roots above it. The normalized inverse-pair product is proved to lie in $\mathbb Z$. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/Jacobsthal.lean}{quartic-character proof} evaluates the exceptional factor, and reduction modulo $p$ supplies nonvanishing. The certificate concludes with a single positive $t(p)$ valid for every nonresidue.
+
+\begin{thebibliography}{9}
+\bibitem{B} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515718}{Answer to Sun's determinant question}, MathOverflow (2026).
+\bibitem{Lehmer} E. Lehmer, \href{https://msp.org/pjm/1955/5-1/pjm-v5-n1-p10-p.pdf}{On the number of solutions of $u^k+D\equiv w^2\pmod p$}, \emph{Pacific J. Math.} \textbf{5} (1955), 103--118.
+\bibitem{Sawin} W. Sawin, \href{https://mathoverflow.net/a/320227}{Character diagonalization for $T(d,p)$}, MathOverflow (2019).
+\bibitem{Sun} Z.-W. Sun, \href{https://arxiv.org/abs/1308.2900}{On some determinants with Legendre symbol entries}, \emph{Finite Fields Appl.} \textbf{56} (2019), 285--307.
+\bibitem{Q} Z.-W. Sun, \href{https://mathoverflow.net/q/320206}{Question on the determinant $T(d,p)$ for a quadratic nonresidue}, MathOverflow (2019).
+\end{thebibliography}
+\end{document}

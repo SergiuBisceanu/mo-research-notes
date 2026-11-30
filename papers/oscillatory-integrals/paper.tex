@@ -1,0 +1,134 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Two positive oscillatory integrals}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for sine and cosine integrals with prescribed polynomial factors. After rescaling, both signs are controlled by an alternating sum of odd derivatives. Among monic polynomials with distinct negative half-integer roots, the consecutive roots nearest the origin minimize this sum in each degree.
+\end{abstract}
+\maketitle
+
+Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities in constructing quadrature rules for oscillatory functions \cite[Conjectures~2.1 and~2.2]{mcs}. At the largest degree in the sine case the prescribed factors account for every interior change of sign. At smaller degrees the integrand still changes sign, so positivity requires a comparison of its successive lobes. Stani\'c recorded the problem in the \emph{Lviv Scottish Book} in 2016, and the two inequalities were subsequently posed on MathOverflow \cite{book,question}. We give a common proof \cite{answer}.
+
+\principalresult
+\begin{theorem}
+Let $\xi>0$, $N=\lfloor\xi/\pi\rfloor$ and $1\le n\le N$. Put
+\[
+ b_\nu=(N-\nu+1)\frac{\pi}{\xi},\qquad
+ a_\nu=(N-\nu+\frac{1}{2})\frac{\pi}{\xi}\qquad(1\le\nu\le N).
+\]
+For $\sin(2\xi)<0$ one has
+\[
+ \operatorname{sgn}(\sin\xi)
+ \int_{-1}^{1}t\prod_{\nu=1}^n(t^2-b_\nu^2)\sin(\xi t)\,dt>0.
+\]
+For $\sin(2\xi)>0$ one has
+\[
+ \operatorname{sgn}(\sin\xi)
+ \int_{-1}^{1}\prod_{\nu=1}^n(t^2-a_\nu^2)\cos(\xi t)\,dt>0.
+\]
+\end{theorem}
+
+\section{An endpoint functional}
+For a real polynomial $p$ set
+\[
+       L(p)=\sum_{j\ge0}(-1)^j\frac{p^{(2j+1)}(0)}{\pi^{2j+2}}.
+\]
+The sum terminates. Its individual terms can have either sign even if every coefficient of $p$ is positive.
+
+There is a convenient way to see the signs in this expression before moving any roots. For a polynomial $p$ let
+\[
+ q=p-\frac{p''}{\pi^2}+\frac{p^{(4)}}{\pi^4}-\cdots .
+\]
+Then $q+q''/\pi^2=p$ and $L(p)=q'(0)/\pi^2$. Direct differentiation gives
+\begin{equation}\label{primitive}
+ \frac{d}{dx}\left\{\frac{q(x)\sin(\pi x)}{\pi}
+       +\frac{q'(x)\cos(\pi x)}{\pi^2}\right\}=p(x)\cos(\pi x).
+\end{equation}
+The two terms containing $q'\sin(\pi x)$ cancel. Thus the same polynomial inverse of $1+\pi^{-2}D^2$ supplies a primitive in every degree.
+
+\newpage
+\begin{lemma}
+Suppose $p$ is monic of degree $d\ge1$ and has distinct roots in
+$\{-\frac{1}{2},-\frac{3}{2},-\frac{5}{2},\ldots\}$. Then
+\[
+        L(p)\ge L(B_d)>0,\qquad
+        B_d(x)=\prod_{j=1}^d(x+j-\frac{1}{2}).
+\]
+\end{lemma}
+\begin{proof}
+The polynomial $B_d$ and $\cos(\pi x)$ are positive at zero and have the same simple zeros in $[-d,0]$. Their product has positive integral there. Repeated integration by parts evaluates that integral at the endpoints. The sine terms vanish, and $B_d(-d-x)=(-1)^d B_d(x)$ gives
+$B_d^{(2j+1)}(-d)=(-1)^{d+1}B_d^{(2j+1)}(0)$. Since $\cos(-\pi d)=(-1)^d$, the two endpoints contribute equally.
+\[
+                     \int_{-d}^{0} B_d(x)\cos(\pi x)\,dx=2L(B_d).
+\]
+
+Now write $p(x)=\prod_{j=1}^d(x+\alpha_j)$ with $\alpha_1<\cdots<\alpha_d$. The half-integer spacing gives $\alpha_j\ge j-\frac{1}{2}$. Replace the factors of $B_d$ by those of $p$ in descending order of $j$. At each replacement the polynomial increases by the polynomial
+$(\alpha_j-j+\frac{1}{2})q$, where $q$ is the product of the other factors. The roots of $q$ are distinct negative half-integers. The previously moved roots lie strictly to the left of $-\alpha_j$, and the untouched ones strictly to the right of $-(j-\frac{1}{2})$. Induction on degree, starting with $L(1)=0$, now gives $L(q)\ge0$. By linearity no replacement decreases $L$.
+\end{proof}
+
+The comparison also has a Newton expansion. Number the offsets as $a+\frac{1}{2}$ with $a$ a nonnegative integer. If the first $r$ offsets have already been used, and the next offset has index $a$, then $a\ge r$. For each $0\le j\le r$,
+\[
+ (x+a+\frac{1}{2})B_j(x)=B_{j+1}(x)+(a-j)B_j(x).
+\]
+Starting from $B_0=1$, multiplication in increasing order of the offsets therefore expresses $p$ as $B_d+\sum_{j<d}c_j B_j$ with nonnegative integer coefficients $c_j$. This explains why the extremal root configuration works simultaneously for every linear functional which is nonnegative on the lower-degree $B_j$.
+
+\section{The first nontrivial comparison}
+For a quadratic $p(x)=(x+\alpha)(x+\beta)$ one has $L(p)=(\alpha+\beta)/\pi^2$. In degree three the first negative term appears:
+\[
+ L\bigl((x+\alpha)(x+\beta)(x+\gamma)\bigr)
+ =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}
+   -\frac{6}{\pi^4}.
+\]
+Thus positivity by inspection of coefficients stops being immediate already in this degree. For the sine conjecture with $N=2,n=1$, the truncated integral uses the three roots with offsets $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. Its signed value is $59/(4\pi^2)-6/\pi^4$. The consecutive offsets $\frac{1}{2},\frac{3}{2},\frac{5}{2}$ give $23/(4\pi^2)-6/\pi^4$. The difference $9/\pi^2$ is the gain from moving the two outer offsets in order, and the proof of the lemma makes the same comparison without computing any coefficients.
+
+\newpage
+\section{The sine and cosine endpoints}
+Write $X=\xi/\pi$. In both cases $N<X<N+1$ and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Under $x=Xt$, symmetry about zero and removal of positive constants reduce the two integrals to
+\[
+  (-1)^N\!\int_0^X R(x)\sin(\pi x)\,dx,\qquad
+  (-1)^N\!\int_0^X P(x)\cos(\pi x)\,dx ,
+\]
+where
+\[
+ R(x)=x\!\prod_{k=N-n+1}^N(x^2-k^2),\qquad
+ P(x)=\!\prod_{k=N-n+1}^N\bigl(x^2-(k-\frac{1}{2})^2\bigr).
+\]
+In the sine case $N+\frac{1}{2}<X<N+1$. The signed integrand is positive from $N+\frac{1}{2}$ to $X$. In the cosine case $N<X<N+\frac{1}{2}$ and the signed integrand is positive from $N$ to $X$. At these two truncation points we obtain
+\begin{align*}
+ (-1)^N\int_0^{N+1/2} R(x)\sin(\pi x)\,dx
+   &=L\bigl(R(N+\frac{1}{2}+\mathord\cdot)\bigr),\\
+ (-1)^N\int_0^N P(x)\cos(\pi x)\,dx
+   &=L\bigl(P(N+\mathord\cdot)\bigr).
+\end{align*}
+Indeed, integration by parts at the upper endpoint retains only odd derivatives with alternating signs. At zero the surviving terms contain even derivatives of the odd polynomial $R$, or odd derivatives of the even polynomial $P$, respectively. The shifted cosine polynomial has offsets $N\pm(k-\frac{1}{2})$, with $N-n+1\le k\le N$. The shifted sine polynomial has offsets $N+\frac{1}{2}$ and $N+\frac{1}{2}\pm k$ over the same range. Within each list the entries are distinct positive half-integers. Both shifted polynomials therefore meet the hypotheses of the lemma. Its strict inequality, followed by restoration of the discarded end intervals, proves both assertions.\hfill$\square$
+
+\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/OscillatoryIntegrals.lean}{The formal proof} returns to the integrals on $[-1,1]$. It includes the change of variables, the floor in $N$ and the original sign conditions on $\sin(2\xi)$.
+
+\begin{thebibliography}{9}
+\bibitem{mcs} G. V. Milovanovi\'c, A. S. Cvetkovi\'c and M. P. Stani\'c, \href{https://www.mi.sanu.ac.rs/~gvm/radovi/f22-1-077-090.pdf}{Two conjectures for integrals with oscillatory integrands}, Facta Univ. Ser. Math. Inform. \textbf{22} (2007), 77--90.
+\bibitem{book} M. Stani\'c, problem of 29 October 2016, \href{https://www.math.lviv.ua/szkocka/viewpage.php?vol=1\&page=24}{\emph{The Lviv Scottish Book}, vol.~1, p.~24}.
+\bibitem{question} Lviv Scottish Book, \href{https://mathoverflow.net/q/313560}{\emph{An integral trigonometric inequality}}, MathOverflow, 23 October 2018.
+\bibitem{answer} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515313}{answer to \emph{An integral trigonometric inequality}}, MathOverflow, 17 September 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,171 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Diagonal intersections in a polygon on the integer parabola}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $I(n)$ count distinct interior diagonal intersections of the polygon with vertices $(i,i^2)$ for $0\le i<n$. We prove that $\binom{n}{4}-I(n)=O(n^3(\log n)^5)$, and hence $I(n)\sim n^4/24$. A concurrent triple of diagonals determines two disjoint triples of integers having equal sums and equal products. An estimate of de la Bret\`eche bounds the number of such triples.
+Counting collisions on vertical lines of integer abscissa also gives the lower bound $\binom{n}{4}-I(n)\gg n^3\log n$.
+\end{abstract}
+\maketitle
+
+\section{The crossing count}
+Four distinct vertices of a strictly convex polygon select one pair of crossing diagonals. The number of distinct crossing points can be smaller than $\binom{n}{4}$, since three or more diagonals can pass through the same point. Poonen and Rubinstein~\cite{PR} determined this number for regular polygons. In a question on its minimum over all convex polygons, Kim~\cite{kim} also asked for the asymptotic in the particular example suggested by Boris Bukh, the consecutive integer points of a parabola. The theorem below answers that subquestion.
+
+\principalresult
+\begin{theorem}
+Let $I(n)$ be the number of distinct interior diagonal intersections of the convex hull of $(i,i^2)$, $0\le i<n$, where $n\ge4$. Then
+\[
+ 0\le \binom{n}{4}-I(n)\ll n^3(\log n)^5 .
+\]
+In particular $I(n)\sim n^4/24$.
+\end{theorem}
+
+\begin{proof}
+For each interior intersection $P$, let $r_P$ be the number of diagonals through it. Counting first pairs and then triples of crossing diagonals gives
+\[
+ \binom{n}{4}-I(n)
+ =\sum_P\left(\binom{r_P}{2}-1\right)
+ \le 2\sum_P\binom{r_P}{3}.
+\]
+The termwise inequality holds for all $r_P\ge2$ (with equality for $r_P=2,3$).
+
+The six endpoints of a concurrent triple are distinct. Their cyclic order agrees with increasing first coordinate. Calling them $A,B,C,D,E,F$, pairwise crossing forces the pairing $AD,BE,CF$: each chord must separate the two endpoints of both other chords. Let $a,b,c,d,e$ be the successive positive differences of their first coordinates and $L=a+b+c+d+e$. An affine transformation $(x,y)\mapsto(x-t,y-2tx+t^2)$ moves the first endpoint $(t,t^2)$ to the origin and preserves both the parabola and concurrence. The resulting six parameters are
+\[
+ 0,\quad a,\quad a+b,\quad a+b+c,\quad L-e,\quad L .
+\]
+The line joining parameters $s,t$ is $y=(s+t)x-st$. Equating its values for $AD$ and $BE$, and then for $AD$ and $CF$, gives the two conditions on the common abscissa $u$,
+\[
+ (a+d)u=a(L-e), \qquad (L-c)u=(a+b)L .
+\]
+Eliminating $u$ yields $a(L-e)(L-c)=(a+b)(a+d)L$. Since $L-c-e=a+b+d$, cancellation leaves
+\[
+                     ace=bdL.
+\]
+For example, the parameters $0,2,3,5,6,8$ give gaps $2,1,2,1,2$ and $L=8$. Their three diagonals indeed meet at $(4,20)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.18cm, font=\footnotesize]
+  \draw[black!28,samples=60,domain=-4:4] plot (\x,{\x*\x});
+  \draw[black!55] (-4,16)--(-2,4)--(-1,1)--(1,1)--(2,4)--(4,16)--cycle;
+  \draw[foliored,line width=.9pt] (-4,16)--(1,1) (-1,1)--(4,16);
+  \draw[folioteal,line width=.9pt] (-2,4)--(2,4);
+  \foreach \x/\lab/\pos in {-4/0/above left,-2/2/left,-1/3/below,1/5/below,2/6/right,4/8/above right}
+    {\fill (\x,{\x*\x}) circle[radius=1.5pt] node[\pos] {$\lab$};}
+  \fill (0,4) circle[radius=1.8pt] node[above,fill=white,inner sep=1.4pt] {$P$};
+\end{tikzpicture}
+
+{\footnotesize The labels are the original parabola parameters. An affine shear puts the middle crossing on the axis of symmetry.}
+\end{center}
+
+
+The ordered triples $(a,c,e)$ and $(-b,-d,L)$ have equal products by this identity, and equal sums by the definition of $L$. All six entries are nonzero and of absolute value at most $n-1$. There is no equality across the two triples, since the first triple is positive and each of its entries is strictly smaller than $L$. These last restrictions remove the diagonal families in the arithmetic count.
+
+Specifically, de la Bret\`eche~\cite[Corollary~1.4, model (1.7)--(1.8)]{breteche} bounds the number of integral solutions
+\[
+ X_1+X_2+X_3=X_4+X_5+X_6,\qquad
+ X_1X_2X_3=X_4X_5X_6
+\]
+with $\max_i|X_i|\le B$, all $X_i\ne0$, and $X_i\ne X_j$ for $i\le3<j$, by $O(B^2(\log B)^5)$ for $B\ge2$. The corollary counts integral vectors without a primitivity condition. Our assignment to ordered triples recovers all five gaps, so this bounds the number of gap patterns. There are at most $n$ choices of the leftmost endpoint for each pattern. The claimed estimate follows, since each unordered concurrent triple has a unique ordering of its six vertices.
+\end{proof}
+
+\section{An elementary proof of the leading term}
+There is another route to $I(n)\sim n^4/24$ which uses the divisor function alone. It starts with a quadruple that loses its crossing to a repeated intersection. Translate its parameters so that they are $0,a,a+b,a+b+c$ in increasing order. The first two chords are $(0,a+b)$ and $(a,a+b+c)$. If a third chord $(u,v)$ passes through their intersection, define
+\[
+ D=a+c,\qquad \lambda=\frac{u+v-(a+b)}{D}.
+\]
+The three chord lines have distinct slopes, so $\lambda\ne0,1$. Their intercepts interpolate in the same proportion as their slopes. Thus $u+v=a+b+\lambda D$ and $uv=\lambda a(a+b+c)$. On subtracting $4uv$ from $(u+v)^2$ we find
+\[
+ \bigl(b+(1-\lambda)a+\lambda c\bigr)^2-(v-u)^2
+                  =4\lambda(1-\lambda)ac.                         \tag{*}
+\]
+Here is the point of this form. Once $a,c$ and the rational number $\lambda$ are fixed, a divisor determines $b$.
+
+Write $\lambda=A/B$ in lowest terms, $B>0$. Integrality of the sum and product of $u,v$ shows that $B$ divides both $D$ and $a(a+b+c)=a(D+b)$, hence $B\mid\gcd(D,ab)$. Fix an integer $L\ge2$. Set aside triples for which
+\[
+ D<n/L,\qquad \gcd(a,c)>L,\qquad\text{or}\qquad\gcd(D,b)>L .
+\]
+There are $O(n^3/L)$ such triples. The first condition leaves fewer than $n/L$ choices of $a$. For the second, count pairs divisible by a common $d>L$, using $\sum_{d>L}d^{-2}\le1/L$. For the third, at most $2n/d$ values of $D$ and $n/d$ values of $b$ are divisible by $d$, and $D$ leaves at most $n$ choices of $a$. The implicit constants are absolute. For the other triples,
+\[
+  B\le \gcd(D,a)\gcd(D,b)\le L^2,\qquad |A|\le2L^3 .
+\]
+Indeed $\gcd(D,a)=\gcd(c,a)$, and the difference between any two chord slopes before translation has absolute value at most $2n$.
+
+Multiply (*) by $B^2$. The two integer factors on the left have product $4A(B-A)ac\ne0$. Given either signed factor and the product, their sum recovers $2\bigl(Bb+(B-A)a+Ac\bigr)$. The number of signed divisors of $m\ne0$ is $O(|m|^{1/3})$. To see this, write $|m|=\prod p^e$. For $p\ge8$ one has $(e+1)^3\le8^e\le p^e$. For each of the four smaller primes $(e+1)^3/p^e$ is bounded independently of $e$. Multiplication gives the estimate.
+
+There are $O(L^5)$ possible pairs $A,B$, and $|4A(B-A)ac|=O(L^6n^2)$. Restoring the first vertex costs at most $n$ placements. The total deficit, which is at most the number of quadruples sharing a crossing, therefore satisfies
+\[
+  \binom{n}{4}-I(n)\ll \frac{n^4}{L}+L^7n^{11/3}.
+\]
+Taking $L$ of order $n^{1/24}$ gives $O(n^{4-1/24})$. This is enough for the leading term. The Segre-cubic argument gives much finer control of the loss.
+
+\section{A lower bound from integer abscissae}
+The arithmetic estimate used above gives an upper bound for the deficit. A different part of the same chord geometry gives a lower bound. On a vertical line of integer abscissa, the heights of the crossings are indexed by entries of an ordinary multiplication table.
+
+\begin{proposition}
+For all sufficiently large $n$,
+\[
+                 \binom{n}{4}-I(n)\gg n^3\log n .
+\]
+\end{proposition}
+\begin{proof}
+Put $N=\lfloor n/4\rfloor$ and let $m$ be an integer with $N\le m\le n-1-N$. For each $1\le a,b\le N$ draw the chord from the vertex of parameter $m-a$ to the vertex of parameter $m+b$. At abscissa $m$ the ordinate is $m^2+ab$. These chords are distinct. If several have the same product $h=ab$, all pass through $(m,m^2+h)$, strictly between their endpoints. In particular their intersection is an interior point of the polygon whenever there are at least two such chords. (For these parameter ranges each selected chord is a diagonal for $n$ sufficiently large.)
+
+Write $r_h=\#\{(a,b)\in[1,N]^2:ab=h\}$ and $E_N=\sum_h r_h^2$. The loss in pair counts at abscissa $m$ is at least
+\[
+ \sum_{h:r_h\ge2}\left(\binom{r_h}{2}-1\right)
+ \ \ge\ \frac{E_N-N^2}{2}-N^2 .
+\]
+Indeed $\sum_h r_h=N^2$, and the products have at most $N^2$ different values. Additional diagonals through any counted point can only increase its contribution.
+
+To estimate $E_N$, write $ab=cd$ as $a=ku$, $c=kv$, $b=\ell v$, $d=\ell u$ with $\gcd(u,v)=1$. This parametrization is unique. For a fixed pair $(u,v)$ both $k$ and $\ell$ can range up to $\lfloor N/\max(u,v)\rfloor$. Restrict to $1\le u\le v\le N$. With $\varphi(1)=1$ this gives
+\[
+ E_N\ \ge\ \sum_{v\le N}\varphi(v)\left\lfloor N/v\right\rfloor^2
+       \ \ge\ \frac{N^2}{4}\sum_{v\le N}\frac{\varphi(v)}{v^2}.
+\]
+The divisor identity $\sum_{v\mid k}\varphi(v)=k$ gives without asymptotic information about the totient
+\[
+ \sum_{k\le N}\frac{1}{k}
+   =\sum_{v\le N}\frac{\varphi(v)}{v^2}
+                    \sum_{\ell\le N/v}\frac{1}{\ell^2}
+   \le \frac{\pi^2}{6}\sum_{v\le N}\frac{\varphi(v)}{v^2}.
+\]
+Thus $E_N\gg N^2\log N$. There are $n-2N$ choices of $m$ and the corresponding sets of intersections lie on distinct vertical lines. Summing proves the proposition.
+\end{proof}
+
+\section{The remaining logarithms}
+Integer abscissae already force a logarithmic loss beyond $n^3$. The upper bound counts concurrent triples, while the actual loss at a point of multiplicity $r$ grows quadratically in $r$. An exact-order estimate would therefore benefit from separating multiplicities and from treating nonintegral abscissae directly. If $x=p/q$ in lowest terms, a chord with endpoints $s,t$ has
+\[
+           (qs-p)(qt-p)=p^2-q^2 y
+\]
+at its point $(x,y)$ of intersection with that vertical line. This reduces each denominator to a multiplication-table problem in two prescribed residue classes. The minimum over all convex $n$-gons in Kim's original question remains a separate problem.
+
+\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIncidence.lean}{The formal proof} identifies the image of the four-element subsets with the intersections of real open chords. It deduces the finer upper bound from Corollary~1.4, stated as an explicit arithmetic hypothesis. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaPowerSaving.lean}{$O(n^{95/24})$ bound} uses only the elementary divisor argument. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaAsymptotic.lean}{elementary proof of the leading term} and the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaDefectLower.lean}{logarithmic lower bound} have independent certificates.
+
+\begin{thebibliography}{9}
+\bibitem{kim} D.~Kim, \href{https://mathoverflow.net/q/212361}{Minimal number of intersections in a convex $n$-gon?}, MathOverflow, question 212361 (2015), including B.~Bukh's suggestion and the subquestion of 17 August.
+\bibitem{answer} S.~A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/516751}{Answer on the parabola polygon}, MathOverflow (2026).
+\bibitem{breteche} R.~de la Bret\`eche, \href{https://doi.org/10.1112/plms/pdm001}{R\'epartition des points rationnels sur la cubique de Segre}, Proc. Lond. Math. Soc. \textbf{95} (2007), 69--155.
+\bibitem{PR} B.~Poonen and M.~Rubinstein, \href{https://doi.org/10.1137/S0895480195281246}{The number of intersection points made by the diagonals of a regular polygon}, SIAM J. Discrete Math. \textbf{11} (1998), 135--156.
+\end{thebibliography}
+\end{document}

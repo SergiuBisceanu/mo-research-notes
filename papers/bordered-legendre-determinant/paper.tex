@@ -16,6 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\geometry{left=.83in,right=.77in,top=.72in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -30,17 +31,14 @@ $[\chi(i^2+dj^2)]_{0\le i,j\le 2m}$ is $2^{2m}y$ times an integer square. We com
 \maketitle
 
 \section{The bordered matrix}
-For $p=5$ and $d=2$ the determinant is
-\[
- \det\begin{pmatrix}0&-1&-1\\1&-1&1\\1&1&-1\end{pmatrix}=-4.
-\]
-The lower right block is singular. The border couples its constant mode to one extra coordinate and leaves every other Fourier mode intact.
+For $p=5$ and $d=2$, the bordered matrix
+$\left(\begin{smallmatrix}0&-1&-1\\1&-1&1\\1&1&-1\end{smallmatrix}\right)$ has determinant $-4$ although its lower right block is singular. Its border couples the constant vector to the extra coordinate. All other Fourier modes survive unchanged.
 
 Write $\chi$ for the quadratic character modulo $p$, extended by $\chi(0)=0$, and put
 \[
  T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le(p-1)/2}.
 \]
-The zero index is essential. For a nonresidue $d$ the matrix obtained by deleting the zero row and column has vanishing determinant~\cite{Sun}. In 2019 Sun proposed the following square factorization for the bordered matrix~\cite{Q}.
+Sun proved that the inner block is singular for every nonresidue $d$. For the bordered matrix he conjectured that $|T(d,p)|/(2^{2m}y)$ is a square~\cite{Sun,Q}.
 
 \principalresult
 \begin{theorem}
@@ -78,7 +76,7 @@ At every $N$th root $z\ne\pm1$, the symmetry of $F$ gives $H(z^{-1})=H(z)$. Put 
 \]
 It follows that the product of the nonexceptional factors $F(z)$ in~\eqref{eq:saw} is $2^{2m-2}m q^2$.
 
-The outstanding mode is $z=-1$. Pairing the nonzero elements of $\mathbb F_p$ as $\pm g^k$, $0\le k<N$, gives
+It remains to evaluate the mode at $z=-1$. Pairing the nonzero elements of $\mathbb F_p$ as $\pm g^k$, $0\le k<N$, gives
 \[
  2F(-1)=\sum_{u\in\mathbb F_p}\chi\bigl(u(u^2+g)\bigr)=\pm4y.
 \]
@@ -87,20 +85,19 @@ $|T(g,p)|=2^{2m}y(mq)^2$. Sun's formula $\chi(T(g,p))=1$~\cite[(1.17)]{Sun} guar
 \end{proof}
 
 \section{Why the determinant cannot vanish}
-There is a short way to recover the nonvanishing needed above. Reduce the bordered matrix modulo $p$ and write $v_i=i^2$, $w_j=dj^2$ in $\mathbb F_p$, with $0\le i,j\le N$. Euler's criterion turns the entry at $(i,j)$ into $(v_i+w_j)^N$, including when its argument is zero. Its binomial expansion factors the matrix into the Vandermonde matrix on the $v_i$, the diagonal with entries $\binom{N}{h}$, and the transposed Vandermonde matrix on the $w_j$ with its rows reversed. Since $d$ is nonzero modulo $p$, both lists have distinct elements. The binomial coefficients are nonzero modulo $p$ because $N<p$. All three factors are invertible, so even the reduction of $T(d,p)$ is nonzero.
+To see the nonvanishing directly, reduce the bordered matrix modulo $p$ and write $v_i=i^2$, $w_j=dj^2$ in $\mathbb F_p$, with $0\le i,j\le N$. Euler's criterion turns the entry at $(i,j)$ into $(v_i+w_j)^N$, including when its argument is zero. Its binomial expansion factors the matrix into the Vandermonde matrix on the $v_i$, the diagonal with entries $\binom{N}{h}$, and the transposed Vandermonde matrix on the $w_j$ with its rows reversed. Since $d$ is nonzero modulo $p$, both lists have distinct elements. The binomial coefficients are nonzero modulo $p$ because $N<p$. All three factors are invertible, so even the reduction of $T(d,p)$ is nonzero.
 
 \section{The exceptional Fourier mode}
-The absolute value in Jacobsthal's formula can also be recovered from a quartic character. Choose $\rho$ on $\mathbb F_p$ with $\rho(g)=i$, extended by $\rho(0)=0$, and form
-\[
-           K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g).
-\]
-Substitution $t=-gs$ gives $K=\rho(-g)\chi(g)J(\rho,\chi)$, where $J(\rho,\chi)=\sum_s\rho(s)\chi(1-s)$. The characters $\rho$, $\chi$ and $\rho\chi$ are nontrivial. The Jacobi-sum norm identity therefore gives $|K|^2=p$.
+The absolute value in Jacobsthal's formula can also be recovered from a quartic character. Choose $\rho$ on $\mathbb F_p$ with $\rho(g)=i$ and $\rho(0)=0$. Put $K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g)$. Substitution $t=-gs$ gives $K=\rho(-g)\chi(g)J(\rho,\chi)$, where $J(\rho,\chi)=\sum_s\rho(s)\chi(1-s)$. The characters $\rho$, $\chi$ and $\rho\chi$ are nontrivial. The Jacobi-sum norm identity therefore gives $|K|^2=p$.
 The real part of $K$ picks out the even powers $t=g^{2j}$, each with coefficient $(-1)^j$, so $\Re K=F(-1)$. It is a sum of $2m$ signs and is even. Writing $K=B+iA$, we obtain two representations $A^2+B^2=x^2+(2y)^2=p$ with $B$ and $2y$ even.
 
-For completeness, put $d=2y$. Reduction modulo $p$ gives $p\mid(Ad-Bx)(Ad+Bx)$. Both factors are even, and each has absolute value at most $p$ by Cauchy--Schwarz. The factor divisible by the odd prime $p$ must therefore vanish. Squaring the resulting equation and using the two representations gives $pB^2=pd^2$, hence $|F(-1)|=2y$.
+Put $d=2y$. Reduction modulo $p$ gives $p\mid(Ad-Bx)(Ad+Bx)$. Both factors are even, and each has absolute value at most $p$ by Cauchy--Schwarz. The factor divisible by the odd prime $p$ must therefore vanish. Squaring the resulting equation and using the two representations gives $pB^2=pd^2$, hence $|F(-1)|=2y$.
 
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunConjecture.lean}{Lean proof} carries the matrix entries through Fourier descent and the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/Jacobsthal.lean}{quartic-character calculation} to the same positive $t(p)$ for every nonresidue.
+
+\newpage
 \section{Computing the square root over the integers}
-The proof gives a smaller integer determinant that computes $q$ without choosing complex roots. Define $V_0=1$, $V_1=S$ and $V_{r+1}=SV_r-V_{r-1}$. These polynomials are monic, and for $0<\theta<\pi$ the recurrence gives
+The inverse pairs give a smaller determinant for $q$ whose entries are ordinary integers. Define $V_0=1$, $V_1=S$ and $V_{r+1}=SV_r-V_{r-1}$. Each $V_r$ is monic. For $0<\theta<\pi$, the recurrence gives
 \[
  V_{m-1}(2\cos\theta)=\frac{\sin(m\theta)}{\sin\theta}.
 \]
@@ -112,18 +109,46 @@ Reduce $H(Z)$ modulo $Z^2-SZ+1$, treating $S$ as an indeterminate. Write the rem
 \]
 Equivalently, $q$ is the determinant of multiplication by $A$ on the free abelian group $\mathbb Z[S]/(V_{m-1})$. Indeed, evaluation at the $m-1$ distinct roots diagonalizes that multiplication after extension to $\mathbb C$. The empty determinant for $m=1$ is $1$. This gives a second proof that $q$ is an integer.
 
-For $p=13$, $g=2$, the reduced polynomial $A\bmod V_2$ is the constant $-1$. Thus $q=1$ and $T(2,13)=-576$. Already at $p=29$ the reduced square root contains a factor beyond $m$. The following computations use integer polynomial division followed by the multiplication determinant just described.
-\[
-\begin{array}{c|rrrrrr}
+For $p=13$ there are six Fourier modes. The four nonexceptional roots form the two pairs in the diagram.
+\begin{center}
+\begin{minipage}[c]{.41\linewidth}
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,font=\footnotesize,line cap=round]
+  \draw[black!36] (0,0) circle (1);
+  \draw[black!26] (-1.18,0)--(1.18,0);
+  \foreach \x in {-.5,.5}{\draw[black!40,densely dotted] (\x,.866)--(\x,-1.34);}
+  \draw[black!55] (-1.10,-1.34)--(1.10,-1.34);
+  \foreach \x/\lab in {-.5/{-1},.5/1}{
+    \draw (\x,-1.30)--(\x,-1.38);
+    \node[below=1.5pt] at (\x,-1.34) {$\lab$};
+  }
+  \foreach \a/\lab/\pos in {60/{\zeta}/above right,-60/{\zeta^{-1}}/below right}{
+    \fill[folioteal] (\a:1) circle (2pt) node[\pos,text=black,inner sep=2pt] {$\lab$};
+  }
+  \foreach \a/\lab/\pos in {120/{\zeta^2}/above left,-120/{\zeta^{-2}}/below left}{
+    \node[draw=foliored,fill=foliored,rectangle,inner sep=1.55pt] at (\a:1) {};
+    \node[\pos,inner sep=2pt] at (\a:1) {$\lab$};
+  }
+  \draw[fill=white] (-1,0) circle (1.7pt) node[left=2pt] {$-1$}
+                     (1,0) circle (1.7pt) node[right=2pt] {$1$};
+  \node[right=2pt] at (1.1,-1.34) {$s$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}\small
+The trace $s=z+z^{-1}=2\Re z$ has one value on each pair. The two traces are the roots of $V_2(S)=S^2-1$. For $g=2$, the remainder $A\bmod V_2$ is $-1$, so $q=(-1)^2=1$ and $T(2,13)=-576$.
+
+\smallskip
+\centering
+\(\begin{array}{c|rrrrrr}
 p&5&13&17&29&37&41\\
 g&2&2&3&2&2&6\\
-m&1&3&4&7&9&10\\
 q&1&1&1&-13&-9&18
-\end{array}
-\]
-For an odd prime $\ell$, the resultant formula tests $\ell\mid q$ by asking whether $V_{m-1}$ and $A$ have a common root over $\overline{\mathbb F}_\ell$. This makes the common factors that occur as $p$ varies a natural object of study. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
+\end{array}\)
+\end{minipage}
+\end{center}
+For $p=29$ the integer $|q|$ already exceeds one. The table uses polynomial division and the multiplication determinant.
 
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunConjecture.lean}{Lean development} starts with the entries of the bordered Legendre matrix. It reindexes by the square classes, diagonalizes the circulant in a Vandermonde basis, and constructs the Galois action on the traces $z+z^{-1}$. Each trace has exactly two nonexceptional roots above it. The normalized inverse-pair product is proved to lie in $\mathbb Z$. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/Jacobsthal.lean}{quartic-character proof} evaluates the exceptional factor, and reduction modulo $p$ supplies nonvanishing. The certificate concludes with a single positive $t(p)$ valid for every nonresidue.
+For an odd prime $\ell$, the resultant formula tests $\ell\mid q$ by asking whether $V_{m-1}$ and $A$ have a common root over $\overline{\mathbb F}_\ell$. One can therefore study the prime divisors of $q$ by factoring these two polynomials modulo $\ell$. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
 
 \begin{thebibliography}{9}
 \bibitem{B} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515718}{Answer to Sun's determinant question}, MathOverflow (2026).

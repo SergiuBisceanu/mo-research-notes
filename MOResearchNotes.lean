@@ -11,4 +11,4 @@ import MOResearchNotes.CheckerboardEmbedding
 import MOResearchNotes.TurningGapLengths
 import MOResearchNotes.CircleSupport
 
-/-! The nine MathOverflow research notes and their supporting proofs. -/
+/-! Proofs accompanying the research notes from MathOverflow. -/

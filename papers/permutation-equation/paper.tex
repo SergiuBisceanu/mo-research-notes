@@ -16,6 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\linespread{1.055}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -39,10 +40,12 @@ For each $k\ge1$ there are conjugate involutions $\sigma,\tau\in S_{3k}$ such th
 \]
 \end{theorem}
 
-On each of $k$ disjoint triples $(a_i,b_i,c_i)$ let $\sigma$ exchange $b_i,c_i$ and let $\tau$ exchange $a_i,b_i$. Their product $p=\tau\sigma$ is a three-cycle on each triple. Every one of these triples is preserved setwise by $\sigma$. We use this last property to recognize where an approximate solution must fail \cite{answer}.
+On each of $k$ disjoint triples $(a_i,b_i,c_i)$ let $\sigma$ exchange $b_i,c_i$ and let $\tau$ exchange $a_i,b_i$. Swapping $a_i,c_i$ on every triple conjugates $\sigma$ to $\tau$. The product $p=\tau\sigma$ acts as $(a_i\,b_i\,c_i)$. Every one of these triples is preserved setwise by $\sigma$. We use this last property to recognize where an approximate solution must fail \cite{answer}.
 
 \section{What happens on three letters}
-Already on one triple, the equation has no exact solution. Indeed $x^2\sigma=\tau x$ would give $x\sigma=x^{-1}\tau x$, hence $\sigma x\sigma=x^{-1}$. Substituting $\tau=x^2\sigma x^{-1}$ gives $\tau\sigma=x^3$. But the cube of an element of $S_3$ is either the identity or a transposition, whereas $\tau\sigma$ is a three-cycle. Taking disjoint unions does not by itself prove a linear bound. A permutation on nine letters can have a cube consisting of three disjoint three-cycles. A prospective solution could therefore mix triples to remove the obstruction seen on a single one. The relation with $\sigma$ is what prevents this from happening on most triples at once.
+Already on one triple, the equation has no exact solution. Indeed $x^2\sigma=\tau x$ would give $x\sigma=x^{-1}\tau x$, hence $\sigma x\sigma=x^{-1}$. Substituting $\tau=x^2\sigma x^{-1}$ gives $\tau\sigma=x^3$. But the cube of an element of $S_3$ is either the identity or a transposition, whereas $\tau\sigma$ is a three-cycle. In fact the minimum on three letters is two. Distinct permutations disagree at two or more points, and $x=\tau$ gives $d(\sigma,1)=2$.
+
+For $k$ disjoint triples the same choice has distance $2k$. A better choice of $x$ could mix triples. Indeed the cube of a nine-cycle consists of three disjoint three-cycles, so the three-letter argument alone cannot exclude an exact solution on nine letters. The relation with $\sigma$ imposes a second constraint.
 
 \section{Replacing an approximate involution}
 Let $x\in S_n$, where $n=3k$, and put $\delta=d(x^2\sigma,\tau x)$. For an exact solution, $x\sigma$ would equal the involution $x^{-1}\tau x$. Define
@@ -53,34 +56,58 @@ The Hamming distance is invariant under multiplication on either side. Consequen
 \[
                    p=xwx^{-1}\sigma,\qquad u^3=uwu^{-1}\sigma .
 \]
-For the second identity use $\sigma u^{-1}\sigma=u$. Insert $uwx^{-1}$ between $xwx^{-1}$ and $uwu^{-1}$. The first comparison costs $d(x,u)$ by right invariance. The second costs $d(x^{-1},u^{-1})=d(x,u)$ by left invariance and invariance under inversion. Therefore
+The first identity follows from $w=x^{-1}\tau x$. The second uses $\sigma u^{-1}\sigma=u$.
+
+\newpage
+Inserting $uwx^{-1}$ between the two conjugates gives
+\begin{align*}
+ d(xwx^{-1},uwu^{-1})
+ &\le d(xwx^{-1},uwx^{-1})+d(uwx^{-1},uwu^{-1})\\
+ &=d(x,u)+d(x^{-1},u^{-1})=2\delta.
+\end{align*}
+The first term loses its common right factor, and the second its common left factor. Multiplying both conjugates by $\sigma$ on the right now gives
 \begin{equation}\label{comparison}
                               d(p,u^3)\le2\delta.
 \end{equation}
 
-\newpage
 \section{Counting the triples that survive}
 If a three-cycle of $u^3$ lies on a cycle of $u$ of length $m$, its length is $m/\gcd(m,3)$. Thus $m=9$, and this nine-cycle splits into three triples under $u^3$. Suppose $\sigma$ preserves one of the triples. The relation $\sigma u\sigma=u^{-1}$ implies that $\sigma$ also preserves its entire $u$-orbit. Number this orbit by $\mathbb Z/9$ so that $u$ adds one. For some $b$ the restriction of $\sigma$ is then $j\mapsto b-j$. It has exactly one fixed point, since $2j=b$ has one solution modulo nine. An involution preserving a set of three points has a fixed point there, so at most one of the three triples can be preserved by $\sigma$.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
-  \draw[black!28] (0,0) circle (1.30);
-  \foreach \j in {0,...,8}{\coordinate (p\j) at ({90-40*\j}:1.30);}
-  \draw[folioteal,semithick] (p0)--(p3)--(p6)--cycle;
-  \draw[foliored,densely dashed] (p1)--(p4)--(p7)--cycle (p2)--(p5)--(p8)--cycle;
-  \draw[black!45,dotted] (0,-1.47)--(0,1.50);
-  \foreach \j in {0,...,8}{\fill (p\j) circle (1.5pt);\node at ({90-40*\j}:1.55) {$\j$};}
+\begin{minipage}[c]{.44\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line cap=round,>=stealth]
+ \foreach \j in {0,...,8}{\coordinate (p\j) at ({90-40*\j}:1.99);}
+ \draw[black!56] (0,0) circle (1.99);
+ \draw[->,black!75,line width=.85pt] (74:1.99) arc[start angle=74,end angle=60,radius=1.99];
+ \fill[folioteal!8] (p0)--(p3)--(p6)--cycle;
+ \draw[folioteal,line width=.95pt] (p0)--(p3)--(p6)--cycle;
+ \draw[black!52,densely dashed] (0,-2.18)--(0,2.25);
+ \foreach \j in {1,2,4,5,7,8}{\fill[black!70] (p\j) circle (1.65pt);}
+ \foreach \j in {3,6}{\fill[folioteal] (p\j) circle (2.05pt);}
+ \filldraw[draw=folioteal,fill=white,line width=1pt] (p0) circle (2.7pt);
+ \foreach \j in {0,...,8}{\node[fill=white,inner sep=.65pt] at ({90-40*\j}:2.25) {$\j$};}
 \end{tikzpicture}
-
-{\footnotesize The reflection $j\mapsto-j$ fixes $0$, preserves the solid triple, and exchanges the two dashed triples.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}\small
+Choose the origin at the fixed point. Then $u(j)=j+1$ and $\sigma(j)=-j$. The three cycles of $u^3$ have the following images.
+\[
+ \begin{array}{c@{\quad}c@{\quad}c}
+   u^3\text{-orbit} && \sigma\text{-image}\\[4pt]
+   \{0,3,6\} &\longmapsto& \{0,3,6\}\\
+   \{1,4,7\} &\longmapsto& \{2,5,8\}\\
+   \{2,5,8\} &\longmapsto& \{1,4,7\}.
+ \end{array}
+\]
+The dashed axis preserves the shaded triangle and exchanges the other two triples.
+\end{minipage}
 \end{center}
 
 
-At most $n/9$ triples in $u^3$ can therefore be preserved by $\sigma$. If $p$ and $u^3$ agree at all three points of an original triple, that triple is among them. Each of the remaining triples contributes a disagreement, giving
+Call an original triple good if $p$ and $u^3$ agree at each of its three points. A good triple is a three-cycle of $u^3$ preserved by $\sigma$. Distinct good triples therefore occupy distinct nine-cycles of $u$. If there are $g$ good triples, these cycles use $9g$ points, so $g\le n/9$. Each of the other $n/3-g$ triples contains a disagreement. Hence
 \[
                  d(p,u^3)\ge\frac{n}{3}-\frac{n}{9}=\frac{2n}{9}.
 \]
-In integer form, if $g$ original triples survive, then $9g\le 3k$ and $k-g\le d(p,u^3)$. In particular even a nine-cycle containing one surviving triple cannot absorb two more surviving triples. Together with \eqref{comparison} this proves the theorem. Choosing any $\varepsilon<1/9$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
+Together with \eqref{comparison} this gives $\delta\ge n/9$. Choosing any $\varepsilon<1/9$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PermutationEquation.lean}{The Lean proof} keeps the distance integral throughout. Its final inequality is $3k\le 9\,d(x^2\sigma,\tau x)$ on a set of $3k$ letters.
 

@@ -28,7 +28,7 @@ We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for
 \end{abstract}
 \maketitle
 
-Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities in constructing quadrature rules for oscillatory functions \cite[Conjectures~2.1 and~2.2]{mcs}. At the largest degree in the sine case the prescribed factors account for every interior change of sign. At smaller degrees the integrand still changes sign, so positivity requires a comparison of its successive lobes. Stani\'c recorded the problem in the \emph{Lviv Scottish Book} in 2016, and the two inequalities were subsequently posed on MathOverflow \cite{book,question}. We give a common proof \cite{answer}.
+Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities in constructing quadrature rules for oscillatory functions \cite[Conjectures~2.1 and~2.2]{mcs}. At the largest degree in the sine case the prescribed factors account for every interior change of sign. At smaller degrees the integrand still changes sign, so positivity requires a comparison of its successive lobes. Stani\'c recorded the problem in the \emph{Lviv Scottish Book} in 2016 \cite{book}. A later MathOverflow question led to the common proof given here \cite{question,answer}.
 
 \principalresult
 \begin{theorem}
@@ -56,7 +56,7 @@ For a real polynomial $p$ set
 \]
 The sum terminates. Its individual terms can have either sign even if every coefficient of $p$ is positive.
 
-There is a convenient way to see the signs in this expression before moving any roots. For a polynomial $p$ let
+To recover $L$ from a primitive, let
 \[
  q=p-\frac{p''}{\pi^2}+\frac{p^{(4)}}{\pi^4}-\cdots .
 \]
@@ -65,23 +65,48 @@ Then $q+q''/\pi^2=p$ and $L(p)=q'(0)/\pi^2$. Direct differentiation gives
  \frac{d}{dx}\left\{\frac{q(x)\sin(\pi x)}{\pi}
        +\frac{q'(x)\cos(\pi x)}{\pi^2}\right\}=p(x)\cos(\pi x).
 \end{equation}
-The two terms containing $q'\sin(\pi x)$ cancel. Thus the same polynomial inverse of $1+\pi^{-2}D^2$ supplies a primitive in every degree.
+The $q'\sin(\pi x)$ terms cancel. At $x=0$ the expression in braces is exactly $L(p)$.
 
 \newpage
 \begin{lemma}
-Suppose $p$ is monic of degree $d\ge1$ and has distinct roots in
-$\{-\frac{1}{2},-\frac{3}{2},-\frac{5}{2},\ldots\}$. Then
+If $p$ is monic of degree $d\ge1$ with $d$ distinct negative half-integer roots, then
 \[
         L(p)\ge L(B_d)>0,\qquad
         B_d(x)=\prod_{j=1}^d(x+j-\frac{1}{2}).
 \]
 \end{lemma}
 \begin{proof}
-The polynomial $B_d$ and $\cos(\pi x)$ are positive at zero and have the same simple zeros in $[-d,0]$. Their product has positive integral there. Repeated integration by parts evaluates that integral at the endpoints. The sine terms vanish, and $B_d(-d-x)=(-1)^d B_d(x)$ gives
-$B_d^{(2j+1)}(-d)=(-1)^{d+1}B_d^{(2j+1)}(0)$. Since $\cos(-\pi d)=(-1)^d$, the two endpoints contribute equally.
+The polynomial $B_d$ and $\cos(\pi x)$ are positive at zero and have the same simple zeros in $[-d,0]$. Their product has positive integral there. In \eqref{primitive} take $p=B_d$. The reflection $B_d(-d-x)=(-1)^d B_d(x)$ also holds for the sum $q$ of its even derivatives. Thus $q'(-d)=(-1)^{d+1}q'(0)$. The sine term vanishes at both ends, and $\cos(-\pi d)=(-1)^d$. We obtain
 \[
                      \int_{-d}^{0} B_d(x)\cos(\pi x)\,dx=2L(B_d).
 \]
+
+\begin{center}
+\begin{minipage}[c]{.52\linewidth}
+\centering
+\begin{tikzpicture}[x=1.98cm,y=.49cm,font=\footnotesize,line cap=round]
+  \foreach \x in {-2.5,-1.5,-.5}
+    {\draw[black!25,densely dotted] (\x,-2.05)--(\x,2.1);}
+  \draw[black!48] (-3.06,0)--(.06,0);
+  \draw[folioteal,line width=1pt] plot[domain=-3:0,samples=90]
+    (\x,{(\x+.5)*(\x+1.5)*(\x+2.5)});
+  \draw[black!75,densely dashed,line width=.8pt] plot[domain=-3:0,samples=96]
+    (\x,{cos(180*\x)});
+  \foreach \x in {-2.5,-1.5,-.5}{\fill (\x,0) circle[radius=1.55pt];}
+  \foreach \x/\lab in {-3/-3,-2.5/{-\frac{5}{2}},-1.5/{-\frac{3}{2}},-.5/{-\frac{1}{2}},0/0}
+    {\node[anchor=north] at (\x,-2.13) {$\lab$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\tikz\draw[folioteal,line width=1pt] (0,0)--(.65,0); & $B_3(x)$\\
+\tikz\draw[black!75,densely dashed,line width=.8pt] (0,0)--(.65,0); & $\cos(\pi x)$
+\end{tabular}
+
+\smallskip
+Both signs reverse at each marked zero. Their product is positive on each intervening interval.
+\end{minipage}
+\end{center}
 
 Now write $p(x)=\prod_{j=1}^d(x+\alpha_j)$ with $\alpha_1<\cdots<\alpha_d$. The half-integer spacing gives $\alpha_j\ge j-\frac{1}{2}$. Replace the factors of $B_d$ by those of $p$ in descending order of $j$. At each replacement the polynomial increases by the polynomial
 $(\alpha_j-j+\frac{1}{2})q$, where $q$ is the product of the other factors. The roots of $q$ are distinct negative half-integers. The previously moved roots lie strictly to the left of $-\alpha_j$, and the untouched ones strictly to the right of $-(j-\frac{1}{2})$. Induction on degree, starting with $L(1)=0$, now gives $L(q)\ge0$. By linearity no replacement decreases $L$.
@@ -94,13 +119,13 @@ The comparison also has a Newton expansion. Number the offsets as $a+\frac{1}{2}
 Starting from $B_0=1$, multiplication in increasing order of the offsets therefore expresses $p$ as $B_d+\sum_{j<d}c_j B_j$ with nonnegative integer coefficients $c_j$. This explains why the extremal root configuration works simultaneously for every linear functional which is nonnegative on the lower-degree $B_j$.
 
 \section{The first nontrivial comparison}
-For a quadratic $p(x)=(x+\alpha)(x+\beta)$ one has $L(p)=(\alpha+\beta)/\pi^2$. In degree three the first negative term appears:
+For a quadratic $p(x)=(x+\alpha)(x+\beta)$ one has $L(p)=(\alpha+\beta)/\pi^2$. In degree three the first negative term enters the formula
 \[
  L\bigl((x+\alpha)(x+\beta)(x+\gamma)\bigr)
  =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}
    -\frac{6}{\pi^4}.
 \]
-Thus positivity by inspection of coefficients stops being immediate already in this degree. For the sine conjecture with $N=2,n=1$, the truncated integral uses the three roots with offsets $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. Its signed value is $59/(4\pi^2)-6/\pi^4$. The consecutive offsets $\frac{1}{2},\frac{3}{2},\frac{5}{2}$ give $23/(4\pi^2)-6/\pi^4$. The difference $9/\pi^2$ is the gain from moving the two outer offsets in order, and the proof of the lemma makes the same comparison without computing any coefficients.
+For the sine conjecture with $N=2,n=1$, the truncated integral uses the three roots with offsets $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. Its signed value is $59/(4\pi^2)-6/\pi^4$. The consecutive offsets $\frac{1}{2},\frac{3}{2},\frac{5}{2}$ give $23/(4\pi^2)-6/\pi^4$. The two root replacements raise $L$ by $9/\pi^2$.
 
 \newpage
 \section{The sine and cosine endpoints}
@@ -114,9 +139,32 @@ where
  R(x)=x\!\prod_{k=N-n+1}^N(x^2-k^2),\qquad
  P(x)=\!\prod_{k=N-n+1}^N\bigl(x^2-(k-\frac{1}{2})^2\bigr).
 \]
-In the sine case $N+\frac{1}{2}<X<N+1$. The signed integrand is positive from $N+\frac{1}{2}$ to $X$. In the cosine case $N<X<N+\frac{1}{2}$ and the signed integrand is positive from $N$ to $X$. At these two truncation points we obtain
+In the sine case $N+\frac{1}{2}<X<N+1$ and the signed integrand is positive from $N+\frac{1}{2}$ to $X$. In the cosine case $N<X<N+\frac{1}{2}$ and the signed integrand is positive from $N$ to $X$. The point of truncating at these particular endpoints is that exactly one of the sine and cosine terms of the primitive survives.
+
+\begin{center}
+\begin{minipage}[c]{.52\linewidth}
+\centering
+\begin{tikzpicture}[x=2.15cm,y=.235cm,font=\footnotesize,line cap=round]
+
+  \fill[foliored!16] (0,0) -- plot[domain=0:1,samples=40] (\x,{(\x*\x-4)*\x*sin(180*\x)}) -- (1,0) -- cycle;
+  \fill[folioteal!14] (1,0) -- plot[domain=1:2.5,samples=80] (\x,{(\x*\x-4)*\x*sin(180*\x)}) -- (2.5,0) -- cycle;
+  \fill[folioteal!34] (2.5,0) -- plot[domain=2.5:2.75,samples=22] (\x,{(\x*\x-4)*\x*sin(180*\x)}) -- (2.75,0) -- cycle;
+  \draw[black!50] (-.06,0)--(2.84,0);
+  \draw[black!55,densely dashed] (2.5,0)--(2.5,5.625);
+  \draw[black!50] (2.75,0)--(2.75,{(2.75*2.75-4)*2.75*sin(180*2.75)});
+  \draw[black!85,line width=.85pt] plot[domain=0:2.75,samples=150] (\x,{(\x*\x-4)*\x*sin(180*\x)});
+  \foreach \x/\lab in {0/0,1/1,2/2,2.5/{\frac{5}{2}},2.75/X}
+    {\draw[black!50] (\x,0)--(\x,-.33); \node[anchor=north] at (\x,-.35) {$\lab$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\footnotesize
+The sine integrand $x(x^2-4)\sin(\pi x)$ for $N=2$, $n=1$, $X=\frac{11}{4}$. It is negative on $(0,1)$. Beyond the dashed line at $\frac{5}{2}$ the interval of length $\frac{1}{4}$ adds positive area.
+\end{minipage}
+\end{center}
+
+At the two truncation points we obtain
 \begin{align*}
- (-1)^N\int_0^{N+1/2} R(x)\sin(\pi x)\,dx
+ (-1)^N\int_0^{N+\frac{1}{2}} R(x)\sin(\pi x)\,dx
    &=L\bigl(R(N+\frac{1}{2}+\mathord\cdot)\bigr),\\
  (-1)^N\int_0^N P(x)\cos(\pi x)\,dx
    &=L\bigl(P(N+\mathord\cdot)\bigr).

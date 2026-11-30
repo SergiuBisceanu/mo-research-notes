@@ -16,6 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\geometry{left=.83in,right=.77in,top=.72in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -29,29 +30,48 @@ Rotate a second copy of an inscribed polygon about its circumcentre and take the
 \maketitle
 
 \section{Area before the first crossing}
-Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\theta_j$ are the successive angular gaps of a cyclic polygon \cite{Q}. Elkies had given an algebraic proof of the underlying identities in the earlier discussion~\cite{E}. The companion expression $\frac{1}{2}\sum_j\sin(2\theta_j)$ gives its area up to scale. The two quantities can be read from the same moving figure. One measures its initial area and the other its initial growth.
-
-
+Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\theta_j$ are the successive angular gaps of a cyclic polygon \cite{Q}. Elkies had given an algebraic proof of the underlying identities in the earlier discussion~\cite{E}. The companion expression $\frac{1}{2}\sum_j\sin(2\theta_j)$ gives the area up to scale. A slight turn of a second copy of the polygon puts both expressions into the same calculation.
 \begin{center}
-\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\footnotesize]
-  \draw[black!28] (0,0) circle (1.55);
-  \foreach \a/\n in {8/A,123/B,231/C}{
-    \coordinate (\n) at (\a:1.55);
-    \coordinate (\n p) at ({\a+18}:1.55);}
-  \fill[folioteal!14] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round]
+  \def\rad{1.34}
+  \foreach \a/\n in {8/A,106/B,231/C}{
+    \coordinate (\n) at (\a:\rad);
+    \coordinate (\n p) at ({\a+30}:\rad);}
+  \draw[black!35] (0,0) circle (\rad);
+  \fill[folioteal!18] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
   \fill[white] (A)--(B)--(C)--cycle;
-  \draw[folioteal!80!black] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
-  \draw[black,semithick] (A)--(B)--(C)--cycle;
-  \draw[foliored,densely dashed] (Ap)--(Bp)--(Cp)--cycle;
-  \foreach \a/\n in {8/A,123/B,231/C}{\fill (\n) circle (1.6pt);
-    \fill[foliored] (\n p) circle (1.6pt);}
-  \draw[->,black!65] (8:.75) arc[start angle=8,end angle=26,radius=.75];
-  \node at (18:.96) {$t$};
+  \draw[folioteal,line width=.8pt] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+  \draw[black,line width=.68pt] (A)--(B)--(C)--cycle;
+  \draw[foliored,densely dashed,line width=.6pt] (Ap)--(Bp)--(Cp)--cycle;
+  \foreach \n in {A,B,C}{\fill (\n) circle (1.55pt);\fill[foliored] (\n p) circle (1.55pt);}
+  \node[right,inner sep=2pt] at (A) {$A$};
+  \node[above right,inner sep=2pt] at (Ap) {$A_t$};
+  \node[above left,inner sep=2pt] at (B) {$B$};
+\end{tikzpicture}
+\hspace{1.65em}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-42:1.55);
+  \coordinate (D) at (-12:1.55);
+  \coordinate (B) at (56:1.55);
+  \fill[folioteal!18] (A)--(D)--(B)--cycle;
+  \draw[black!35] (-42:1.55) arc (-42:56:1.55);
+  \draw[black!42] (O)--(A) (O)--(D) (O)--(B);
+  \draw[black,line width=.68pt] (A)--(B);
+  \draw[folioteal,line width=.88pt] (A)--(D)--(B);
+  \draw[black!55] (-42:.54) arc (-42:-12:.54);
+  \draw[black!55] (-12:.38) arc (-12:56:.38);
+  \node at (-28:.78) {$t$};
+  \node[inner sep=.6pt] at (25:.65) {$u-t$};
+  \fill (O) circle (1.1pt) node[left=1pt] {$O$};
+  \fill (A) circle (1.55pt) node[below right,inner sep=2pt] {$A$};
+  \fill[foliored] (D) circle (1.55pt) node[right,inner sep=2pt,text=black] {$A_t$};
+  \fill (B) circle (1.55pt) node[above,inner sep=2pt] {$B$};
 \end{tikzpicture}
 
-{\footnotesize The dashed triangle has turned through $t$. The shaded strips give the area gained.}
+{\small The hull gains one shaded triangle on each side. In the detail at right,\newline
+the rotated vertex $A_t$ splits the gap from $A$ to $B$ into $t$ and $u-t$.}
 \end{center}
-
 
 \principalresult
 \begin{theorem}
@@ -67,7 +87,7 @@ Normalize the circle to diameter one. Area and squared lengths have the same sca
 \[
  8A(0)=\sum_j\sin u_j,\qquad 8D=\sum_j(1-\cos u_j).
 \]
-For a finite polygon each gap $u_j$ splits into $t$ and $u_j-t$ before the first crossing. Thus $8A(t)=\sum_j(\sin t+\sin(u_j-t))$. Expanding the sine gives the claimed equality. Rotation through $-t$ gives the same area, so the derivative asserted is one-sided.
+Before the first crossing, the new gaps are $t$ and $u_j-t$ on each original side. Thus $8A(t)=\sum_j(\sin t+\sin(u_j-t))$. The sine subtraction formula gives the asserted equality, and its right derivative at zero is $D$.
 
 
 The infinite assertion follows from the more general result below, with angular measure zero.
@@ -104,7 +124,7 @@ Indeed the segment cut off by a gap $u$ has area $c(u-\sin u)$ and $\lambda(E)+\
 \]
 since on a gap the integral of the sine is $1-\cos u_j$.
 
-Write $\delta_t=\delta_{E\cup(E+t)}$. On $E$, $\delta_t=0$, so the difference $\cos\delta_t-\cos(\delta_E-t)$ equals $1-\cos t$. Outside $E$, if $\delta_E(x)\ge t$, the preceding endpoint moves forward by $t$ and no original or moved vertex lies between its new position and $x$. There $\delta_t=\delta_E-t$. On the rest of the complement we have $0\le\delta_t\le\delta_E<t$ and $|\delta_E-t|\le t$. For $t<\pi$ the absolute difference of the two cosines is thus at most $1-\cos t$. The measure of this last set is $\sum_j\min(t,u_j)$. Subtracting the cosine subtraction formula inside the integrals yields
+Write $\delta_t=\delta_{E\cup(E+t)}$ for the backward distance after rotation. On $E$, $\delta_t=0$, so the difference $\cos\delta_t-\cos(\delta_E-t)$ equals $1-\cos t$. Outside $E$, if $\delta_E(x)\ge t$, the preceding endpoint moves forward by $t$ and no original or moved vertex lies between its new position and $x$. There $\delta_t=\delta_E-t$. On the rest of the complement we have $0\le\delta_t\le\delta_E<t$ and $|\delta_E-t|\le t$. For $t<\pi$ the absolute difference of the two cosines is thus at most $1-\cos t$. The measure of this last set is $\sum_j\min(t,u_j)$. Subtracting the cosine subtraction formula inside the integrals yields
 \begin{align*}
  \big|A(t)-A_0\cos t-D\sin t-c\,\lambda(E)(1-\cos t)\big|
   &\le c(1-\cos t)\sum_j\min(t,u_j).
@@ -112,18 +132,48 @@ Write $\delta_t=\delta_{E\cup(E+t)}$. On $E$, $\delta_t=0$, so the difference $\
 The sum tends to zero by domination by the summable gap lengths. This gives the expansion. The two limits follow from the Taylor expansions of sine and cosine.
 \end{proof}
 
-A compact set of angular measure zero has the same second-order formula as the finite polygons, even if its vertices accumulate at uncountably many points. At the opposite extreme, if $E$ is the whole circle then $D=0$ and $c\,\lambda(E)=A_0$, as it must since rotation preserves the hull exactly. The remainder estimate also gives a quantitative question in between. If the total length of the gaps truncated at $t$ is $O(t^\alpha)$ for some $0<\alpha\le1$, the error is $O(t^{2+\alpha})$. Determining when crossings attain this bound requires information about the order of the gaps along the circle.
+A compact set of angular measure zero has the same second-order formula as the finite polygons, even if its vertices accumulate at uncountably many points. For the whole circle one has $D=0$ and $c\,\lambda(E)=A_0$, in agreement with rotational invariance. If the total length of the gaps truncated at $t$ is $O(t^\alpha)$ for some $0<\alpha\le1$, the error is $O(t^{2+\alpha})$. Determining when crossings attain this bound requires information about the order of the gaps along the circle.
 
-\newpage
 \section{Comparison with the tangent polygon}
 
-Hardy's suggested comparison was the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j(u_j/2)<\pi/2$. For a circle of diameter one, put $\theta_j=u_j/2$. The usual triangle-area formulas \cite{AF} give
+Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j(u_j/2)<\pi/2$, so those tangents bound a convex polygon. The shaded triangle below is the part of $Q\smallsetminus P$ associated with one side.
+\begin{center}
+\begin{minipage}[c]{.41\linewidth}\centering
+\begin{tikzpicture}[x=1.53cm,y=1.53cm,font=\footnotesize,line cap=round,line join=round]
+  \def\r{1.35}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-44:\r);
+  \coordinate (B) at (44:\r);
+  \coordinate (M) at ({\r*cos(44)},0);
+  \coordinate (T) at ({\r/cos(44)},0);
+  \fill[folioteal!18] (A)--(T)--(B)--cycle;
+  \draw[black!40] (-66:\r) arc (-66:66:\r);
+  \draw[black!50] (A)--(O)--(B);
+  \draw[black!55,densely dashed] (O)--(T);
+  \draw[line width=.7pt] (A)--(B);
+  \draw[folioteal,line width=.8pt] (A)--(T)--(B);
+  \draw[black!55] (B)++(224:.11)--++(-46:.11)--++(44:.11);
+  \draw[black!65] (.50,0) arc(0:44:.50);
+  \node at (19:.66) {$\theta$};
+  \draw[black!55] (M)++(.1,0)--++(0,.1)--++(-.1,0);
+  \fill (O) circle (1.35pt) node[left,inner sep=2pt] {$O$};
+  \fill (A) circle (1.6pt) node[below,inner sep=2pt] {$A$};
+  \fill (B) circle (1.6pt) node[above,inner sep=2pt] {$B$};
+  \node[below right,inner sep=1.5pt] at (M) {$M$};
+  \fill (T) circle (1.4pt) node[right,inner sep=2pt] {$T$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}\small
+Let $M$ be the midpoint of the chord $AB$ and $T$ the intersection of the two tangents. For a circle of radius $R$ and half-gap $\theta$, the triangle $ABT$ has half-base $R\sin\theta$ and height $R(\sec\theta-\cos\theta)$. Its area is therefore $R^2\sin^2\theta\tan\theta$.
+\end{minipage}
+\end{center}
+Return to diameter one and put $\theta_j=u_j/2$. Summing these areas, as in the inscribed and circumscribed polygon formulas of Acz\'el and Fuchs~\cite{AF}, yields
 \[
  \frac{|Q|-|P|}{\sum_j\sin^2\theta_j}
  =\frac{1}{4}\frac{\sum_j\sin^2\theta_j\tan\theta_j}{\sum_j\sin^2\theta_j}
  \leq \frac{1}{4}\tan h .
 \]
-The ratio goes to zero under mesh refinement. The squared-chord sum is recovered exactly by the rotating hull at first order.
+The ratio goes to zero under mesh refinement. The rotating hull recovers the squared-chord sum at first order for every fixed polygon.
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningHull.lean}{The finite certificate} sorts the combined vertex list and computes the resulting shoelace area. Its derivative is expressed directly through Cartesian squared side lengths. \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CompactTurningHull.lean}{A second proof} treats a closed lift of the angle set. For each point outside that set the two integrands agree for all sufficiently small turns. After the contribution on the set itself is subtracted, the error divided by $t^2$ is bounded and tends pointwise to zero. Dominated convergence gives the compact expansion directly from the angular integral. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningGapLengths.lean}{gap calculation} recovers the squared-chord sum by integrating on each complementary arc.
 

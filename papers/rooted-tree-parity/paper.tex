@@ -16,6 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\geometry{hmargin=.65in,top=.65in,bottom=.70in,footskip=20pt}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -43,29 +44,44 @@ Start with a triangular bipyramid having equator $014$ and apices $2,3$. Double 
 \]
 
 \begin{center}
-\begin{tikzpicture}[x=1.04cm,y=.75cm,
- arr/.style={line width=.66pt,->,>=stealth,shorten >=5.5pt},
- dot/.style={circle,draw=black!75,fill=white,inner sep=1.7pt,font=\small}]
-\coordinate (0) at (-3,0);\coordinate (2) at (0,4.7);\coordinate (4) at (3,0);
-\coordinate (1) at (-.43,1.9);\coordinate (3) at (-.08,.72);
-\foreach \a/\b/\c in {0/1/2,1/2/4,1/3/4,0/3/4}{\fill[folioteal!13] (\a)--(\b)--(\c)--cycle;}
-\foreach \a/\b in {0/2,1/0,2/4,3/1,0/3,4/0}{\draw[arr] (\a)--(\b);}
-\foreach \a/\b in {1/2,1/4,3/4}{
-  \fill[white] (\a) to[bend right=8] (\b) to[bend right=8] (\a)--cycle;
-  \draw[arr] (\a) to[bend right=8] (\b);\draw[arr] (\b) to[bend right=8] (\a);}
-\foreach \a in {0,1,2,3,4}{\node[dot] at (\a) {$\a$};}
+\begin{tikzpicture}[x=1.03cm,y=.94cm,line cap=round,line join=round,
+   v/.style={circle,draw=black!65,fill=white,inner sep=0pt,minimum size=14pt,font=\footnotesize},
+   root/.style={v,fill=folioteal!12,draw=folioteal},
+   arc/.style={draw=black!80,line width=.72pt},
+   tree/.style={draw=folioteal,semithick,->,>=stealth,shorten >=7.5pt,shorten <=7.5pt}]
+  \coordinate (0) at (-3,0);\coordinate (2) at (-.10,3.8);\coordinate (4) at (3.15,0);
+  \coordinate (1) at (-.45,1.63);\coordinate (3) at (-.45,.64);
+  \foreach \a/\b/\c in {0/1/2,1/2/4,1/3/4,0/3/4}{\fill[folioteal!16] (\a)--(\b)--(\c)--cycle;}
+  \def\arrhead{\tikz{\fill[black!82] (.093,0)--(-.084,.065)--(-.044,0)--(-.084,-.065)--cycle;}}
+  \tikzset{flow/.style={pos=.53,sloped,allow upside down,inner sep=0pt}}
+  \foreach \a/\b in {0/2,1/0,2/4,3/1,0/3,4/0}{
+    \draw[arc] (\a)-- node[flow]{\arrhead} (\b);}
+  \foreach \a/\b in {1/2,1/4,3/4}{
+    \fill[white] (\a) to[bend right=10] (\b) to[bend right=10] (\a)--cycle;
+    \draw[arc] (\a) to[bend right=10] node[flow]{\arrhead} (\b);
+    \draw[arc] (\b) to[bend right=10] node[flow]{\arrhead} (\a);}
+  \node[root] at (0) {$0$};
+  \foreach \a in {1,2,3,4}{\node[v] at (\a) {$\a$};}
+  \begin{scope}[xshift=5.5cm,yshift=.32cm]
+    \coordinate (R) at (0,2.7);\coordinate (A) at (-.68,1.52);\coordinate (B) at (.68,1.52);
+    \coordinate (C) at (-.68,.36);\coordinate (D) at (.68,.36);
+    \draw[tree] (R)--(A);\draw[tree] (R)--(B);\draw[tree] (A)--(C);\draw[tree] (B)--(D);
+    \node[root] at (R) {$0$};
+    \foreach \w/\label in {A/2,B/3,C/1,D/4}{\node[v] at (\w) {$\label$};}
+  \end{scope}
 \end{tikzpicture}
+\par\smallskip
+{\footnotesize Four clockwise black faces with white bigons between them, and one outward tree rooted at $0$.}
 \end{center}
-The four shaded faces have their boundary arrows clockwise. Each thin white lens lies between opposite arrows. The outer boundary is the triangle $024$.
-
 \section{Two counts of the base trees}
-For an arc multiplicity $a_{ij}$ from $i$ to $j$, let the diagonal of $Q$ be given by $Q_{ii}=\sum_j a_{ji}$, with $Q_{ij}=-a_{ji}$ off the diagonal. The directed matrix-tree theorem counts outward trees rooted at $0$ by the principal cofactor of $Q$ at $0$. In the order $1,2,3,4$ the reduced matrix is
+For an arc multiplicity $a_{ij}$ from $i$ to $j$, let the diagonal of $Q$ be given by $Q_{ii}=\sum_j a_{ji}$, with $Q_{ij}=-a_{ji}$ off the diagonal. The directed matrix-tree theorem counts outward trees rooted at $0$ by the principal cofactor of $Q$ at $0$. In the order $1,2,3,4$ the cofactor is
 \[
- \begin{pmatrix}
+ \det\begin{pmatrix}
  3&-1&-1&-1\\ -1&2&0&0\\ 0&0&2&-1\\ -1&-1&-1&3
- \end{pmatrix}.
+ \end{pmatrix}=16.
 \]
-Its determinant is $16$. There is also a count using only parents. Write $p_i$ for the vertex supplying the unique incoming edge to $i$. The possible parents are
+\newpage
+The same count follows by choosing parents. Write $p_i$ for the vertex supplying the unique incoming edge to $i$. The possible parents are
 \[
 \begin{array}{c|cccc}
  i&1&2&3&4\\ \hline
@@ -76,6 +92,23 @@ Fixing $p_2,p_3$ leaves nine choices for $(p_1,p_4)$. If $p_2=p_3=0$, only the c
 
 \section{Adding two faces}
 For an additional block, double all three edges of a triangle on vertices $r,a,b$. Colour the three bigons white and the two triangles black. The two triangle boundaries give opposite directed circuits. A tree out of $r$ chooses a parent for $a$ and one for $b$. There are four pairs of choices, of which just one contains the directed cycle $a\leftrightarrow b$. The block therefore has three rooted trees.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=1.05cm,line cap=round,line join=round,
+  vertex/.style={circle,draw=black!65,fill=white,inner sep=0pt,minimum size=13pt,font=\footnotesize},
+  arc/.style={draw=folioteal,line width=.8pt,->,>=stealth,shorten >=7.2pt,shorten <=7.2pt}]
+  \foreach \offset/\j in {0/0,3.05/1,6.10/2}{\begin{scope}[xshift=\offset cm]
+    \coordinate (r) at (0,1.34);\coordinate (a) at (-.79,0);\coordinate (b) at (.79,0);
+    \ifcase\j\draw[arc] (r)--(a);\draw[arc] (r)--(b);
+      \or\draw[arc] (r)--(a);\draw[arc] (a)--(b);
+      \or\draw[arc] (r)--(b);\draw[arc] (b)--(a);\fi
+    \node[vertex,fill=folioteal!12,draw=folioteal] at (r) {$r$};
+    \node[vertex] at (a) {$a$};\node[vertex] at (b) {$b$};
+  \end{scope}}
+\end{tikzpicture}
+\par\smallskip
+{\footnotesize The three outward trees of the doubled triangle.}
+\end{center}
 
 Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. The outer white faces merge. Each block adds two vertices and two black triangles. A rooted tree restricts to a rooted tree in each block, since the common root is the only point of attachment. Conversely such trees have a union which is again a rooted tree. Their numbers therefore multiply. This proves the theorem.\hfill$\square$
 

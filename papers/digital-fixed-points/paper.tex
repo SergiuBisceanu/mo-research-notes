@@ -16,6 +16,8 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\geometry{hmargin=.65in,top=.65in,bottom=.70in,footskip=20pt}
+\linespread{1.055}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -32,20 +34,30 @@ Every digital image on more than four vertices, except the five-cycle, has a dig
 Fix four consecutive vertices of the cycle $C_5$. Its fifth vertex $u$ lies between two fixed neighbours. Digital continuity requires the image of $u$ to lie in both of their closed neighbourhoods. These neighbourhoods meet only at $u$ itself. Thus fixing four vertices forces all five to be fixed. On $C_6$, by contrast, the three edges around the other side of the cycle can fold back along the three edges we want to fix.
 
 \begin{center}
-\begin{tikzpicture}[x=1.02cm,y=.79cm,every node/.style={inner sep=1.3pt}]
-\foreach \n/\shift in {5/0,6/4.1}{\begin{scope}[xshift=\shift cm]
-  \foreach \i in {1,...,\n}{\coordinate (v\i) at ({1.12*cos(90-360*(\i-1)/\n)},{1.17*sin(90-360*(\i-1)/\n)});}
-  \foreach \i in {1,...,\n}{\pgfmathtruncatemacro{\j}{mod(\i,\n)+1}\draw[black!65] (v\i)--(v\j);}
-  \draw[very thick,folioteal] (v1)--(v2)--(v3)--(v4);
-  \foreach \i in {1,2,3,4}{\pgfmathtruncatemacro{\j}{\i-1}\node[circle,fill=folioteal,text=white,font=\scriptsize] at (v\i) {$\j$};}
-  \ifnum\n=5\node[circle,draw,fill=white,font=\scriptsize] at (v5) {$u$};\else
-  \node[circle,draw,fill=white,font=\scriptsize] at (v5) {$2$};\node[circle,draw,fill=white,font=\scriptsize] at (v6) {$1$};\fi
-  \node at (0,-1.62) {$C_{\n}$};
-\end{scope}}
+\begin{tikzpicture}[x=1.04cm,y=1.40cm,line cap=round,line join=round,
+  fixed/.style={draw=folioteal,circle,fill=folioteal!10,minimum size=15pt,inner sep=0pt,font=\small},
+  free/.style={draw=black!65,circle,fill=white,minimum size=15pt,inner sep=0pt,font=\small}]
+  \foreach \h/\n in {0/5,6.9/6}{\begin{scope}[xshift=\h cm]
+    \foreach \j in {0,1,2,3}{\coordinate (v\j) at ({1.16*\j},0);}
+    \draw[very thick,folioteal] (v0)--(v1)--(v2)--(v3);
+    \ifnum\n=5
+      \coordinate (u) at (1.74,1.50);
+      \draw[black!68,semithick] (v0)--(u)--(v3);
+      \node[free] at (u) {$u$};
+      \node at (1.74,-.62) {$C_5$};
+    \else
+      \coordinate (x) at (1.16,1.50);\coordinate (y) at (2.32,1.50);
+      \draw[black!68,semithick] (v0)--(x)--(y)--(v3);
+      \foreach \w/\j in {x/1,y/2}{\draw[densely dashed,->,>=stealth,foliored,
+        shorten <=9pt,shorten >=10pt] (\w)--(v\j);\node[free] at (\w) {$\w$};}
+      \node at (1.74,-.62) {$C_6$};
+    \fi
+    \foreach \j in {0,1,2,3}{\node[fixed] at (v\j) {$\j$};}
+  \end{scope}}
 \end{tikzpicture}
+\par\smallskip
+{\footnotesize The teal vertices are fixed by choice. This also fixes $u$ in $C_5$. In $C_6$, the dashed arrows give the images of $x$ and $y$.}
 \end{center}
-The filled vertices are fixed. On the right, the labels at the two unfilled vertices specify their images on the highlighted path.
-
 A digital image is a set $X$ equipped with a symmetric adjacency relation between distinct vertices. A map $f:X\to X$ is \emph{digitally continuous} if adjacent vertices have equal or adjacent images. Its fixed point spectrum is
 \[
  F(X)=\bigl\{|\{x\in X:f(x)=x\}|: f\colon X\longrightarrow X
@@ -63,13 +75,31 @@ If an image retracts onto four vertices, the retraction, regarded as a self-map,
 
 The first uses a closed neighbourhood. If a vertex $v$ has three distinct neighbours $a,b,c$, fix $v,a,b,c$ and send the rest of the graph to $v$. An edge with two fixed ends stays an edge. If just one end is moved, its new image $v$ equals or is adjacent to the fixed end. This is the construction of Boxer and Staecker~\cite[Lemma~4.5]{BS}. Extra edges among $a,b,c$ do not affect it.
 
-The second uses graph distance. Suppose $v_0,v_1,v_2,v_3$ form a shortest path from $v_0$ to $v_3$. The formula
+\newpage
+The second retraction uses graph distance. Suppose $v_0,v_1,v_2,v_3$ form a shortest path from $v_0$ to $v_3$. The formula
 \[
                   f(x)=v_{\min\{3,\operatorname{dist}(v_0,x)\}}
 \]
 defines a retraction onto this path. Indeed, distances from $v_0$ at the two ends of an edge differ by at most one. Truncation at three preserves that bound. The four vertices $v_i$ have distances $i$, so they are fixed.
 
-\newpage
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=1.28cm,line cap=round,line join=round,
+  pathnode/.style={circle,draw=folioteal,fill=folioteal!10,inner sep=0pt,minimum size=16pt,
+     font=\footnotesize}, dot/.style={circle,fill=black!62,inner sep=0pt,minimum size=4pt}]
+  \foreach \i in {0,1,2,3}{\coordinate (p\i) at ({1.35*\i},0);}
+  \coordinate (a) at (1.35,.93);\coordinate (b) at (2.70,1.00);
+  \coordinate (c) at (4.05,1.07);\coordinate (d) at (5.17,.77);
+  \draw[black!56] (p0)--(a)--(b)--(c)--(d)--(p3) (a)--(p2) (b)--(p3);
+  \draw[folioteal,very thick] (p0)--(p1)--(p2)--(p3);
+  \foreach \w in {a,b,c,d}{\node[dot] at (\w) {};}
+  \foreach \i in {0,1,2,3}{\node[pathnode] at (p\i) {$v_{\i}$};}
+  \foreach \xx/\lab in {0/0,1.35/1,2.70/2,4.55/{\ge3}}{
+    \node[font=\footnotesize] at (\xx,-.74) {$\lab$};}
+\end{tikzpicture}
+\par\smallskip
+{\footnotesize Distance from $v_0$ determines the image. Every vertex at distance at least three maps to $v_3$.}
+\end{center}
+
 \begin{proof}[Proof of Theorem~\ref{main}]
 When $X$ is connected, the neighbourhood construction handles every graph with a vertex of degree at least three. A connected graph of maximum degree two is a path or a cycle. The path may be finite, one-sided infinite or two-sided infinite. Any four consecutive vertices on a path form a shortest path between its endpoints. This also holds on every cycle of length at least six. The distance construction therefore leaves only the five-cycle. The neighbourhood argument at the beginning of the note excludes four fixed points there. The identity and a rotation realize five and zero. Fixing a vertex and any chosen subset of its two neighbours, and sending the rest to that vertex, realizes one, two and three.
 

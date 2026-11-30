@@ -1,6 +1,6 @@
 # The formal statements
 
-Each heading below names a paper. Lean declarations have the prefix `MOResearchNotes`, followed by the name of their module. The [audit](Audit.lean) lists the fully qualified names and reports their axiom dependencies when run.
+The links below lead to the Lean statements behind each paper. The [audit](Audit.lean) lists their fully qualified names and reports which axioms each proof uses.
 
 ### Two positive oscillatory integrals
 

@@ -16,6 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\linespread{1.055}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -35,7 +36,28 @@ Let $B$ be the closed unit ball. A basis $(v_i)_{i=1}^n$ is \emph{extremal} if t
              (s+\mathbb R v_i)\cap\operatorname{int} B=\varnothing
              \qquad(1\le i\le n).
 \]
-The use of a whole line matters. At a corner of a cube, either orientation along the line is available.
+A line through a corner gives two choices of orientation. In the square, a short step along either diagonal towards the centre works at both of its endpoints.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,>=stealth]
+ \begin{scope}
+  \fill[black!3] (0,0) rectangle (1.72,1.72);
+  \draw[black!65] (0,0) rectangle (1.72,1.72);
+  \draw[foliored,->,line width=.95pt] (1.72,1.72)--(.67,1.72);
+  \draw[foliored,->,line width=.95pt] (1.72,1.72)--(1.72,.67);
+  \filldraw[fill=white,draw=foliored,line width=1pt] (1.72,1.72) circle (2.2pt);
+  \node[anchor=north] at (.86,-.1) {Coordinate directions};
+ \end{scope}
+ \begin{scope}[xshift=4.25cm]
+  \fill[black!3] (0,0) rectangle (1.72,1.72);
+  \draw[black!65] (0,0) rectangle (1.72,1.72);
+  \draw[folioteal,semithick] (0,0)--(1.72,1.72) (0,1.72)--(1.72,0);
+  \foreach \x/\y in {0/0,1.72/1.72,0/1.72,1.72/0}
+    {\fill[folioteal] (\x,\y) circle (1.9pt);}
+  \node[anchor=north] at (.86,-.1) {Diagonal directions};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
 
 \principalresult
 \begin{theorem}
@@ -47,14 +69,14 @@ Write $C=[-1,1]^n$. Fix a vertex $s\in\{-1,1\}^n$ and a direction $v\ne0$. At co
 \[
                       -2<t s_jv_j<0.
 \]
-There is one $t$ satisfying all these inequalities exactly when the numbers $s_jv_j$ are all strictly positive or all strictly negative. Indeed, once their signs agree, choose $t$ of the opposite sign and sufficiently small magnitude. A zero coordinate of $v$ precludes every vertex. Otherwise the line direction enters the interior from precisely the pair of opposite vertices $\pm\operatorname{sgn}(v)$, with the sign taken coordinatewise.
+A common value of $t$ exists precisely when the numbers $s_jv_j$ are all strictly positive or all strictly negative. Indeed, once their signs agree, choose $t$ of the opposite sign and sufficiently small magnitude. A zero coordinate of $v$ precludes every vertex. Otherwise the line direction enters the interior from precisely the pair of opposite vertices $\pm\operatorname{sgn}(v)$, with the sign taken coordinatewise.
 
 The $n$ basis directions therefore account for at most $2n$ of the $2^n$ vertices. Every remaining vertex witnesses extremality. For $n\ge3$ this leaves at least one antipodal pair. In dimension one the basis direction enters the interval from either endpoint. In dimension two use the basis $(1,1),(1,-1)$. At a corner choose its diagonal, and at an interior point of any side choose a sign pointing inward.
 \end{proof}
 
 \newpage
 \section{Which bases attain the bound?}
-The count distinguishes two kinds of loss. A direction parallel to a coordinate hyperplane misses every corner. Two directions in the same pair of opposite open orthants reach exactly the same corners. More precisely, if $m$ antipodal pairs of open orthants contain at least one of the vectors $v_i$, then exactly $2^n-2m$ corners witness extremality. Linear independence alone imposes no further loss in the lower bound.
+A direction parallel to a coordinate hyperplane enters the cube from no corner. Two directions in opposite open orthants reach the same corners, as do two directions in the same orthant. Thus if $m$ antipodal pairs of open orthants contain at least one of the vectors $v_i$, then exactly $2^n-2m$ corners witness extremality.
 
 \begin{proposition}
 For every $n\ge3$ some basis has exactly $2^n-2n$ witnesses among the vertices.
@@ -62,25 +84,45 @@ For every $n\ge3$ some basis has exactly $2^n-2n$ witnesses among the vertices.
 \begin{proof}
 Take $v_i=\mathbf 1-2e_i$, so that the $i$th coordinate is negative and all others are positive. For $n\ge3$ their $n$ sign patterns lie in different pairs of opposite orthants. To see that the vectors form a basis, suppose $\sum_i c_i v_i=0$ and write $s=\sum_i c_i$. The $j$th coordinate gives $2c_j=s$. Summing gives $2s=ns$, hence $s=0$ and then every $c_j=0$. The exact count follows.
 \end{proof}
-For instance the three vectors $(-1,1,1),(1,-1,1),(1,1,-1)$ reach six corners of the ordinary cube. The two remaining corners are $(1,1,1)$ and $(-1,-1,-1)$. Through either one every basis line points outward in some coordinate in each of its two orientations.
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x={(1.30cm,-.17cm)},y={(.64cm,.46cm)},z={(0cm,1.18cm)},font=\footnotesize,line cap=round]
+ % Back edges converge at (-1,1,-1); all remaining edges are visible.
+ \draw[black!43,densely dashed] (0,2,0)--(0,0,0) (0,2,0)--(2,2,0) (0,2,0)--(0,2,2);
+ \draw[black!67] (0,0,0)--(2,0,0)--(2,0,2)--(0,0,2)--cycle;
+ \draw[black!67] (0,0,2)--(0,2,2)--(2,2,2)--(2,0,2);
+ \draw[black!67] (2,0,0)--(2,2,0)--(2,2,2);
+ \draw[folioteal,line width=.9pt] (2,0,0)--(0,2,2) (0,2,0)--(2,0,2) (0,0,2)--(2,2,0);
+ \foreach \x/\y/\z in {2/0/0,0/2/2,0/2/0,2/0/2,0/0/2,2/2/0}
+   {\fill[folioteal] (\x,\y,\z) circle[radius=1.8pt];}
+ \filldraw[fill=white,draw=foliored,line width=1pt] (0,0,0) circle[radius=2.5pt];
+ \filldraw[fill=white,draw=foliored,line width=1pt] (2,2,2) circle[radius=2.5pt];
+ \node[anchor=north east,inner sep=2pt] at (0,0,0) {$-\mathbf1$};
+ \node[anchor=south west,inner sep=2pt] at (2,2,2) {$\mathbf1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\small
+In dimension three the chosen directions are
+\[
+ \begin{aligned}
+ v_1&=(-1,1,1),\\
+ v_2&=(1,-1,1),\\
+ v_3&=(1,1,-1).
+ \end{aligned}
+\]
+Their lines through the centre meet the six filled corners. At each open corner, $\pm\mathbf1$, every one of the three directions has an outward coordinate in either orientation.
+\end{minipage}
+\end{center}
 
 \section{The connection with X-rays}
-In the terminology of convex geometry, a direction \emph{X-rays} a boundary point if the parallel line through that point meets the interior \cite{bezdek}. The same sign test gives the exact number of unrestricted directions needed to X-ray the entire cube. Each direction covers at most one antipodal pair of corners, so $2^{n-1}$ are necessary. The body diagonals attain the bound. Indeed, at any boundary point choose the signs of a diagonal to agree with the coordinates of absolute value one. A sufficiently short step opposite to that diagonal moves every active coordinate strictly inward and keeps the remaining coordinates inside. The obstruction in Banakh's question is thus the excess of $2^{n-1}$ antipodal pairs over the $n$ lines supplied by a basis.
+In the terminology of convex geometry, a direction \emph{X-rays} a boundary point if the parallel line through that point meets the interior \cite{bezdek}. The same sign test gives the exact number of unrestricted directions needed to X-ray the entire cube. Each direction covers at most one antipodal pair of corners, so $2^{n-1}$ are necessary. The body diagonals attain the bound. Given $x\in\partial C$, let $J=\{j:|x_j|=1\}$. Choose a sign vector $u$ with $u_j=x_j$ for $j\in J$. Then $x-tu$ belongs to the open cube for every
+\[
+  0<t<\min\bigl(\{1\}\cup\{1-|x_j|:j\notin J\}\bigr).
+\]
+Indeed each active coordinate has absolute value $1-t$, and the displayed bound keeps all the others inside. The obstruction in Banakh's question is thus the excess of $2^{n-1}$ antipodal pairs over the $n$ lines supplied by a basis.
 
 
-\begin{center}
-\begin{tikzpicture}[x={(.91cm,-.12cm)},y={(.49cm,.31cm)},z={(0cm,.82cm)}, font=\footnotesize]
- \foreach \x in {0,2}\foreach \y in {0,2}{\draw[black!52] (\x,\y,0)--(\x,\y,2);}
- \foreach \y in {0,2}\foreach \z in {0,2}{\draw[black!52] (0,\y,\z)--(2,\y,\z);}
- \foreach \x in {0,2}\foreach \z in {0,2}{\draw[black!52] (\x,0,\z)--(\x,2,\z);}
- \draw[folioteal,semithick] (2,0,0)--(0,2,2) (0,2,0)--(2,0,2) (0,0,2)--(2,2,0);
- \foreach \x/\y/\z in {2/0/0,0/2/2,0/2/0,2/0/2,0/0/2,2/2/0}{\fill[folioteal] (\x,\y,\z) circle[radius=1.6pt];}
- \fill (0,0,0) circle[radius=2.3pt] node[left] {$(-1,-1,-1)$};
- \fill (2,2,2) circle[radius=2.3pt] node[right] {$(1,1,1)$};
-\end{tikzpicture}
 
-{\footnotesize Three body diagonals meet six corners. The remaining two corners witness extremality.}
-\end{center}
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ExtremalBases.lean}{The Lean proof} checks the normed-space statement, the low-dimensional bases and the exact attainment of the vertex bound.
 

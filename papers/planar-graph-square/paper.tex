@@ -16,6 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\geometry{hmargin=.65in,top=.65in,bottom=.70in,footskip=20pt}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -28,7 +29,7 @@ We construct a connected planar graph $G$ on nine vertices such that every endom
 \end{abstract}
 \maketitle
 
-A simple undirected graph has the \emph{fixed vertex property} if every edge-preserving self-map fixes a vertex. Adjacent vertices have distinct images. The categorical product has coordinatewise adjacency, so $(x,y)$ and $(x',y')$ are adjacent exactly when $x\sim x'$ and $y\sim y'$. Schr\"oder recorded the product question for connected graphs \cite[p.~546]{schroder}. He returned to it in~\cite{graphpaper} and announced a computational resolution for the direct product in June 2017~\cite{talk}. The announcement does not specify whether the two factors coincide. Later that year van der Zypen asked if even the square of a graph with the property must retain it \cite{question}. The construction below gives an explicit planar square counterexample.
+A simple undirected graph has the \emph{fixed vertex property} if every edge-preserving self-map fixes a vertex. Adjacent vertices have distinct images. In the categorical product, adjacency means adjacency in both coordinates. Schr\"oder recorded the product question for connected graphs~\cite[p.~546]{schroder}, returned to it in~\cite{graphpaper}, and announced a computational resolution in June 2017~\cite{talk}. His announcement does not specify whether the factors coincide. Later that year van der Zypen asked if a graph with the property must retain it upon squaring~\cite{question}.
 
 \principalresult
 \begin{theorem}
@@ -39,35 +40,48 @@ There is a connected planar graph $G$ on nine vertices with the fixed vertex pro
 Take two pentagons with respective rims $abcdu$ and $abcdv$, written in cyclic order. Join their vertices to hubs $p$ and $q$, respectively. Add a vertex $z$ with exactly the four neighbours $a,d,u,v$. There are no further edges. One may glue the two wheel disks along the path $abcd$, leaving a face bounded by $audv$. Placing $z$ in this face and joining it to its four corners gives a planar triangulation \cite{answer}.
 
 \begin{center}
-\begin{tikzpicture}[x=1.00cm,y=.75cm,every node/.style={inner sep=1.6pt}]
-\coordinate (a) at (-2,0); \coordinate (b) at (-.7,0);
-\coordinate (c) at (.7,0); \coordinate (d) at (2,0);
-\coordinate (u) at (0,1.9); \coordinate (p) at (0,.8);
-\coordinate (v) at (0,-1.9); \coordinate (q) at (0,-.8);
-\coordinate (z) at (3.15,0);
-\draw (a)--(b)--(c)--(d)--(u)--(a) (a)--(v)--(d);
-\foreach \n in {a,b,c,d,u}{\draw (p)--(\n);}
-\foreach \n in {a,b,c,d,v}{\draw (q)--(\n);}
-\foreach \n in {d,u,v}{\draw (z)--(\n);}
-\draw (a) .. controls (-3,3.8) and (3.5,4.5) .. (z);
-\foreach \n in {a,b,c,d,u,p,v,q,z}{\node[fill=white] at (\n) {$\n$};}
+\begin{tikzpicture}[x=1.06cm,y=.95cm,line cap=round,line join=round,
+  vertex/.style={circle,draw=black!57,fill=white,inner sep=0pt,minimum size=12pt,font=\footnotesize},
+  hub/.style={vertex,draw=folioteal,fill=folioteal!10},local/.style={font=\footnotesize}]
+  \coordinate (b) at (-3,0); \coordinate (c) at (3,0); \coordinate (p) at (0,4.25);
+  \coordinate (a) at (-1.25,1.88); \coordinate (d) at (1.25,1.88);
+  \coordinate (q) at (0,.66); \coordinate (v) at (0,1.40);
+  \coordinate (z) at (0,2.00); \coordinate (u) at (0,2.84);
+  \draw[black!62] (a)--(v)--(d);
+  \foreach \w in {a,b,c,d,u}{\draw[black!62] (p)--(\w);}
+  \foreach \w in {a,b,c,d,v}{\draw[black!62] (q)--(\w);}
+  \foreach \w in {a,d,u,v}{\draw[black!62] (z)--(\w);}
+  \draw[folioteal,very thick] (a)--(b)--(c)--(d)--(u)--cycle;
+  \foreach \w in {a,b,c,d,u,v,z}{\node[vertex] at (\w) {$\w$};}
+  \foreach \w in {p,q}{\node[hub] at (\w) {$\w$};}
+  \node[local] at (0,-.46) {The rim $N(p)$};
+  \begin{scope}[xshift=5.28cm,yshift=2.92cm]
+    \coordinate (A) at (-.73,0);\coordinate (B) at (0,.60);
+    \coordinate (C) at (.73,0);\coordinate (D) at (0,-.60);
+    \draw[black!67,semithick] (A)--(B)--(C)--(D)--cycle;
+    \foreach \w/\label in {A/a,B/u,C/d,D/v}{\node[vertex] at (\w) {$\label$};}
+    \node[local,right] at (.99,0) {$N(z)$};
+  \end{scope}
+  \begin{scope}[xshift=5.28cm,yshift=.92cm]
+    \foreach \w/\angle in {b/150,p/90,u/30,z/-30,v/-90,q/-150}
+      {\coordinate (\w) at ({.81*cos(\angle)},{.81*sin(\angle)});}
+    \draw[black!67,semithick] (b)--(p)--(u)--(z)--(v)--(q)--cycle;
+    \foreach \w in {b,p,u,z,v,q}{\node[vertex] at (\w) {$\w$};}
+    \node[local,right] at (.99,0) {$N(a)$};
+  \end{scope}
 \end{tikzpicture}
 \end{center}
 
-The open neighbourhoods are short enough to read directly from the drawing. For instance $N(z)$ has cyclic order $a,u,d,v$. The rim of a wheel is the only odd cycle of length five one sees when standing at its hub.
-
 Write $N(w)$ for the open neighbourhood of $w$ with its induced edges. In this triangulation the neighbourhoods of $p,q$ are pentagons. Those of $a,d$ are hexagons, and those of $b,c,u,v,z$ are quadrilaterals. For example, the hexagon at $a$ has cyclic order $b,p,u,z,v,q$. Every endomorphism $h$ restricts to a homomorphism $N(w)\to N(h(w))$. A pentagon cannot map to an even cycle, since pulling back its two-colouring would two-colour the pentagon. Hence $h(p),h(q)\in\{p,q\}$.
 
-If either hub is fixed we are done. Otherwise they are interchanged. A homomorphism between two pentagons is an isomorphism. A walk of length five closing in a pentagon must go five steps in the same cyclic direction. Thus the restrictions to $N(p)$ and $N(q)$ are isomorphisms. Their four shared vertices $a,b,c,d$ must map bijectively to the four shared vertices, and the path they span maps to itself, possibly reversed. In particular $h$ preserves $\{a,d\}$ and interchanges $u,v$. It follows that $h(z)$ is a common neighbour of $a,d,u,v$. Their only common neighbour is $z$. This proves the fixed vertex property. In fact every endomorphism fixes at least one of $p,q,z$.
+If either hub is fixed we are done. Otherwise they are interchanged. A homomorphism between two pentagons is an isomorphism. A walk of length five closing in a pentagon must go five steps in the same cyclic direction. Thus the restrictions to $N(p)$ and $N(q)$ are isomorphisms. Their common vertices $a,b,c,d$ are therefore permuted.
 
-One can count the endomorphisms from the same argument. If the two hub images are distinct, there are two choices for the image of the shared path, according to its direction. These determine both rim images and the image of $z$. If both hubs map to $p$, the shared path can map to any three-edge path in $N(p)$, giving ten choices. Both $u$ and $v$ must then map to the missing rim vertex $w$. The allowable images of $z$ are the common neighbours of $w$ and its two cyclic neighbours. The target hub $p$ always occurs. For each of $w=b,c$, both orientations also allow the other hub $q$. For $w=u$, both orientations allow $z$. These give $10+4+2=16$ maps. Exchanging the wheels gives the same count when both hubs map to $q$. Altogether there are $2+2+16+16=36$ endomorphisms.
+The path they span maps to itself, possibly reversed. In particular $h$ preserves $\{a,d\}$ and interchanges $u,v$. It follows that $h(z)$ is a common neighbour of $a,d,u,v$. Their only common neighbour is $z$. This proves the fixed vertex property. In fact every endomorphism fixes at least one of $p,q,z$.
+
+There are exactly $36$ endomorphisms. For each permutation of the hubs, either orientation of the shared path determines a unique map, giving four in total. If both hubs go to $p$, the shared path takes three successive edges in $N(p)$, omitting one rim vertex $w$. Both $u$ and $v$ must go to $w$. The allowable images of $z$ are the common neighbours of $w$ and its two cyclic neighbours. The hub $p$ always works, $q$ also works for $w=b,c$, and $z$ works for $w=u$. Each omitted vertex permits two orientations, giving $10+4+2=16$ maps. Collapsing to $q$ supplies the other $16$.
 
 \section{Removing one fixed point in the square}
-Let $r$ fold the second wheel onto the first, sending $v$ to $u$ and $q$ to $p$, and fixing all other vertices. It carries each rim edge and spoke to an edge of the first wheel, and the neighbours of $z$ into $N(z)$. The involution
-\[
-                      s=(a\ d)(b\ c)(u\ v)(p\ q)
-\]
-is an automorphism whose only fixed vertex is $z$. Therefore $H(x,y)=(r(y),s(y))$ is an endomorphism of $G\times G$. At a fixed point, $y=s(y)$ forces $y=z$ and then $x=r(z)=z$.
+Let $r$ fold the second wheel onto the first, sending $v$ to $u$ and $q$ to $p$, and fixing all other vertices. It carries each rim edge and spoke to an edge of the first wheel, and the neighbours of $z$ into $N(z)$. The involution $s=(a\ d)(b\ c)(u\ v)(p\ q)$ is an automorphism whose only fixed vertex is $z$. Therefore $H(x,y)=(r(y),s(y))$ is an endomorphism of $G\times G$. At a fixed point, $y=s(y)$ forces $y=z$ and then $x=r(z)=z$.
 
 Change the image of $(z,z)$ from $(z,z)$ to $(p,z)$. Each neighbour $(x,y)$ of $(z,z)$ has $y\in N(z)$, so
 \[
@@ -76,8 +90,27 @@ Change the image of $(z,z)$ from $(z,z)$ to $(p,z)$. Each neighbour $(x,y)$ of $
 \]
 Every edge is preserved, and all $81$ vertices move.\hfill$\square$
 
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.98cm,line cap=round,line join=round,
+   v/.style={circle,draw=black!60,fill=white,minimum size=12pt,inner sep=0pt,font=\footnotesize}]
+  \coordinate (a) at (0,0);\coordinate (u) at (1.15,.88);
+  \coordinate (d) at (2.3,0);\coordinate (v) at (1.15,-.88);
+  \draw[black!65,semithick] (a)--(u)--(d)--(v)--cycle;
+  \foreach \w in {a,u,d,v}{\node[v] at (\w) {$\w$};}
+  \draw[->,>=stealth,black!75] (2.85,0)--(4.0,0) node[midway,above] {$r$};
+  \coordinate (A) at (4.72,-.48);\coordinate (U) at (6.0,-.48);\coordinate (D) at (7.28,-.48);
+  \coordinate (P) at (6.0,.90);
+  \draw[black!55] (A)--(P)--(D) (P)--(U);
+  \draw[folioteal,very thick] (A)--(U)--(D);
+  \foreach \w/\label in {A/a,U/u,D/d}{\node[v] at (\w) {$\label$};}
+  \node[v,draw=folioteal,fill=folioteal!10] at (P) {$p$};
+\end{tikzpicture}
+\par\smallskip
+{\footnotesize The fold identifies $u$ and $v$. All three vertices of the image path are adjacent to $p$.}
+\end{center}
+
 \section{The local modification}
-The last step has a short general form. Suppose $r,s:G\to G$ are endomorphisms of a loopless graph, $s$ has a unique fixed vertex $z$, and $r(z)=z$. If a vertex $t\ne z$ satisfies $r(N(z))\subseteq N(t)$, the same modification sends $(z,z)$ to $(t,z)$ and makes the square endomorphism fixed-point-free. No two neighbours of $(z,z)$ need be compared anew, since their images have stayed the same. In the example $t=p$. The fold matters because the four neighbours of $z$ have no common neighbour other than $z$, whereas their three images under $r$ do.
+The last step has a short general form. Suppose $r,s:G\to G$ are endomorphisms of a loopless graph, $s$ has a unique fixed vertex $z$, and $r(z)=z$. If a vertex $t\ne z$ satisfies $r(N(z))\subseteq N(t)$, the same modification sends $(z,z)$ to $(t,z)$ and makes the square endomorphism fixed-point-free. Only the edges incident with $(z,z)$ require checking. In the example $t=p$ works because the fold reduces the four neighbours of $z$ to three with a second common neighbour.
 
 The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PlanarGraphSquare.lean}{Lean proof} checks the universal fixed-vertex statement directly from the adjacency relation, and checks the square endomorphism on all its edges. A second certificate gives integer coordinates for a straight-line drawing. For two disjoint edges it verifies a strict half-plane separation, and then proves that their closed real line segments are disjoint.
 

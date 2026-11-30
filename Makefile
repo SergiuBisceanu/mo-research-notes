@@ -1,12 +1,9 @@
 PAPERS := $(wildcard papers/*/paper.tex)
 PDFS := $(PAPERS:.tex=.pdf)
 
-.PHONY: all papers collection proofs audit
+.PHONY: all papers proofs audit
 all: papers proofs
 papers: $(PDFS)
-
-collection: papers
-	python3 build_collection.py
 
 papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
 	cd $(@D) && tectonic paper.tex

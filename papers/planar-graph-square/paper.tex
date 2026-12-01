@@ -40,38 +40,50 @@ There is a connected planar graph $G$ on nine vertices with the fixed vertex pro
 Take two pentagons with respective rims $abcdu$ and $abcdv$, written in cyclic order. Join their vertices to hubs $p$ and $q$, respectively. Add a vertex $z$ with exactly the four neighbours $a,d,u,v$. There are no further edges. One may glue the two wheel disks along the path $abcd$, leaving a face bounded by $audv$. Placing $z$ in this face and joining it to its four corners gives a planar triangulation \cite{answer}.
 
 \begin{center}
-\begin{tikzpicture}[x=1.06cm,y=.95cm,line cap=round,line join=round,
-  vertex/.style={circle,draw=black!57,fill=white,inner sep=0pt,minimum size=12pt,font=\footnotesize},
-  hub/.style={vertex,draw=folioteal,fill=folioteal!10},local/.style={font=\footnotesize}]
-  \coordinate (b) at (-3,0); \coordinate (c) at (3,0); \coordinate (p) at (0,4.25);
-  \coordinate (a) at (-1.25,1.88); \coordinate (d) at (1.25,1.88);
-  \coordinate (q) at (0,.66); \coordinate (v) at (0,1.40);
-  \coordinate (z) at (0,2.00); \coordinate (u) at (0,2.84);
-  \draw[black!62] (a)--(v)--(d);
-  \foreach \w in {a,b,c,d,u}{\draw[black!62] (p)--(\w);}
-  \foreach \w in {a,b,c,d,v}{\draw[black!62] (q)--(\w);}
-  \foreach \w in {a,d,u,v}{\draw[black!62] (z)--(\w);}
-  \draw[folioteal,very thick] (a)--(b)--(c)--(d)--(u)--cycle;
-  \foreach \w in {a,b,c,d,u,v,z}{\node[vertex] at (\w) {$\w$};}
-  \foreach \w in {p,q}{\node[hub] at (\w) {$\w$};}
-  \node[local] at (0,-.46) {The rim $N(p)$};
-  \begin{scope}[xshift=5.28cm,yshift=2.92cm]
-    \coordinate (A) at (-.73,0);\coordinate (B) at (0,.60);
-    \coordinate (C) at (.73,0);\coordinate (D) at (0,-.60);
-    \draw[black!67,semithick] (A)--(B)--(C)--(D)--cycle;
-    \foreach \w/\label in {A/a,B/u,C/d,D/v}{\node[vertex] at (\w) {$\label$};}
-    \node[local,right] at (.99,0) {$N(z)$};
+\begin{tikzpicture}[graph plate]
+  \node[plate heading] at (0,131) {The rim $N(p)$};
+  \node[plate heading] at (155,131) {$N(z)$};
+  \node[plate heading] at (265,131) {$N(a)$};
+  \begin{scope}[x=15pt,y=17pt]
+    \coordinate (b) at (-5,0); \coordinate (c) at (5,0);
+    \coordinate (a) at (-2,3); \coordinate (d) at (2,3);
+    \foreach \w/\h in {q/1,v/2,z/3,u/4,p/6}{\coordinate (\w) at (0,\h);}
+    \draw[plate spoke] (a)--(v)--(d);
+    \foreach \w in {a,b,c,d,u}{\draw[plate spoke] (p)--(\w);}
+    \foreach \w in {a,b,c,d,v}{\draw[plate spoke] (q)--(\w);}
+    \foreach \w in {a,d,u,v}{\draw[plate spoke] (z)--(\w);}
+    \draw[plate edge,line width=1.2pt] (a)--(b)--(c)--(d)--(u)--cycle;
+    \foreach \w in {p,q}{\node[plate ring] at (\w) {};}
+    \foreach \w in {a,b,c,d,u,v,p,q,z}{\node[plate dot] at (\w) {};}
+    \node[plate tag,left=11pt] at (a) {$a$};
+    \node[plate tag,right=11pt] at (d) {$d$};
+    \node[plate tag,below left=2pt] at (b) {$b$};
+    \node[plate tag,below right=2pt] at (c) {$c$};
+    \node[plate tag,right=7pt] at (p) {$p$};
+    \node[plate tag,below=7pt] at (q) {$q$};
+    \node[plate tag,above right=2pt] at (u) {$u$};
+    \node[plate tag,right=5.1pt] at (v) {$v$};
+    \node[plate tag,above right=2pt] at (z) {$z$};
   \end{scope}
-  \begin{scope}[xshift=5.28cm,yshift=.92cm]
-    \foreach \w/\angle in {b/150,p/90,u/30,z/-30,v/-90,q/-150}
-      {\coordinate (\w) at ({.81*cos(\angle)},{.81*sin(\angle)});}
-    \draw[black!67,semithick] (b)--(p)--(u)--(z)--(v)--(q)--cycle;
-    \foreach \w in {b,p,u,z,v,q}{\node[vertex] at (\w) {$\w$};}
-    \node[local,right] at (.99,0) {$N(a)$};
+  \begin{scope}[shift={(155,56)}]
+    \foreach \w/\a in {a/180,u/90,d/0,v/270}{\coordinate (\w) at (\a:24pt);}
+    \draw[plate edge] (a)--(u)--(d)--(v)--cycle;
+    \foreach \w/\a in {a/180,u/90,d/0,v/270}{\node[plate dot] at (\w) {};
+      \node[plate tag] at (\a:34pt) {$\w$};}
+  \end{scope}
+  \begin{scope}[shift={(265,56)}]
+    \foreach \w/\a in {b/150,p/90,u/30,z/-30,v/-90,q/-150}{\coordinate (\w) at (\a:27pt);}
+    \draw[plate edge] (b)--(p)--(u)--(z)--(v)--(q)--cycle;
+    \foreach \w in {p,q}{\node[plate ring] at (\w) {};}
+    \foreach \w/\a in {b/150,p/90,u/30,z/-30,v/-90,q/-150}{\node[plate dot] at (\w) {};
+      \node[plate tag] at (\a:39pt) {$\w$};}
   \end{scope}
 \end{tikzpicture}
+\par\smallskip
+{\footnotesize The heavy pentagon is the rim at $p$. Rings mark the two hubs. An integer drawing has $b=(-5,0)$, $c=(5,0)$, $a=(-2,3)$ and $d=(2,3)$. The vertices $q,v,z,u,p$ lie on the vertical axis at heights $1,2,3,4,6$.}
 \end{center}
 
+\newpage
 Write $N(w)$ for the open neighbourhood of $w$ with its induced edges. In this triangulation the neighbourhoods of $p,q$ are pentagons. Those of $a,d$ are hexagons, and those of $b,c,u,v,z$ are quadrilaterals. For example, the hexagon at $a$ has cyclic order $b,p,u,z,v,q$. Every endomorphism $h$ restricts to a homomorphism $N(w)\to N(h(w))$. A pentagon cannot map to an even cycle, since pulling back its two-colouring would two-colour the pentagon. Hence $h(p),h(q)\in\{p,q\}$.
 
 If either hub is fixed we are done. Otherwise they are interchanged. A homomorphism between two pentagons is an isomorphism. A walk of length five closing in a pentagon must go five steps in the same cyclic direction. Thus the restrictions to $N(p)$ and $N(q)$ are isomorphisms. Their common vertices $a,b,c,d$ are therefore permuted.
@@ -91,30 +103,34 @@ Change the image of $(z,z)$ from $(z,z)$ to $(p,z)$. Each neighbour $(x,y)$ of $
 Every edge is preserved, and all $81$ vertices move.\hfill$\square$
 
 \begin{center}
-\begin{tikzpicture}[x=1.03cm,y=.98cm,line cap=round,line join=round,
-   v/.style={circle,draw=black!60,fill=white,minimum size=12pt,inner sep=0pt,font=\footnotesize}]
-  \coordinate (a) at (0,0);\coordinate (u) at (1.15,.88);
-  \coordinate (d) at (2.3,0);\coordinate (v) at (1.15,-.88);
-  \draw[black!65,semithick] (a)--(u)--(d)--(v)--cycle;
-  \foreach \w in {a,u,d,v}{\node[v] at (\w) {$\w$};}
-  \draw[->,>=stealth,black!75] (2.85,0)--(4.0,0) node[midway,above] {$r$};
-  \coordinate (A) at (4.72,-.48);\coordinate (U) at (6.0,-.48);\coordinate (D) at (7.28,-.48);
-  \coordinate (P) at (6.0,.90);
-  \draw[black!55] (A)--(P)--(D) (P)--(U);
-  \draw[folioteal,very thick] (A)--(U)--(D);
-  \foreach \w/\label in {A/a,U/u,D/d}{\node[v] at (\w) {$\label$};}
-  \node[v,draw=folioteal,fill=folioteal!10] at (P) {$p$};
+\begin{tikzpicture}[graph plate]
+  \node[plate heading] at (0,52) {$N(z)$};
+  \node[plate heading] at (162,52) {$r(N(z))\subset N(p)$};
+  \coordinate (a) at (-37,0); \coordinate (d) at (37,0);
+  \coordinate (u) at (0,26);  \coordinate (v) at (0,-26);
+  \draw[plate edge] (a)--(u)--(d)--(v)--cycle;
+  \foreach \w in {a,d}{\node[plate open] at (\w) {};}
+  \foreach \w in {u,v}{\node[plate dot] at (\w) {};}
+  \node[plate tag,left=3pt] at (a) {$a$}; \node[plate tag,right=3pt] at (d) {$d$};
+  \node[plate tag,above=3pt] at (u) {$u$}; \node[plate tag,below=3pt] at (v) {$v$};
+  \draw[plate spoke,->,>=stealth] (58,0)--(95,0) node[midway,above=2pt] {$r$};
+  \coordinate (A) at (122,-14); \coordinate (U) at (162,-14);
+  \coordinate (D) at (202,-14); \coordinate (P) at (162,23);
+  \draw[plate spoke] (A)--(P)--(D) (P)--(U);
+  \draw[plate edge,line width=1.05pt] (A)--(U)--(D);
+  \foreach \w in {A,D}{\node[plate open] at (\w) {};}
+  \node[plate ring] at (P) {}; \node[plate dot] at (P) {}; \node[plate dot] at (U) {};
+  \foreach \w/\label in {A/a,U/u,D/d}{\node[plate tag,below=3pt] at (\w) {$\label$};}
+  \node[plate tag,right=6pt] at (P) {$p$};
 \end{tikzpicture}
 \par\smallskip
 {\footnotesize The fold identifies $u$ and $v$. All three vertices of the image path are adjacent to $p$.}
 \end{center}
 
+\newpage
 \section{The local modification}
 The last step has a short general form. Suppose $r,s:G\to G$ are endomorphisms of a loopless graph, $s$ has a unique fixed vertex $z$, and $r(z)=z$. If a vertex $t\ne z$ satisfies $r(N(z))\subseteq N(t)$, the same modification sends $(z,z)$ to $(t,z)$ and makes the square endomorphism fixed-point-free. Only the edges incident with $(z,z)$ require checking. In the example $t=p$ works because the fold reduces the four neighbours of $z$ to three with a second common neighbour.
 
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PlanarGraphSquare.lean}{Lean proof} checks the universal fixed-vertex statement directly from the adjacency relation, and checks the square endomorphism on all its edges. A second certificate gives integer coordinates for a straight-line drawing. For two disjoint edges it verifies a strict half-plane separation, and then proves that their closed real line segments are disjoint.
-
-\newpage
 \section{Every power has a vertex fixed by all automorphisms}
 The endomorphism that moves every vertex of $G\times G$ must collapse some vertices. In fact the distinction between invertible and arbitrary endomorphisms persists in every higher power. Write $G^{\times k}$ for the graph on $k$-tuples with adjacency in every coordinate.
 
@@ -134,8 +150,6 @@ In particular $z$ is the unique minimizer. A closed walk in the categorical prod
 
 Finally, apply the square endomorphism to the first two coordinates and the identity to the others. This respects adjacency in every coordinate. A fixed tuple would give a fixed pair in the square.
 \end{proof}
-
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PlanarPowerAutomorphisms.lean}{power certificate} counts length-five walks from the same adjacency table as the original example. The product argument and the fixed-set classification hold for every finite number of factors.
 
 \begin{thebibliography}{9}
 \bibitem{schroder} B. S. W. Schr\"oder, \href{https://doi.org/10.1007/s40065-012-0049-7}{The fixed point property for ordered sets}, Arab J. Math. \textbf{1} (2012), 529--547.

@@ -75,17 +75,17 @@ If a three-cycle of $u^3$ lies on a cycle of $u$ of length $m$, its length is $\
 
 \begin{center}
 \begin{minipage}[c]{.44\linewidth}\centering
-\begin{tikzpicture}[font=\footnotesize,line cap=round,>=stealth]
+\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round,>=stealth]
  \foreach \j in {0,...,8}{\coordinate (p\j) at ({90-40*\j}:1.99);}
- \draw[black!56] (0,0) circle (1.99);
- \draw[->,black!75,line width=.85pt] (74:1.99) arc[start angle=74,end angle=60,radius=1.99];
- \fill[folioteal!8] (p0)--(p3)--(p6)--cycle;
- \draw[folioteal,line width=.95pt] (p0)--(p3)--(p6)--cycle;
- \draw[black!52,densely dashed] (0,-2.18)--(0,2.25);
- \foreach \j in {1,2,4,5,7,8}{\fill[black!70] (p\j) circle (1.65pt);}
- \foreach \j in {3,6}{\fill[folioteal] (p\j) circle (2.05pt);}
- \filldraw[draw=folioteal,fill=white,line width=1pt] (p0) circle (2.7pt);
- \foreach \j in {0,...,8}{\node[fill=white,inner sep=.65pt] at ({90-40*\j}:2.25) {$\j$};}
+ \draw[diagramgray,line width=.52pt] (0,0) circle (1.99);
+ \filldraw[fill=diagrampale,draw=diagramink,line width=.8pt] (p0)--(p3)--(p6)--cycle;
+ \draw[diagramgray,line width=.5pt,dash pattern=on 2.2pt off 2pt] (0,-2.18)--(0,2.03);
+ \draw[->,diagramink,line width=.8pt] (77:1.99) arc[start angle=77,end angle=61,radius=1.99];
+ \node[inner sep=0pt] at (69:2.28) {$u$};
+ \foreach \j in {0,3,6}{\fill[diagramink] (p\j) circle (2.35pt);}
+ \foreach \j in {1,4,7}{\filldraw[draw=diagramink,fill=white,line width=.75pt] (p\j) circle (2.1pt);}
+ \foreach \j in {2,5,8}{\fill[diagramgray] (p\j) circle (2.05pt);}
+ \foreach \j in {0,...,8}{\node[inner sep=0pt] at ({90-40*\j}:2.27) {$\j$};}
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.51\linewidth}\small
@@ -98,7 +98,7 @@ Choose the origin at the fixed point. Then $u(j)=j+1$ and $\sigma(j)=-j$. The th
    \{2,5,8\} &\longmapsto& \{1,4,7\}.
  \end{array}
 \]
-The dashed axis preserves the shaded triangle and exchanges the other two triples.
+Reflection in the dashed axis preserves the grey triangle and exchanges the open circles with the grey dots.
 \end{minipage}
 \end{center}
 
@@ -109,10 +109,8 @@ Call an original triple good if $p$ and $u^3$ agree at each of its three points.
 \]
 Together with \eqref{comparison} this gives $\delta\ge \frac{n}{9}$. Choosing any $\varepsilon<\frac{1}{9}$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
 
-\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PermutationEquation.lean}{The Lean proof} keeps the distance integral throughout. Its final inequality is $3k\le 9\,d(x^2\sigma,\tau x)$ on a set of $3k$ letters.
-
 \section{When two involutions admit an exact solution}
-What changes if $\sigma$ exchanges some of the product cycles?
+In the example above, $\sigma$ preserves every three-cycle of $\tau\sigma$. What changes if it exchanges some of them?
 
 Put $p=\tau\sigma$. The relation $\sigma p\sigma=p^{-1}$ makes $\sigma$ act on the $d$-cycles of $p$. Let $f_d$ count those it preserves setwise, including even cycles with no fixed letter, and let $b_d$ count exchanged pairs. Ordinary permutation roots also group cycles by length~\cite{roots}. Here the question is whether the given dihedral action extends when its rotation $p$ is replaced by a cube root. Wuu describes the general extension problem in terms of restrictions of transitive actions~\cite[Theorem~4.10]{wuu}.
 
@@ -137,9 +135,7 @@ For the converse, match each preserved $d$-cycle $A$ with a distinct exchanged p
 The resulting $3d$-cycle cubes to $p$. On its positions, starting at zero, $\sigma$ acts by $j\mapsto3h-j$, so it reverses the cycle. The remaining exchanged pairs come in groups of three. Interlace one member of each of the three pairs to make a cycle $u$. On their partners use $\sigma u^{-1}\sigma$. Its cube is $p$ there, and $\sigma$ reverses the union of the two cycles. Taking the disjoint product over all lengths gives $x$.
 \end{proof}
 
-Three disjoint three-cycles have an ordinary cube root. A reverser of type $(f_3,b_3)=(3,0)$ rules out a solution here, while type $(1,1)$ permits one.
-
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ExactPermutationEquation.lean}{companion certificate} constructs the product cycles and the solution directly from the two given involutions.
+Return to three disjoint three-cycles. They can always be interlaced into a nine-cycle. If $\sigma$ preserves all three, then $(f_3,b_3)=(3,0)$ and the equation has no solution. If $\sigma$ preserves one and exchanges the other two, then $(f_3,b_3)=(1,1)$. In this case the nine-cycle in the diagram is the cube root we need.
 
 \begin{thebibliography}{9}
 \bibitem{thom} A. Thom, \href{https://mathoverflow.net/q/497686}{\emph{Equations in the permutation group}}, MathOverflow, 14 July 2025, with a comment by H. R\"uping.

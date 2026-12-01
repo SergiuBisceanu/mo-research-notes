@@ -39,23 +39,24 @@ Let $B$ be the closed unit ball. A basis $(v_i)_{i=1}^n$ is \emph{extremal} if t
 A line through a corner gives two choices of orientation. In the square, a short step along either diagonal towards the centre works at both of its endpoints.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,>=stealth]
- \begin{scope}
-  \fill[black!3] (0,0) rectangle (1.72,1.72);
-  \draw[black!65] (0,0) rectangle (1.72,1.72);
-  \draw[foliored,->,line width=.95pt] (1.72,1.72)--(.67,1.72);
-  \draw[foliored,->,line width=.95pt] (1.72,1.72)--(1.72,.67);
-  \filldraw[fill=white,draw=foliored,line width=1pt] (1.72,1.72) circle (2.2pt);
-  \node[anchor=north] at (.86,-.1) {Coordinate directions};
- \end{scope}
- \begin{scope}[xshift=4.25cm]
-  \fill[black!3] (0,0) rectangle (1.72,1.72);
-  \draw[black!65] (0,0) rectangle (1.72,1.72);
-  \draw[folioteal,semithick] (0,0)--(1.72,1.72) (0,1.72)--(1.72,0);
-  \foreach \x/\y in {0/0,1.72/1.72,0/1.72,1.72/0}
-    {\fill[folioteal] (\x,\y) circle (1.9pt);}
-  \node[anchor=north] at (.86,-.1) {Diagonal directions};
- \end{scope}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,line cap=round,line join=round,>=stealth,
+  face/.style={draw=diagramgray,fill=diagramlight,line width=.53pt},
+  direction/.style={draw=diagramink,line width=.83pt},
+  reached/.style={circle,draw=diagramink,fill=diagramink,minimum size=4.5pt,inner sep=0pt},
+  missed/.style={circle,draw=diagramink,fill=white,line width=.78pt,minimum size=4.8pt,inner sep=0pt}]
+  \foreach \x/\heading in {0/Coordinate directions,133/Diagonal directions}
+    {\node at (\x,59) {\heading};}
+  \begin{scope}[shift={(-24,0)}]
+    \path[face] (0,0) rectangle (48,48);
+    \draw[direction,->] (48,48)--(15,48);
+    \draw[direction,->] (48,48)--(48,15);
+    \foreach \p in {(0,0),(0,48),(48,0),(48,48)}{\node[missed] at \p {};}
+  \end{scope}
+  \begin{scope}[shift={(109,0)}]
+    \path[face] (0,0) rectangle (48,48);
+    \draw[direction] (0,0)--(48,48) (0,48)--(48,0);
+    \foreach \p in {(0,0),(0,48),(48,0),(48,48)}{\node[reached] at \p {};}
+  \end{scope}
 \end{tikzpicture}
 \end{center}
 
@@ -85,20 +86,28 @@ For every $n\ge3$ some basis has exactly $2^n-2n$ witnesses among the vertices.
 Take $v_i=\mathbf 1-2e_i$, so that the $i$th coordinate is negative and all others are positive. For $n\ge3$ their $n$ sign patterns lie in different pairs of opposite orthants. To see that the vectors form a basis, suppose $\sum_i c_i v_i=0$ and write $s=\sum_i c_i$. The $j$th coordinate gives $2c_j=s$. Summing gives $2s=ns$, hence $s=0$ and then every $c_j=0$. The exact count follows.
 \end{proof}
 \begin{center}
-\begin{minipage}[c]{.48\linewidth}\centering
-\begin{tikzpicture}[x={(1.30cm,-.17cm)},y={(.64cm,.46cm)},z={(0cm,1.18cm)},font=\footnotesize,line cap=round]
- % Back edges converge at (-1,1,-1); all remaining edges are visible.
- \draw[black!43,densely dashed] (0,2,0)--(0,0,0) (0,2,0)--(2,2,0) (0,2,0)--(0,2,2);
- \draw[black!67] (0,0,0)--(2,0,0)--(2,0,2)--(0,0,2)--cycle;
- \draw[black!67] (0,0,2)--(0,2,2)--(2,2,2)--(2,0,2);
- \draw[black!67] (2,0,0)--(2,2,0)--(2,2,2);
- \draw[folioteal,line width=.9pt] (2,0,0)--(0,2,2) (0,2,0)--(2,0,2) (0,0,2)--(2,2,0);
- \foreach \x/\y/\z in {2/0/0,0/2/2,0/2/0,2/0/2,0/0/2,2/2/0}
-   {\fill[folioteal] (\x,\y,\z) circle[radius=1.8pt];}
- \filldraw[fill=white,draw=foliored,line width=1pt] (0,0,0) circle[radius=2.5pt];
- \filldraw[fill=white,draw=foliored,line width=1pt] (2,2,2) circle[radius=2.5pt];
- \node[anchor=north east,inner sep=2pt] at (0,0,0) {$-\mathbf1$};
- \node[anchor=south west,inner sep=2pt] at (2,2,2) {$\mathbf1$};
+\begin{minipage}[c]{.49\linewidth}\centering
+\begin{tikzpicture}[x={(1.28cm,-.18cm)},y={(.71cm,.46cm)},z={(0cm,1.20cm)},
+  font=\footnotesize,line cap=round,line join=round,
+  edge/.style={draw=diagramgray,line width=.52pt},
+  hidden/.style={draw=diagramguide,line width=.48pt,dash pattern=on 1.4pt off 1.8pt},
+  ray/.style={draw=diagramink,line width=.83pt},
+  reached/.style={circle,draw=diagramink,fill=diagramink,minimum size=4.5pt,inner sep=0pt},
+  missed/.style={circle,draw=diagramink,fill=white,line width=.8pt,minimum size=5.6pt,inner sep=0pt}]
+  % Back edges converge at (-1,1,-1); all remaining edges are visible.
+  \draw[hidden] (0,2,0)--(0,0,0) (0,2,0)--(2,2,0) (0,2,0)--(0,2,2);
+  \draw[edge] (0,0,0)--(2,0,0)--(2,0,2)--(0,0,2)--cycle;
+  \draw[edge] (0,0,2)--(0,2,2)--(2,2,2)--(2,0,2);
+  \draw[edge] (2,0,0)--(2,2,0)--(2,2,2);
+  \draw[ray] (2,0,0)--(0,2,2) (0,2,0)--(2,0,2) (0,0,2)--(2,2,0);
+  \foreach \p in {(2,0,0),(0,2,2),(0,2,0),(2,0,2),(0,0,2),(2,2,0)}
+    {\node[reached] at \p {};}
+  \node[missed] at (0,0,0) {}; \node[missed] at (2,2,2) {};
+  \node[below left=2pt,inner sep=.8pt] at (0,0,0) {$-\mathbf1$};
+  \node[above right=2pt,inner sep=.8pt] at (2,2,2) {$\mathbf1$};
+  \node[above=2pt,inner sep=.8pt] at (0,2,2) {$v_1$};
+  \node[below right=1pt,inner sep=.8pt] at (2,0,2) {$v_2$};
+  \node[right=3pt,inner sep=.8pt] at (2,2,0) {$v_3$};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.45\linewidth}\small
@@ -120,11 +129,6 @@ In the terminology of convex geometry, a direction \emph{X-rays} a boundary poin
   0<t<\min\bigl(\{1\}\cup\{1-|x_j|:j\notin J\}\bigr).
 \]
 Indeed each active coordinate has absolute value $1-t$, and the displayed bound keeps all the others inside. The obstruction in Banakh's question is thus the excess of $2^{n-1}$ antipodal pairs over the $n$ lines supplied by a basis.
-
-
-
-
-\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ExtremalBases.lean}{The Lean proof} checks the normed-space statement, the low-dimensional bases and the exact attainment of the vertex bound.
 
 \section{Prescribing the corners}
 How much does linear independence restrict the configuration of witnesses? Suppose that we prescribe up to $n$ antipodal pairs of corners. The lines of a basis can reach precisely those pairs, even if the basis is required to lie arbitrarily close to the coordinate basis.
@@ -150,7 +154,7 @@ Conversely, take $n$ distinct sign columns beginning with $+$. Any two columns a
 \end{proof}
 For $n=4$ the sign rows $({+}{+}{+}{+})$, $({+}{+}{-}{-})$ and $({+}{-}{+}{-})$ cover all square face interiors. They reach six corners and miss the edge $\{(1,-1,-1,t):|t|\le1\}$ because no row has its first three entries proportional to $(1,-1,-1)$.
 
-This sign array is a binary covering scheme of strength two. Its exact minimum was obtained in that language by Castoldi and coauthors \cite[Theorem~4]{schemes}. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CubeDirectionPatterns.lean}{formal proofs} give the nearby bases with prescribed corner patterns and the dimension threshold $n\le2^{r-1}$ for covering these faces.
+This sign array is a binary covering scheme of strength two. Its exact minimum was obtained in that language by Castoldi and coauthors \cite[Theorem~4]{schemes}.
 
 \begin{thebibliography}{9}
 \bibitem{book} T. Banakh, problem of 30 March 2021, \href{https://www.math.lviv.ua/szkocka/viewpage.php?vol=3\&page=64}{\emph{The Lviv Scottish Book}, vol.~3, p.~64}.

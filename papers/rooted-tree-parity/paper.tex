@@ -44,35 +44,47 @@ Start with a triangular bipyramid having equator $014$ and apices $2,3$. Double 
 \]
 
 \begin{center}
-\begin{tikzpicture}[x=1.03cm,y=.94cm,line cap=round,line join=round,
-   v/.style={circle,draw=black!65,fill=white,inner sep=0pt,minimum size=14pt,font=\footnotesize},
-   root/.style={v,fill=folioteal!12,draw=folioteal},
-   arc/.style={draw=black!80,line width=.72pt},
-   tree/.style={draw=folioteal,semithick,->,>=stealth,shorten >=7.5pt,shorten <=7.5pt}]
-  \coordinate (0) at (-3,0);\coordinate (2) at (-.10,3.8);\coordinate (4) at (3.15,0);
-  \coordinate (1) at (-.45,1.63);\coordinate (3) at (-.45,.64);
-  \foreach \a/\b/\c in {0/1/2,1/2/4,1/3/4,0/3/4}{\fill[folioteal!16] (\a)--(\b)--(\c)--cycle;}
-  \def\arrhead{\tikz{\fill[black!82] (.093,0)--(-.084,.065)--(-.044,0)--(-.084,-.065)--cycle;}}
-  \tikzset{flow/.style={pos=.53,sloped,allow upside down,inner sep=0pt}}
+\begin{tikzpicture}[graph plate,
+   flow/.style={pos=.53,sloped,allow upside down,inner sep=0pt},
+   tree arc/.style={plate edge,->,>=stealth,
+     shorten <=3pt,shorten >=3.3pt}]
+  \def\arrowmark{\tikz[x=1pt,y=1pt]{\fill[diagramink]
+    (2.7,0)--(-2.3,1.95)--(-1.35,0)--(-2.3,-1.95)--cycle;}}
+  \node[plate heading] at (0,132) {The checkerboard};
+  \node[plate heading] at (181,132) {An outward tree};
+  \coordinate (0) at (-81,0); \coordinate (2) at (-2,105); \coordinate (4) at (82,0);
+  \coordinate (1) at (-9,54); \coordinate (3) at (-9,21);
+  \foreach \a/\b/\c in {0/1/2,1/2/4,1/3/4,0/3/4}{
+    \fill[diagramink!23!white] (\a)--(\b)--(\c)--cycle;}
   \foreach \a/\b in {0/2,1/0,2/4,3/1,0/3,4/0}{
-    \draw[arc] (\a)-- node[flow]{\arrhead} (\b);}
+    \draw[plate edge] (\a)--node[flow]{\arrowmark} (\b);}
   \foreach \a/\b in {1/2,1/4,3/4}{
-    \fill[white] (\a) to[bend right=10] (\b) to[bend right=10] (\a)--cycle;
-    \draw[arc] (\a) to[bend right=10] node[flow]{\arrhead} (\b);
-    \draw[arc] (\b) to[bend right=10] node[flow]{\arrhead} (\a);}
-  \node[root] at (0) {$0$};
-  \foreach \a in {1,2,3,4}{\node[v] at (\a) {$\a$};}
-  \begin{scope}[xshift=5.5cm,yshift=.32cm]
-    \coordinate (R) at (0,2.7);\coordinate (A) at (-.68,1.52);\coordinate (B) at (.68,1.52);
-    \coordinate (C) at (-.68,.36);\coordinate (D) at (.68,.36);
-    \draw[tree] (R)--(A);\draw[tree] (R)--(B);\draw[tree] (A)--(C);\draw[tree] (B)--(D);
-    \node[root] at (R) {$0$};
-    \foreach \w/\label in {A/2,B/3,C/1,D/4}{\node[v] at (\w) {$\label$};}
+    \fill[white] (\a) to[bend right=12] (\b) to[bend right=12] (\a)--cycle;
+    \draw[plate edge] (\a) to[bend right=12] node[flow]{\arrowmark} (\b);
+    \draw[plate edge] (\b) to[bend right=12] node[flow]{\arrowmark} (\a);}
+  \node[plate ring] at (0) {}; \node[plate dot] at (0) {};
+  \foreach \w in {1,2,3,4}{\node[plate open] at (\w) {};}
+  \node[plate tag,below left=3pt] at (0) {$0$};
+  \node[plate tag,above=3pt] at (2) {$2$};
+  \node[plate tag,below right=1.5pt] at (4) {$4$};
+  \node[plate tag,above left=3pt] at (1) {$1$};
+  \node[plate tag,below=3pt] at (3) {$3$};
+  \begin{scope}[shift={(181,0)}]
+    \coordinate (R) at (0,90); \coordinate (A) at (-33,56); \coordinate (B) at (33,56);
+    \coordinate (C) at (-33,17); \coordinate (D) at (33,17);
+    \foreach \u/\v in {R/A,R/B,A/C,B/D}{\draw[tree arc] (\u)--(\v);}
+    \node[plate ring] at (R) {}; \node[plate dot] at (R) {};
+    \node[plate tag,above=6pt] at (R) {$0$};
+    \foreach \w/\label in {A/2,C/1}{\node[plate open] at (\w) {};
+      \node[plate tag,left=3pt] at (\w) {$\label$};}
+    \foreach \w/\label in {B/3,D/4}{\node[plate open] at (\w) {};
+      \node[plate tag,right=3pt] at (\w) {$\label$};}
   \end{scope}
 \end{tikzpicture}
 \par\smallskip
 {\footnotesize Four clockwise black faces with white bigons between them, and one outward tree rooted at $0$.}
 \end{center}
+\newpage
 \section{Two counts of the base trees}
 For an arc multiplicity $a_{ij}$ from $i$ to $j$, let the diagonal of $Q$ be given by $Q_{ii}=\sum_j a_{ji}$, with $Q_{ij}=-a_{ji}$ off the diagonal. The directed matrix-tree theorem counts outward trees rooted at $0$ by the principal cofactor of $Q$ at $0$. In the order $1,2,3,4$ the cofactor is
 \[
@@ -80,7 +92,6 @@ For an arc multiplicity $a_{ij}$ from $i$ to $j$, let the diagonal of $Q$ be giv
  3&-1&-1&-1\\ -1&2&0&0\\ 0&0&2&-1\\ -1&-1&-1&3
  \end{pmatrix}=16.
 \]
-\newpage
 The same count follows by choosing parents. Write $p_i$ for the vertex supplying the unique incoming edge to $i$. The possible parents are
 \[
 \begin{array}{c|cccc}
@@ -94,25 +105,27 @@ Fixing $p_2,p_3$ leaves nine choices for $(p_1,p_4)$. If $p_2=p_3=0$, only the c
 For an additional block, double all three edges of a triangle on vertices $r,a,b$. Colour the three bigons white and the two triangles black. The two triangle boundaries give opposite directed circuits. A tree out of $r$ chooses a parent for $a$ and one for $b$. There are four pairs of choices, of which just one contains the directed cycle $a\leftrightarrow b$. The block therefore has three rooted trees.
 
 \begin{center}
-\begin{tikzpicture}[x=.95cm,y=1.05cm,line cap=round,line join=round,
-  vertex/.style={circle,draw=black!65,fill=white,inner sep=0pt,minimum size=13pt,font=\footnotesize},
-  arc/.style={draw=folioteal,line width=.8pt,->,>=stealth,shorten >=7.2pt,shorten <=7.2pt}]
-  \foreach \offset/\j in {0/0,3.05/1,6.10/2}{\begin{scope}[xshift=\offset cm]
-    \coordinate (r) at (0,1.34);\coordinate (a) at (-.79,0);\coordinate (b) at (.79,0);
-    \ifcase\j\draw[arc] (r)--(a);\draw[arc] (r)--(b);
-      \or\draw[arc] (r)--(a);\draw[arc] (a)--(b);
-      \or\draw[arc] (r)--(b);\draw[arc] (b)--(a);\fi
-    \node[vertex,fill=folioteal!12,draw=folioteal] at (r) {$r$};
-    \node[vertex] at (a) {$a$};\node[vertex] at (b) {$b$};
-  \end{scope}}
+\begin{tikzpicture}[graph plate,
+    tree arc/.style={plate edge,->,>=stealth,
+      shorten <=3pt,shorten >=3.4pt}]
+  \foreach \xx/\j/\name in {0/0/{Both children of $r$},118/1/{Through $a$},236/2/{Through $b$}}{
+    \begin{scope}[shift={(\xx,0)}]
+      \node[plate heading] at (0,66) {\name};
+      \coordinate (r) at (0,34); \coordinate (a) at (-24,0); \coordinate (b) at (24,0);
+      \ifcase\j\draw[tree arc] (r)--(a);\draw[tree arc] (r)--(b);
+        \or\draw[tree arc] (r)--(a);\draw[tree arc] (a)--(b);
+        \or\draw[tree arc] (r)--(b);\draw[tree arc] (b)--(a);\fi
+      \node[plate ring] at (r) {}; \node[plate dot] at (r) {};
+      \node[plate tag,above=6.7pt] at (r) {$r$};
+      \foreach \w in {a,b}{\node[plate open] at (\w) {};
+        \node[plate tag,below=3pt] at (\w) {$\w$};}
+    \end{scope}}
 \end{tikzpicture}
 \par\smallskip
 {\footnotesize The three outward trees of the doubled triangle.}
 \end{center}
 
-Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. The outer white faces merge. Each block adds two vertices and two black triangles. A rooted tree restricts to a rooted tree in each block, since the common root is the only point of attachment. Conversely such trees have a union which is again a rooted tree. Their numbers therefore multiply. This proves the theorem.\hfill$\square$
-
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/RootedTreeParity.lean}{Lean proof} implements this multiplication as a bijection. A valid parent assignment chooses an incoming arc at each nonroot vertex and reaches the root after finitely many iterations from every starting vertex. Restricting parents to either side of the common root recovers exactly the two smaller assignments. The resulting product formula holds for all $k$; only the counts of the two elementary blocks use finite enumeration. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CheckerboardEmbedding.lean}{rotation systems} also record the white face boundaries, including the bigons. Splicing the two rotations at the root joins the marked white faces and preserves Euler characteristic two.
+Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. At each attachment the outer boundary follows the new white bigon from the root back to the root, then resumes its old walk. The other two white bigons and both black triangles of the block remain faces. Each block thus adds two vertices, six edges and four faces, preserving Euler characteristic two. A rooted tree restricts to a rooted tree in each block, since the common root is the only point of attachment. Conversely such trees have a union which is again a rooted tree. Their numbers therefore multiply. This proves the theorem.\hfill$\square$
 
 \newpage
 \section{The integral obstruction}
@@ -139,8 +152,6 @@ Here $(1,2)B=(0,3)$, so $x_a+2x_b\pmod 3$ likewise gives an isomorphism; $e_a$ m
 \end{proof}
 
 For example, one attachment gives a cyclic group of order $48$. After two attachments the group has order $144$, but every element still has order dividing $48$. More generally, two configurations can be compared using the one residue modulo $16$ and the $k$ independent residues modulo $3$.
-
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TreeCokernel.lean}{integral certificate} constructs the reduced Laplacian directly from the incoming arcs and proves that these residues are surjective with kernel its integer column image. It then identifies the quotient as an additive group.
 
 \begin{thebibliography}{9}
 \bibitem{Q} user174224, \href{https://mathoverflow.net/q/386263}{Parity of oriented rooted trees}, MathOverflow, question 386263 (2021), with the cut criterion in a comment by F. Petrov.

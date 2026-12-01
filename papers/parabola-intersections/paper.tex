@@ -16,7 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{left=.72in,right=.70in,top=.67in}
+\geometry{left=.83in,right=.77in,top=.72in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -34,37 +34,51 @@ Four distinct vertices of a strictly convex polygon select one pair of crossing 
 
 The vertices with parameters $0,2,3,5,6,8$ give a first collision. Their three indicated chords meet at $(4,20)$, so three crossing pairs account for just one point. The same example has an arithmetic description. At $x=4$ the two endpoint offsets of each chord multiply to $4$.
 \begin{center}
-\begin{tikzpicture}[x=.64cm,y=.15cm,font=\footnotesize,line cap=round,line join=round]
-  \draw[black!38,line width=.6pt] plot[samples=60,domain=0:8] (\x,{(\x-4)^2});
-  \draw[black!48,line width=.45pt] (0,16)--(2,4)--(3,1)--(5,1)--(6,4)--(8,16)--cycle;
-  \draw[black!33,densely dotted] (4,.05)--(4,4);
-  \draw[foliored,line width=.9pt] (0,16)--(5,1) (3,1)--(8,16);
-  \draw[folioteal,line width=.95pt] (2,4)--(6,4);
-  \foreach \x/\side in {0/above left,2/below left,3/below,5/below,6/below right,8/above right}{
-    \fill (\x,{(\x-4)^2}) circle (1.6pt) node[\side,inner sep=2pt] {$\x$};
-  }
-  \fill (4,4) circle (1.8pt) node[above=2pt] {$P$};
-\end{tikzpicture}
-\hspace{1.35em}
-\begin{tikzpicture}[x=.49cm,y=.43cm,font=\footnotesize,baseline=(current bounding box.south)]
-  \draw[black!50] (.48,.49)--(4.44,.49) (.49,.5)--(.49,-3.45);
-  \node at (0,.99) {$a{\cdot}b$};
-  \foreach \j in {1,...,4}{
-    \node at (\j,.99) {$\j$};
-    \node at (0,{1-\j}) {$\j$};
-    \foreach \i in {1,...,4}{
-      \pgfmathtruncatemacro{\entry}{\i*\j}
-      \ifnum\entry=4
-        \draw[folioteal,line width=.7pt,rounded corners=.9pt]
-          ({\i-.37},{1-\j-.40}) rectangle ({\i+.37},{1-\j+.40});
-      \fi
-      \node at (\i,{1-\j}) {$\entry$};
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,text=diagramink,
+  font=\fontsize{9.5}{11}\selectfont,
+  title/.style={inner sep=0pt,font=\fontsize{11}{12}\selectfont},
+  labelat/.style={inner sep=1pt},
+  vertex/.style={circle,draw=diagramink,fill=diagramink,line width=.6pt,
+                 minimum size=4pt,inner sep=0pt,outer sep=0pt}]
+  \path[use as bounding box] (0,0) rectangle (395,103);
+  \node[title] at (97,96) {The three chords};
+  \node[title] at (293,96) {The offset products};
+  \begin{scope}[shift={(24,16)},x=18.25pt,y=3.45pt]
+    \path[fill=diagramlight] (0,16)--(2,4)--(3,1)--(5,1)--(6,4)--(8,16)--cycle;
+    \draw[diagramguide,line width=.49pt] (0,16)--(2,4)--(3,1)--(5,1)--(6,4)--(8,16)--cycle;
+    \draw[diagramgray,line width=.55pt,dash pattern=on 1.2pt off 1.9pt]
+      plot[domain=0:8,samples=60] (\x,{(\x-4)^2});
+    \draw[diagramink,line width=.82pt] (0,16)--(5,1) (2,4)--(6,4) (3,1)--(8,16);
+    \foreach \x/\pos in {0/above left,2/left,3/below,5/below,6/right,8/above right}{
+      \node[vertex] at (\x,{(\x-4)^2}) {};
+      \node[labelat,\pos=2pt] at (\x,{(\x-4)^2}) {$\x$};
     }
-  }
+    \node[circle,draw=diagramink,fill=white,line width=.85pt,
+          minimum size=7.6pt,inner sep=0pt] at (4,4) {};
+    \fill[diagramink] (4,4) circle[radius=1.35pt];
+    \node[labelat,above=4pt] at (4,4) {$P$};
+  \end{scope}
+  \begin{scope}[shift={(292,0)}]
+    \node[labelat] at (0,78) {$b=t-4$};
+    \node[labelat,anchor=east] at (-59,34) {$a=4-s$};
+    \draw[diagramgray,line width=.45pt] (-44,58)--(44,58);
+    \foreach \i in {1,...,4}{\node[labelat] at ({22*(\i-2.5)},66) {$\i$};}
+    \foreach \j in {1,...,4}{
+      \node[labelat] at (-53,{63-13*\j}) {$\j$};
+      \foreach \i in {1,...,4}{
+        \pgfmathtruncatemacro{\entry}{\i*\j}
+        \ifnum\entry=4
+          \draw[draw=diagramink,fill=diagrampale,line width=.65pt]
+            ({22*(\i-2.5)},{63-13*\j}) circle[radius=5.6pt];
+        \fi
+        \node[labelat] at ({22*(\i-2.5)},{63-13*\j}) {$\entry$};
+      }
+    }
+  \end{scope}
 \end{tikzpicture}
 
-{\small The vertical coordinate is $y-8x+16$. Each boxed entry is $(4-s)(t-4)$\newline
-for one of the three chords with endpoints $s<4<t$.}
+{\small The left panel uses the vertical coordinate $y-8x+16$. Each circled product\newline
+$(4-s)(t-4)=4$ gives one chord through $P$.}
 \end{center}
 
 \principalresult
@@ -135,7 +149,7 @@ There are $O(L^5)$ possible pairs $A,B$, and $|4A(B-A)ac|=O(L^6n^2)$. Restoring 
 \[
   \binom{n}{4}-I(n)\ll \frac{n^4}{L}+L^7n^{\frac{11}{3}}.
 \]
-Taking $L$ of order $n^{\frac{1}{24}}$ gives $O(n^{4-\frac{1}{24}})$. This is enough for the leading term. The Segre-cubic argument gives much finer control of the loss.
+Taking $L$ of order $n^{\frac{1}{24}}$ bounds the deficit by $O(n^{\frac{95}{24}})$, which already gives $I(n)\sim\frac{n^4}{24}$.
 
 \section{A lower bound from integer abscissae}
 The multiplication table in the opening example gives a lower bound when we repeat the construction on many vertical lines. On each line, all chords with the same product pass through the same point.
@@ -149,6 +163,7 @@ For all sufficiently large $n$,
 \begin{proof}
 Put $N=\left\lfloor\frac{n}{4}\right\rfloor$ and let $m$ be an integer with $N\le m\le n-1-N$. For each $1\le a,b\le N$ draw the chord from the vertex of parameter $m-a$ to the vertex of parameter $m+b$. At abscissa $m$ the ordinate is $m^2+ab$. Each chord spans at least one intervening vertex and has length in parameter at most $2N<n-1$. The chords are distinct diagonals. Two with the same product $h=ab$ meet strictly between their endpoints at $(m,m^2+h)$.
 
+\pagebreak[4]
 Write $r_h=\#\{(a,b)\in[1,N]^2:ab=h\}$ and $E_N=\sum_h r_h^2$. The loss in pair counts at abscissa $m$ is at least
 \[
  \sum_{h:r_h\ge2}\left(\binom{r_h}{2}-1\right)
@@ -171,17 +186,12 @@ The divisor identity $\sum_{v\mid k}\varphi(v)=k$ gives without asymptotic infor
 Thus $E_N\gg N^2\log N$. There are $n-2N$ choices of $m$ and the corresponding sets of intersections lie on distinct vertical lines. Summing proves the proposition.
 \end{proof}
 
-\section{The remaining logarithms}
-Integer abscissae already force a logarithmic loss beyond $n^3$. The upper bound counts concurrent triples, while the actual loss at a point of multiplicity $r$ grows quadratically in $r$. An exact-order estimate would therefore benefit from separating multiplicities and from treating nonintegral abscissae directly. If $x=\frac{p}{q}$ in lowest terms, a chord with endpoints $s,t$ has
-\[
-           (qs-p)(qt-p)=p^2-q^2 y
-\]
-at its point $(x,y)$ of intersection with that vertical line. This reduces each denominator to a multiplication-table problem in two prescribed residue classes. The minimum over all convex $n$-gons in Kim's original question remains a separate problem.
-
-\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIncidence.lean}{The formal proof} identifies the image of the four-element subsets with the intersections of real open chords. It deduces the finer upper bound from Corollary~1.4, stated as an explicit arithmetic hypothesis. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaPowerSaving.lean}{$O(n^{\frac{95}{24}})$ bound} uses only the elementary divisor argument. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaAsymptotic.lean}{elementary proof of the leading term} and the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaDefectLower.lean}{logarithmic lower bound} have independent certificates.
-
 \section{A second logarithm from rational abscissae}
-Xu and Zhou~\cite{XZ} study how many distinct products occur in an arithmetic progression. Here we count repeated products from two prescribed residue classes. Varying the common modulus supplies another logarithm. Write $D(n)=\binom{n}{4}-I(n)$.
+At a rational abscissa $x=\frac{p}{q}$ in lowest terms, the chord joining parameters $s,t$ satisfies
+\[
+           (qs-p)(qt-p)=p^2-q^2 y.
+\]
+Two chords spanning $x$ therefore cross there exactly when their offset products agree. Xu and Zhou~\cite{XZ} study the number of distinct products in an arithmetic progression. Here we count equal products in two prescribed residue classes and sum over denominators. Write $D(n)=\binom{n}{4}-I(n)$.
 \principalresult
 \begin{theorem}
 For all sufficiently large $n$ one has
@@ -193,6 +203,7 @@ The lower bound already occurs on vertical lines of reduced denominator at most 
 \begin{proof}
 Put $N=\left\lfloor\frac{n}{4}\right\rfloor$ and take $x=m+\frac{r}{q}$, where $N\le m<2N$, $1\le r<q$ and $(r,q)=1$. For a chord with parameters $s<x<t$ put $A=q(x-s)$ and $B=q(t-x)$. Its height above the parabola at $x$ is $\frac{AB}{q^2}$. Conversely, positive $A,B\le qN$ in the classes $r,-r\pmod q$ give vertices within the polygon. There are exactly $N^2$ such chords. A side contributes no crossing pair. For example, at $x=\frac{10}{3}$ the chords $(0,4),(2,5),(3,10)$ give $10\cdot2=4\cdot5=1\cdot20$. All three pairs meet at $\bigl(\frac{10}{3},\frac{40}{3}\bigr)$ and contribute two to the deficit.
 
+\pagebreak[4]
 Suppose $u<v$ are coprime, $u\equiv v\pmod q$, $(u,q)=1$ and $v\le \frac{N}{2}$. Choose $k,l\le \frac{qN}{v}$ with $ku\equiv r$ and $lu\equiv-r\pmod q$. The offset pairs
 \[
                       (ku,lv),\qquad (kv,lu)
@@ -246,7 +257,7 @@ At most $ab$ heights must be subtracted to turn this count into the deficit on t
 \]
 In the last step use $\sum_{d\ge1}\frac{\mu(d)}{d^2}=\frac{1}{\zeta(2)}$ and absolute convergence of $\sum \frac{1+\log d}{d^2}$. The loss on the line is thus $\frac{6}{\pi^2}ab\log K+O(ab)$. Replacing $\log K$ by $\log n$ in the sum over $m$ costs $O(n^3)$, since $ab\le nK$ and $\log(\frac{n}{K})\le \frac{n}{K}$. The identity $\sum_m m(n-1-m)=\binom{n}{3}$ gives the stated constant. In particular $\frac{D_{\mathbb Z}(n)}{D(n)}\ll\frac{1}{\log n}$. Almost all of the loss occurs at noninteger abscissae.
 
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaSummation.lean}{second logarithm has a Lean proof} for the actual intersection count. It constructs the rational crossings, counts their distinct primitive ratios, and carries the denominator sieve through the final summation. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIntegerDeficit.lean}{integer-slice certificate} proves the constant $\frac{1}{\pi^2}$ by the rectangular count and a uniform estimate for the weighted totient sum.
+The bounds for $D(n)$ still differ by three powers of $\log n$. The upper bound counts concurrent triples, whereas a point on $r$ diagonals contributes only $\binom{r}{2}-1$ to the deficit. Kim's minimum over all convex $n$-gons remains a separate question.
 
 \begin{thebibliography}{9}
 \bibitem{kim} D.~Kim, \href{https://mathoverflow.net/q/212361}{Minimal number of intersections in a convex $n$-gon?}, MathOverflow, question 212361 (2015), including B.~Bukh's suggestion and the subquestion of 17 August.

@@ -33,45 +33,54 @@ Rotate a second copy of an inscribed polygon about its circumcentre. The initial
 \section{Area before the first crossing}
 Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\theta_j$ are the successive angular gaps of a cyclic polygon \cite{Q}. Elkies had given an algebraic proof of the underlying identities in the earlier discussion~\cite{E}. The companion expression $\frac{1}{2}\sum_j\sin(2\theta_j)$ gives the area up to scale. A slight turn of a second copy of the polygon puts both expressions into the same calculation.
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round]
-  \def\rad{1.34}
-  \foreach \a/\n in {8/A,106/B,231/C}{
-    \coordinate (\n) at (\a:\rad);
-    \coordinate (\n p) at ({\a+30}:\rad);}
-  \draw[black!35] (0,0) circle (\rad);
-  \fill[folioteal!18] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
-  \fill[white] (A)--(B)--(C)--cycle;
-  \draw[folioteal,line width=.8pt] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
-  \draw[black,line width=.68pt] (A)--(B)--(C)--cycle;
-  \draw[foliored,densely dashed,line width=.6pt] (Ap)--(Bp)--(Cp)--cycle;
-  \foreach \n in {A,B,C}{\fill (\n) circle (1.55pt);\fill[foliored] (\n p) circle (1.55pt);}
-  \node[right,inner sep=2pt] at (A) {$A$};
-  \node[above right,inner sep=2pt] at (Ap) {$A_t$};
-  \node[above left,inner sep=2pt] at (B) {$B$};
-\end{tikzpicture}
-\hspace{1.65em}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round]
-  \coordinate (O) at (0,0);
-  \coordinate (A) at (-42:1.55);
-  \coordinate (D) at (-12:1.55);
-  \coordinate (B) at (56:1.55);
-  \fill[folioteal!18] (A)--(D)--(B)--cycle;
-  \draw[black!35] (-42:1.55) arc (-42:56:1.55);
-  \draw[black!42] (O)--(A) (O)--(D) (O)--(B);
-  \draw[black,line width=.68pt] (A)--(B);
-  \draw[folioteal,line width=.88pt] (A)--(D)--(B);
-  \draw[black!55] (-42:.54) arc (-42:-12:.54);
-  \draw[black!55] (-12:.38) arc (-12:56:.38);
-  \node at (-28:.78) {$t$};
-  \node[inner sep=.6pt] at (25:.65) {$u-t$};
-  \fill (O) circle (1.1pt) node[left=1pt] {$O$};
-  \fill (A) circle (1.55pt) node[below right,inner sep=2pt] {$A$};
-  \fill[foliored] (D) circle (1.55pt) node[right,inner sep=2pt,text=black] {$A_t$};
-  \fill (B) circle (1.55pt) node[above,inner sep=2pt] {$B$};
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+  font=\footnotesize,
+  edge/.style={draw=diagramink,line width=.83pt},
+  turned/.style={draw=diagramgray,line width=.73pt,dash pattern=on 3pt off 1.8pt},
+  guide/.style={draw=diagramguide,line width=.45pt},
+  vertex/.style={circle,draw=diagramink,fill=diagramink,inner sep=0pt,minimum size=4pt},
+  moved/.style={circle,draw=diagramink,fill=white,line width=.75pt,inner sep=0pt,minimum size=4.8pt}]
+  \node at (75,81) {The two triangles};
+  \node at (227,81) {One angular gap};
+  \begin{scope}[shift={(75,35)}]
+    \foreach \a/\n in {8/A,106/B,231/C}{
+      \coordinate (\n) at (\a:35);
+      \coordinate (\n p) at ({\a+30}:35);}
+    \draw[guide] (0,0) circle[radius=35pt];
+    \fill[diagrampale] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+    \fill[white] (A)--(B)--(C)--cycle;
+    \draw[edge] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+    \draw[diagramgray,line width=.67pt] (A)--(B)--(C)--cycle;
+    \draw[turned] (Ap)--(Bp)--(Cp)--cycle;
+    \foreach \n in {A,B,C}{\node[vertex] at (\n) {};\node[moved] at (\n p) {};}
+    \node[right=2pt,inner sep=1pt] at (A) {$A$};
+    \node[above right=1pt,inner sep=1pt] at (Ap) {$A_t$};
+  \end{scope}
+  \begin{scope}[shift={(202,35)}]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-42:41);
+    \coordinate (D) at (-12:41);
+    \coordinate (B) at (56:41);
+    \fill[diagrampale] (A)--(D)--(B)--cycle;
+    \draw[guide] (-42:41) arc (-42:56:41);
+    \draw[guide] (A)--(O)--(B) (O)--(D);
+    \draw[diagramgray,line width=.67pt] (A)--(B);
+    \draw[edge] (A)--(D)--(B);
+    \draw[diagramgray,line width=.46pt] (-42:15) arc(-42:-12:15)
+      (-12:7.7) arc(-12:56:7.7);
+    \node[inner sep=0pt] at (-27:21) {$t$};
+    \node[inner sep=0pt] at (16.5,8) {$u\!-\!t$};
+    \fill[diagramgray] (O) circle[radius=1.15pt];
+    \node[left=2.5pt,inner sep=0pt] at (O) {$O$};
+    \node[vertex] at (A) {};\node[moved] at (D) {};\node[vertex] at (B) {};
+    \node[below=2pt,inner sep=1pt] at (A) {$A$};
+    \node[right=2pt,inner sep=1pt] at (D) {$A_t$};
+    \node[right=2pt,inner sep=1pt] at (B) {$B$};
+  \end{scope}
 \end{tikzpicture}
 
-{\small The hull gains one shaded triangle on each side. In the detail at right,\newline
-the rotated vertex $A_t$ splits the gap from $A$ to $B$ into $t$ and $u-t$.}
+{\small The rotated vertices are open circles. Each shaded triangle is added to the hull.\newline
+On the right, $A_t$ splits the gap from $A$ to $B$ into $t$ and $u-t$.}
 \end{center}
 
 \principalresult
@@ -133,6 +142,8 @@ Write $\delta_t=\delta_{E\cup(E+t)}$ for the backward distance after rotation. O
 The sum tends to zero by domination by the summable gap lengths. This gives the expansion. The two limits follow from the Taylor expansions of sine and cosine.
 \end{proof}
 
+One may also apply dominated convergence directly to the angular integral. Off $E$ the cosine difference vanishes pointwise for all sufficiently small $t$, and its quotient by $t^2$ is uniformly bounded.
+
 A compact set of angular measure zero has the same second-order formula as the finite polygons, even if its vertices accumulate at uncountably many points. For the whole circle one has $D=0$ and $c\,\lambda(E)=A_0$, in agreement with rotational invariance. If the total length of the gaps truncated at $t$ is $O(t^\alpha)$ for some $0<\alpha\le1$, the error is $O(t^{2+\alpha})$. Determining when crossings attain this bound requires information about the order of the gaps along the circle.
 
 \section{Comparison with the tangent polygon}
@@ -140,28 +151,29 @@ A compact set of angular measure zero has the same second-order formula as the f
 Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j\frac{u_j}{2}<\frac{\pi}{2}$, so those tangents bound a convex polygon. The shaded triangle below is the part of $Q\smallsetminus P$ associated with one side.
 \begin{center}
 \begin{minipage}[c]{.41\linewidth}\centering
-\begin{tikzpicture}[x=1.53cm,y=1.53cm,font=\footnotesize,line cap=round,line join=round]
+\begin{tikzpicture}[x=1.55cm,y=1.55cm,font=\footnotesize,line cap=round,line join=round,
+  guide/.style={draw=diagramguide,line width=.47pt},
+  point/.style={circle,draw=diagramink,fill=diagramink,inner sep=0pt,minimum size=4.1pt}]
   \def\r{1.35}
   \coordinate (O) at (0,0);
-  \coordinate (A) at (-44:\r);
-  \coordinate (B) at (44:\r);
-  \coordinate (M) at ({\r*cos(44)},0);
-  \coordinate (T) at ({\r/cos(44)},0);
-  \fill[folioteal!18] (A)--(T)--(B)--cycle;
-  \draw[black!40] (-66:\r) arc (-66:66:\r);
-  \draw[black!50] (A)--(O)--(B);
-  \draw[black!55,densely dashed] (O)--(T);
-  \draw[line width=.7pt] (A)--(B);
-  \draw[folioteal,line width=.8pt] (A)--(T)--(B);
-  \draw[black!55] (B)++(224:.11)--++(-46:.11)--++(44:.11);
-  \draw[black!65] (.50,0) arc(0:44:.50);
-  \node at (19:.66) {$\theta$};
-  \draw[black!55] (M)++(.1,0)--++(0,.1)--++(-.1,0);
-  \fill (O) circle (1.35pt) node[left,inner sep=2pt] {$O$};
-  \fill (A) circle (1.6pt) node[below,inner sep=2pt] {$A$};
-  \fill (B) circle (1.6pt) node[above,inner sep=2pt] {$B$};
-  \node[below right,inner sep=1.5pt] at (M) {$M$};
-  \fill (T) circle (1.4pt) node[right,inner sep=2pt] {$T$};
+  \coordinate (A) at (-44:\r); \coordinate (B) at (44:\r);
+  \coordinate (M) at ({\r*cos(44)},0); \coordinate (T) at ({\r/cos(44)},0);
+  \fill[diagrampale] (A)--(T)--(B)--cycle;
+  \draw[guide] (-65:\r) arc(-65:65:\r);
+  \draw[guide] (A)--(O)--(B);
+  \draw[diagramgray,line width=.46pt,dash pattern=on 1.3pt off 1.8pt] (O)--(T);
+  \draw[diagramink,line width=.78pt] (A)--(B) (A)--(T)--(B);
+  \draw[diagramgray,line width=.46pt] (B)++(224:.12)--++(-46:.12)--++(44:.12)
+    (M)++(.1,0)--++(0,.1)--++(-.1,0);
+  \draw[diagramgray,line width=.48pt] (.49,0) arc(0:44:.49);
+  \node at (21:.68) {$\theta$};
+  \node[point] at (A) {}; \node[point] at (B) {};
+  \node[point] at (T) {}; \fill[diagramgray] (O) circle[radius=1.35pt];
+  \node[left=3pt,inner sep=0pt] at (O) {$O$};
+  \node[below left=1.2pt,inner sep=1pt] at (A) {$A$};
+  \node[above left=1.2pt,inner sep=1pt] at (B) {$B$};
+  \node[below left=2.5pt,inner sep=0pt] at (M) {$M$};
+  \node[right=3pt,inner sep=0pt] at (T) {$T$};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.55\linewidth}\small
@@ -176,7 +188,7 @@ Return to diameter one and put $\theta_j=\frac{u_j}{2}$. Summing these areas, as
 \]
 The ratio goes to zero under mesh refinement. The rotating hull recovers the squared-chord sum at first order for every fixed polygon.
 
-\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningHull.lean}{The finite certificate} sorts the combined vertex list and computes the resulting shoelace area. Its derivative is expressed directly through Cartesian squared side lengths. \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CompactTurningHull.lean}{A second proof} treats a closed lift of the angle set. For each point outside that set the two integrands agree for all sufficiently small turns. After the contribution on the set itself is subtracted, the error divided by $t^2$ is bounded and tends pointwise to zero. Dominated convergence gives the compact expansion directly from the angular integral. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningGapLengths.lean}{gap calculation} recovers the squared-chord sum by integrating on each complementary arc.
+There is also a Cartesian calculation of the first variation. Let $v_j$ be the vertex vectors relative to the centre, listed counterclockwise. For small $t>0$, the hull passes from $v_j$ to $R_t v_j$ to $v_{j+1}$. The two corresponding determinants in the shoelace sum have derivatives $R^2$ and $-v_j\cdot v_{j+1}$ at zero. Their sum is $\frac{1}{2}|v_{j+1}-v_j|^2$. The factor $\frac{1}{2}$ in the area formula gives the claimed contribution from each side.
 
 \section{Averaging through a full turn}
 The first variation sees the individual chord lengths. The average over a full turn depends on the lengths of the gaps and is insensitive to their cyclic order. This remains true when the two polygons have different vertex sets.
@@ -206,7 +218,7 @@ There is also a large-sample law. Fix a configuration of $n$ distinct points and
                  \lim_{k\to\infty}k^2(\pi R^2-\mathbb E A_k)
                  =\frac{4\pi^3 R^2}{n^2}.
 \]
-Indeed, for a uniform angular position the probability that its backward distance exceeds $s$ is $H(s)=\frac{1}{L}\sum_j(u_j-s)_+$, where $w_+=\max(w,0)$. For the minimum of $k$ independent distances the corresponding probability is $H(s)^k$. Integrating $1-\cos d=\int_0^d\sin s\,ds$ and interchanging bounded integrals gives the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningIndependentRotations.lean\#L177}{independent-rotation identity}
+Indeed, for a uniform angular position the probability that its backward distance exceeds $s$ is $H(s)=\frac{1}{L}\sum_j(u_j-s)_+$, where $w_+=\max(w,0)$. For the minimum of $k$ independent distances the corresponding probability is $H(s)^k$. Integrating $1-\cos d=\int_0^d\sin s\,ds$ and interchanging bounded integrals gives
 \[
  \pi R^2-\mathbb E A_k=\pi R^2\int_0^L\sin s\,H(s)^k\,ds .
 \]
@@ -217,42 +229,44 @@ In fact the whole asymptotic expansion is independent of the spacing of the orig
 \[
   |\mathbb E A_k(E)-\mathbb E A_k(F)|\le \pi R^2(L-a)\rho^k .
 \]
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningIndependentRotations.lean\#L244}{two-configuration comparison} bounds the difference of the expected areas themselves. The shortest gap sets the rate $0\le\rho<1$.
+Taking $a$ equal to the shorter of the two minimum gaps gives the smallest rate $\rho$ in this bound.
 
 \begin{center}
 \begin{minipage}[c]{.56\linewidth}\centering
-\begin{tikzpicture}[x=1.53cm,y=3.1cm,font=\footnotesize,line cap=round,line join=round]
-  % One horizontal unit is pi/6; the ordinate is the probability itself.
-  \fill[folioteal!10] (2,{1/3})--(3,0)--(4,0)--cycle;
-  \draw[black!36,densely dotted] (0,{1/3})--(2,{1/3})--(2,0);
-  \draw[black!54,->,>=stealth] (0,0)--(4.45,0) node[below right,inner sep=.8pt] {$s$};
-  \draw[black!54] (0,0)--(0,1.04);
-  \node[above,inner sep=2pt] at (0,1.04) {$H(s)$};
-  \foreach \x/\lab in {0/0,2/{\frac{\pi}{3}},3/{\frac{\pi}{2}},4/{\frac{2\pi}{3}}} {
-    \draw[black!55] (\x,0)--(\x,-.026);
-    \node[below,inner sep=2.2pt] at (\x,-.026) {$\lab$};}
-  \foreach \y/\lab in {1/1,0.333333/{\frac{1}{3}}} {
-    \draw[black!55] (-.055,\y)--(0,\y);
-    \node[left,inner sep=2.1pt] at (-.055,\y) {$\lab$};}
-  \draw[black!85,line width=1.0pt] (0,1)--(2,{1/3});
-  \draw[foliored,line width=1.0pt,dash pattern=on 3.0pt off 2.2pt]
-     (2,{1/3})--(3,0)--(4,0);
-  \draw[folioteal,line width=1.0pt] (2,{1/3})--(4,0);
-  \draw[black!85,line width=1.0pt] (4,0)--(4.23,0);
-  \fill[black!85] (2,{1/3}) circle[radius=1.55pt];
-  \fill[foliored] (3,0) circle[radius=1.55pt];
-  \fill[folioteal] (4,0) circle[radius=1.55pt];
+\begin{tikzpicture}[x=1.50cm,y=3.10cm,font=\footnotesize,line cap=round,line join=round,
+  axis/.style={draw=diagramgray,line width=.45pt},
+  register/.style={draw=diagramguide,line width=.46pt,dash pattern=on 1pt off 2pt}]
+  % One horizontal unit is pi/6.
+  \fill[diagrampale] (2,{1/3})--(3,0)--(4,0)--cycle;
+  \draw[register] (0,{1/3})--(2,{1/3})--(2,0);
+  \draw[axis] (0,1.055)--(0,0)--(4.43,0);
+  \node[above,inner sep=1.8pt] at (0,1.055) {$H(s)$};
+  \node[right,inner sep=1.8pt] at (4.43,0) {$s$};
+  \foreach \x/\lab in {0/0,2/{\frac{\pi}{3}},3/{\frac{\pi}{2}},4/{\frac{2\pi}{3}}}{
+    \draw[axis] (\x,0)--(\x,-.026);
+    \node[below,inner sep=2.3pt] at (\x,-.026) {$\lab$};}
+  \foreach \y/\lab in {1/1,0.333333/{\frac{1}{3}}}{
+    \draw[axis] (-.055,\y)--(0,\y);
+    \node[left,inner sep=2.3pt] at (-.055,\y) {$\lab$};}
+  \draw[diagramink,line width=1.07pt] (0,1)--(2,{1/3});
+  \draw[diagramink,line width=.81pt,dash pattern=on 3.1pt off 2pt]
+    (2,{1/3})--(3,0)--(4,0);
+  \draw[diagramink,line width=.81pt] (2,{1/3})--(4,0);
+  \draw[diagramink,line width=1.07pt] (4,0)--(4.26,0);
+  \fill[diagramink] (2,{1/3}) circle[radius=1.9pt];
+  \draw[draw=diagramink,fill=white,line width=.75pt] (3,0) circle[radius=2.2pt];
+  \fill[diagramink] (4,0) circle[radius=2.15pt];
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.40\linewidth}\footnotesize
-\raggedright
+\begin{minipage}[c]{.40\linewidth}\footnotesize\raggedright
 \begin{tabular}{@{}ll@{}}
-\tikz\draw[black!85,line width=1pt] (0,0)--(.62,0); & Both configurations\\
-\tikz\draw[foliored,line width=1pt,dash pattern=on 3pt off 2.2pt] (0,0)--(.62,0); & Square\\
-\tikz\draw[folioteal,line width=1pt] (0,0)--(.62,0); & Unequal gaps
+\tikz{\draw[diagramink,line width=.81pt,dash pattern=on 3.1pt off 2pt] (0,0)--(.68,0);
+  \draw[draw=diagramink,fill=white,line width=.75pt] (.34,0) circle[radius=2.2pt];} & Square\\
+\tikz{\draw[diagramink,line width=.81pt] (0,0)--(.68,0);
+  \fill[diagramink] (.34,0) circle[radius=2.15pt];} & Unequal gaps
 \end{tabular}
 
-\smallskip The square has gaps $\frac{\pi}{2}$. The other quadrilateral has cyclic gaps $a,a,2a,2a$, where $a=\frac{\pi}{3}$. Its two longer gaps contribute up to $2a$.
+\smallskip The square has gaps $\frac{\pi}{2}$. The other quadrilateral has gaps $a,a,2a,2a$, where $a=\frac{\pi}{3}$. Its two longer gaps contribute up to $2a$. The shaded region lies between the two curves.
 \end{minipage}
 \end{center}
 Both survival functions reach $\frac{1}{3}$ at $s=\frac{\pi}{3}$. They differ only on $(\frac{\pi}{3},\frac{2\pi}{3})$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$, and the difference is at most $\frac{\pi^2R^2}{3}\,3^{-k}$.
@@ -261,7 +275,7 @@ For the regular $n$-gon, write $K=\frac{L}{n}$. Its survival function is $\left(
 \[
  J_k=\int_0^K \sin s\,\left(1-\frac{s}{K}\right)^k\,ds.
 \]
-Two integrations by parts give a \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningGapTails.lean\#L100}{recurrence} at every sample size,
+Two integrations by parts give a recurrence at every sample size,
 \[
  J_k=t_k(1-J_{k+2}),\qquad t_k=\frac{K^2}{(k+1)(k+2)}.
 \]

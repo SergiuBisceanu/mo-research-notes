@@ -94,8 +94,6 @@ The real part of $K$ picks out the even powers $t=g^{2j}$, each with coefficient
 
 Put $d=2y$. Reduction modulo $p$ gives $p\mid(Ad-Bx)(Ad+Bx)$. Both factors are even, and each has absolute value at most $p$ by Cauchy--Schwarz. The factor divisible by the odd prime $p$ must therefore vanish. Squaring the resulting equation and using the two representations gives $pB^2=pd^2$, hence $|F(-1)|=2y$.
 
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunConjecture.lean}{Lean proof} carries the matrix entries through Fourier descent and the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/Jacobsthal.lean}{quartic-character calculation} to the same positive $t(p)$ for every nonresidue.
-
 \newpage
 \section{Computing the square root over the integers}
 The inverse pairs give a smaller determinant for $q$ whose entries are ordinary integers. Define $V_0=1$, $V_1=S$ and $V_{r+1}=SV_r-V_{r-1}$. Each $V_r$ is monic. For $0<\theta<\pi$, the recurrence gives
@@ -110,46 +108,56 @@ Reduce $H(Z)$ modulo $Z^2-SZ+1$, treating $S$ as an indeterminate. Write the rem
 \]
 Equivalently, $q$ is the determinant of multiplication by $A$ on the free abelian group $\mathbb Z[S]/(V_{m-1})$. Indeed, evaluation at the $m-1$ distinct roots diagonalizes that multiplication after extension to $\mathbb C$. The empty determinant for $m=1$ is $1$. This gives a second proof that $q$ is an integer.
 
-For $p=13$ there are six Fourier modes. The four nonexceptional roots form the two pairs in the diagram.
+For $p=13$, the four nonexceptional sixth roots form two inverse pairs. Taking the trace $s=z+z^{-1}$ sends each pair to a root of $V_2(S)=S^2-1$.
 \begin{center}
-\begin{minipage}[c]{.41\linewidth}
-\centering
-\begin{tikzpicture}[x=1.18cm,y=1.18cm,font=\footnotesize,line cap=round]
-  \draw[black!36] (0,0) circle (1);
-  \draw[black!26] (-1.18,0)--(1.18,0);
-  \foreach \x in {-.5,.5}{\draw[black!40,densely dotted] (\x,.866)--(\x,-1.34);}
-  \draw[black!55] (-1.10,-1.34)--(1.10,-1.34);
-  \foreach \x/\lab in {-.5/{-1},.5/1}{
-    \draw (\x,-1.30)--(\x,-1.38);
-    \node[below=1.5pt] at (\x,-1.34) {$\lab$};
-  }
-  \foreach \a/\lab/\pos in {60/{\zeta}/above right,-60/{\zeta^{-1}}/below right}{
-    \fill[folioteal] (\a:1) circle (2pt) node[\pos,text=black,inner sep=2pt] {$\lab$};
-  }
-  \foreach \a/\lab/\pos in {120/{\zeta^2}/above left,-120/{\zeta^{-2}}/below left}{
-    \node[draw=foliored,fill=foliored,rectangle,inner sep=1.55pt] at (\a:1) {};
-    \node[\pos,inner sep=2pt] at (\a:1) {$\lab$};
-  }
-  \draw[fill=white] (-1,0) circle (1.7pt) node[left=2pt] {$-1$}
-                     (1,0) circle (1.7pt) node[right=2pt] {$1$};
-  \node[right=2pt] at (1.1,-1.34) {$s$};
+\begin{tikzpicture}[x=1pt,y=1pt,line join=round,line cap=round,text=diagramink,
+  font=\fontsize{9.5}{11}\selectfont,
+  title/.style={inner sep=0pt,font=\fontsize{11}{12}\selectfont},
+  tag/.style={inner sep=1pt},
+  tracepoint/.style={circle,draw=diagramink,line width=.8pt,
+                 minimum size=4.8pt,inner sep=0pt,outer sep=0pt}]
+  \path[use as bounding box] (0,0) rectangle (395,113);
+  \node[title] at (91,106) {The inverse pairs};
+  \node[title] at (291,106) {The signed factor $q$};
+  \begin{scope}[shift={(91,58)}]
+    \draw[diagramguide,line width=.45pt] (-38,0)--(38,0);
+    \draw[diagramgray,line width=.55pt] (0,0) circle[radius=30pt];
+    \foreach \x in {-15,15}{
+      \draw[diagramguide,line width=.55pt,dash pattern=on 1pt off 2pt]
+        (\x,25.98)--(\x,-42);
+    }
+    \draw[diagramgray,line width=.50pt] (-36,-42)--(36,-42);
+    \foreach \x/\v/\face in {-15/{-1}/white,15/1/diagramink}{
+      \node[tracepoint,fill=\face] at (\x,25.98) {};
+      \node[tracepoint,fill=\face] at (\x,-25.98) {};
+      \node[tracepoint,fill=\face] at (\x,-42) {};
+      \node[tag,below=3pt] at (\x,-42) {$\v$};
+    }
+    \foreach \x/\v/\side in {-30/{-1}/left,30/1/right}{
+      \draw[diagramgray,line width=.77pt] (\x,-2.3)--(\x,2.3);
+      \node[tag,\side=8pt] at (\x,0) {$\v$};
+    }
+    \node[tag,left=2pt] at (-22,29) {$\zeta^2$};
+    \node[tag,left=2pt] at (-22,-29) {$\zeta^{-2}$};
+    \node[tag,right=2pt] at (22,29) {$\zeta$};
+    \node[tag,right=2pt] at (22,-29) {$\zeta^{-1}$};
+    \node[tag,right=3pt] at (36,-42) {$s=2\Re z$};
+  \end{scope}
+  \begin{scope}[shift={(292,0)}]
+    \foreach \y/\v in {78/p,56/g,34/q}{\node[tag] at (-76,\y) {$\v$};}
+    \draw[diagramgray,line width=.45pt] (-83,67)--(78,67);
+    \foreach \x/\p/\g/\q in {-52/5/2/1,-28/13/2/1,-4/17/3/1,
+                             20/29/2/{-13},44/37/2/{-9},68/41/6/18}{
+      \node[tag] at (\x,78) {$\p$};
+      \node[tag] at (\x,56) {$\g$};
+      \node[tag] at (\x,34) {$\q$};
+    }
+  \end{scope}
 \end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{.57\linewidth}\small
-The trace $s=z+z^{-1}=2\Re z$ has one value on each pair. The two traces are the roots of $V_2(S)=S^2-1$. For $g=2$, the remainder $A\bmod V_2$ is $-1$, so $q=(-1)^2=1$ and $T(2,13)=-576$.
-
-\smallskip
-\centering
-\(\begin{array}{c|rrrrrr}
-p&5&13&17&29&37&41\\
-g&2&2&3&2&2&6\\
-q&1&1&1&-13&-9&18
-\end{array}\)
-\end{minipage}
 \end{center}
-For $p=29$ the integer $|q|$ already exceeds one. The table uses polynomial division and the multiplication determinant.
+At $p=13$ and $g=2$, the remainder $A\bmod V_2$ is $-1$. Thus $q=(-1)^2=1$ and $T(2,13)=-576$. The table gives the signed resultant at six primes. Already at $p=29$ its absolute value is $13$.
 
-For an odd prime $\ell$, the resultant formula tests $\ell\mid q$ by asking whether $V_{m-1}$ and $A$ have a common root over $\overline{\mathbb F}_\ell$. One can therefore study the prime divisors of $q$ by factoring these two polynomials modulo $\ell$. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
+For an odd prime $\ell$, the resultant formula gives $\ell\mid q$ precisely when $V_{m-1}$ and $A$ have a common factor of positive degree modulo $\ell$. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
 
 \section{Recovering the sign and the square root modulo the prime}
 The mode at $-1$ controls the sign of the determinant. Its integer value is a sum of $N=\frac{p-1}{2}$ signs, so its residue modulo $p$ determines it uniquely. More generally, reduction gives every nonconstant Fourier mode without a character sum. Write $w=g^2\in\mathbb F_p$ and let $[a]_p$ denote the representative of $a\pmod p$ in $[-N,N]$.
@@ -175,7 +183,7 @@ Since $w$ has order $N$, the inner sum vanishes unless $N\mid h+j$, when it is $
 \end{proof}
 At $p=13$, $g=2$, the central residue is $[6\binom{6}{3}2^3]_{13}=-2$, giving the sign of the determinant $-576$ in the example. At $d=8$ the same test instead gives $+2$, and the determinant is $576$. The binomial congruence uses the classical orthogonality calculation underlying congruences for Jacobi sums~\cite[Ch.~9]{BEW}.
 
-The Vandermonde calculation also explains the sign without computing a column permutation. Scaling the nodes in one Vandermonde by $d$ multiplies its determinant by $d^{\frac{N(N+1)}{2}}$. Thus $T(d,p)\equiv C_p d^{m(2m+1)}\pmod p$ for a fixed nonzero $C_p$. For a nonresidue, $d^{2m}=-1$, so $\frac{T(d,p)}{T(g,p)}\equiv \frac{d^m}{g^m}\pmod p$. The two integer determinants have the same absolute value. Their ratio is consequently the unique sign in this residue class. This is the route taken by the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunUniformSign.lean}{formal sign calculation}. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunRootResidue.lean}{half-product calculation} indexes the inverse pairs explicitly and carries their integer product into the prime field.
+The Vandermonde calculation also explains the sign without computing a column permutation. Scaling the nodes in one Vandermonde by $d$ multiplies its determinant by $d^{\frac{N(N+1)}{2}}$. Thus $T(d,p)\equiv C_p d^{m(2m+1)}\pmod p$ for a fixed nonzero $C_p$. For a nonresidue, $d^{2m}=-1$, so $\frac{T(d,p)}{T(g,p)}\equiv \frac{d^m}{g^m}\pmod p$. Since $|T(d,p)|=|T(g,p)|$, the residue determines their ratio in $\{1,-1\}$.
 
 \begin{thebibliography}{9}
 \bibitem{B} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515718}{Answer to Sun's determinant question}, MathOverflow (2026).

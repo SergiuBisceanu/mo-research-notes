@@ -82,29 +82,25 @@ The polynomial $B_d$ and $\cos(\pi x)$ are positive at zero and have the same si
 \]
 
 \begin{center}
-\begin{minipage}[c]{.52\linewidth}
-\centering
-\begin{tikzpicture}[x=1.98cm,y=.49cm,font=\footnotesize,line cap=round]
+\begin{minipage}[c]{.57\linewidth}\centering
+\begin{tikzpicture}[x=1.90cm,y=.56cm,font=\footnotesize,line cap=round,
+  register/.style={draw=diagramguide,line width=.43pt,dash pattern=on 1pt off 2pt}]
   \foreach \x in {-2.5,-1.5,-.5}
-    {\draw[black!25,densely dotted] (\x,-2.05)--(\x,2.1);}
-  \draw[black!48] (-3.06,0)--(.06,0);
-  \draw[folioteal,line width=1pt] plot[domain=-3:0,samples=90]
+    {\draw[register] (\x,-1.98)--(\x,2.0);}
+  \draw[diagramgray,line width=.45pt] (-3.05,0)--(.07,0);
+  \draw[diagramink,line width=.86pt] plot[domain=-3:0,samples=90]
     (\x,{(\x+.5)*(\x+1.5)*(\x+2.5)});
-  \draw[black!75,densely dashed,line width=.8pt] plot[domain=-3:0,samples=96]
-    (\x,{cos(180*\x)});
-  \foreach \x in {-2.5,-1.5,-.5}{\fill (\x,0) circle[radius=1.55pt];}
+  \draw[diagramgray,line width=.77pt,dash pattern=on 3pt off 1.8pt]
+    plot[domain=-3:0,samples=98] (\x,{cos(180*\x)});
+  \foreach \x in {-2.5,-1.5,-.5}{\fill[diagramink] (\x,0) circle[radius=2.1pt];}
   \foreach \x/\lab in {-3/-3,-2.5/{-\frac{5}{2}},-1.5/{-\frac{3}{2}},-.5/{-\frac{1}{2}},0/0}
-    {\node[anchor=north] at (\x,-2.13) {$\lab$};}
+    {\node[anchor=north,inner sep=2pt] at (\x,-2.04) {$\lab$};}
+  \node[right,inner sep=2pt] at (0,1.9) {$B_3$};
+  \node[right,inner sep=2pt] at (0,.92) {$\cos(\pi x)$};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.42\linewidth}\footnotesize
-\begin{tabular}{@{}ll@{}}
-\tikz\draw[folioteal,line width=1pt] (0,0)--(.65,0); & $B_3(x)$\\
-\tikz\draw[black!75,densely dashed,line width=.8pt] (0,0)--(.65,0); & $\cos(\pi x)$
-\end{tabular}
-
-\smallskip
-Both signs reverse at each marked zero. Their product is positive on each intervening interval.
+\begin{minipage}[c]{.38\linewidth}\footnotesize\raggedright
+The cubic $B_3$ and the cosine vanish at the same three points. Both signs reverse at each marked zero, so their product is positive on each intervening interval.
 \end{minipage}
 \end{center}
 
@@ -142,23 +138,22 @@ where
 In the sine case $N+\frac{1}{2}<X<N+1$ and the signed integrand is positive from $N+\frac{1}{2}$ to $X$. In the cosine case $N<X<N+\frac{1}{2}$ and the signed integrand is positive from $N$ to $X$. The point of truncating at these particular endpoints is that exactly one of the sine and cosine terms of the primitive survives.
 
 \begin{center}
-\begin{minipage}[c]{.52\linewidth}
-\centering
-\begin{tikzpicture}[x=2.15cm,y=.235cm,font=\footnotesize,line cap=round]
-
-  \fill[foliored!16] (0,0) -- plot[domain=0:1,samples=40] (\x,{(\x*\x-4)*\x*sin(180*\x)}) -- (1,0) -- cycle;
-  \fill[folioteal!14] (1,0) -- plot[domain=1:2.5,samples=80] (\x,{(\x*\x-4)*\x*sin(180*\x)}) -- (2.5,0) -- cycle;
-  \fill[folioteal!34] (2.5,0) -- plot[domain=2.5:2.75,samples=22] (\x,{(\x*\x-4)*\x*sin(180*\x)}) -- (2.75,0) -- cycle;
-  \draw[black!50] (-.06,0)--(2.84,0);
-  \draw[black!55,densely dashed] (2.5,0)--(2.5,5.625);
-  \draw[black!50] (2.75,0)--(2.75,{(2.75*2.75-4)*2.75*sin(180*2.75)});
-  \draw[black!85,line width=.85pt] plot[domain=0:2.75,samples=150] (\x,{(\x*\x-4)*\x*sin(180*\x)});
+\begin{minipage}[c]{.53\linewidth}\centering
+\begin{tikzpicture}[x=2.13cm,y=.24cm,font=\footnotesize,line cap=round,line join=round,
+  axis/.style={draw=diagramgray,line width=.45pt}]
+  \def\sinecurve{(\x*\x-4)*\x*sin(180*\x)}
+  \fill[diagrampale] (0,0) -- plot[domain=0:2.5,samples=135] (\x,{\sinecurve}) -- (2.5,0) -- cycle;
+  \fill[diagramguide] (2.5,0) -- plot[domain=2.5:2.75,samples=30] (\x,{\sinecurve}) -- (2.75,0) -- cycle;
+  \draw[axis] (-.06,0)--(2.84,0);
+  \draw[diagramgray,line width=.55pt,dash pattern=on 2pt off 1.6pt] (2.5,0)--(2.5,5.625);
+  \draw[diagramgray,line width=.48pt] (2.75,0)--(2.75,{(2.75*2.75-4)*2.75*sin(180*2.75)});
+  \draw[diagramink,line width=.86pt] plot[domain=0:2.75,samples=165] (\x,{\sinecurve});
   \foreach \x/\lab in {0/0,1/1,2/2,2.5/{\frac{5}{2}},2.75/X}
-    {\draw[black!50] (\x,0)--(\x,-.33); \node[anchor=north] at (\x,-.35) {$\lab$};}
+    {\draw[axis] (\x,0)--(\x,-.32); \node[anchor=north,inner sep=2pt] at (\x,-.40) {$\lab$};}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.42\linewidth}\footnotesize
-The sine integrand $x(x^2-4)\sin(\pi x)$ for $N=2$, $n=1$, $X=\frac{11}{4}$. It is negative on $(0,1)$. Beyond the dashed line at $\frac{5}{2}$ the interval of length $\frac{1}{4}$ adds positive area.
+\begin{minipage}[c]{.42\linewidth}\footnotesize\raggedright
+The sine integrand $x(x^2-4)\sin(\pi x)$ for $N=2$, $n=1$, $X=\frac{11}{4}$. It is negative on $(0,1)$. After truncation at $\frac{5}{2}$, the darker strip of width $\frac{1}{4}$ contributes positive area.
 \end{minipage}
 \end{center}
 
@@ -170,8 +165,6 @@ At the two truncation points we obtain
    &=L\bigl(P(N+\mathord\cdot)\bigr).
 \end{align*}
 Indeed, integration by parts at the upper endpoint retains only odd derivatives with alternating signs. At zero the surviving terms contain even derivatives of the odd polynomial $R$, or odd derivatives of the even polynomial $P$, respectively. The shifted cosine polynomial has offsets $N\pm(k-\frac{1}{2})$, with $N-n+1\le k\le N$. The shifted sine polynomial has offsets $N+\frac{1}{2}$ and $N+\frac{1}{2}\pm k$ over the same range. Within each list the entries are distinct positive half-integers. Both shifted polynomials therefore meet the hypotheses of the lemma. Its strict inequality, followed by restoration of the discarded end intervals, proves both assertions.\hfill$\square$
-
-\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/OscillatoryIntegrals.lean}{The formal proof} returns to the integrals on $[-1,1]$. It includes the change of variables, the floor in $N$ and the original sign conditions on $\sin(2\xi)$.
 
 \section{Real displacements and a sharp lower bound}
 The offsets can leave the half-integer grid. Even two coincident roots are allowed. What matters is how far each root lies to the left of its assigned place among the roots of $B_d$.
@@ -195,6 +188,8 @@ The quotient on the right has $d-2$ consecutive-grid factors with one index omit
 
 Putting all the displacement at the last root gives $P=B_d+E B_{d-1}$, proving attainment. When $d=2$ the omitted factor leaves a constant and the term $u_1u_2$ is constant as well. When $d=1$ the whole displacement is constant. Both disappear under $L$.
 \end{proof}
+The Newton expansion gives the same bound. For $0\le i<j$ one has $(F_j+u_j)B_i=B_{i+1}+(j-1-i+u_j)B_i$. At each step the coefficient just below the leading term increases by $u_j$. The product therefore begins with $B_d+E B_{d-1}$, and all lower coefficients are nonnegative.
+
 For example, the degree-three shortfall from equality has a simple exact value. Using $L(x+a)=\frac{1}{\pi^2}$ in the expansion gives
 \[
  L(P)-L(B_3)-E L(B_2)
@@ -207,8 +202,6 @@ In the rescaled integrals this estimate measures the cost of skipping zeros. Wri
                  L(B_d)+d(N-n)L(B_{d-1}).
 \]
 When $N=n$, all grid roots occur and the bound is exact at truncation. Returning to the original variable $t$ multiplies the bound by $\frac{2}{X^{d+1}}$.
-
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/OscillatoryStability.lean}{formal stability proof} obtains the bound and its equality condition by induction in the Newton basis.
 
 \begin{thebibliography}{9}
 \bibitem{mcs} G. V. Milovanovi\'c, A. S. Cvetkovi\'c and M. P. Stani\'c, \href{https://www.mi.sanu.ac.rs/~gvm/radovi/f22-1-077-090.pdf}{Two conjectures for integrals with oscillatory integrands}, Facta Univ. Ser. Math. Inform. \textbf{22} (2007), 77--90.

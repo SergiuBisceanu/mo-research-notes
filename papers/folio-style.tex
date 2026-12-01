@@ -11,6 +11,25 @@
 \RequirePackage{etoolbox}
 \definecolor{foliored}{RGB}{164,49,48}
 \definecolor{folioteal}{RGB}{0,101,113}
+\definecolor{diagramink}{gray}{.16}
+\definecolor{diagramgray}{gray}{.40}
+\definecolor{diagramguide}{gray}{.68}
+\definecolor{diagrampale}{gray}{.89}
+\definecolor{diagramlight}{gray}{.96}
+% Common markers, edges and labels for the grayscale graph plates.
+\tikzset{
+  graph plate/.style={x=1pt,y=1pt,line cap=round,line join=round,
+    text=diagramink,font=\fontsize{10}{12}\selectfont},
+  plate edge/.style={draw=diagramink,line width=.78pt},
+  plate spoke/.style={draw=diagramgray,line width=.56pt},
+  plate dot/.style={circle,draw=diagramink,fill=diagramink,minimum size=4.8pt,
+    inner sep=0pt,outer sep=0pt,line width=.62pt},
+  plate open/.style={plate dot,fill=white,line width=.8pt},
+  plate ring/.style={circle,draw=diagramink,fill=white,minimum size=10pt,
+    inner sep=0pt,outer sep=0pt,line width=.72pt},
+  plate tag/.style={inner sep=.6pt},
+  plate heading/.style={inner sep=0pt,font=\fontsize{10.5}{12}\selectfont}
+}
 \makeatletter
 \@ifpackageloaded{hyperref}{%
   \hypersetup{colorlinks=true,linkcolor=foliored,citecolor=foliored,urlcolor=folioteal}%

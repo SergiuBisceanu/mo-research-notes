@@ -25,7 +25,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-For every $n$ divisible by three we construct conjugate involutions $\sigma,\tau\in S_n$ such that $x^2\sigma$ and $\tau x$ disagree on at least $n/9$ points for every $x\in S_n$. This disproves Thom's conjecture on approximate solutions. The obstruction comes from the action of an involution on the three cycles obtained by cubing a nine-cycle. We also characterize exact solvability for every pair of involutions in terms of the cycles of their product.
+For every $n$ divisible by three we construct conjugate involutions $\sigma,\tau\in S_n$ such that $x^2\sigma$ and $\tau x$ disagree on at least $\frac{n}{9}$ points for every $x\in S_n$. This disproves Thom's conjecture on approximate solutions. The obstruction comes from the action of an involution on the three cycles obtained by cubing a nine-cycle. We also characterize exact solvability for every pair of involutions in terms of the cycles of their product.
 \end{abstract}
 \maketitle
 
@@ -71,7 +71,7 @@ The first term loses its common right factor, and the second its common left fac
 \end{equation}
 
 \section{Counting the triples that survive}
-If a three-cycle of $u^3$ lies on a cycle of $u$ of length $m$, its length is $m/\gcd(m,3)$. Thus $m=9$, and this nine-cycle splits into three triples under $u^3$. Suppose $\sigma$ preserves one of the triples. The relation $\sigma u\sigma=u^{-1}$ implies that $\sigma$ also preserves its entire $u$-orbit. Number this orbit by $\mathbb Z/9$ so that $u$ adds one. For some $b$ the restriction of $\sigma$ is then $j\mapsto b-j$. It has exactly one fixed point, since $2j=b$ has one solution modulo nine. An involution preserving a set of three points has a fixed point there, so at most one of the three triples can be preserved by $\sigma$.
+If a three-cycle of $u^3$ lies on a cycle of $u$ of length $m$, its length is $\frac{m}{\gcd(m,3)}$. Thus $m=9$, and this nine-cycle splits into three triples under $u^3$. Suppose $\sigma$ preserves one of the triples. The relation $\sigma u\sigma=u^{-1}$ implies that $\sigma$ also preserves its entire $u$-orbit. Number this orbit by $\mathbb Z/9$ so that $u$ adds one. For some $b$ the restriction of $\sigma$ is then $j\mapsto b-j$. It has exactly one fixed point, since $2j=b$ has one solution modulo nine. An involution preserving a set of three points has a fixed point there, so at most one of the three triples can be preserved by $\sigma$.
 
 \begin{center}
 \begin{minipage}[c]{.44\linewidth}\centering
@@ -103,11 +103,11 @@ The dashed axis preserves the shaded triangle and exchanges the other two triple
 \end{center}
 
 
-Call an original triple good if $p$ and $u^3$ agree at each of its three points. A good triple is a three-cycle of $u^3$ preserved by $\sigma$. Distinct good triples therefore occupy distinct nine-cycles of $u$. If there are $g$ good triples, these cycles use $9g$ points, so $g\le n/9$. Each of the other $n/3-g$ triples contains a disagreement. Hence
+Call an original triple good if $p$ and $u^3$ agree at each of its three points. A good triple is a three-cycle of $u^3$ preserved by $\sigma$. Distinct good triples therefore occupy distinct nine-cycles of $u$. If there are $g$ good triples, these cycles use $9g$ points, so $g\le \frac{n}{9}$. Each of the other $\frac{n}{3}-g$ triples contains a disagreement. Hence
 \[
                  d(p,u^3)\ge\frac{n}{3}-\frac{n}{9}=\frac{2n}{9}.
 \]
-Together with \eqref{comparison} this gives $\delta\ge n/9$. Choosing any $\varepsilon<1/9$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
+Together with \eqref{comparison} this gives $\delta\ge \frac{n}{9}$. Choosing any $\varepsilon<\frac{1}{9}$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PermutationEquation.lean}{The Lean proof} keeps the distance integral throughout. Its final inequality is $3k\le 9\,d(x^2\sigma,\tau x)$ on a set of $3k$ letters.
 

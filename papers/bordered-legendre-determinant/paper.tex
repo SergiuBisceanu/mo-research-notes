@@ -37,9 +37,9 @@ $\left(\begin{smallmatrix}0&-1&-1\\1&-1&1\\1&1&-1\end{smallmatrix}\right)$ has d
 
 Write $\chi$ for the quadratic character modulo $p$, extended by $\chi(0)=0$, and put
 \[
- T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le(p-1)/2}.
+ T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le\frac{p-1}{2}}.
 \]
-Sun proved that the inner block is singular for every nonresidue $d$. For the bordered matrix he conjectured that $|T(d,p)|/(2^{2m}y)$ is a square~\cite{Sun,Q}.
+Sun proved that the inner block is singular for every nonresidue $d$. For the bordered matrix he conjectured that $\frac{|T(d,p)|}{2^{2m}y}$ is a square~\cite{Sun,Q}.
 
 \principalresult
 \begin{theorem}
@@ -53,7 +53,7 @@ Let $p=4m+1=x^2+4y^2$ be prime, with $x,y$ positive integers. There is a positiv
 Fix a primitive root $g$ modulo $p$. Each nonresidue $d$ is $g$ times a square, so the passage from $g$ to $d$ permutes the columns of the matrix and preserves the absolute determinant. Write $N=2m$ and
 \[
  a_k=\chi(g^{2k}+g),\qquad F(z)=\sum_{k=0}^{N-1}a_kz^k,
- \qquad \zeta=e^{2\pi i/N}.
+ \qquad \zeta=e^{\frac{2\pi i}{N}}.
 \]
 Read subscripts of $a$ modulo $N$. The element $-g$ is a nonresidue, so all $a_k$ are $1$ or $-1$. Since
 $g^{2(1-k)}+g=g^{1-2k}(g^{2k}+g)$, we have $a_{1-k}=-a_k$. Consequently
@@ -66,7 +66,7 @@ Order the nonzero square indices of the rows and columns as $1,g^2,\ldots,g^{2(N
  T(g,p)=N\prod_{j=1}^{N-1}F(\zeta^j).\label{eq:saw}
 \end{equation}
 
-Set $D(z)=(z^N-1)/(z+1)$. All coefficients of $D$ are odd and $D(1)=0$. Thus $(F-D)/2$ is an integer polynomial vanishing at $1$, and
+Set $D(z)=\frac{z^N-1}{z+1}$. All coefficients of $D$ are odd and $D(1)=0$. Thus $\frac{F-D}{2}$ is an integer polynomial vanishing at $1$, and
 \[
  F(z)=D(z)+2(z-1)H(z),\qquad H\in\mathbb Z[z].
 \]
@@ -152,7 +152,7 @@ For $p=29$ the integer $|q|$ already exceeds one. The table uses polynomial divi
 For an odd prime $\ell$, the resultant formula tests $\ell\mid q$ by asking whether $V_{m-1}$ and $A$ have a common root over $\overline{\mathbb F}_\ell$. One can therefore study the prime divisors of $q$ by factoring these two polynomials modulo $\ell$. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
 
 \section{Recovering the sign and the square root modulo the prime}
-The mode at $-1$ controls the sign of the determinant. Its integer value is a sum of $N=(p-1)/2$ signs, so its residue modulo $p$ determines it uniquely. More generally, reduction gives every nonconstant Fourier mode without a character sum. Write $w=g^2\in\mathbb F_p$ and let $[a]_p$ denote the representative of $a\pmod p$ in $[-N,N]$.
+The mode at $-1$ controls the sign of the determinant. Its integer value is a sum of $N=\frac{p-1}{2}$ signs, so its residue modulo $p$ determines it uniquely. More generally, reduction gives every nonconstant Fourier mode without a character sum. Write $w=g^2\in\mathbb F_p$ and let $[a]_p$ denote the representative of $a\pmod p$ in $[-N,N]$.
 \newpage
 \begin{proposition}
 For $1\le j<N$ one has
@@ -175,7 +175,7 @@ Since $w$ has order $N$, the inner sum vanishes unless $N\mid h+j$, when it is $
 \end{proof}
 At $p=13$, $g=2$, the central residue is $[6\binom{6}{3}2^3]_{13}=-2$, giving the sign of the determinant $-576$ in the example. At $d=8$ the same test instead gives $+2$, and the determinant is $576$. The binomial congruence uses the classical orthogonality calculation underlying congruences for Jacobi sums~\cite[Ch.~9]{BEW}.
 
-The Vandermonde calculation also explains the sign without computing a column permutation. Scaling the nodes in one Vandermonde by $d$ multiplies its determinant by $d^{N(N+1)/2}$. Thus $T(d,p)\equiv C_p d^{m(2m+1)}\pmod p$ for a fixed nonzero $C_p$. For a nonresidue, $d^{2m}=-1$, so $T(d,p)/T(g,p)\equiv d^m/g^m\pmod p$. The two integer determinants have the same absolute value. Their ratio is consequently the unique sign in this residue class. This is the route taken by the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunUniformSign.lean}{formal sign calculation}. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunRootResidue.lean}{half-product calculation} indexes the inverse pairs explicitly and carries their integer product into the prime field.
+The Vandermonde calculation also explains the sign without computing a column permutation. Scaling the nodes in one Vandermonde by $d$ multiplies its determinant by $d^{\frac{N(N+1)}{2}}$. Thus $T(d,p)\equiv C_p d^{m(2m+1)}\pmod p$ for a fixed nonzero $C_p$. For a nonresidue, $d^{2m}=-1$, so $\frac{T(d,p)}{T(g,p)}\equiv \frac{d^m}{g^m}\pmod p$. The two integer determinants have the same absolute value. Their ratio is consequently the unique sign in this residue class. This is the route taken by the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunUniformSign.lean}{formal sign calculation}. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunRootResidue.lean}{half-product calculation} indexes the inverse pairs explicitly and carries their integer product into the prime field.
 
 \begin{thebibliography}{9}
 \bibitem{B} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515718}{Answer to Sun's determinant question}, MathOverflow (2026).

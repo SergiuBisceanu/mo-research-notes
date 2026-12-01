@@ -32,7 +32,7 @@ Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities i
 
 \principalresult
 \begin{theorem}
-Let $\xi>0$, $N=\lfloor\xi/\pi\rfloor$ and $1\le n\le N$. Put
+Let $\xi>0$, $N=\left\lfloor\frac{\xi}{\pi}\right\rfloor$ and $1\le n\le N$. Put
 \[
  b_\nu=(N-\nu+1)\frac{\pi}{\xi},\qquad
  a_\nu=(N-\nu+\frac{1}{2})\frac{\pi}{\xi}\qquad(1\le\nu\le N).
@@ -60,7 +60,7 @@ To recover $L$ from a primitive, let
 \[
  q=p-\frac{p''}{\pi^2}+\frac{p^{(4)}}{\pi^4}-\cdots .
 \]
-Then $q+q''/\pi^2=p$ and $L(p)=q'(0)/\pi^2$. Direct differentiation gives
+Then $q+\frac{q''}{\pi^2}=p$ and $L(p)=\frac{q'(0)}{\pi^2}$. Direct differentiation gives
 \begin{equation}\label{primitive}
  \frac{d}{dx}\left\{\frac{q(x)\sin(\pi x)}{\pi}
        +\frac{q'(x)\cos(\pi x)}{\pi^2}\right\}=p(x)\cos(\pi x).
@@ -119,17 +119,17 @@ The comparison also has a Newton expansion. Number the offsets as $a+\frac{1}{2}
 Starting from $B_0=1$, multiplication in increasing order of the offsets therefore expresses $p$ as $B_d+\sum_{j<d}c_j B_j$ with nonnegative integer coefficients $c_j$. This explains why the extremal root configuration works simultaneously for every linear functional which is nonnegative on the lower-degree $B_j$.
 
 \section{The first nontrivial comparison}
-For a quadratic $p(x)=(x+\alpha)(x+\beta)$ one has $L(p)=(\alpha+\beta)/\pi^2$. In degree three the first negative term enters the formula
+For a quadratic $p(x)=(x+\alpha)(x+\beta)$ one has $L(p)=\frac{\alpha+\beta}{\pi^2}$. In degree three the first negative term enters the formula
 \[
  L\bigl((x+\alpha)(x+\beta)(x+\gamma)\bigr)
  =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}
    -\frac{6}{\pi^4}.
 \]
-For the sine conjecture with $N=2,n=1$, the truncated integral uses the three roots with offsets $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. Its signed value is $59/(4\pi^2)-6/\pi^4$. The consecutive offsets $\frac{1}{2},\frac{3}{2},\frac{5}{2}$ give $23/(4\pi^2)-6/\pi^4$. The two root replacements raise $L$ by $9/\pi^2$.
+For the sine conjecture with $N=2,n=1$, the truncated integral uses the three roots with offsets $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. Its signed value is $\frac{59}{4\pi^2}-\frac{6}{\pi^4}$. The consecutive offsets $\frac{1}{2},\frac{3}{2},\frac{5}{2}$ give $\frac{23}{4\pi^2}-\frac{6}{\pi^4}$. The two root replacements raise $L$ by $\frac{9}{\pi^2}$.
 
 \newpage
 \section{The sine and cosine endpoints}
-Write $X=\xi/\pi$. In both cases $N<X<N+1$ and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Under $x=Xt$, symmetry about zero and removal of positive constants reduce the two integrals to
+Write $X=\frac{\xi}{\pi}$. In both cases $N<X<N+1$ and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Under $x=Xt$, symmetry about zero and removal of positive constants reduce the two integrals to
 \[
   (-1)^N\!\int_0^X R(x)\sin(\pi x)\,dx,\qquad
   (-1)^N\!\int_0^X P(x)\cos(\pi x)\,dx ,
@@ -179,15 +179,15 @@ The offsets can leave the half-integer grid. Even two coincident roots are allow
 \begin{theorem}\label{stability}
 Let $d\ge1$, $u_1,\ldots,u_d\ge0$, and $E=\sum_{j=1}^d u_j$. Put
 \[
- P(x)=\prod_{j=1}^{d}(x+j-\tfrac{1}{2}+u_j).
+ P(x)=\prod_{j=1}^{d}(x+j-\frac{1}{2}+u_j).
 \]
 Then $L(P)\ge L(B_d)+E L(B_{d-1})$. For every $E\ge0$ this is the exact minimum. If $d\ge3$, equality holds precisely when $u_1=\cdots=u_{d-1}=0$. In degrees one and two every choice gives equality.
 \end{theorem}
 \newpage
 \begin{proof}
-Write $F_j=x+j-\tfrac{1}{2}$. Expanding $\prod_j(F_j+u_j)$ gives $B_d$, the $d$ terms $u_j B_d/F_j$, and terms involving at least two displacements. In each term the remaining polynomial is a product of distinct $F_i$. Its $L$-value is nonnegative by the lemma, including the empty product since $L(1)=0$.
+Write $F_j=x+j-\frac{1}{2}$. Expanding $\prod_j(F_j+u_j)$ gives $B_d$, the $d$ terms $u_j \frac{B_d}{F_j}$, and terms involving at least two displacements. In each term the remaining polynomial is a product of distinct $F_i$. Its $L$-value is nonnegative by the lemma, including the empty product since $L(1)=0$.
 
-The term belonging to the last root is $u_d B_{d-1}$. For $j<d$ remove the common $d-2$ factors from $B_d/F_j$ and $B_{d-1}$. The two remaining factors differ by $F_d-F_j=d-j$, so
+The term belonging to the last root is $u_d B_{d-1}$. For $j<d$ remove the common $d-2$ factors from $\frac{B_d}{F_j}$ and $B_{d-1}$. The two remaining factors differ by $F_d-F_j=d-j$, so
 \[
  \frac{B_d}{F_j}-B_{d-1}=(d-j)\frac{B_{d-1}}{F_j}.
 \]
@@ -195,18 +195,18 @@ The quotient on the right has $d-2$ consecutive-grid factors with one index omit
 
 Putting all the displacement at the last root gives $P=B_d+E B_{d-1}$, proving attainment. When $d=2$ the omitted factor leaves a constant and the term $u_1u_2$ is constant as well. When $d=1$ the whole displacement is constant. Both disappear under $L$.
 \end{proof}
-For example, the degree-three shortfall from equality has a simple exact value. Using $L(x+a)=1/\pi^2$ in the expansion gives
+For example, the degree-three shortfall from equality has a simple exact value. Using $L(x+a)=\frac{1}{\pi^2}$ in the expansion gives
 \[
  L(P)-L(B_3)-E L(B_2)
  =\frac{2u_1+u_2+u_1u_2+u_1u_3+u_2u_3}{\pi^2}.
 \]
 An early displacement leaves a trace even when it is the only one. The final displacement alone leaves none.
 
-In the rescaled integrals this estimate measures the cost of skipping zeros. Write $d=2n+1$ for the sine polynomial and $d=2n$ for the cosine polynomial. The average of the $d$ shifted offsets is $N+\tfrac{1}{2}$ and $N$, respectively, by reflection. The average of $\tfrac{1}{2},\ldots,d-\tfrac{1}{2}$ is $d/2$. Consequently $E=d(N-n)$ in both cases. Each of the signed integrals at its truncation point is therefore at least
+In the rescaled integrals this estimate measures the cost of skipping zeros. Write $d=2n+1$ for the sine polynomial and $d=2n$ for the cosine polynomial. The average of the $d$ shifted offsets is $N+\frac{1}{2}$ and $N$, respectively, by reflection. The average of $\frac{1}{2},\ldots,d-\frac{1}{2}$ is $\frac{d}{2}$. Consequently $E=d(N-n)$ in both cases. Each of the signed integrals at its truncation point is therefore at least
 \[
                  L(B_d)+d(N-n)L(B_{d-1}).
 \]
-When $N=n$, all grid roots occur and the bound is exact at truncation. Returning to the original variable $t$ multiplies the bound by $2/X^{d+1}$.
+When $N=n$, all grid roots occur and the bound is exact at truncation. Returning to the original variable $t$ multiplies the bound by $\frac{2}{X^{d+1}}$.
 
 The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/OscillatoryStability.lean}{formal stability proof} obtains the bound and its equality condition by induction in the Newton basis.
 

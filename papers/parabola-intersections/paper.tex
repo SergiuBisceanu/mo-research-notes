@@ -16,7 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{left=.83in,right=.77in,top=.72in}
+\geometry{left=.72in,right=.70in,top=.67in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -25,7 +25,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-For the polygon with vertices $(i,i^2)$, $0\le i<n$, let $D(n)$ be the difference between $\binom{n}{4}$ and the number of distinct interior diagonal intersections. We prove $n^3(\log n)^2\ll D(n)\ll n^3(\log n)^5$. The upper bound uses de la Bret\`eche's estimate for the Segre cubic. Counting equal products on rational verticals gives the lower bound. Integer verticals contribute $\pi^{-2}n^3\log n+O(n^3)$.
+For the polygon with vertices $(i,i^2)$, $0\le i<n$, let $D(n)$ be the difference between $\binom{n}{4}$ and the number of distinct interior diagonal intersections. We prove $n^3(\log n)^2\ll D(n)\ll n^3(\log n)^5$. The upper bound uses de la Bret\`eche's estimate for the Segre cubic. Counting equal products on rational verticals gives the lower bound. Integer verticals contribute $\frac{1}{\pi^2}n^3\log n+O(n^3)$.
 \end{abstract}
 \maketitle
 
@@ -73,7 +73,7 @@ Let $I(n)$ be the number of distinct interior diagonal intersections of the conv
 \[
  0\le \binom{n}{4}-I(n)\ll n^3(\log n)^5 .
 \]
-In particular $I(n)\sim n^4/24$.
+In particular $I(n)\sim \frac{n^4}{24}$.
 \end{theorem}
 
 \begin{proof}
@@ -108,7 +108,7 @@ with $\max_i|X_i|\le B$, all $X_i\ne0$, and $X_i\ne X_j$ for $i\le3<j$, by $O(B^
 \end{proof}
 
 \section{An elementary proof of the leading term}
-There is another route to $I(n)\sim n^4/24$ which uses the divisor function alone. It starts with a quadruple that loses its crossing to a repeated intersection. Translate its parameters so that they are $0,a,a+b,a+b+c$ in increasing order. The first two chords are $(0,a+b)$ and $(a,a+b+c)$. If a third chord $(u,v)$ passes through their intersection, define
+There is another route to $I(n)\sim \frac{n^4}{24}$ which uses the divisor function alone. It starts with a quadruple that loses its crossing to a repeated intersection. Translate its parameters so that they are $0,a,a+b,a+b+c$ in increasing order. The first two chords are $(0,a+b)$ and $(a,a+b+c)$. If a third chord $(u,v)$ passes through their intersection, define
 \[
  D=a+c,\qquad \lambda=\frac{u+v-(a+b)}{D}.
 \]
@@ -119,23 +119,23 @@ The three chord lines have distinct slopes, so $\lambda\ne0,1$. Their intercepts
 \]
 Once $a,c$ and the rational number $\lambda$ are fixed, a divisor determines $b$.
 
-Write $\lambda=A/B$ in lowest terms, $B>0$. Integrality of the sum and product of $u,v$ shows that $B$ divides both $D$ and $a(a+b+c)=a(D+b)$, hence $B\mid\gcd(D,ab)$. Fix an integer $L\ge2$. Set aside triples for which
+Write $\lambda=\frac{A}{B}$ in lowest terms, $B>0$. Integrality of the sum and product of $u,v$ shows that $B$ divides both $D$ and $a(a+b+c)=a(D+b)$, hence $B\mid\gcd(D,ab)$. Fix an integer $L\ge2$. Set aside triples for which
 \[
- D<n/L,\qquad \gcd(a,c)>L,\qquad\text{or}\qquad\gcd(D,b)>L .
+ D<\frac{n}{L},\qquad \gcd(a,c)>L,\qquad\text{or}\qquad\gcd(D,b)>L .
 \]
-There are $O(n^3/L)$ such triples. The first condition leaves fewer than $n/L$ choices of $a$. For the second, count pairs divisible by a common $d>L$, using $\sum_{d>L}d^{-2}\le1/L$. For the third, at most $2n/d$ values of $D$ and $n/d$ values of $b$ are divisible by $d$, and $D$ leaves at most $n$ choices of $a$. The implicit constants are absolute. For the other triples,
+There are $O(\frac{n^3}{L})$ such triples. The first condition leaves fewer than $\frac{n}{L}$ choices of $a$. For the second, count pairs divisible by a common $d>L$, using $\sum_{d>L}\frac{1}{d^2}\le\frac{1}{L}$. For the third, at most $\frac{2n}{d}$ values of $D$ and $\frac{n}{d}$ values of $b$ are divisible by $d$, and $D$ leaves at most $n$ choices of $a$. The implicit constants are absolute. For the other triples,
 \[
   B\le \gcd(D,a)\gcd(D,b)\le L^2,\qquad |A|\le2L^3 .
 \]
 Indeed $\gcd(D,a)=\gcd(c,a)$, and the difference between any two chord slopes before translation has absolute value at most $2n$.
 
-Multiply (*) by $B^2$. The two integer factors on the left have product $4A(B-A)ac\ne0$. Given either signed factor and the product, their sum recovers $2\bigl(Bb+(B-A)a+Ac\bigr)$. The number of signed divisors of $m\ne0$ is $O(|m|^{1/3})$. To see this, write $|m|=\prod p^e$. For $p\ge8$ one has $(e+1)^3\le8^e\le p^e$. For each of the four smaller primes $(e+1)^3/p^e$ is bounded independently of $e$. Multiplication gives the estimate.
+Multiply (*) by $B^2$. The two integer factors on the left have product $4A(B-A)ac\ne0$. Given either signed factor and the product, their sum recovers $2\bigl(Bb+(B-A)a+Ac\bigr)$. The number of signed divisors of $m\ne0$ is $O(|m|^{\frac{1}{3}})$. To see this, write $|m|=\prod p^e$. For $p\ge8$ one has $(e+1)^3\le8^e\le p^e$. For each of the four smaller primes $\frac{(e+1)^3}{p^e}$ is bounded independently of $e$. Multiplication gives the estimate.
 
 There are $O(L^5)$ possible pairs $A,B$, and $|4A(B-A)ac|=O(L^6n^2)$. Restoring the first vertex costs at most $n$ placements. The total deficit, which is at most the number of quadruples sharing a crossing, therefore satisfies
 \[
-  \binom{n}{4}-I(n)\ll \frac{n^4}{L}+L^7n^{11/3}.
+  \binom{n}{4}-I(n)\ll \frac{n^4}{L}+L^7n^{\frac{11}{3}}.
 \]
-Taking $L$ of order $n^{1/24}$ gives $O(n^{4-1/24})$. This is enough for the leading term. The Segre-cubic argument gives much finer control of the loss.
+Taking $L$ of order $n^{\frac{1}{24}}$ gives $O(n^{4-\frac{1}{24}})$. This is enough for the leading term. The Segre-cubic argument gives much finer control of the loss.
 
 \section{A lower bound from integer abscissae}
 The multiplication table in the opening example gives a lower bound when we repeat the construction on many vertical lines. On each line, all chords with the same product pass through the same point.
@@ -147,9 +147,8 @@ For all sufficiently large $n$,
 \]
 \end{proposition}
 \begin{proof}
-Put $N=\lfloor n/4\rfloor$ and let $m$ be an integer with $N\le m\le n-1-N$. For each $1\le a,b\le N$ draw the chord from the vertex of parameter $m-a$ to the vertex of parameter $m+b$. At abscissa $m$ the ordinate is $m^2+ab$. Each chord spans at least one intervening vertex and has length in parameter at most $2N<n-1$. The chords are distinct diagonals. Two with the same product $h=ab$ meet strictly between their endpoints at $(m,m^2+h)$.
+Put $N=\left\lfloor\frac{n}{4}\right\rfloor$ and let $m$ be an integer with $N\le m\le n-1-N$. For each $1\le a,b\le N$ draw the chord from the vertex of parameter $m-a$ to the vertex of parameter $m+b$. At abscissa $m$ the ordinate is $m^2+ab$. Each chord spans at least one intervening vertex and has length in parameter at most $2N<n-1$. The chords are distinct diagonals. Two with the same product $h=ab$ meet strictly between their endpoints at $(m,m^2+h)$.
 
-\pagebreak[4]
 Write $r_h=\#\{(a,b)\in[1,N]^2:ab=h\}$ and $E_N=\sum_h r_h^2$. The loss in pair counts at abscissa $m$ is at least
 \[
  \sum_{h:r_h\ge2}\left(\binom{r_h}{2}-1\right)
@@ -157,29 +156,29 @@ Write $r_h=\#\{(a,b)\in[1,N]^2:ab=h\}$ and $E_N=\sum_h r_h^2$. The loss in pair 
 \]
 Indeed $\sum_h r_h=N^2$, and the products have at most $N^2$ different values. Additional diagonals through any counted point can only increase its contribution.
 
-To estimate $E_N$, write $ab=cd$ as $a=ku$, $c=kv$, $b=\ell v$, $d=\ell u$ with $\gcd(u,v)=1$. This parametrization is unique. For a fixed pair $(u,v)$ both $k$ and $\ell$ can range up to $\lfloor N/\max(u,v)\rfloor$. Restrict to $1\le u\le v\le N$. With $\varphi(1)=1$ this gives
+To estimate $E_N$, write $ab=cd$ as $a=ku$, $c=kv$, $b=\ell v$, $d=\ell u$ with $\gcd(u,v)=1$. This parametrization is unique. For a fixed pair $(u,v)$ both $k$ and $\ell$ can range up to $\left\lfloor\frac{N}{\max(u,v)}\right\rfloor$. Restrict to $1\le u\le v\le N$. With $\varphi(1)=1$ this gives
 \[
- E_N\ \ge\ \sum_{v\le N}\varphi(v)\left\lfloor N/v\right\rfloor^2
+ E_N\ \ge\ \sum_{v\le N}\varphi(v)\left\lfloor \frac{N}{v}\right\rfloor^2
        \ \ge\ \frac{N^2}{4}\sum_{v\le N}\frac{\varphi(v)}{v^2}.
 \]
 The divisor identity $\sum_{v\mid k}\varphi(v)=k$ gives without asymptotic information about the totient
 \[
  \sum_{k\le N}\frac{1}{k}
    =\sum_{v\le N}\frac{\varphi(v)}{v^2}
-                    \sum_{\ell\le N/v}\frac{1}{\ell^2}
+                    \sum_{\ell\le \frac{N}{v}}\frac{1}{\ell^2}
    \le \frac{\pi^2}{6}\sum_{v\le N}\frac{\varphi(v)}{v^2}.
 \]
 Thus $E_N\gg N^2\log N$. There are $n-2N$ choices of $m$ and the corresponding sets of intersections lie on distinct vertical lines. Summing proves the proposition.
 \end{proof}
 
 \section{The remaining logarithms}
-Integer abscissae already force a logarithmic loss beyond $n^3$. The upper bound counts concurrent triples, while the actual loss at a point of multiplicity $r$ grows quadratically in $r$. An exact-order estimate would therefore benefit from separating multiplicities and from treating nonintegral abscissae directly. If $x=p/q$ in lowest terms, a chord with endpoints $s,t$ has
+Integer abscissae already force a logarithmic loss beyond $n^3$. The upper bound counts concurrent triples, while the actual loss at a point of multiplicity $r$ grows quadratically in $r$. An exact-order estimate would therefore benefit from separating multiplicities and from treating nonintegral abscissae directly. If $x=\frac{p}{q}$ in lowest terms, a chord with endpoints $s,t$ has
 \[
            (qs-p)(qt-p)=p^2-q^2 y
 \]
 at its point $(x,y)$ of intersection with that vertical line. This reduces each denominator to a multiplication-table problem in two prescribed residue classes. The minimum over all convex $n$-gons in Kim's original question remains a separate problem.
 
-\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIncidence.lean}{The formal proof} identifies the image of the four-element subsets with the intersections of real open chords. It deduces the finer upper bound from Corollary~1.4, stated as an explicit arithmetic hypothesis. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaPowerSaving.lean}{$O(n^{95/24})$ bound} uses only the elementary divisor argument. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaAsymptotic.lean}{elementary proof of the leading term} and the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaDefectLower.lean}{logarithmic lower bound} have independent certificates.
+\href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIncidence.lean}{The formal proof} identifies the image of the four-element subsets with the intersections of real open chords. It deduces the finer upper bound from Corollary~1.4, stated as an explicit arithmetic hypothesis. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaPowerSaving.lean}{$O(n^{\frac{95}{24}})$ bound} uses only the elementary divisor argument. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaAsymptotic.lean}{elementary proof of the leading term} and the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaDefectLower.lean}{logarithmic lower bound} have independent certificates.
 
 \section{A second logarithm from rational abscissae}
 Xu and Zhou~\cite{XZ} study how many distinct products occur in an arithmetic progression. Here we count repeated products from two prescribed residue classes. Varying the common modulus supplies another logarithm. Write $D(n)=\binom{n}{4}-I(n)$.
@@ -192,45 +191,46 @@ For all sufficiently large $n$ one has
 The lower bound already occurs on vertical lines of reduced denominator at most $c\log n$ for an absolute $c>0$.
 \end{theorem}
 \begin{proof}
-Put $N=\lfloor n/4\rfloor$ and take $x=m+r/q$, where $N\le m<2N$, $1\le r<q$ and $(r,q)=1$. For a chord with parameters $s<x<t$ put $A=q(x-s)$ and $B=q(t-x)$. Its height above the parabola at $x$ is $AB/q^2$. Conversely, positive $A,B\le qN$ in the classes $r,-r\pmod q$ give vertices within the polygon. There are exactly $N^2$ such chords. A side contributes no crossing pair. For example, at $x=10/3$ the chords $(0,4),(2,5),(3,10)$ give $10\cdot2=4\cdot5=1\cdot20$. All three pairs meet at $(10/3,40/3)$ and contribute two to the deficit.
+Put $N=\left\lfloor\frac{n}{4}\right\rfloor$ and take $x=m+\frac{r}{q}$, where $N\le m<2N$, $1\le r<q$ and $(r,q)=1$. For a chord with parameters $s<x<t$ put $A=q(x-s)$ and $B=q(t-x)$. Its height above the parabola at $x$ is $\frac{AB}{q^2}$. Conversely, positive $A,B\le qN$ in the classes $r,-r\pmod q$ give vertices within the polygon. There are exactly $N^2$ such chords. A side contributes no crossing pair. For example, at $x=\frac{10}{3}$ the chords $(0,4),(2,5),(3,10)$ give $10\cdot2=4\cdot5=1\cdot20$. All three pairs meet at $\bigl(\frac{10}{3},\frac{40}{3}\bigr)$ and contribute two to the deficit.
 
-Suppose $u<v$ are coprime, $u\equiv v\pmod q$, $(u,q)=1$ and $v\le N/2$. Choose $k,l\le qN/v$ with $ku\equiv r$ and $lu\equiv-r\pmod q$. The offset pairs
+Suppose $u<v$ are coprime, $u\equiv v\pmod q$, $(u,q)=1$ and $v\le \frac{N}{2}$. Choose $k,l\le \frac{qN}{v}$ with $ku\equiv r$ and $lu\equiv-r\pmod q$. The offset pairs
 \[
                       (ku,lv),\qquad (kv,lu)
 \]
-give two distinct chords with the same height. Their left endpoints recover the reduced ratio $u/v$ and then $k$, and the right endpoints recover $l$. Thus each choice gives a different unordered pair. Both progressions contain at least $\lfloor N/v\rfloor\ge N/(2v)$ choices.
+give two distinct chords with the same height. Their left endpoints recover the reduced ratio $\frac{u}{v}$ and then $k$, and the right endpoints recover $l$. Thus each choice gives a different unordered pair. Both progressions contain at least $\left\lfloor\frac{N}{v}\right\rfloor\ge \frac{N}{2v}$ choices.
 
-Call $q$ good if $\varphi(q)\ge q/2$. We claim that for every good $q\le\log N$,
+Call $q$ good if $\varphi(q)\ge \frac{q}{2}$. We claim that for every good $q\le\log N$,
 \[
- \sum_{\substack{1\le u<v\le N/2\\ u\equiv v\ (q),\ (u,v)=1,\ (u,q)=1}}
+ \sum_{\substack{1\le u<v\le \frac{N}{2}\\ u\equiv v\ (q),\ (u,v)=1,\ (u,q)=1}}
                  \frac{1}{v^2}\gg\frac{\log N}{q},                 \tag{1}
 \]
-uniformly as $N\to\infty$. To prove it, take a dyadic block $V<v\le2V$ with $\sqrt N\le V\le N/4$. Set $H=\lfloor V/(2q)\rfloor$ and take $u=v-qa$ for $1\le a\le H$. Full blocks modulo $q$ give at least $(V/2-q)H$ choices of $(v,a)$ with $(v,q)=1$. Among all choices the number sharing a prime $p$ between $v$ and $a$ is at most
+uniformly as $N\to\infty$. To prove it, take a dyadic block $V<v\le2V$ with $\sqrt N\le V\le \frac{N}{4}$. Set $H=\left\lfloor\frac{V}{2q}\right\rfloor$ and take $u=v-qa$ for $1\le a\le H$. Full blocks modulo $q$ give at least $(\frac{V}{2}-q)H$ choices of $(v,a)$ with $(v,q)=1$. Among all choices the number sharing a prime $p$ between $v$ and $a$ is at most
 \[
  \sum_{p\le H}\left(\frac{V}{p}+1\right)\frac{H}{p}
  \le VH\sum_p\frac{1}{p^2}+H(1+\log V).
 \]
 Here and below $p$ runs over primes. Bounding the odd primes by all odd integers greater than one gives
 \[
-          \sum_p p^{-2}\le \frac{\pi^2}{8}-\frac34<0.49 .
+          \sum_p \frac{1}{p^2}\le \frac{\pi^2}{8}-\frac{3}{4}<\frac{49}{100} .
 \]
-Since $q\le\log N$, at least $VH/200$ choices remain for all sufficiently large $N$. For these, $(v,u)=(v,qa)=1$, and $0<u<v$. Each block therefore contributes $\gg 1/q$. There are $\gg\log N$ disjoint blocks, proving (1).
+Since $q\le\log N$, at least $\frac{VH}{200}$ choices remain for all sufficiently large $N$. For these, $(v,u)=(v,qa)=1$, and $0<u<v$. Each block therefore contributes $\gg \frac{1}{q}$. There are $\gg\log N$ disjoint blocks, proving (1).
 
 Good denominators have positive lower density. Indeed
 \[
  \sum_{q\le Q}\left(1-\frac{\varphi(q)}{q}\right)
- \le\sum_{q\le Q}\sum_{p\mid q}\frac1p
- \le Q\sum_p p^{-2}<0.49Q .
+ \le\sum_{q\le Q}\sum_{p\mid q}\frac{1}{p}
+ \le Q\sum_p \frac{1}{p^2}<\frac{49Q}{100} .
 \]
-Thus at least $0.02Q$ denominators up to an integer $Q$ are good. By (1), each good $q$ yields $\gg N^2\log N/q$ crossing pairs per line. Their points have at most $N^2$ heights, one per selected chord. For $q\le c\log N$ with $c$ small enough, subtracting $N^2$ preserves the lower bound. Each good $q\ge2$ gives $N\varphi(q)\ge Nq/2$ lines, and reduced denominators distinguish the lines for different $q$. Summing over the $\gg\log N$ good denominators proves the claim. The upper bound is Theorem~1.
+Thus at least $\frac{Q}{50}$ denominators up to an integer $Q$ are good. By (1), each good $q$ yields $\gg \frac{N^2\log N}{q}$ crossing pairs per line. Their points have at most $N^2$ heights, one per selected chord. For $q\le c\log N$ with $c$ small enough, subtracting $N^2$ preserves the lower bound. Each good $q\ge2$ gives $N\varphi(q)\ge \frac{Nq}{2}$ lines, and reduced denominators distinguish the lines for different $q$. Summing over the $\gg\log N$ good denominators proves the claim. The upper bound is Theorem~1.
 \end{proof}
 
+\newpage
 \section{Exactly how much integer slices contribute}
 The integer abscissae account for one of the two logarithms. More precisely, the part $D_{\mathbb Z}(n)$ of the deficit supported on integer abscissae satisfies
 \[
               D_{\mathbb Z}(n)=\frac{1}{\pi^2}n^3\log n+O(n^3).
 \]
-For a square box of side $B$, Ayyad, Cochrane and Zheng~\cite{ACZ} found $(12/\pi^2)B^2\log B$ as the leading term for ordered equal products, with a second term and a power-saving error. Here each vertical line gives a different rectangle, and crossings count unordered pairs. Fix $1\le m\le n-2$ and put $a=m$, $b=n-1-m$, $K=\min(a,b)$. At abscissa $m$ the offsets run through the whole rectangle $[1,a]\times[1,b]$. The closing side has the maximal product $ab$, attained just once, and therefore contributes no crossing pair.
+For a square box of side $B$, Ayyad, Cochrane and Zheng~\cite{ACZ} found $\frac{12}{\pi^2}B^2\log B$ as the leading term for ordered equal products, with a second term and a power-saving error. Here each vertical line gives a different rectangle, and crossings count unordered pairs. Fix $1\le m\le n-2$ and put $a=m$, $b=n-1-m$, $K=\min(a,b)$. At abscissa $m$ the offsets run through the whole rectangle $[1,a]\times[1,b]$. The closing side has the maximal product $ab$, attained just once, and therefore contributes no crossing pair.
 
 For two different chords giving the same product, write the offsets as $(ku,lv),(kv,lu)$ with $u<v$ coprime. The number of unordered crossing pairs is exactly
 \[
@@ -238,15 +238,15 @@ For two different chords giving the same product, write the offsets as $(ku,lv),
                    \left\lfloor\frac{a}{v}\right\rfloor
                    \left\lfloor\frac{b}{v}\right\rfloor .
 \]
-At most $ab$ heights must be subtracted to turn this count into the deficit on the line. Replacing the floors by $a/v,b/v$ costs $O((a+b)K)=O(ab)$, since $\varphi(v)\le v$. M\"obius inversion gives
+At most $ab$ heights must be subtracted to turn this count into the deficit on the line. Replacing the floors by $\frac{a}{v},\frac{b}{v}$ costs $O((a+b)K)=O(ab)$, since $\varphi(v)\le v$. M\"obius inversion gives
 \[
  \sum_{v\le K}\frac{\varphi(v)}{v^2}
- =\sum_{d\le K}\frac{\mu(d)}{d^2}\sum_{j\le K/d}\frac1j
+ =\sum_{d\le K}\frac{\mu(d)}{d^2}\sum_{j\le \frac{K}{d}}\frac{1}{j}
  =\frac{6}{\pi^2}\log K+O(1).
 \]
-In the last step use $\sum_{d\ge1}\mu(d)/d^2=1/\zeta(2)$ and absolute convergence of $\sum (1+\log d)/d^2$. The loss on the line is thus $(6/\pi^2)ab\log K+O(ab)$. Replacing $\log K$ by $\log n$ in the sum over $m$ costs $O(n^3)$, since $ab\le nK$ and $\log(n/K)\le n/K$. The identity $\sum_m m(n-1-m)=\binom{n}{3}$ gives the stated constant. In particular $D_{\mathbb Z}(n)/D(n)\ll1/\log n$. Almost all of the loss occurs at noninteger abscissae.
+In the last step use $\sum_{d\ge1}\frac{\mu(d)}{d^2}=\frac{1}{\zeta(2)}$ and absolute convergence of $\sum \frac{1+\log d}{d^2}$. The loss on the line is thus $\frac{6}{\pi^2}ab\log K+O(ab)$. Replacing $\log K$ by $\log n$ in the sum over $m$ costs $O(n^3)$, since $ab\le nK$ and $\log(\frac{n}{K})\le \frac{n}{K}$. The identity $\sum_m m(n-1-m)=\binom{n}{3}$ gives the stated constant. In particular $\frac{D_{\mathbb Z}(n)}{D(n)}\ll\frac{1}{\log n}$. Almost all of the loss occurs at noninteger abscissae.
 
-The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaSummation.lean}{second logarithm has a Lean proof} for the actual intersection count. It constructs the rational crossings, counts their distinct primitive ratios, and carries the denominator sieve through the final summation. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIntegerDeficit.lean}{integer-slice certificate} proves the constant $1/\pi^2$ by the rectangular count and a uniform estimate for the weighted totient sum.
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaSummation.lean}{second logarithm has a Lean proof} for the actual intersection count. It constructs the rational crossings, counts their distinct primitive ratios, and carries the denominator sieve through the final summation. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ParabolaIntegerDeficit.lean}{integer-slice certificate} proves the constant $\frac{1}{\pi^2}$ by the rectangular count and a uniform estimate for the weighted totient sum.
 
 \begin{thebibliography}{9}
 \bibitem{kim} D.~Kim, \href{https://mathoverflow.net/q/212361}{Minimal number of intersections in a convex $n$-gon?}, MathOverflow, question 212361 (2015), including B.~Bukh's suggestion and the subquestion of 17 August.

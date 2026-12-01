@@ -16,7 +16,8 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{left=.83in,right=.77in,top=.72in}
+\geometry{left=.83in,right=.77in,top=.66in}
+\linespread{.985}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -25,7 +26,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-Rotate a second copy of an inscribed polygon about its circumcentre. The initial area gained by their convex hull per radian is one quarter of the sum of the squared side lengths. We give an exact finite formula and a second-order expansion for compact vertex sets. Averaging over a full turn gives an explicit function of the two gap multisets.
+Rotate a second copy of an inscribed polygon about its circumcentre. The initial area gained by their convex hull per radian is $\frac{1}{4}$ times the sum of the squared side lengths. We give an exact finite formula and a second-order expansion for compact vertex sets. Averaging over a full turn gives an explicit function of the two gap multisets.
 \end{abstract}
 \maketitle
 
@@ -83,7 +84,7 @@ For a sequence of positive successive gaps $u_j$ summing to $2\pi$, take the clo
 \end{theorem}
 
 \begin{proof}
-Normalize the circle to diameter one. Area and squared lengths have the same scaling. A gap $u$ cuts off a circular segment of area $(u-\sin u)/8$, valid also when the gap exceeds a semicircle. The segments have disjoint interiors and fill the part of the disc outside the polygon. Consequently
+Normalize the circle to diameter one. Area and squared lengths have the same scaling. A gap $u$ cuts off a circular segment of area $\frac{u-\sin u}{8}$, valid also when the gap exceeds a semicircle. The segments have disjoint interiors and fill the part of the disc outside the polygon. Consequently
 \[
  8A(0)=\sum_j\sin u_j,\qquad 8D=\sum_j(1-\cos u_j).
 \]
@@ -97,9 +98,9 @@ The infinite assertion follows from the more general result below, with angular 
 \section{Arbitrary compact sets of vertices}
 Let $E$ be a nonempty compact subset of $\mathbb R/2\pi\mathbb Z$. Use the same letter for the corresponding points on a circle of radius $R$, let $P$ be their closed convex hull, and write $\lambda(E)$ for angular Lebesgue measure. The open complementary arcs are countable. Write $u_j$ for their lengths and put
 \[
- c=R^2/2,\qquad D=c\sum_j(1-\cos u_j),\qquad A_0=|P|.
+ c=\frac{R^2}{2},\qquad D=c\sum_j(1-\cos u_j),\qquad A_0=|P|.
 \]
-The series converges, since $1-\cos u\le u$ for $u\ge0$. If $\ell_j=2R\sin(u_j/2)$ is the chord spanning the $j$th gap, then $D=\frac{1}{4}\sum_j\ell_j^2$.
+The series converges, since $1-\cos u\le u$ for $u\ge0$. If $\ell_j=2R\sin\!\left(\frac{u_j}{2}\right)$ is the chord spanning the $j$th gap, then $D=\frac{1}{4}\sum_j\ell_j^2$.
 
 \begin{theorem}\label{general}
 Let $A(t)=|\operatorname{conv}(E\cup R_tE)|$. As $t\downarrow0$,
@@ -136,7 +137,7 @@ A compact set of angular measure zero has the same second-order formula as the f
 
 \section{Comparison with the tangent polygon}
 
-Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j(u_j/2)<\pi/2$, so those tangents bound a convex polygon. The shaded triangle below is the part of $Q\smallsetminus P$ associated with one side.
+Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j\frac{u_j}{2}<\frac{\pi}{2}$, so those tangents bound a convex polygon. The shaded triangle below is the part of $Q\smallsetminus P$ associated with one side.
 \begin{center}
 \begin{minipage}[c]{.41\linewidth}\centering
 \begin{tikzpicture}[x=1.53cm,y=1.53cm,font=\footnotesize,line cap=round,line join=round]
@@ -167,7 +168,7 @@ Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents a
 Let $M$ be the midpoint of the chord $AB$ and $T$ the intersection of the two tangents. For a circle of radius $R$ and half-gap $\theta$, the triangle $ABT$ has half-base $R\sin\theta$ and height $R(\sec\theta-\cos\theta)$. Its area is therefore $R^2\sin^2\theta\tan\theta$.
 \end{minipage}
 \end{center}
-Return to diameter one and put $\theta_j=u_j/2$. Summing these areas, as in the inscribed and circumscribed polygon formulas of Acz\'el and Fuchs~\cite{AF}, yields
+Return to diameter one and put $\theta_j=\frac{u_j}{2}$. Summing these areas, as in the inscribed and circumscribed polygon formulas of Acz\'el and Fuchs~\cite{AF}, yields
 \[
  \frac{|Q|-|P|}{\sum_j\sin^2\theta_j}
  =\frac{1}{4}\frac{\sum_j\sin^2\theta_j\tan\theta_j}{\sum_j\sin^2\theta_j}
@@ -196,23 +197,23 @@ Set $L=2\pi$. At a point $x$ the backward angular distance for the union is $\mi
 \]
 Each pair of complementary arcs contributes the integral of $\cos(\min(s,t))$ on $[0,u_i]\times[0,v_j]$. If $u_i=a\le b=v_j$, splitting at $t=s$ gives the inner integral $\sin s+(b-s)\cos s$. Its integral from $0$ to $a$ is $2-2\cos a+(b-a)\sin a$. Interchanging the arcs covers the other ordering.
 \end{proof}
-For two regular $n$-gons the formula reads $R^2n^2(1-\cos(2\pi/n))/(2\pi)$. For example, two independently oriented diameters bound a quadrilateral of mean area $4R^2/\pi$.
+For two regular $n$-gons the formula reads $\frac{R^2n^2}{2\pi}\!\left(1-\cos\!\left(\frac{2\pi}{n}\right)\right)$. For example, two independently oriented diameters bound a quadrilateral of mean area $\frac{4R^2}{\pi}$.
 
-For a less symmetric example, let $a=\pi/3$ and $b=2\pi/3$. The cyclic gaps $a,b,a,b$ give a rectangle. The order $a,a,b,b$ gives a quadrilateral with no central symmetry. Either figure paired with itself, or one paired with the other, has the same mean hull area $R^2(6/\pi+1/\sqrt3)$.
+For a less symmetric example, let $a=\frac{\pi}{3}$ and $b=\frac{2\pi}{3}$. The cyclic gaps $a,b,a,b$ give a rectangle. The order $a,a,b,b$ gives a quadrilateral with no central symmetry. Either figure paired with itself, or one paired with the other, has the same mean hull area $R^2\!\left(\frac{6}{\pi}+\frac{1}{\sqrt{3}}\right)$.
 
 There is also a large-sample law. Fix a configuration of $n$ distinct points and take $k$ independently and uniformly rotated copies. Let $A_k$ be the area of their convex hull. Then
 \[
                  \lim_{k\to\infty}k^2(\pi R^2-\mathbb E A_k)
                  =\frac{4\pi^3 R^2}{n^2}.
 \]
-Indeed, for a uniform angular position the probability that its backward distance exceeds $s$ is $H(s)=L^{-1}\sum_j(u_j-s)_+$, where $w_+=\max(w,0)$. For the minimum of $k$ independent distances the corresponding probability is $H(s)^k$. Integrating $1-\cos d=\int_0^d\sin s\,ds$ and interchanging bounded integrals gives the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningIndependentRotations.lean\#L177}{independent-rotation identity}
+Indeed, for a uniform angular position the probability that its backward distance exceeds $s$ is $H(s)=\frac{1}{L}\sum_j(u_j-s)_+$, where $w_+=\max(w,0)$. For the minimum of $k$ independent distances the corresponding probability is $H(s)^k$. Integrating $1-\cos d=\int_0^d\sin s\,ds$ and interchanging bounded integrals gives the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningIndependentRotations.lean\#L177}{independent-rotation identity}
 \[
  \pi R^2-\mathbb E A_k=\pi R^2\int_0^L\sin s\,H(s)^k\,ds .
 \]
-Choose $0<\varepsilon<\min_j u_j$. On $[0,\varepsilon]$ one has $H(s)=1-ns/L$, and the remaining integral is $O(H(\varepsilon)^k)$. With $z=kns/L$ the rescaled integrand converges to $ze^{-z}$ and is bounded in absolute value by $ze^{-z}$ after removal of the constant $(L/n)^2$. Its integral is $1$. Thus the leading deficit depends only on the number of vertices. For $n=1$ the independent copies are independent uniform points on a circle, for which B\'elisle proved this asymptotic with a sharper remainder~\cite{randomcircle}.
+Choose $0<\varepsilon<\min_j u_j$. On $[0,\varepsilon]$ one has $H(s)=1-\frac{ns}{L}$, and the remaining integral is $O(H(\varepsilon)^k)$. With $z=\frac{kns}{L}$ the rescaled integrand converges to $ze^{-z}$ and is bounded in absolute value by $ze^{-z}$ after removal of the constant $\left(\frac{L}{n}\right)^2$. Its integral is $1$. Thus the leading deficit depends only on the number of vertices. For $n=1$ the independent copies are independent uniform points on a circle, for which B\'elisle proved this asymptotic with a sharper remainder~\cite{randomcircle}.
 
 \section{How much of the original shape survives?}
-In fact the whole asymptotic expansion is independent of the spacing of the original points. To see the rate at which the dependence disappears, compare two configurations $E,F$ with the same number $n$ of vertices. Take $a>0$ no greater than the shortest gap in either configuration, and put $\rho=1-na/L$. Their survival functions agree on $[0,a]$ and both are at most $\rho$ afterwards. Thus, for $k\ge1$,
+In fact the whole asymptotic expansion is independent of the spacing of the original points. To see the rate at which the dependence disappears, compare two configurations $E,F$ with the same number $n$ of vertices. Take $a>0$ no greater than the shortest gap in either configuration, and put $\rho=1-\frac{na}{L}$. Their survival functions agree on $[0,a]$ and both are at most $\rho$ afterwards. Thus, for $k\ge1$,
 \[
   |\mathbb E A_k(E)-\mathbb E A_k(F)|\le \pi R^2(L-a)\rho^k .
 \]
@@ -227,10 +228,10 @@ The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResear
   \draw[black!54,->,>=stealth] (0,0)--(4.45,0) node[below right,inner sep=.8pt] {$s$};
   \draw[black!54] (0,0)--(0,1.04);
   \node[above,inner sep=2pt] at (0,1.04) {$H(s)$};
-  \foreach \x/\lab in {0/0,2/{\pi/3},3/{\pi/2},4/{2\pi/3}} {
+  \foreach \x/\lab in {0/0,2/{\frac{\pi}{3}},3/{\frac{\pi}{2}},4/{\frac{2\pi}{3}}} {
     \draw[black!55] (\x,0)--(\x,-.026);
     \node[below,inner sep=2.2pt] at (\x,-.026) {$\lab$};}
-  \foreach \y/\lab in {1/1,0.333333/{1/3}} {
+  \foreach \y/\lab in {1/1,0.333333/{\frac{1}{3}}} {
     \draw[black!55] (-.055,\y)--(0,\y);
     \node[left,inner sep=2.1pt] at (-.055,\y) {$\lab$};}
   \draw[black!85,line width=1.0pt] (0,1)--(2,{1/3});
@@ -251,20 +252,20 @@ The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResear
 \tikz\draw[folioteal,line width=1pt] (0,0)--(.62,0); & Unequal gaps
 \end{tabular}
 
-\smallskip The square has gaps $\pi/2$. The other quadrilateral has cyclic gaps $a,a,2a,2a$, where $a=\pi/3$. Its two longer gaps contribute up to $2a$.
+\smallskip The square has gaps $\frac{\pi}{2}$. The other quadrilateral has cyclic gaps $a,a,2a,2a$, where $a=\frac{\pi}{3}$. Its two longer gaps contribute up to $2a$.
 \end{minipage}
 \end{center}
-Both survival functions reach $1/3$ at $s=\pi/3$. They differ only on $(\pi/3,2\pi/3)$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$, and the difference is at most $(\pi^2R^2/3)3^{-k}$.
+Both survival functions reach $\frac{1}{3}$ at $s=\frac{\pi}{3}$. They differ only on $(\frac{\pi}{3},\frac{2\pi}{3})$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$, and the difference is at most $\frac{\pi^2R^2}{3}\,3^{-k}$.
 
-For the regular $n$-gon, write $K=L/n$. Its survival function is $(1-s/K)_+$. The normalized mean deficit is therefore
+For the regular $n$-gon, write $K=\frac{L}{n}$. Its survival function is $\left(1-\frac{s}{K}\right)_+$. The normalized mean deficit is therefore
 \[
- J_k=\int_0^K \sin s\,(1-s/K)^k\,ds.
+ J_k=\int_0^K \sin s\,\left(1-\frac{s}{K}\right)^k\,ds.
 \]
 Two integrations by parts give a \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TurningGapTails.lean\#L100}{recurrence} at every sample size,
 \[
  J_k=t_k(1-J_{k+2}),\qquad t_k=\frac{K^2}{(k+1)(k+2)}.
 \]
-Indeed, the first integration replaces the sine by a cosine and contributes $K/(k+1)$. The second brings back the sine and contributes $K/(k+2)$, with the boundary value $\cos 0=1$. Since $|J_k|\le K$, a second substitution in the recurrence gives
+Indeed, the first integration replaces the sine by a cosine and contributes $\frac{K}{k+1}$. The second brings back the sine and contributes $\frac{K}{k+2}$, with the boundary value $\cos 0=1$. Since $|J_k|\le K$, a second substitution in the recurrence gives
 \[
    |J_k-t_k+t_kt_{k+2}|\le(1+K)t_kt_{k+2}t_{k+4}.
 \]

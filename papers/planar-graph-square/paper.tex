@@ -25,7 +25,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-We construct a connected planar graph $G$ on nine vertices such that every endomorphism fixes a vertex, whereas $G\times G$ admits a fixed-point-free endomorphism. The two pentagonal wheels in $G$ force each endomorphism to preserve their hubs as a set or collapse them to one hub. A fold of the wheels makes it possible to remove the last fixed point in the square.
+We construct a connected planar graph $G$ on nine vertices such that every endomorphism fixes a vertex, whereas $G\times G$ admits a fixed-point-free endomorphism. The two pentagonal wheels in $G$ force each endomorphism to preserve their hubs as a set or collapse them to one hub. In every finite power the automorphisms have a unique common fixed vertex. Every power with at least two factors also admits a fixed-point-free endomorphism.
 \end{abstract}
 \maketitle
 
@@ -113,6 +113,29 @@ Every edge is preserved, and all $81$ vertices move.\hfill$\square$
 The last step has a short general form. Suppose $r,s:G\to G$ are endomorphisms of a loopless graph, $s$ has a unique fixed vertex $z$, and $r(z)=z$. If a vertex $t\ne z$ satisfies $r(N(z))\subseteq N(t)$, the same modification sends $(z,z)$ to $(t,z)$ and makes the square endomorphism fixed-point-free. Only the edges incident with $(z,z)$ require checking. In the example $t=p$ works because the fold reduces the four neighbours of $z$ to three with a second common neighbour.
 
 The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PlanarGraphSquare.lean}{Lean proof} checks the universal fixed-vertex statement directly from the adjacency relation, and checks the square endomorphism on all its edges. A second certificate gives integer coordinates for a straight-line drawing. For two disjoint edges it verifies a strict half-plane separation, and then proves that their closed real line segments are disjoint.
+
+\newpage
+\section{Every power has a vertex fixed by all automorphisms}
+The endomorphism that moves every vertex of $G\times G$ must collapse some vertices. In fact the distinction between invertible and arbitrary endomorphisms persists in every higher power. Write $G^{\times k}$ for the graph on $k$-tuples with adjacency in every coordinate.
+
+\begin{proposition}
+For $k\ge1$, the common fixed set of the automorphisms of $G^{\times k}$ is the single vertex $(z,\ldots,z)$. For every $k\ge2$ the same graph admits a fixed-point-free endomorphism.
+\end{proposition}
+
+\begin{proof}
+Let $w(v)$ count the closed walks of length five starting at $v$; repeated vertices and edges are allowed. The following entries can be obtained from the neighbourhoods. Set $c_v(i)=|N(v)\cap N(i)|$. A closed walk through $v$ consists of two steps from $v$ to $i$, an oriented edge $i j$, and two steps back from $j$ to $v$. Thus $w(v)=2\sum_{\{i,j\}\in E(G)}c_v(i)c_v(j)$. At $v=z$ the common-neighbour counts in the displayed order are $2,1,1,2,2,2,3,3,4$.
+\[
+\begin{array}{c|rrrrrrrrr}
+ x&a&b&c&d&u&v&p&q&z\\ \hline
+ w(x)&358&206&206&358&216&216&284&284&202
+\end{array}
+\]
+In particular $z$ is the unique minimizer. A closed walk in the categorical product amounts to one closed walk of the same length in each coordinate. Its count at $(v_1,\ldots,v_k)$ is $\prod_i w(v_i)$. All factors are positive, so $(z,\ldots,z)$ is again the unique minimizer. Every automorphism preserves the count. The coordinatewise application of $s$ is itself an automorphism and has exactly that one fixed vertex.
+
+Finally, apply the square endomorphism to the first two coordinates and the identity to the others. This respects adjacency in every coordinate. A fixed tuple would give a fixed pair in the square.
+\end{proof}
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/PlanarPowerAutomorphisms.lean}{power certificate} counts length-five walks from the same adjacency table as the original example. The product argument and the fixed-set classification hold for every finite number of factors.
 
 \begin{thebibliography}{9}
 \bibitem{schroder} B. S. W. Schr\"oder, \href{https://doi.org/10.1007/s40065-012-0049-7}{The fixed point property for ordered sets}, Arab J. Math. \textbf{1} (2012), 529--547.

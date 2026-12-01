@@ -27,6 +27,7 @@
 \begin{abstract}
 Let $p=4m+1=x^2+4y^2$ be prime, with $y>0$. For a quadratic nonresidue $d$, Sun conjectured that the absolute determinant of the matrix
 $[\chi(i^2+dj^2)]_{0\le i,j\le 2m}$ is $2^{2m}y$ times an integer square. We complete Sawin's character diagonalization by dividing the nonexceptional eigenvalues by $2(z-1)$. The resulting values agree on inverse roots of unity, and their product over inverse pairs is a rational integer. The square root is divisible by $m$. Its quotient by $m$ is the absolute value of a resultant of two integer polynomials.
+A binomial congruence determines the sign of the determinant.
 \end{abstract}
 \maketitle
 
@@ -150,11 +151,38 @@ For $p=29$ the integer $|q|$ already exceeds one. The table uses polynomial divi
 
 For an odd prime $\ell$, the resultant formula tests $\ell\mid q$ by asking whether $V_{m-1}$ and $A$ have a common root over $\overline{\mathbb F}_\ell$. One can therefore study the prime divisors of $q$ by factoring these two polynomials modulo $\ell$. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
 
+\section{Recovering the sign and the square root modulo the prime}
+The mode at $-1$ controls the sign of the determinant. Its integer value is a sum of $N=(p-1)/2$ signs, so its residue modulo $p$ determines it uniquely. More generally, reduction gives every nonconstant Fourier mode without a character sum. Write $w=g^2\in\mathbb F_p$ and let $[a]_p$ denote the representative of $a\pmod p$ in $[-N,N]$.
+\newpage
+\begin{proposition}
+For $1\le j<N$ one has
+\[
+ F(w^j)=N\binom{N}{j}g^j \qquad\text{in }\mathbb F_p .
+\]
+For every nonresidue $d$, the sign of $T(d,p)$ is the sign of $[N\binom{N}{m}d^m]_p$. The integer $q$ in the square factorization satisfies
+\[
+ q\equiv\prod_{j=1}^{m-1}
+         \frac{N\binom{N}{j}g^j}{2(g^{2j}-1)}\pmod p .
+\]
+\end{proposition}
+\begin{proof}
+Euler's criterion replaces $a_k$ by $(w^k+g)^N$ in $\mathbb F_p$. Expanding gives
+\[
+ F(w^j)=\sum_{h=0}^N\binom{N}{h}g^{N-h}
+             \sum_{k=0}^{N-1}(w^{h+j})^k .
+\]
+Since $w$ has order $N$, the inner sum vanishes unless $N\mid h+j$, when it is $N$. For the stated range of $j$, the single surviving index is $h=N-j$. Taking $j=m$ uses $w^m=-1$. The nonexceptional product in~\eqref{eq:saw} is positive by nonvanishing, so $T(g,p)$ has the sign of $F(-1)$. For $d=g^{2k+1}$, the column permutation above multiplies the determinant by $(-1)^k$. Since $g^{2m}=-1$ in the prime field, $d^m=(-1)^kg^m$. This gives the sign formula for every $d$. For the last formula, map $\mathbb Z[\zeta]$ to $\mathbb F_p$ by $\zeta\mapsto w$. The map exists since $p\nmid N$ and $w$ is a primitive $N$th root, hence a zero of $\Phi_N$. Evaluate $F(z)=2(z-1)H(z)$ at the nonexceptional roots and take one value from each inverse pair.
+\end{proof}
+At $p=13$, $g=2$, the central residue is $[6\binom{6}{3}2^3]_{13}=-2$, giving the sign of the determinant $-576$ in the example. At $d=8$ the same test instead gives $+2$, and the determinant is $576$. The binomial congruence uses the classical orthogonality calculation underlying congruences for Jacobi sums~\cite[Ch.~9]{BEW}.
+
+The Vandermonde calculation also explains the sign without computing a column permutation. Scaling the nodes in one Vandermonde by $d$ multiplies its determinant by $d^{N(N+1)/2}$. Thus $T(d,p)\equiv C_p d^{m(2m+1)}\pmod p$ for a fixed nonzero $C_p$. For a nonresidue, $d^{2m}=-1$, so $T(d,p)/T(g,p)\equiv d^m/g^m\pmod p$. The two integer determinants have the same absolute value. Their ratio is consequently the unique sign in this residue class. This is the route taken by the \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunUniformSign.lean}{formal sign calculation}. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/SunRootResidue.lean}{half-product calculation} indexes the inverse pairs explicitly and carries their integer product into the prime field.
+
 \begin{thebibliography}{9}
 \bibitem{B} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515718}{Answer to Sun's determinant question}, MathOverflow (2026).
 \bibitem{Lehmer} E. Lehmer, \href{https://msp.org/pjm/1955/5-1/pjm-v5-n1-p10-p.pdf}{On the number of solutions of $u^k+D\equiv w^2\pmod p$}, \emph{Pacific J. Math.} \textbf{5} (1955), 103--118.
 \bibitem{Sawin} W. Sawin, \href{https://mathoverflow.net/a/320227}{Character diagonalization for $T(d,p)$}, MathOverflow (2019).
 \bibitem{Sun} Z.-W. Sun, \href{https://arxiv.org/abs/1308.2900}{On some determinants with Legendre symbol entries}, \emph{Finite Fields Appl.} \textbf{56} (2019), 285--307.
 \bibitem{Q} Z.-W. Sun, \href{https://mathoverflow.net/q/320206}{Question on the determinant $T(d,p)$ for a quadratic nonresidue}, MathOverflow (2019).
+\bibitem{BEW} B.~C. Berndt, R.~J. Evans and K.~S. Williams, \href{https://mathweb.ucsd.edu/~revans/contents.html}{Gauss and Jacobi sums}, Wiley, 1998.
 \end{thebibliography}
 \end{document}

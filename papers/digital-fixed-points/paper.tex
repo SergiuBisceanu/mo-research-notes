@@ -26,7 +26,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-Every digital image on more than four vertices, except the five-cycle, has a digitally continuous self-map with exactly four fixed points. A vertex of degree three supplies a retraction onto its centre and three neighbours. In maximum degree two, a geodesic supplies the required retraction. This answers Question~9.7 of Boxer and Staecker and includes disconnected and infinite images.
+Every digital image on more than four vertices, except the five-cycle, has a digitally continuous self-map with exactly four fixed points. A vertex of degree three supplies a retraction onto its centre and three neighbours. In maximum degree two, a geodesic supplies the required retraction. This answers Question~9.7 of Boxer and Staecker and includes disconnected and infinite images. For labelled cycles we also determine the complete distribution of fixed-point counts.
 \end{abstract}
 \maketitle
 
@@ -108,8 +108,71 @@ Now suppose $X$ is disconnected. A component $C$ contributes zero fixed points i
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/DigitalFixedPoints.lean}{The formal classification} takes a simple graph with at least five vertices as its input. It produces either a continuous map with exactly four fixed points or an isomorphism of the entire graph with the five-cycle.
 
+\section{How many maps fix four vertices?}
+On a labelled cycle one can count the maps exhibiting each fixed set. These are the weak endomorphisms of the cycle in the terminology of Dimitrova, Fernandes, Koppitz and Quinteiro, who give the total size of the monoid in~\cite{DFKQ}. Write $M_{n,k}$ for the number with exactly $k$ fixed vertices, and read a coefficient with negative index as zero.
+
+\newpage
+\begin{proposition}
+For $3\le k<n$ and $n\ge5$,
+\[
+ M_{n,k}=n[x^{n-2k+2}](1+x)^2(1+x+x^2)^{n-k-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+Lift a map to an integer walk $F(0),\ldots,F(n)$ whose steps belong to $\{-1,0,1\}$. Its net displacement is $0$ or $\pm n$. Displacement $n$ forces a rotation, and displacement $-n$ forces a reflection. A rotation with a fixed vertex is the identity, and a reflection fixes at most two vertices. For the maps under consideration, start the lift at a fixed vertex and take $F(0)=F(n)=0$. The loss $i-F(i)$ increases weakly from $0$ to $n$. The fixed vertices are exactly the two end intervals where the loss equals $0$ or $n$. These intervals meet across the cyclic seam, so the fixed vertices form a single arc.
+
+Rotate this arc to $0,\ldots,k-1$. The remaining $m=n-k+1$ steps must carry $k-1$ back to $0$. The first and last of these steps must belong to $\{-1,0\}$, since a step $+1$ would extend the fixed arc. Conversely these two restrictions force the loss strictly between $0$ and $n$ at every interior vertex of the return path. Adding one to each step leaves two digits in $\{0,1\}$ and $m-2$ in $\{0,1,2\}$, with sum $m-(k-1)$. Their generating polynomial gives the displayed coefficient. There are $n$ possible beginnings for the fixed arc.
+\end{proof}
+
+\section{Which of the maps are retractions?}
+A map with $k$ fixed vertices is idempotent precisely when every image lies in its fixed arc. With $k=4$, the return path must therefore stay in $\{0,1,2,3\}$. Let $A$ be the $4\times4$ matrix with $A_{ij}=1$ for $|i-j|\le1$ and zero otherwise. The number of retractions is $n t_{n-3}$, where $t_m=(A^m)_{3,0}$. Its first terms are $0,0,0,1$. Expanding the tridiagonal determinant gives
+\[
+ \det(xI-A)=(x-1)^4-3(x-1)^2+1
+             =x^4-4x^3+3x^2+2x-1.
+\]
+Thus $t_{m+4}=4t_{m+3}-3t_{m+2}-2t_{m+1}+t_m$. The counts first separate on the nine-cycle, where a return walk may leave the fixed arc and still reach its endpoint in time.
+\[
+\begin{array}{c|rrrrrr}
+ n&6&7&8&9&10&11\\ \hline
+ M_{n,4}&6&28&104&360&1200&3916\\
+ n t_{n-3}&6&28&104&342&1060&3168
+\end{array}
+\]
+For the fixed arc $0,1,2,3$ on $C_9$, the two return walks which leave it are
+\[
+  (3,2,1,0,-1,0,0)\qquad\text{and}\qquad(3,3,4,3,2,1,0).
+\]
+Reaching $-1$ requires four downward steps. The return to $0$ must precede the final step, which cannot be $+1$. The upper excursion is obtained by reflection. These two walks for each of the nine arcs account for all $360-342=18$ additional maps.
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CycleRetractions.lean}{retraction certificate} identifies the return walk for a prescribed arc and proves its recurrence. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CycleMapCounts.lean}{cycle enumeration} proves the coefficient formula for self-maps of the standard labelled cycle. It constructs the unique fixed arc of a map counted by $M_{n,k}$ and recovers the map from its initial vertex and its step word.
+
+\newpage
+\section{Maps with fewer than three fixed vertices}
+The remaining counts distinguish the winding numbers of the maps. Put $B(z)=1+z+z^2$ and let $U_{n,k}$ count maps of winding number zero with $k$ fixed vertices. For $n\ge5$ their full distribution is
+\[
+\begin{aligned}
+ U_{n,0}&=n[z^{n-2}]B(z)^{n-1},\\
+ U_{n,k}&=n[z^{n-2k+2}](1+z)^2 B(z)^{n-k-1}
+             &&(1\le k<n),\\
+ U_{n,n}&=0 .
+\end{aligned}
+\]
+To get $M_{n,k}$, add the identity at $k=n$ and the $n-1$ other rotations at $k=0$. For odd $n$ add all $n$ reflections at $k=1$. For even $n$ add $n/2$ reflections at $k=0$ and $n/2$ at $k=2$. Indeed, a reflection $i\mapsto c-i$ fixes exactly the solutions of $2i=c\pmod n$.
+
+\begin{proof}[Proof of the zero-winding counts]
+Choose $F(0)=c\pmod n$, and record the loss on edge $i$ by $d_i=1-(F(i+1)-F(i))$. The digits lie in $\{0,1,2\}$ and sum to $n$. Conversely every such word and choice of $c$ give one map. Write $S_0=0$ and $S_i=d_0+\cdots+d_{i-1}$, so that vertex $i$ is fixed exactly when $S_i\equiv c\pmod n$.
+
+If there is a fixed vertex, move it to the origin. Now $c=0$ and the fixed vertices again form a single cyclic arc, since the nondecreasing $S_i$ run from $0$ to $n$. The two boundary steps of its return path are distinct even for $k=1$. The argument of Proposition~2 therefore gives $U_{n,k}$ for all $1\le k<n$.
+
+A map has no fixed vertex precisely when its residue $c$ is skipped by the partial sums. Each digit $2$ skips its intervening level $S_i+1$, and every skipped residue occurs this way exactly once. Mark that digit. There are $n$ choices of its position, and the other $n-1$ digits must have sum $n-2$. This gives the first coefficient. Finally only the identity fixes every vertex, and it has winding number one.
+\end{proof}
+
+For the five-cycle these formulas give $84,115,50,15,0,1$ maps with $0,1,2,3,4,5$ fixed vertices, respectively. Their sum is $265$. More generally, summing over the words before sorting by fixed set gives $n[z^n]B(z)^n+2n$ continuous maps. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CycleLowCounts.lean}{distribution certificate} counts the maps of the labelled cycle for every $n\ge5$ and every fixed-set size.
+
 \begin{thebibliography}{9}
 \bibitem{BS} L. Boxer and P. C. Staecker, \href{https://doi.org/10.4995/agt.2020.12091}{Fixed point sets in digital topology, 1}, \emph{Appl. Gen. Topol.} \textbf{21} (2020), 87--110, Lemma 4.5, Corollaries 4.7 and 9.6, and Question 9.7.
+\bibitem{DFKQ} I. Dimitrova, V. H. Fernandes, J. Koppitz and T. M. Quinteiro, \href{https://arxiv.org/abs/2310.04149}{On monoids of endomorphisms of a cycle graph}, \emph{Math. Slovaca} \textbf{74} (2024).
 \bibitem{Q} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/q/509089}{A question about fixed points in digital topology}, MathOverflow (2026).
 \bibitem{MO} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/509090}{Answer to Question 9.7}, MathOverflow (2026).
 \end{thebibliography}

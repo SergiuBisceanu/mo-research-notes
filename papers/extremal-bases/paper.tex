@@ -25,7 +25,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-A basis of a real normed space is extremal if, at some point of its unit sphere, none of its directions enters the open unit ball. We answer a question of Banakh by showing that every basis of $\ell_\infty^n$ is extremal for $n\ge3$. At least $2^n-2n$ vertices of the cube witness this for any given basis, and an explicit basis attains the bound in every such dimension.
+A basis of a real normed space is extremal if, at some point of its unit sphere, none of its directions enters the open unit ball. We answer a question of Banakh by showing that every basis of $\ell_\infty^n$ is extremal for $n\ge3$. At least $2^n-2n$ vertices of the cube witness this for any given basis, and we characterize exactly which corner sets a basis can reach. Every allowable set occurs arbitrarily close to the coordinate basis.
 \end{abstract}
 \maketitle
 
@@ -126,10 +126,37 @@ Indeed each active coordinate has absolute value $1-t$, and the displayed bound 
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/ExtremalBases.lean}{The Lean proof} checks the normed-space statement, the low-dimensional bases and the exact attainment of the vertex bound.
 
+\section{Prescribing the corners}
+How much does linear independence restrict the configuration of witnesses? Suppose that we prescribe up to $n$ antipodal pairs of corners. The lines of a basis can reach precisely those pairs, even if the basis is required to lie arbitrarily close to the coordinate basis.
+
+\begin{proposition}
+For $n\ge2$, the corner sets X-rayed by a basis of the cube are exactly the unions of at most $n$ antipodal pairs. Every such set occurs for bases approaching $(e_1,\ldots,e_n)$.
+\end{proposition}
+\newpage
+\begin{proof}
+The vertex sign test proves necessity. Assign each prescribed pair to a different index $i$ and choose its representative $s^{(i)}$ with $s^{(i)}_i=1$. Give $v_i$ its $i$th coordinate $1$ and its other coordinates $\eta s^{(i)}_j$, with $0<\eta<1/n$. At each unused index take $v_i=e_i$. The resulting matrix is strictly diagonally dominant, hence invertible. Indeed, in a nonzero relation take a coefficient of largest modulus. The other coefficients contribute less than its modulus in its own coordinate. The assigned lines have the required signs, and each unused line has a zero coordinate. Letting $\eta$ tend to zero proves the last assertion.
+\end{proof}
+
+\section{Two active coordinates}
+At a relative interior point of a codimension-two face, only two coordinates have absolute value one. How many directions X-ray all such points?
+
+\begin{proposition}
+For $n\ge2$ the minimum is $1+\lceil\log_2 n\rceil$.
+\end{proposition}
+\begin{proof}
+Write the coordinate signs of $r$ directions in an $r\times n$ array and replace any zero entry by either sign. For each pair of coordinate columns $j,k$, the equal-sign faces need a row where the signs agree, and the opposite-sign faces need a row where they differ. Replacing a zero preserves every pair previously reached. Thus no two columns may be equal or opposite. The $2^r$ sign columns make $2^{r-1}$ opposite pairs, giving $n\le2^{r-1}$.
+
+Conversely, take $n$ distinct sign columns beginning with $+$. Any two columns agree in their first entry and differ in a later one. At any point of the indicated face, the two active coordinates can therefore be moved strictly inward along a selected row. A sufficiently short step keeps every other coordinate in $(-1,1)$. This works at every relative interior point of every such face.
+\end{proof}
+For $n=4$ the sign rows $({+}{+}{+}{+})$, $({+}{+}{-}{-})$ and $({+}{-}{+}{-})$ cover all square face interiors. They reach six corners and miss the edge $\{(1,-1,-1,t):|t|\le1\}$ because no row has its first three entries proportional to $(1,-1,-1)$.
+
+This sign array is a binary covering scheme of strength two. Its exact minimum was obtained in that language by Castoldi and coauthors \cite[Theorem~4]{schemes}. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CubeDirectionPatterns.lean}{formal proofs} give the nearby bases with prescribed corner patterns and the dimension threshold $n\le2^{r-1}$ for covering these faces.
+
 \begin{thebibliography}{9}
 \bibitem{book} T. Banakh, problem of 30 March 2021, \href{https://www.math.lviv.ua/szkocka/viewpage.php?vol=3\&page=64}{\emph{The Lviv Scottish Book}, vol.~3, p.~64}.
 \bibitem{question} Lviv Scottish Book, \href{https://mathoverflow.net/q/388960}{\emph{Extremal bases in finite-dimensional Banach spaces}}, MathOverflow, 31 March 2021.
 \bibitem{answer} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515305}{answer to \emph{Extremal bases in finite-dimensional Banach spaces}}, MathOverflow, 16 September 2026.
 \bibitem{bezdek} K. Bezdek and Gy. Kiss, \href{https://doi.org/10.4153/CMB-2009-037-0}{On the X-ray number of almost smooth convex bodies and of convex bodies of constant width}, Canad. Math. Bull. \textbf{52} (2009), 342--348.
+\bibitem{schemes} A. G. Castoldi, A. N. Martinh\~ao, E. L. Monte Carmelo, P. H. Perondi and O. J. N. T. N. dos Santos, \href{https://doi.org/10.1002/jcd.70037}{Exact values and bounds on covering schemes of strength two}, J. Combin. Des., published online 18 September 2026.
 \end{thebibliography}
 \end{document}

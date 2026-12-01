@@ -25,7 +25,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-For every even $n\ge4$ we construct a plane multigraph on $n+1$ vertices with $n$ clockwise triangular black faces and exactly $16\cdot3^{(n-4)/2}$ directed spanning trees oriented away from a specified root. The construction disproves a proposed parity rule for such graphs. Five vertices suffice for the first example.
+For every even $n\ge4$ we construct a plane multigraph on $n+1$ vertices with $n$ clockwise triangular black faces and exactly $16\cdot3^{(n-4)/2}$ directed spanning trees oriented away from a specified root. The construction disproves a proposed parity rule for such graphs. The reduced Laplacian has one cyclic factor of order $16$ and a cyclic factor of order $3$ for each additional block.
 \end{abstract}
 \maketitle
 
@@ -113,6 +113,34 @@ For an additional block, double all three edges of a triangle on vertices $r,a,b
 Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. The outer white faces merge. Each block adds two vertices and two black triangles. A rooted tree restricts to a rooted tree in each block, since the common root is the only point of attachment. Conversely such trees have a union which is again a rooted tree. Their numbers therefore multiply. This proves the theorem.\hfill$\square$
 
 The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/RootedTreeParity.lean}{Lean proof} implements this multiplication as a bijection. A valid parent assignment chooses an incoming arc at each nonroot vertex and reaches the root after finitely many iterations from every starting vertex. Restricting parents to either side of the common root recovers exactly the two smaller assignments. The resulting product formula holds for all $k$; only the counts of the two elementary blocks use finite enumeration. The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/CheckerboardEmbedding.lean}{rotation systems} also record the white face boundaries, including the bigons. Splicing the two rotations at the root joins the marked white faces and preserves Euler characteristic two.
+
+\newpage
+\section{The integral obstruction}
+The determinant in the counting proof gives the order of a finite group. Its structure records more. Let $L$ be the reduced incoming Laplacian. Its $i$th row has diagonal entry the indegree of $i$, and off-diagonal entry $-1$ at each nonroot parent of $i$. Two integer configurations are equivalent if their difference belongs to $L\mathbb Z^{V\setminus\{r\}}$.
+
+\begin{proposition}
+For the graph with $k$ doubled triangles attached, the group of configurations modulo this equivalence is
+\[
+ \mathbb Z/16\mathbb Z\;\oplus\;(\mathbb Z/3\mathbb Z)^k.
+\]
+The class of a single unit at vertex $1$ generates the first summand. A unit at $a$ in each attached triangle generates its own summand.
+\end{proposition}
+
+\begin{proof}
+Write $e_i$ for the unit configuration at $i$. For the bipyramid define
+\[
+ w(x)=x_1+12x_2+4x_3+7x_4\pmod {16}.
+\]
+The parent table gives $(1,12,4,7)L=(-16,16,0,16)$ on the base block. Hence $w$ descends to the quotient. Since $w(e_1)=1$ and the determinant is $16$, the resulting surjection onto $\mathbb Z/16\mathbb Z$ is an isomorphism. The new block has reduced matrix
+\[
+ B=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+Here $(1,2)B=(0,3)$, so $x_a+2x_b\pmod 3$ likewise gives an isomorphism; $e_a$ maps to $1$. Deleting the shared root leaves a block diagonal matrix with the bipyramid block and $k$ copies of $B$. The integer configurations and the column images split across these same blocks.
+\end{proof}
+
+For example, one attachment gives a cyclic group of order $48$. After two attachments the group has order $144$, but every element still has order dividing $48$. More generally, two configurations can be compared using the one residue modulo $16$ and the $k$ independent residues modulo $3$.
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/TreeCokernel.lean}{integral certificate} constructs the reduced Laplacian directly from the incoming arcs and proves that these residues are surjective with kernel its integer column image. It then identifies the quotient as an additive group.
 
 \begin{thebibliography}{9}
 \bibitem{Q} user174224, \href{https://mathoverflow.net/q/386263}{Parity of oriented rooted trees}, MathOverflow, question 386263 (2021), with the cut criterion in a comment by F. Petrov.

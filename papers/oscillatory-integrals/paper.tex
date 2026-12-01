@@ -24,7 +24,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for sine and cosine integrals with prescribed polynomial factors. After rescaling, both signs are controlled by an alternating sum of odd derivatives. Among monic polynomials with distinct negative half-integer roots, the consecutive roots nearest the origin minimize this sum in each degree.
+We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for sine and cosine integrals with prescribed polynomial factors. After rescaling, both signs are controlled by an alternating sum of odd derivatives. Among monic polynomials with distinct negative half-integer roots, the consecutive roots nearest the origin minimize this sum in each degree. For arbitrary nonnegative real displacements of the roots, we determine the minimum at fixed total displacement and characterize equality.
 \end{abstract}
 \maketitle
 
@@ -172,6 +172,43 @@ At the two truncation points we obtain
 Indeed, integration by parts at the upper endpoint retains only odd derivatives with alternating signs. At zero the surviving terms contain even derivatives of the odd polynomial $R$, or odd derivatives of the even polynomial $P$, respectively. The shifted cosine polynomial has offsets $N\pm(k-\frac{1}{2})$, with $N-n+1\le k\le N$. The shifted sine polynomial has offsets $N+\frac{1}{2}$ and $N+\frac{1}{2}\pm k$ over the same range. Within each list the entries are distinct positive half-integers. Both shifted polynomials therefore meet the hypotheses of the lemma. Its strict inequality, followed by restoration of the discarded end intervals, proves both assertions.\hfill$\square$
 
 \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/OscillatoryIntegrals.lean}{The formal proof} returns to the integrals on $[-1,1]$. It includes the change of variables, the floor in $N$ and the original sign conditions on $\sin(2\xi)$.
+
+\section{Real displacements and a sharp lower bound}
+The offsets can leave the half-integer grid. Even two coincident roots are allowed. What matters is how far each root lies to the left of its assigned place among the roots of $B_d$.
+
+\begin{theorem}\label{stability}
+Let $d\ge1$, $u_1,\ldots,u_d\ge0$, and $E=\sum_{j=1}^d u_j$. Put
+\[
+ P(x)=\prod_{j=1}^{d}(x+j-\tfrac{1}{2}+u_j).
+\]
+Then $L(P)\ge L(B_d)+E L(B_{d-1})$. For every $E\ge0$ this is the exact minimum. If $d\ge3$, equality holds precisely when $u_1=\cdots=u_{d-1}=0$. In degrees one and two every choice gives equality.
+\end{theorem}
+\newpage
+\begin{proof}
+Write $F_j=x+j-\tfrac{1}{2}$. Expanding $\prod_j(F_j+u_j)$ gives $B_d$, the $d$ terms $u_j B_d/F_j$, and terms involving at least two displacements. In each term the remaining polynomial is a product of distinct $F_i$. Its $L$-value is nonnegative by the lemma, including the empty product since $L(1)=0$.
+
+The term belonging to the last root is $u_d B_{d-1}$. For $j<d$ remove the common $d-2$ factors from $B_d/F_j$ and $B_{d-1}$. The two remaining factors differ by $F_d-F_j=d-j$, so
+\[
+ \frac{B_d}{F_j}-B_{d-1}=(d-j)\frac{B_{d-1}}{F_j}.
+\]
+The quotient on the right has $d-2$ consecutive-grid factors with one index omitted from the first $d-1$. When $d\ge3$ its $L$-value is strictly positive. Thus every $u_j$ contributes at least $u_j L(B_{d-1})$ to the increase, and any positive $u_j$ with $j<d$ contributes strictly more.
+
+Putting all the displacement at the last root gives $P=B_d+E B_{d-1}$, proving attainment. When $d=2$ the omitted factor leaves a constant and the term $u_1u_2$ is constant as well. When $d=1$ the whole displacement is constant. Both disappear under $L$.
+\end{proof}
+For example, the degree-three shortfall from equality has a simple exact value. Using $L(x+a)=1/\pi^2$ in the expansion gives
+\[
+ L(P)-L(B_3)-E L(B_2)
+ =\frac{2u_1+u_2+u_1u_2+u_1u_3+u_2u_3}{\pi^2}.
+\]
+An early displacement leaves a trace even when it is the only one. The final displacement alone leaves none.
+
+In the rescaled integrals this estimate measures the cost of skipping zeros. Write $d=2n+1$ for the sine polynomial and $d=2n$ for the cosine polynomial. The average of the $d$ shifted offsets is $N+\tfrac{1}{2}$ and $N$, respectively, by reflection. The average of $\tfrac{1}{2},\ldots,d-\tfrac{1}{2}$ is $d/2$. Consequently $E=d(N-n)$ in both cases. Each of the signed integrals at its truncation point is therefore at least
+\[
+                 L(B_d)+d(N-n)L(B_{d-1}).
+\]
+When $N=n$, all grid roots occur and the bound is exact at truncation. Returning to the original variable $t$ multiplies the bound by $2/X^{d+1}$.
+
+The \href{https://github.com/SergiuBisceanu/mo-research-notes/blob/main/MOResearchNotes/OscillatoryStability.lean}{formal stability proof} obtains the bound and its equality condition by induction in the Newton basis.
 
 \begin{thebibliography}{9}
 \bibitem{mcs} G. V. Milovanovi\'c, A. S. Cvetkovi\'c and M. P. Stani\'c, \href{https://www.mi.sanu.ac.rs/~gvm/radovi/f22-1-077-090.pdf}{Two conjectures for integrals with oscillatory integrands}, Facta Univ. Ser. Math. Inform. \textbf{22} (2007), 77--90.

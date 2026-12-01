@@ -13,3 +13,4 @@ proofs:
 
 audit: proofs
 	lake env lean Audit.lean
+	lake env lean FurtherAudit.lean

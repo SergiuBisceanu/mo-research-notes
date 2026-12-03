@@ -28,7 +28,7 @@ We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for
 \end{abstract}
 \maketitle
 
-Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities in constructing quadrature rules for oscillatory functions \cite[Conjectures~2.1 and~2.2]{mcs}. At the largest degree in the sine case the prescribed factors account for every interior change of sign. At smaller degrees the integrand still changes sign, so positivity requires a comparison of its successive lobes. Stani\'c recorded the problem in the \emph{Lviv Scottish Book} in 2016 \cite{book}. A later MathOverflow question led to the common proof given here \cite{question,answer}.
+Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities in constructing quadrature rules for oscillatory functions \cite[Conjectures~2.1 and~2.2]{mcs}. At the largest degree in the sine case the prescribed factors account for every interior change of sign. At smaller degrees some sign changes remain, and the sign of the integral is less apparent. Stani\'c recorded the problem in the \emph{Lviv Scottish Book} in 2016 \cite{book}. A later MathOverflow question led to the common proof given here \cite{question,answer}.
 
 \principalresult
 \begin{theorem}
@@ -54,7 +54,7 @@ For a real polynomial $p$ set
 \[
        L(p)=\sum_{j\ge0}(-1)^j\frac{p^{(2j+1)}(0)}{\pi^{2j+2}}.
 \]
-The sum terminates. Its individual terms can have either sign even if every coefficient of $p$ is positive.
+The sum terminates. Even when every coefficient of $p$ is positive, its odd derivatives enter with alternating signs.
 
 To recover $L$ from a primitive, let
 \[
@@ -104,7 +104,7 @@ The cubic $B_3$ and the cosine vanish at the same three points. Both signs rever
 \end{minipage}
 \end{center}
 
-Now write $p(x)=\prod_{j=1}^d(x+\alpha_j)$ with $\alpha_1<\cdots<\alpha_d$. The half-integer spacing gives $\alpha_j\ge j-\frac{1}{2}$. Replace the factors of $B_d$ by those of $p$ in descending order of $j$. At each replacement the polynomial increases by the polynomial
+Now write $p(x)=\prod_{j=1}^d(x+\alpha_j)$ with $\alpha_1<\cdots<\alpha_d$. The half-integer spacing gives $\alpha_j\ge j-\frac{1}{2}$. Replace the factors of $B_d$ by those of $p$, starting at $j=d$ and working down. The $j$th replacement adds
 $(\alpha_j-j+\frac{1}{2})q$, where $q$ is the product of the other factors. The roots of $q$ are distinct negative half-integers. The previously moved roots lie strictly to the left of $-\alpha_j$, and the untouched ones strictly to the right of $-(j-\frac{1}{2})$. Induction on degree, starting with $L(1)=0$, now gives $L(q)\ge0$. By linearity no replacement decreases $L$.
 \end{proof}
 
@@ -164,7 +164,7 @@ At the two truncation points we obtain
  (-1)^N\int_0^N P(x)\cos(\pi x)\,dx
    &=L\bigl(P(N+\mathord\cdot)\bigr).
 \end{align*}
-Indeed, integration by parts at the upper endpoint retains only odd derivatives with alternating signs. At zero the surviving terms contain even derivatives of the odd polynomial $R$, or odd derivatives of the even polynomial $P$, respectively. The shifted cosine polynomial has offsets $N\pm(k-\frac{1}{2})$, with $N-n+1\le k\le N$. The shifted sine polynomial has offsets $N+\frac{1}{2}$ and $N+\frac{1}{2}\pm k$ over the same range. Within each list the entries are distinct positive half-integers. Both shifted polynomials therefore meet the hypotheses of the lemma. Its strict inequality, followed by restoration of the discarded end intervals, proves both assertions.\hfill$\square$
+Indeed, integration by parts at the upper endpoint retains only odd derivatives with alternating signs. At zero the surviving terms contain even derivatives of the odd polynomial $R$, or odd derivatives of the even polynomial $P$, respectively. The shifted cosine polynomial has offsets $N\pm(k-\frac{1}{2})$, with $N-n+1\le k\le N$. The shifted sine polynomial has offsets $N+\frac{1}{2}$ and $N+\frac{1}{2}\pm k$ over the same range. Within each list the entries are distinct positive half-integers. Both shifted polynomials therefore meet the hypotheses of the lemma. The lemma makes each truncated integral positive. Adding back its positive end interval proves the corresponding conjecture.\hfill$\square$
 
 \section{Real displacements and a sharp lower bound}
 The offsets can leave the half-integer grid. Even two coincident roots are allowed. What matters is how far each root lies to the left of its assigned place among the roots of $B_d$.
@@ -190,12 +190,12 @@ Putting all the displacement at the last root gives $P=B_d+E B_{d-1}$, proving a
 \end{proof}
 The Newton expansion gives the same bound. For $0\le i<j$ one has $(F_j+u_j)B_i=B_{i+1}+(j-1-i+u_j)B_i$. At each step the coefficient just below the leading term increases by $u_j$. The product therefore begins with $B_d+E B_{d-1}$, and all lower coefficients are nonnegative.
 
-For example, the degree-three shortfall from equality has a simple exact value. Using $L(x+a)=\frac{1}{\pi^2}$ in the expansion gives
+In degree three we can see exactly what each displacement costs. Using $L(x+a)=\frac{1}{\pi^2}$ in the expansion gives
 \[
  L(P)-L(B_3)-E L(B_2)
  =\frac{2u_1+u_2+u_1u_2+u_1u_3+u_2u_3}{\pi^2}.
 \]
-An early displacement leaves a trace even when it is the only one. The final displacement alone leaves none.
+Moving just the first root adds $\frac{2u_1}{\pi^2}$ to the excess, moving just the second adds $\frac{u_2}{\pi^2}$, and moving just the third gives equality.
 
 In the rescaled integrals this estimate measures the cost of skipping zeros. Write $d=2n+1$ for the sine polynomial and $d=2n$ for the cosine polynomial. The average of the $d$ shifted offsets is $N+\frac{1}{2}$ and $N$, respectively, by reflection. The average of $\frac{1}{2},\ldots,d-\frac{1}{2}$ is $\frac{d}{2}$. Consequently $E=d(N-n)$ in both cases. Each of the signed integrals at its truncation point is therefore at least
 \[

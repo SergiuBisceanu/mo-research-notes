@@ -40,7 +40,7 @@ For each $k\ge1$ there are conjugate involutions $\sigma,\tau\in S_{3k}$ such th
 \]
 \end{theorem}
 
-On each of $k$ disjoint triples $(a_i,b_i,c_i)$ let $\sigma$ exchange $b_i,c_i$ and let $\tau$ exchange $a_i,b_i$. Swapping $a_i,c_i$ on every triple conjugates $\sigma$ to $\tau$. The product $p=\tau\sigma$ acts as $(a_i\,b_i\,c_i)$. Every one of these triples is preserved setwise by $\sigma$. We use this last property to recognize where an approximate solution must fail \cite{answer}.
+On each of $k$ disjoint triples $(a_i,b_i,c_i)$ let $\sigma$ exchange $b_i,c_i$ and let $\tau$ exchange $a_i,b_i$. Swapping $a_i,c_i$ on every triple conjugates $\sigma$ to $\tau$. The product $p=\tau\sigma$ acts as $(a_i\,b_i\,c_i)$. Every one of these triples is preserved setwise by $\sigma$. We shall count how many of these triples an approximate solution can keep intact \cite{answer}.
 
 \section{What happens on three letters}
 Already on one triple, the equation has no exact solution. Indeed $x^2\sigma=\tau x$ would give $x\sigma=x^{-1}\tau x$, hence $\sigma x\sigma=x^{-1}$. Substituting $\tau=x^2\sigma x^{-1}$ gives $\tau\sigma=x^3$. But the cube of an element of $S_3$ is either the identity or a transposition, whereas $\tau\sigma$ is a three-cycle. In fact the minimum on three letters is two. Distinct permutations disagree at two or more points, and $x=\tau$ gives $d(\sigma,1)=2$.
@@ -52,7 +52,7 @@ Let $x\in S_n$, where $n=3k$, and put $\delta=d(x^2\sigma,\tau x)$. For an exact
 \[
                      u=x^{-1}\tau x\sigma.
 \]
-The Hamming distance is invariant under multiplication on either side. Consequently $d(x,u)=\delta$, while $u\sigma=x^{-1}\tau x$ is an involution exactly. In particular $\sigma u\sigma=u^{-1}$. Putting $w=u\sigma$, we have
+Now $u\sigma=x^{-1}\tau x$ is an involution, so $\sigma u\sigma=u^{-1}$. The replacement changes exactly $\delta$ images of $x$, since invariance of Hamming distance gives $d(x,u)=d(x^2\sigma,\tau x)$. Putting $w=u\sigma$, we have
 \[
                    p=xwx^{-1}\sigma,\qquad u^3=uwu^{-1}\sigma .
 \]
@@ -65,7 +65,7 @@ Inserting $uwx^{-1}$ between the two conjugates gives
  &\le d(xwx^{-1},uwx^{-1})+d(uwx^{-1},uwu^{-1})\\
  &=d(x,u)+d(x^{-1},u^{-1})=2\delta.
 \end{align*}
-The first term loses its common right factor, and the second its common left factor. Multiplying both conjugates by $\sigma$ on the right now gives
+Multiplying both conjugates by $\sigma$ on the right gives
 \begin{equation}\label{comparison}
                               d(p,u^3)\le2\delta.
 \end{equation}

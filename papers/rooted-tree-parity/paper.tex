@@ -125,11 +125,11 @@ For an additional block, double all three edges of a triangle on vertices $r,a,b
 {\footnotesize The three outward trees of the doubled triangle.}
 \end{center}
 
-Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. At each attachment the outer boundary follows the new white bigon from the root back to the root, then resumes its old walk. The other two white bigons and both black triangles of the block remain faces. Each block thus adds two vertices, six edges and four faces, preserving Euler characteristic two. A rooted tree restricts to a rooted tree in each block, since the common root is the only point of attachment. Conversely such trees have a union which is again a rooted tree. Their numbers therefore multiply. This proves the theorem.\hfill$\square$
+Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. At each attachment the outer boundary follows the new white bigon from the root back to the root, then resumes its old walk. The other two white bigons and both black triangles of the block remain faces. Each block thus adds two vertices, six edges and four faces, preserving Euler characteristic two. The blocks meet only at the root, so a rooted tree is precisely a choice of one rooted tree in each block. This gives $16\cdot3^k$ choices, as claimed.\hfill$\square$
 
 \newpage
 \section{The integral obstruction}
-The determinant in the counting proof gives the order of a finite group. Its structure records more. Let $L$ be the reduced incoming Laplacian. Its $i$th row has diagonal entry the indegree of $i$, and off-diagonal entry $-1$ at each nonroot parent of $i$. Two integer configurations are equivalent if their difference belongs to $L\mathbb Z^{V\setminus\{r\}}$.
+Deleting the common root separates the blocks in the reduced incoming Laplacian $L$. We can therefore compute its cokernel one block at a time. Its $i$th row has diagonal entry the indegree of $i$, and off-diagonal entry $-1$ at each nonroot parent of $i$. Two integer configurations are equivalent if their difference belongs to $L\mathbb Z^{V\setminus\{r\}}$.
 
 \begin{proposition}
 For the graph with $k$ doubled triangles attached, the group of configurations modulo this equivalence is

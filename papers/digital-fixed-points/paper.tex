@@ -26,7 +26,7 @@
 \date{}
 \begin{document}
 \begin{abstract}
-Every digital image on more than four vertices, except the five-cycle, has a digitally continuous self-map with exactly four fixed points. A vertex of degree three supplies a retraction onto its centre and three neighbours. In maximum degree two, a geodesic supplies the required retraction. This answers Question~9.7 of Boxer and Staecker and includes disconnected and infinite images. For labelled cycles we also determine the complete distribution of fixed-point counts.
+Every digital image on more than four vertices, except the five-cycle, has a digitally continuous self-map with exactly four fixed points. At a vertex with at least three neighbours, fix the vertex and three of its neighbours and send everything else to the vertex. On a path or a cycle of length at least six, choose a shortest path of three edges. Distance from its first vertex, capped at three, gives a retraction onto that path. This answers Question~9.7 of Boxer and Staecker and includes disconnected and infinite images. For labelled cycles we also determine the complete distribution of fixed-point counts.
 \end{abstract}
 \maketitle
 
@@ -73,9 +73,8 @@ If $|X|>4$, then $4\notin F(X)$ if and only if $X$ is isomorphic to $C_5$.
 \end{theorem}
 
 \section{Two retractions}
-If an image retracts onto four vertices, the retraction, regarded as a self-map, fixes exactly those four. Two constructions supply such retracts in a connected graph.
-
-The first uses a closed neighbourhood. If a vertex $v$ has three distinct neighbours $a,b,c$, fix $v,a,b,c$ and send the rest of the graph to $v$. An edge with two fixed ends stays an edge. If just one end is moved, its new image $v$ equals or is adjacent to the fixed end. This is the construction of Boxer and Staecker~\cite[Lemma~4.5]{BS}. Extra edges among $a,b,c$ do not affect it.
+A retraction onto four vertices fixes exactly those four. In a connected graph it suffices to find either three neighbours of one vertex or a shortest path of length three.
+If a vertex $v$ has three distinct neighbours $a,b,c$, fix $v,a,b,c$ and send the rest of the graph to $v$. An edge with two fixed ends stays an edge. If just one end is moved, its new image $v$ equals or is adjacent to the fixed end. This is the construction of Boxer and Staecker~\cite[Lemma~4.5]{BS}. Extra edges among $a,b,c$ do not affect it.
 
 \newpage
 The second retraction uses graph distance. Suppose $v_0,v_1,v_2,v_3$ form a shortest path from $v_0$ to $v_3$. The formula
@@ -107,7 +106,7 @@ defines a retraction onto this path. Indeed, distances from $v_0$ at the two end
 \end{center}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-When $X$ is connected, the neighbourhood construction handles every graph with a vertex of degree at least three. A connected graph of maximum degree two is a path or a cycle. The path may be finite, one-sided infinite or two-sided infinite. Any four consecutive vertices on a path form a shortest path between its endpoints. This also holds on every cycle of length at least six. The distance construction therefore leaves only the five-cycle. The neighbourhood argument at the beginning of the note excludes four fixed points there. The identity and a rotation realize five and zero. Fixing a vertex and any chosen subset of its two neighbours, and sending the rest to that vertex, realizes one, two and three.
+When $X$ is connected, the neighbourhood construction handles every graph with a vertex of degree at least three. A connected graph of maximum degree two is a path or a cycle. The path may be finite, one-sided infinite or two-sided infinite. Any four consecutive vertices on a path form a shortest path between its endpoints. This also holds on every cycle of length at least six. The distance construction therefore leaves only the five-cycle. On the five-cycle the fifth vertex is forced, as we saw above. The identity and a rotation realize five and zero. Fixing a vertex and any chosen subset of its two neighbours, and sending the rest to that vertex, realizes one, two and three.
 
 Now suppose $X$ is disconnected. A component $C$ contributes zero fixed points if it is mapped constantly to a vertex outside $C$. It can contribute one by an internal constant map, two by fixing the ends of an edge and collapsing everything else to one of them, and three by the closed-neighbourhood construction whenever $|C|\ge3$. If a component has at least three vertices, take three there and one on another component. Send each remaining component to a vertex of the first. If every component has at most two vertices, choose four vertices. In each component, a prescription to fix zero, one or both vertices can be realized by the maps just described. Independent choices on components always give a continuous map, since no edge joins different components.
 \end{proof}

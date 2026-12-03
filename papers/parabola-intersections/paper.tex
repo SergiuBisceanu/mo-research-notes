@@ -30,7 +30,7 @@ For the polygon with vertices $(i,i^2)$, $0\le i<n$, let $D(n)$ be the differenc
 \maketitle
 
 \section{The crossing count}
-Four distinct vertices of a strictly convex polygon select one pair of crossing diagonals. The number of distinct crossing points can be smaller than $\binom{n}{4}$, since three or more diagonals can pass through the same point. Poonen and Rubinstein~\cite{PR} determined this number for regular polygons. In a question on its minimum over all convex polygons, Kim~\cite{kim} also asked for the asymptotic in the particular example suggested by Boris Bukh, the consecutive integer points of a parabola. The theorem below answers that subquestion.
+Four distinct vertices of a strictly convex polygon select one pair of crossing diagonals. The number of distinct crossing points can be smaller than $\binom{n}{4}$, since three or more diagonals can pass through the same point. Poonen and Rubinstein~\cite{PR} determined this number for regular polygons. Kim asked how few distinct crossings a convex polygon can have. Bukh suggested taking consecutive integer points on a parabola, and Kim asked how many crossings this gives~\cite{kim}. We count them here.
 
 The vertices with parameters $0,2,3,5,6,8$ give a first collision. Their three indicated chords meet at $(4,20)$, so three crossing pairs account for just one point. The same example has an arithmetic description. At $x=4$ the two endpoint offsets of each chord multiply to $4$.
 \begin{center}
@@ -122,7 +122,7 @@ with $\max_i|X_i|\le B$, all $X_i\ne0$, and $X_i\ne X_j$ for $i\le3<j$, by $O(B^
 \end{proof}
 
 \section{An elementary proof of the leading term}
-There is another route to $I(n)\sim \frac{n^4}{24}$ which uses the divisor function alone. It starts with a quadruple that loses its crossing to a repeated intersection. Translate its parameters so that they are $0,a,a+b,a+b+c$ in increasing order. The first two chords are $(0,a+b)$ and $(a,a+b+c)$. If a third chord $(u,v)$ passes through their intersection, define
+To prove just $I(n)\sim \frac{n^4}{24}$, the divisor function suffices. Take four vertices whose crossing lies on a third diagonal. Translate their parameters to $0,a,a+b,a+b+c$ in increasing order, so the two crossing chords are $(0,a+b)$ and $(a,a+b+c)$. Write $(u,v)$ for the third chord and put
 \[
  D=a+c,\qquad \lambda=\frac{u+v-(a+b)}{D}.
 \]
@@ -176,7 +176,7 @@ To estimate $E_N$, write $ab=cd$ as $a=ku$, $c=kv$, $b=\ell v$, $d=\ell u$ with 
  E_N\ \ge\ \sum_{v\le N}\varphi(v)\left\lfloor \frac{N}{v}\right\rfloor^2
        \ \ge\ \frac{N^2}{4}\sum_{v\le N}\frac{\varphi(v)}{v^2}.
 \]
-The divisor identity $\sum_{v\mid k}\varphi(v)=k$ gives without asymptotic information about the totient
+Divide $\sum_{v\mid k}\varphi(v)=k$ by $k^2$ and sum over $k$ to get
 \[
  \sum_{k\le N}\frac{1}{k}
    =\sum_{v\le N}\frac{\varphi(v)}{v^2}

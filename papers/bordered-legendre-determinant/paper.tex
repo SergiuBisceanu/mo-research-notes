@@ -26,7 +26,7 @@
 \begin{document}
 \begin{abstract}
 Let $p=4m+1=x^2+4y^2$ be prime, with $y>0$. For a quadratic nonresidue $d$, Sun conjectured that the absolute determinant of the matrix
-$[\chi(i^2+dj^2)]_{0\le i,j\le 2m}$ is $2^{2m}y$ times an integer square. We complete Sawin's character diagonalization by dividing the nonexceptional eigenvalues by $2(z-1)$. The resulting values agree on inverse roots of unity, and their product over inverse pairs is a rational integer. The square root is divisible by $m$. Its quotient by $m$ is the absolute value of a resultant of two integer polynomials.
+$[\chi(i^2+dj^2)]_{0\le i,j\le 2m}$ is $2^{2m}y$ times an integer square. We complete Sawin's character diagonalization by dividing the nonexceptional eigenvalues by $2(z-1)$. The resulting values agree at $z$ and $z^{-1}$. The product of one value from each pair is an integer $q$, and the square in Sun's formula is $(mq)^2$. We express $q$ as a resultant over the integers.
 A binomial congruence determines the sign of the determinant.
 \end{abstract}
 \maketitle
@@ -92,7 +92,7 @@ To see the nonvanishing directly, reduce the bordered matrix modulo $p$ and writ
 The absolute value in Jacobsthal's formula can also be recovered from a quartic character. Choose $\rho$ on $\mathbb F_p$ with $\rho(g)=i$ and $\rho(0)=0$. Put $K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g)$. Substitution $t=-gs$ gives $K=\rho(-g)\chi(g)J(\rho,\chi)$, where $J(\rho,\chi)=\sum_s\rho(s)\chi(1-s)$. The characters $\rho$, $\chi$ and $\rho\chi$ are nontrivial. The Jacobi-sum norm identity therefore gives $|K|^2=p$.
 The real part of $K$ picks out the even powers $t=g^{2j}$, each with coefficient $(-1)^j$, so $\Re K=F(-1)$. It is a sum of $2m$ signs and is even. Writing $K=B+iA$, we obtain two representations $A^2+B^2=x^2+(2y)^2=p$ with $B$ and $2y$ even.
 
-Put $d=2y$. Reduction modulo $p$ gives $p\mid(Ad-Bx)(Ad+Bx)$. Both factors are even, and each has absolute value at most $p$ by Cauchy--Schwarz. The factor divisible by the odd prime $p$ must therefore vanish. Squaring the resulting equation and using the two representations gives $pB^2=pd^2$, hence $|F(-1)|=2y$.
+Reducing the two representations modulo $p$ gives $p\mid(2Ay-Bx)(2Ay+Bx)$. Both factors are even and have absolute value at most $p$ by Cauchy--Schwarz. Whichever is divisible by the odd prime $p$ must vanish. Thus $(2Ay)^2=(Bx)^2$. Substituting $A^2=p-B^2$ and $x^2=p-4y^2$ gives $B^2=4y^2$, hence $|F(-1)|=2y$.
 
 \newpage
 \section{Computing the square root over the integers}

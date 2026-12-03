@@ -100,7 +100,7 @@ Normalize the circle to diameter one. Area and squared lengths have the same sca
 Before the first crossing, the new gaps are $t$ and $u_j-t$ on each original side. Thus $8A(t)=\sum_j(\sin t+\sin(u_j-t))$. The sine subtraction formula gives the asserted equality, and its right derivative at zero is $D$.
 
 
-The infinite assertion follows from the more general result below, with angular measure zero.
+For the infinite sequence the partial sums have just one possible accumulation point, the starting point on the circle. Their closure has angular measure zero, so Theorem~\ref{general} below gives the stated error.
 \end{proof}
 
 \newpage
@@ -128,7 +128,7 @@ For each angular position $x$, let $\delta_E(x)$ be zero on $E$ and otherwise th
  A_0=c\Bigl(\lambda(E)+\sum_j\sin u_j\Bigr)
     =c\int_0^{2\pi}\cos\delta_E(x)\,dx .
 \]
-Indeed the segment cut off by a gap $u$ has area $c(u-\sin u)$ and $\lambda(E)+\sum u_j=2\pi$. Countable additivity applies to the disjoint open segments, whose union is the complement of the hull inside the disc up to its boundary. To see the covering, separate any exterior point from the hull by a line. The open circular arc on its side of that line lies in a single gap, whose circular segment contains that side's disc cap. The same integral calculation gives
+Indeed the segment cut off by a gap $u$ has area $c(u-\sin u)$ and $\lambda(E)+\sum u_j=2\pi$. Countable additivity applies to the disjoint open segments, whose union is the complement of the hull inside the disc up to its boundary. To see the covering, separate any exterior point from the hull by a line. The open circular arc on the side containing the point lies in a single gap. The disc cap cut off by the line lies in the circular segment of that gap. The same integral calculation gives
 \[
  D=c\int_0^{2\pi}\sin\delta_E(x)\,dx ,
 \]
@@ -213,7 +213,7 @@ For two regular $n$-gons the formula reads $\frac{R^2n^2}{2\pi}\!\left(1-\cos\!\
 
 For a less symmetric example, let $a=\frac{\pi}{3}$ and $b=\frac{2\pi}{3}$. The cyclic gaps $a,b,a,b$ give a rectangle. The order $a,a,b,b$ gives a quadrilateral with no central symmetry. Either figure paired with itself, or one paired with the other, has the same mean hull area $R^2\!\left(\frac{6}{\pi}+\frac{1}{\sqrt{3}}\right)$.
 
-There is also a large-sample law. Fix a configuration of $n$ distinct points and take $k$ independently and uniformly rotated copies. Let $A_k$ be the area of their convex hull. Then
+What happens as we add more copies? Fix $n$ distinct points and take $k$ independent uniform rotations of this configuration. Let $A_k$ be the area of their convex hull. Then
 \[
                  \lim_{k\to\infty}k^2(\pi R^2-\mathbb E A_k)
                  =\frac{4\pi^3 R^2}{n^2}.

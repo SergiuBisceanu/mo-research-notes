@@ -1,0 +1,449 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{left=.83in,right=.77in,top=.72in}
+\colorlet{ink}{diagramink}
+\colorlet{guide}{diagramguide}
+\colorlet{pale}{diagrampale}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathbb H}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Stab}{Stab}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Pairwise products of four integers and an ideal tetrahedron}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+We count the ordered positive integer solutions of $ab+ac+ad+bc+bd+cd=n$. The answer is a divisor sum minus six times the Hurwitz class number $H(4n)$, with an edge correction of $2\tau(n)$. Allowing zero coordinates reverses the sign of the class number. Both counts come from binary Hermitian forms in a regular ideal tetrahedron. Its faces contribute the second term $-\frac{4\pi}{3}X^{\frac{3}{2}}$ to the summatory count of positive solutions. An elementary construction represents every integer above $55$. In five variables the mass of the larger chamber $x_i+x_j\ge 0$ is one thirty-second of the number of representations of $2n$ as a sum of five squares.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\section{Six products}
+Take four positive integers and add up their six pairwise products. The quadruple $(2,2,1,1)$ gives $13$, and so do its five rearrangements. No other quadruple does. How many quadruples give a prescribed sum $n$? Write $r(n)$ for the number of quadruples $(a,b,c,d)$ of positive integers with
+\[
+ ab+ac+ad+bc+bd+cd=n,
+\]
+so that $r(13)=6$. Kalinin asked for a formula or an asymptotic on MathOverflow \cite{Q}.
+
+With three integers the answer is old. Let $t(n)$ be the number of triples of positive integers with $ab+ac+bc=n$. Mordell turned them into reduced binary quadratic forms and counted classes \cite{M}. Write $[A,2B,C]$ for $Ax^2+2Bxy+Cy^2$, and let $H(4n)$ be the Hurwitz class number. It counts the $\SL_2(\Z)$-classes of positive definite forms $[A,2B,C]$ with $AC-B^2=n$, a multiple of $[1,0,1]$ with weight $\frac{1}{2}$ and a multiple of $[2,2,2]$ with weight $\frac{1}{3}$. With $\tau(n)$ the number of divisors of $n$, Mordell's result reads
+\[
+ t(n)=3H(4n)-\frac{3}{2}\tau(n).
+\]
+At $13$ the classes of $[1,0,13]$ and $[2,2,7]$ give $H(52)=2$, hence $t(13)=6-3=3$. These are the three orders of $(1,1,6)$.
+
+The fourth integer brings in the cube roots of unity. Write $\chi$ for the nontrivial character modulo $3$, with $\chi(d)=0,1,-1$ for $d\equiv0,1,2\pmod3$, and put
+\[
+ M(n)=\frac{1}{2}\sum_{d\mid n}d\,\Bigl(3\chi\Bigl(\frac{n}{d}\Bigr)-\chi(d)\Bigr).
+\]
+
+\principalresult\begin{theorem}
+For every integer $n\ge1$,
+\[
+ r(n)=M(n)-6H(4n)+2\tau(n).
+\]
+For the count $r_0(n)$ with all four coordinates nonnegative,
+\[
+ r_0(n)=M(n)+6H(4n)+2\tau(n).
+\]
+For every $\varepsilon>0$ we have $r(n)=M(n)+O_\varepsilon(n^{\frac{1}{2}+\varepsilon})$. As $X\to\infty$,
+\[
+ \sum_{n\le X}r(n)=\frac{3}{4}L(2,\chi)X^2
+        -\frac{4\pi}{3}X^{\frac{3}{2}}+O(X\log X).
+\]
+\end{theorem}
+At $13$ the two counts are $14-12+4=6$ and $14+12+4=30$. The latter count occurs in Bacher's table in the original discussion \cite{Q}.
+\[
+\begin{array}{c|ccccccccc}
+ n&6&9&12&13&17&18&21&24&36\\ \hline
+ M(n)&5&13&12&14&32&14&32&25&39\\
+ 6H(4n)&12&15&20&12&24&18&24&36&45\\
+ 2\tau(n)&8&6&12&4&4&12&8&16&18\\ \hline
+ r(n)&1&4&4&6&12&8&16&5&12
+\end{array}
+\]
+
+Manyama tabulated the sequence, and Wu gave a divisor-based algorithm \cite{OEIS}. Another exact enumeration fixes $a,b$ and factors
+\[
+ (c+a+b)(d+a+b)=n+a^2+ab+b^2
+\]
+to count the remaining two entries \cite{LTS}. The class-number formula evaluates the count from the divisors of $n$ and the forms of discriminant $-4n$.
+
+Where do the three terms come from? The six products are the determinant of a binary Hermitian form over the Eisenstein integers. The forms with positive coordinates fill a regular ideal tetrahedron in hyperbolic space, and reflections in its faces carry every other form into it. The forms of determinant $n$ in the tetrahedron have mass $M(n)$. Those on its faces are Mordell's triples, and those on its edges are the factorizations of $n$. Humbert computed masses of positive Hermitian classes \cite{H}, and the tetrahedron tiles hyperbolic space under the Eisenstein modular group \cite{JW}. Bestvina and Savin give the four norm coordinates and characterize the nonnegative chamber in their reduction of Eisenstein forms \cite[Props.~8.1 and 8.3]{BS}. The step here is to remove the boundary of that chamber at each determinant. We found no earlier statement of the resulting class-number formula for $r(n)$.
+
+
+\section{A determinant and a tetrahedron}
+Let $\omega=e^{\frac{2\pi i}{3}}$ and let $\OO=\Z[\omega]$ be the ring of Eisenstein integers. To integers $a,b,c,d$ attach the Hermitian form
+\[
+ F(u,v)=a|u+v|^2+b|u-\omega v|^2+c|u|^2+d|v|^2.                       \tag{1}
+\]
+Expanding the squares gives the matrix $\left(\begin{smallmatrix}a+b+c&a-b\omega\\ a-b\bar\omega&a+b+d\end{smallmatrix}\right)$. The off-diagonal entry determines $a$ and $b$, and the diagonal then determines $c$ and $d$. Thus every Hermitian matrix with entries in $\OO$ arises from exactly one quadruple. Since $|a-b\omega|^2=a^2+ab+b^2$,
+\[
+ \det F=(a+b+c)(a+b+d)-(a^2+ab+b^2)=ab+ac+ad+bc+bd+cd.
+\]
+For $(2,2,1,1)$ the matrix is $\left(\begin{smallmatrix}5&2-2\omega\\ 2-2\bar\omega&5\end{smallmatrix}\right)$, and $25-12=13$. Hence $r(n)$ counts the forms of determinant $n$ with all four coordinates positive.
+
+Now let the coordinates be real. The determinant is a quadratic form of signature $(1,3)$, and the positive definite forms, up to scaling, make up hyperbolic space $\HH^3$. In the upper half-space the form $(a,b,c,d)$ of determinant $n$ lies above the point $\frac{b\omega-a}{a+b+c}$, at height $\frac{\sqrt n}{a+b+c}$. A form of rank one, $|u-\xi v|^2$, is the boundary point $\xi$, and $|v|^2$ is $\infty$. The four squares in (1) therefore sit at $-1,\omega,0,\infty$. The finite ones are the corners of an equilateral triangle, so the four span a regular ideal tetrahedron $T$, and the forms with $a,b,c,d\ge0$ fill the cone over it.
+
+\begin{center}
+\begin{minipage}{.23\linewidth}\centering
+\begin{tikzpicture}[x={(2.144cm,.284cm)},y={(-.495cm,1.230cm)},z={(0cm,1.802cm)},
+  draw=ink,text=ink,font=\footnotesize,line cap=round,line join=round,
+  ac/.style={x={(-2.144cm,-.284cm)},y={(0cm,1.802cm)}},
+  cb/.style={x={(1.500cm,-.923cm)},y={(0cm,1.802cm)}},
+  ba/.style={x={(.643cm,1.207cm)},y={(0cm,1.802cm)}}]
+  % The origin is the centre of the triangle. The edges with d=0 are semicircles over its sides.
+  \coordinate (A) at (-.5,-.2887,0);
+  \coordinate (C) at (.5,-.2887,0);
+  \coordinate (B) at (0,.5774,0);
+  \fill[pale] (A) {[ac] arc[start angle=0,end angle=180,radius=.5]}
+    {[cb] arc[start angle=0,end angle=110.9,radius=.5]}
+    arc[start angle=81.1,end angle=111,radius=1.270cm]
+    {[ba] arc[start angle=62,end angle=180,radius=.5]}--cycle;
+  \draw[guide,line width=.4pt] (167:.5774) arc[start angle=167,end angle=347,radius=.5774]
+    (1.270cm,0) arc[start angle=0,end angle=180,radius=1.270cm]
+    (-.5,-.2887,1)--(.5,-.2887,1)--(0,.5774,1)--cycle;
+  \draw[guide,line width=.4pt,densely dotted] (-13:.5774) arc[start angle=-13,end angle=167,radius=.5774];
+  \draw[densely dotted,line width=.45pt] (C) {[cb] arc[start angle=0,end angle=180,radius=.5]}
+    {[ba] arc[start angle=0,end angle=62,radius=.5]} (B)--(0,.5774,.293);
+  \draw[line width=.65pt] (A) {[ac] arc[start angle=0,end angle=180,radius=.5]}
+    {[cb] arc[start angle=0,end angle=110.9,radius=.5]}
+    (A) {[ba] arc[start angle=180,end angle=62,radius=.5]}
+    (A)--(-.5,-.2887,1.1) (C)--(.5,-.2887,1.1) (0,.5774,.293)--(0,.5774,1.1);
+  \fill[ink] (A) circle[radius=1.7pt] (C) circle[radius=1.7pt];
+  \draw[fill=white,line width=.5pt] (B) circle[radius=1.5pt];
+  \node[below left=1pt] at (A) {$-1$};
+  \node[below right=1pt] at (C) {$0$};
+  \node[right=2pt] at (B) {$\omega$};
+  \node[above=1pt] at (0,.5774,1.1) {$\infty$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.25\linewidth}\centering
+\begin{tikzpicture}[x=1.8cm,y=1.8cm,draw=ink,text=ink,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (-1,0);
+  \coordinate (C) at (0,0);
+  \coordinate (B) at (-.5,.866);
+  \fill[pale] (A)--(C)--(B)--cycle;
+  \draw[guide,line width=.4pt] (-1.5,.866)--(.5,.866)--(-.5,-.866)--cycle;
+  \draw[densely dotted,line width=.45pt] (-.5,.2887) circle[radius=.5774] (-.6,.3464)--(-.9,.5196);
+  \draw[line width=.65pt] (A)--(C)--(B)--cycle;
+  \foreach \p in {(-.6,.3464),(-.5,.1732),(-.4,.3464),(-.625,.2165),(-.5,.433),(-.375,.2165)}
+    \fill[ink] \p circle[radius=1.15pt];
+  \draw[fill=white,line width=.5pt] (-.9,.5196) circle[radius=1.5pt];
+  \fill[ink] (A) circle[radius=1.7pt] (B) circle[radius=1.7pt] (C) circle[radius=1.7pt];
+  \node[below left=1pt] at (A) {$-1$};
+  \node[below right=1pt] at (C) {$0$};
+  \node[above=2pt] at (B) {$\omega$};
+  \node at (-.8,.095) {$a$};
+  \node at (-.2,.095) {$c$};
+  \node at (-.5,.655) {$b$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+$\renewcommand{\arraystretch}{1.35}\begin{array}{l|c|c|c}
+ \text{position}&\text{zeros}&\text{stabilizer}&\text{forms}\\ \hline
+ \text{interior}&\text{none}&1&r(n)\\
+ \text{face}&\text{one}&2&4\,t(n)\\
+ \text{edge}&\text{two}&6&6\,\tau(n)
+\end{array}$
+\end{minipage}
+\par\smallskip
+{\footnotesize The tetrahedron $T$ in the upper half-space, with the face $d=0$ shaded, and seen from $\infty$ with its three neighbours.\\
+The six solid interior points represent the positive quadruples at $13$. The open point $(3,3,-1,2)$ lies across the face $c=0$.}
+\end{center}
+
+\begin{lemma}
+The reflection of\/ $\HH^3$ in the face $a=0$ of\/ $T$ is
+\[
+ R_a(a,b,c,d)=(-a,\ b+a,\ c+a,\ d+a),
+\]
+and likewise for $R_b,R_c,R_d$. Let $W$ be the group they generate. Every positive definite form with integer coordinates is $W$-equivalent to exactly one form in the cone over $T$. The stabilizer in $W$ of a form in that cone has order $1$, $2$ or $6$ when none, one or two of its coordinates vanish.
+\end{lemma}
+\begin{proof}
+Put $h=a+b+c+d$, so that twice the determinant is $h^2-a^2-b^2-c^2-d^2$. The map $R_a$ adds $2ah+a^2$ both to $h^2$ and to the sum of the squares. Thus it preserves the determinant. It is an involution and fixes every form with $a=0$, so it is the reflection in that face. It maps $\Z^4$ to itself. All dihedral angles of a regular ideal tetrahedron are $\frac{\pi}{3}$. By Poincar\'e's theorem, $T$ is a fundamental domain for the group generated by the four reflections, and the stabilizer of a point is generated by the reflections in the faces through it \cite{V}. One face gives order $2$. Two faces meet along an edge at the angle $\frac{\pi}{3}$ and give a dihedral group of order $6$. Three faces meet only at a vertex, where $\det F=0$.
+\end{proof}
+For integer forms the reduction is a descent. A positive definite form has $h^2>a^2+b^2+c^2+d^2$, so $|a|<|h|$, and $h>0$ because these forms make up a connected cone containing $(1,1,1,1)$. If $a<0$, then $R_a$ replaces $h$ by the smaller positive integer $h+a$. At $13$ the form $(3,3,-1,2)$ has $h=7$, and $R_c$ sends it to $(2,2,1,1)$ with $h=6$.
+
+One can also see directly why a choice of negative coordinates gives the same answer. Suppose $a,b<0$. The three successive reflections in $a,b,a$ and those in $b,a,b$ both end at
+\[
+ (-b,-a,c+2a+2b,d+2a+2b).
+\]
+On the first route the coordinates reflected are $a,a+b,b$, and on the second they are $b,a+b,a$. Each step lowers $h$. Induct on the initial height. If two reductions begin differently, the three-step routes have a common endpoint, and the induction hypothesis applies to each first step. Thus all reductions end at the same nonnegative quadruple.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.73cm,text=diagramink,font=\footnotesize,
+  box/.style={inner xsep=3pt,inner ysep=2.3pt,fill=white},line cap=round]
+ \node[box] (s) at (0,0) {$(-1,-2,8,8)$};
+ \node[box] (a) at (-2.05,-1) {$(1,-3,7,7)$};
+ \node[box] (b) at (2.05,-1) {$(-3,2,6,6)$};
+ \node[box] (ab) at (-2.05,-2.25) {$(-2,3,4,4)$};
+ \node[box] (ba) at (2.05,-2.25) {$(3,-1,3,3)$};
+ \node[box,fill=diagrampale] (t) at (0,-3.25) {$(2,1,2,2)$};
+ \draw[->,diagramgray] (s)--node[above left] {$R_a$} (a);
+ \draw[->,diagramgray] (s)--node[above right] {$R_b$} (b);
+ \draw[->,diagramgray] (a)--node[left] {$R_b$} (ab);
+ \draw[->,diagramgray] (b)--node[right] {$R_a$} (ba);
+ \draw[->,diagramgray] (ab)--node[below left] {$R_a$} (t);
+ \draw[->,diagramgray] (ba)--node[below right] {$R_b$} (t);
+\end{tikzpicture}
+
+{\footnotesize Two descents at determinant $18$. The height falls from $13$ to $7$ on either route.}
+\end{center}
+
+A form of determinant $n$ in the cone has no zero coordinate, or one, or two. With one zero the other three are an ordered positive triple with $ab+ac+bc=n$. With two zeros the other two have product $n$. This gives the last column of the table. At $13$ the cone holds the six rearrangements of $(2,2,1,1)$, twelve forms on the faces from the triple $(1,1,6)$, and twelve on the edges from $13=1\cdot13$. Count each $W$-orbit of positive definite forms of determinant $n$ with weight one over the order of its stabilizer, and call the total the \emph{mass}. By the lemma it is
+\[
+ r(n)+\frac{1}{2}\cdot4\,t(n)+\frac{1}{6}\cdot6\,\tau(n)=r(n)+2t(n)+\tau(n),            \tag{2}
+\]
+which is $6+6+2=14$ at $13$. Hurwitz wrote masses as sums of rational weights over all forms. Duke, Imamo\u{g}lu and T\'oth revived his method and built the weights from simplicial cones \cite{DIT}, and Sztrany\'ak applied it to Hermitian forms over $\OO$ \cite{Sz}. Here the weight is the indicator of a cone, and the sum is a count.
+
+
+\section{Two indices}
+The group $W$ is not the usual one. Hermitian forms are compared by the substitutions $F\mapsto F\circ g$ with $g\in\GL_2(\OO)$ and by complex conjugation $F\mapsto\bar F$. Let $\Gamma$ be the group of maps of $\Z^4$ that these generate. The symmetric group $S_4$ acts as well, permuting $a,b,c,d$ and the vertices of $T$. Le Corbeiller described the fundamental polyhedron and elliptic axes of the Eisenstein group \cite[pp.~155--156]{LC}. The translates of $T$ under $\Gamma$ are the cells of the regular honeycomb $\{3,3,6\}$. The second index in the next lemma is due to Schulte and Weiss, see \cite{JW}.
+
+\begin{lemma}
+$\Gamma=W\rtimes S_4$. In this group $W$ has index $24$ and\/ $\PSL_2(\OO)$ has index $4$.
+\end{lemma}
+\begin{proof}
+The ring $\OO$ is Euclidean, so $\GL_2(\OO)$ is generated by the four substitutions $g_1,\ldots,g_4$ below. Each row comes from substituting in (1). Products are read from right to left, and $\sigma$ is the cyclic shift $(a,b,c,d)\mapsto(c,a,b,d)$.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{l|l|l|l}
+ &\text{map}&\text{image of }(a,b,c,d)&\text{in }W\rtimes S_4\\ \hline
+ &F\mapsto\bar F&(a+b,\,-b,\,b+c,\,b+d)&R_b\\
+ g_1&(u,v)\mapsto(v,u)&(a+b,\,-b,\,b+d,\,b+c)&R_b\circ(c\,d)\\
+ g_2&(u,v)\mapsto(u,-\omega v)&(-b,\,a+b,\,b+c,\,b+d)&R_a\circ(a\,b)\\
+ g_3&(u,v)\mapsto(u+v,v)&(2a+b+c,\,b,\,-a-b,\,2a+b+d)&R_cR_b\circ\sigma\\
+ g_4&(u,v)\mapsto(u-\omega v,v)&(a,\,a+2b+c,\,-a-b,\,a+2b+d)&R_cR_a\circ\sigma^{-1}
+\end{array}
+\]
+Thus $\Gamma\subseteq W\rtimes S_4$. Conversely, conjugation is $R_b$, and
+\[
+ (c\,d)=R_b\circ g_1,\qquad (a\,b)=g_2\circ R_b,\qquad (b\,c)=g_4\circ R_b\circ g_2.
+\]
+These three transpositions generate $S_4$, and the conjugates of $R_b$ by permutations are the other reflections. A permutation that lies in $W$ fixes $(1,2,3,5)$, by the uniqueness in the first lemma, so it is the identity. This gives the index $24$.
+
+Only scalar matrices act trivially, so $\GL_2(\OO)$ acts through $\PGL_2(\OO)$, where $\PSL_2(\OO)$ has index $[\OO^\times:(\OO^\times)^2]=2$. Conjugation is a reflection and reverses orientation, while substitutions preserve it. This doubles the index.
+\end{proof}
+Passing to a subgroup of finite index multiplies a mass by the index. Let $\mu(n)=\sum_F\frac{2}{\lvert\Aut F\rvert}$ be the mass of the positive definite forms of determinant $n$ under $\PSL_2(\OO)$. Here $F$ runs over the classes under $\SL_2(\OO)$, and $\Aut F$ is the stabilizer of $F$ there. The factor $2$ accounts for $-1$, which acts trivially. Going up from $\PSL_2(\OO)$ to $\Gamma$ divides the mass by $4$, and coming down to $W$ multiplies it by $24$. Thus (2) becomes
+\[
+ r(n)+2t(n)+\tau(n)=6\mu(n).                                          \tag{3}
+\]
+
+The same argument, one dimension down, gives Mordell's formula. Write $[a+b,2a,a+c]$ as $a(x+y)^2+bx^2+cy^2$, so that $AC-B^2=ab+ac+bc$. These are Selling's parameters \cite{S}. The three squares are the cusps $-1,0,\infty$ of a triangle of the Farey tessellation, and the reflection in its side $a=0$ sends $(a,b,c)$ to $(-a,\,b+2a,\,c+2a)$. The three reflections generate a subgroup of index $6$ in $\PGL_2(\Z)$, where $\PSL_2(\Z)$ has index $2$. A form inside the triangle has trivial stabilizer. A form on the side $a=0$ is $bx^2+cy^2$ with $bc=n$, and its stabilizer has order $2$. The three sides carry $3\tau(n)$ such forms. Under $\PSL_2(\Z)$ the forms with $AC-B^2=n$ have mass $H(4n)$, which is where the weights $\frac{1}{2}$ and $\frac{1}{3}$ come from. This gives
+\[
+ t(n)+\frac{1}{2}\cdot3\,\tau(n)=\frac{6}{2}H(4n).                                 \tag{4}
+\]
+
+
+\section{The mass of the forms of determinant n}
+Humbert's 1919 formula specializes to primitive Eisenstein classes with $3\nmid n$ \cite[\S5]{H}. We need every content and every positive determinant. Write $n=3^\nu m$ with $3\nmid m$, and put $q=3^{\nu+1}$.
+\begin{lemma}
+$6\mu(n)=M(n)$.
+\end{lemma}
+\begin{proof}
+Count vectors instead of forms. For $\Re s>2$ let
+\[
+ Z_n(s)=\sum_F\frac{1}{\lvert\Aut F\rvert}\sum_{0\ne w\in\OO^2}F(w)^{-s},
+\]
+where $F$ runs over the classes in the definition of $\mu(n)$. We compute $Z_n$ twice.
+
+The first computation is arithmetic. A primitive vector $w$ can be moved to $(1,0)$ by $\SL_2(\OO)$, because $\OO$ is a principal ideal domain. The matrix of $F$ is then $\left(\begin{smallmatrix}k&z\\ \bar z&\frac{n+|z|^2}{k}\end{smallmatrix}\right)$ with $k=F(w)$. The substitutions that fix $(1,0)$ change $z$ to $z+k\beta$ with $\beta\in\OO$, and only the identity fixes both $F$ and $w$. Thus the pairs $(F,w)$ with $w$ primitive and $F(w)=k$ are counted, up to equivalence, by
+\[
+ \rho_n(k)=\#\{z\in\OO/k\OO:|z|^2\equiv-n\pmod k\}.
+\]
+This is the bijection of Elstrodt, Grunewald and Mennicke, whose paper treats these zeta functions in general \cite{EGM}. Any other $w$ is a primitive vector times some $\delta\in\OO$, unique up to the six units, and $\frac{1}{6}\sum_{\delta\ne0}|\delta|^{-2s}$ is the zeta function $\zeta_K(s)$ of $K=\mathbb Q(\sqrt{-3})$. Hence
+\[
+ Z_n(s)=\zeta_K(s)\sum_{k\ge1}\rho_n(k)\,k^{-s}.
+\]
+
+The function $\rho_n$ is multiplicative, so we only need it at prime powers. For a prime $p$, an exponent $\ell\ge1$ and $e=v_p(n)$, the value of $\rho_n(p^\ell)$ is
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{l|l|l}
+ &e<\ell&e\ge\ell\\ \hline
+ p\equiv1\pmod3&(e+1)(p^\ell-p^{\ell-1})&(\ell+1)p^\ell-\ell p^{\ell-1}\\
+ p\equiv2\pmod3&p^\ell+p^{\ell-1}\text{ for even }e,\ 0\text{ for odd }e&p^{2\lfloor\frac{\ell}{2}\rfloor}\\
+ p=3&3^\ell(1-\chi(m))&3^\ell
+\end{array}
+\]
+For a split prime, $\OO/p^\ell$ is $(\Z/p^\ell)^2$ with norm $(x,y)\mapsto xy$, and we are counting solutions of $xy\equiv-n$. In the other two rows write $z=\varpi^iu$ with $u$ a unit and $\varpi=p$ or $\sqrt{-3}$. Modulo $p^j$ the norm maps the units onto the units of $\Z$ if $p$ is inert, and onto the residues $\equiv1\pmod3$ if $p=3$, taking each value equally often. Summing over $\ell$ gives the Euler factor of $\sum_k\rho_n(k)k^{-s}$ at $p$, namely
+\[
+ \frac{1-\chi(p)p^{-s}}{1-p^{1-s}}\sum_{j=0}^{e}\bigl(\chi(p)p^{1-s}\bigr)^j\quad(p\ne3),
+ \qquad\frac{1-\chi(m)q^{1-s}}{1-3^{1-s}}\quad(p=3).
+\]
+Since $\zeta_K(s)=\zeta(s)L(s,\chi)$, the factors $1-\chi(p)p^{-s}$ cancel, and
+\[
+ Z_n(s)=\zeta(s)\,\zeta(s-1)\,\bigl(1-\chi(m)q^{1-s}\bigr)\sum_{d\mid m}\chi(d)\,d^{1-s}.             \tag{5}
+\]
+
+The second computation is geometric. Each inner sum is an Epstein zeta function in four real variables, with a simple pole at $s=2$. The lattice $\OO^2$ has covolume $\frac{3}{4}$, so the residue is $\frac{\pi^2}{\frac{3}{4}\det F}=\frac{4\pi^2}{3n}$, whatever $F$ is. The weights $\frac{1}{\lvert\Aut F\rvert}$ add up to $\frac{\mu(n)}{2}$. In (5) the pole comes from $\zeta(s-1)$, and $\zeta(2)=\frac{\pi^2}{6}$. Equating residues,
+\[
+ \frac{\mu(n)}{2}\cdot\frac{4\pi^2}{3n}=\frac{\pi^2}{6}\Bigl(1-\frac{\chi(m)}{q}\Bigr)\sum_{d\mid m}\frac{\chi(d)}{d},
+ \qquad\text{hence}\qquad
+ 6\mu(n)=\frac{3^{\nu+1}-\chi(m)}{2}\sum_{d\mid m}\chi(d)\,\frac{m}{d}.                    \tag{6}
+\]
+The right side of (6) is $M(n)$. In $\sum_{d\mid n}d\,\chi(\frac{n}{d})$ only $d=3^\nu d'$ with $d'\mid m$ survive, and in $\sum_{d\mid n}d\,\chi(d)$ only $d\mid m$, where $\chi(d)=\chi(m)\chi(\frac{m}{d})$. At $13$ it is $\frac{3-1}{2}(13+1)=14$, as in (2).
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+By (3) and the lemma, $r(n)+2t(n)+\tau(n)=M(n)$. Substituting (4) gives the formula for $r(n)$. Allowing zeros adds $4t(n)+6\tau(n)$, which gives the formula for $r_0(n)$. For the error term, take $a\le b\le c$ with $ab+ac+bc=n$. Then $3a^2\le n$ and $(a+b)(a+c)=n+a^2$, so $t(n)\le6\sum_{a\le\sqrt{\frac{n}{3}}}\tau(n+a^2)\ll n^{\frac{1}{2}+\varepsilon}$. For the mean value, $\sum_{n\le X}\sum_{d\mid n}d\,\chi(\frac{n}{d})=\sum_{k\le X}\chi(k)\sum_{d\le\frac{X}{k}}d=\frac{1}{2}L(2,\chi)X^2+O(X\log X)$. The other divisor sum is $\sum_{k\le X}\sum_{d\le\frac{X}{k}}d\,\chi(d)=O(X\log X)$, since $\sum_{d\le Y}d\,\chi(d)=O(Y)$. It remains to count the triples on one face.
+Let $D_X$ consist of the real $u,v,w>0$ with $uv+uw+vw\le X$. Put $h=u+v$ and $z=u/h$. The possible values of $w$ form an interval of length $(X-h^2z(1-z))_+/h$, and $du\,dv=h\,dh\,dz$. Thus
+\[
+ \vol(D_X)=\frac{2}{3}X^{\frac{3}{2}}\int_0^1\frac{dz}{\sqrt{z(1-z)}}
+          =\frac{2\pi}{3}X^{\frac{3}{2}}.
+\]
+The region is decreasing in each coordinate. Unit cubes with a positive lattice point as their upper or lower corner give
+\[
+ \vol(D_X\cap[1,\infty)^3)\ \le\ \sum_{n\le X}t(n)\ \le\ \vol(D_X).
+\]
+For $0<u<1$, the section in $v,w$ satisfies $(v+u)(w+u)\le X+u^2$. Its area is $(X+u^2)\log(1+X/u^2)-X$. Integrating from $0$ to $1$ gives $O(X\log X)$, and the other two coordinate slabs have the same bound. Passing from the mass to the positive count subtracts twice this face count, while $\sum_{n\le X}\tau(n)=O(X\log X)$. This gives the stated second term.
+\end{proof}
+
+
+\section{Zeros and a volume}
+Which integers are not represented at all? In (6) a prime power $p^e$ exactly dividing $m$ contributes the factor $p^e+\chi(p)p^{e-1}+\cdots+\chi(p)^e$, which is at least $p^e-p^{e-1}$. Multiplying these bounds gives $M(n)\ge3^\nu\varphi(m)\gg\frac{n}{\log\log n}$, so $r(n)>0$ for all large $n$. Kov\'acs used a fixed-sum residue construction to show that every $n\ge2176$ is represented \cite{K}. In four variables a smaller modulus gives the exact threshold. Fix $a+b+c=13$ and put $e=ab+ac+bc$. The triples below give every possible residue for $e$ modulo $13$.
+\[
+\setlength{\arraycolsep}{3.6pt}\begin{array}{c|rrrrrrrrrrrrr}
+ e\bmod 13 &0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ a&1&2&3&3&4&1&1&2&1&1&1&2&3\\
+ b&3&2&4&5&4&4&2&3&5&6&1&4&3\\
+ c&9&9&6&5&5&8&10&8&7&6&11&7&7\\
+ e&39&40&54&55&56&44&32&46&47&48&23&50&51
+\end{array}
+\]
+For $n\ge57$ choose its column. Then $d=(n-e)/13$ is a positive integer and the six products sum to $n$. At $56$ use $(1,2,4,6)$. To check the remaining integers, order $a\le b\le c\le d$. It suffices to try $6a^2\le55$, then $3ab+3b^2\le55$, then $ab+2(a+b)c+c^2\le55$, and to solve for $d$. The eighteen exceptions are $1$, $2$, $3$, $4$, $5$, $7$, $8$, $10$, $11$, $14$, $16$, $19$, $20$, $26$, $31$, $34$, $40$ and $55$.
+
+The leading constant in the mean value is a volume. The sum $\sum_{n\le X}r(n)$ counts the lattice points of determinant at most $X$ in the cone over $T$. Choose real coordinates in which the determinant is \mbox{$y_0^2-y_1^2-y_2^2-y_3^2$}. Then this region has volume $\frac{1}{4}\vol(T)X^2$ and $\Z^4$ has covolume $\frac{\sqrt3}{4}$. This gives the volume term $\frac{1}{\sqrt3}\vol(T)X^2$. The theorem agrees, since the regular ideal tetrahedron has volume \mbox{$\frac{3\sqrt3}{4}L(2,\chi)=1.01494\ldots$}
+
+
+\section{More variables}
+With more variables the picture changes. For $N$ variables the orthant is the cone over a regular ideal simplex in $\HH^{N-1}$. The reflection in its face $x_i=0$ sends $x_i$ to $-x_i$ and every other $x_j$ to $x_j+\frac{2}{N-2}x_i$, and two faces meet at the angle $\theta$ with $\cos\theta=\frac{1}{N-2}$. The triangle has $\theta=0$ and the tetrahedron $\theta=\frac{\pi}{3}$. Suppose $N\ge5$. Then $2\cos\theta=\frac{2}{N-2}$ is rational and lies strictly between $0$ and $1$. It is not an algebraic integer, so $\theta$ is not a rational multiple of $\pi$. Now suppose the images of the simplex under a discrete group form a locally finite covering of $\HH^{N-1}$ of constant multiplicity away from tile boundaries. Near a generic point of a face of codimension two, each image through that point subtends the angle $2\pi$, $\pi$ or $\theta$, and these angles add up to a multiple of $2\pi$. This is impossible. It follows that the orthant cannot be a tile, or a finite union of fundamental tiles, in such a tessellation.
+
+With five variables there is still a chamber, if we ask for all ten sums
+$x_i+x_j$ to be nonnegative. It contains the positive orthant and allows
+one entry to be negative. For instance, $(1,1,1,1,-1)$ has six products
+equal to $1$ and four equal to $-1$. It lies on four walls of the chamber.
+
+Put $y_0=\sum_i x_i+x_5$ and $y_i=x_i+x_5$ for $1\le i\le4$. Then
+\[
+ y_0^2-\sum_{i=1}^4y_i^2=2\sum_{i<j}x_ix_j.
+\]
+The inverse has $2x_5=\sum_{i=1}^4 y_i-y_0$, so the image of $\Z^5$
+consists of the vectors with even coordinate sum. Every integer vector
+of Lorentzian norm $2n$ satisfies this condition. In the Klein ball,
+$u_i=y_i/y_0$, our inequalities become $u_i\ge0$ and $u_i+u_j\le1$
+for $i<j\le4$. They cut out the part of the regular ideal $24$-cell
+in the positive coordinate orthant. This is the right-angled polytope
+$P^4$ of Ratcliffe and Tschantz \cite[\S4, Thm.~7]{RTchamber}. See also Potyagailo and Vinberg \cite[\S3]{PV}. Its five cusps
+are the rays through the $e_i$ in the $x$ coordinates. Its five finite
+vertices are the rays through the rearrangements of $(1,1,1,1,-1)$.
+In the $y$ coordinates the ten wall reflections generate the level-two congruence subgroup of
+the integral Lorentz group preserving the upper sheet. For example, the
+reflection in $x_4+x_5=0$ adds $(x_4+x_5)(1,1,1,-1,-1)$ to $x$.
+
+Write $\mu_5(n)$ for the mass in this chamber. Each quintuple with
+$\sum_{i<j}x_ix_j=n$ on $j$ walls has weight $2^{-j}$. Let $R_5(k)$
+count the representations of $k$ as a sum of five integer squares, with
+signs and order. For every $n\ge1$,
+\[
+                    32\mu_5(n)=R_5(2n).                              \tag{7}
+\]
+At $n=1$, the chamber contains the ten orders of $(1,1,0,0,0)$, each
+on three walls. The two nonzero squares in a representation of $2$
+can be placed in ten ways and signed in four. Thus
+$\mu_5(1)=\frac{5}{4}$ and $R_5(2)=40$.
+
+\begin{proof}
+The two forms whose representations we compare differ by four signs.
+Write a vector as $(t,v)$ with $v\in\Z^4$, and put
+$Q_-(t,v)=t^2-|v|^2$ and $Q_+(t,v)=t^2+|v|^2$.
+For any modulus $q>1$, use Lagrange's theorem to choose four squares summing to $q-1$
+and take them as the coordinates of a quaternion $u$. Its norm
+is $-1$ modulo $q$, so $-\bar u$ is its inverse. Quaternion multiplication has integral
+coefficients and $|uv|^2=|u|^2|v|^2$. Thus $(t,v)\mapsto(t,uv)$
+is invertible modulo $q$ and carries $Q_+$ to $Q_-$ there.
+In particular, for every prime $p$ and positive $k$ the two forms
+have the same representation density
+\[
+ \alpha_p(k)=\lim_{j\to\infty}p^{-4j}
+  \#\{w\in(\Z/p^j\Z)^5:Q_+(w)\equiv k\pmod{p^j}\}.
+\]
+
+For the definite form, Siegel's formula gives
+$R_5(k)=C_+ k^{\frac{3}{2}}\prod_p\alpha_p(k)$ \cite{Siegel}.
+Its genus has just one class. A positive integral unimodular
+lattice of rank at most five contains a vector of norm one, which
+splits off an orthogonal copy of $\Z$ \cite[Example~7.7]{Chan}.
+The factor $k^{\frac{3}{2}}$ is the derivative, up to a constant,
+of the volume of the five-dimensional ball of squared radius $k$.
+
+For $Q_-$ the corresponding formula sums $\frac{1}{|\Stab w|}$ over the
+integral Lorentz group orbits of forward vectors of norm $k$. Such a vector exists for every $k>0$, since for $t$ large the integer $t^2-k$ is a sum of four squares.
+Ratcliffe and Tschantz computed the local densities for this form \cite{RT}. The orbit mass is $C_- k^{\frac{3}{2}}\prod_p\alpha_p(k)$
+\cite[Cor.~4.3]{Lauret}. In Lauret's signature the form and the target
+are both negated. The full group interchanges the two sheets, and
+any element fixing a forward vector preserves its sheet. Passing
+to the level-two subgroup multiplies the mass by its index. At
+$k=2n$ every vector belongs to the image of the $x$ lattice, so
+this last mass is $\mu_5(n)$. The ratio in (7) is therefore constant.
+The example at $n=1$ determines it.
+\end{proof}
+
+At $n=2$ the chamber contains twenty orders of $(2,1,0,0,0)$ and five of $(1,1,1,1,-1)$. Their mass is $\frac{20}{8}+\frac{5}{16}=\frac{45}{16}$. On the square side $4$ is either one square of $2$ or four squares of $1$, so $R_5(4)=10+80=90$. Here the five points with a negative entry supply the last five sixteenths of the mass.
+
+For odd $n$, $2n-t^2$ is $1$ or $2$ modulo $4$. Jacobi's
+four-square theorem, applied after fixing the fifth coordinate $t$,
+therefore reads
+\[
+ 4\mu_5(n)=\sum_{\substack{t\in\Z\\t^2<2n}}\sigma_1(2n-t^2),
+ \qquad \sigma_1(h)=\sum_{d\mid h}d .
+\]
+For odd squarefree $n$ this is $-5L(-1,\psi)$, where $\psi$ is
+the quadratic character of conductor $8n$. Indeed the sum is Cohen's
+$S_2(8n)$, with $b=2t$ in his divisor-sum identity
+\cite[Ex.~1, parts 1--2]{CohenProject}. For all odd $n$ the same sum is $-5H(2,8n)$ in the notation of Cohen \cite{Cohen}.
+
+\smallskip
+\noindent\emph{Computations.} Direct enumeration gives both four-variable formulas for $1\le n\le3000$ and the five-square identity for every $n\le200$. AI assistance contributed to the computations and the accompanying Python script.
+
+\begin{thebibliography}{99}
+\bibitem{BS} M. Bestvina and G. Savin, \href{https://doi.org/10.1016/j.jalgebra.2012.03.017}{Geometry of integral binary Hermitian forms}, J. Algebra \textbf{360} (2012), 1--20.
+\bibitem{LTS} M. Buffett (contributor), \href{https://github.com/lefttosolve2/open-math-agents/blob/534c43db2c70fc482f3a36aba62fb8c6ce94751b/proofs/mo-402230.lean}{A divisor count for MathOverflow question 402230}, Left to Solve, 29 November 2026.
+\bibitem{Chan} W. K. Chan, \href{https://wkchan.faculty.wesleyan.edu/files/2019/04/qflecturenotes.pdf}{Arithmetic of quadratic forms}, Example~7.7.
+\bibitem{Cohen} H. Cohen, \href{https://doi.org/10.1007/BF01436180}{Sums involving the values at negative integers of $L$-functions of quadratic characters}, Math. Ann. \textbf{217} (1975), 271--285.
+\bibitem{CohenProject} H. Cohen, \href{https://math.uni.lu/nt/summerschool2018/projectanswer3.pdf}{Modular forms project: $L$-functions of quadratic characters at negative integers}, Luxembourg Summer School, 2018, Exercise~1.
+\bibitem{DIT} W. Duke, \"O. Imamo\u{g}lu and \'A. T\'oth, \href{https://www.math.ucla.edu/~wdduke/preprints/hurwitz2.pdf}{On a method of Hurwitz and its applications}, Adv. Math. \textbf{458} (2024), 109968.
+\bibitem{EGM} J. Elstrodt, F. Grunewald and J. Mennicke, \href{https://gdz.sub.uni-goettingen.de/fulltext/PPN235181684_0277/00000675?_format=xml}{Zeta-functions of binary Hermitian forms and special values of Eisenstein series on three-dimensional hyperbolic space}, Math. Ann. \textbf{277} (1987), 655--708.
+\bibitem{H} G. Humbert, \href{https://archive.org/details/comptesrendusheb169acad/page/410/mode/2up}{Sur la mesure de l'ensemble des classes positives d'Hermite, de discriminant donn\'e, dans un corps quadratique imaginaire}, C. R. Acad. Sci. Paris \textbf{169} (1919), 407--414.
+\bibitem{JW} N. W. Johnson and A. I. Weiss, \href{https://cambridge.org/core/journals/canadian-journal-of-mathematics/article/quadratic-integers-and-coxeter-groups/CF262D475903A0104145D1294DA80EF9}{Quadratic integers and Coxeter groups}, Canad. J. Math. \textbf{51} (1999), 1307--1336.
+\bibitem{Q} N. Kalinin, \href{https://mathoverflow.net/q/402230}{Question 402230 on the number of positive solutions of $ab+ac+ad+bc+bd+cd=n$}, MathOverflow (2021).
+\bibitem{K} K. Kov\'acs, \href{https://doi.org/10.5486/PMD.1992.40.3-4.03}{About some positive solutions of the Diophantine equation $\sum_{1\le i<j\le n}a_ia_j=m$}, Publ. Math. Debrecen \textbf{40} (1992), 207--210.
+\bibitem{Lauret} E. A. Lauret, \href{https://doi.org/10.1090/S0002-9939-2013-11726-0}{An asymptotic formula for representations of integers by indefinite Hermitian forms}, Proc. Amer. Math. Soc. \textbf{142} (2014), 1--14.
+\bibitem{LC} P. Le Corbeiller, \href{https://www.numdam.org/item/THESE_1926__63__1_0/}{Contribution à l'étude des formes quadratiques à indéterminées conjuguées}, doctoral thesis, Paris (1926).
+\bibitem{OEIS} S. Manyama, \href{https://oeis.org/A375003}{Sequence A375003}, The On-Line Encyclopedia of Integer Sequences (2024).
+\bibitem{M} L. J. Mordell, \href{https://doi.org/10.2307/2387223}{On the number of solutions in positive integers of the equation $yz+zx+xy=n$}, Amer. J. Math. \textbf{45} (1923), 1--4.
+\bibitem{PV} L. Potyagailo and E. Vinberg, \href{https://doi.org/10.4171/CMH/4}{On right-angled reflection groups in hyperbolic spaces}, Comment. Math. Helv. \textbf{80} (2005), 63--73.
+\bibitem{RT} J. G. Ratcliffe and S. T. Tschantz, \href{https://doi.org/10.1006/jfan.1997.3129}{On the representation of integers by the Lorentzian quadratic form}, J. Funct. Anal. \textbf{150} (1997), 498--525.
+\bibitem{RTchamber} J. G. Ratcliffe and S. T. Tschantz, \href{https://doi.org/10.1080/10586458.2000.10504640}{The volume spectrum of hyperbolic $4$-manifolds}, Experiment. Math. \textbf{9} (2000), 101--125.
+\bibitem{S} E. Selling, Ueber die bin\"aren und tern\"aren quadratischen Formen, J. Reine Angew. Math. \textbf{77} (1874), 143--229.
+\bibitem{Siegel} C. L. Siegel, \href{https://doi.org/10.2307/1968644}{\"Uber die analytische Theorie der quadratischen Formen}, Ann. of Math. (2) \textbf{36} (1935), 527--606.
+\bibitem{Sz} G. Sztrany\'ak, \href{https://www.math.elte.hu/thesisupload/thesisfiles/2026bsc_mat3y-ru943n.pdf}{Class number of positive definite binary forms over Eisenstein integers}, BSc thesis, E\"otv\"os Lor\'and University (2026).
+\bibitem{V} \`E. B. Vinberg, Hyperbolic reflection groups, Russian Math. Surveys \textbf{40} (1985), no.~1, 31--75.
+\end{thebibliography}
+\end{document}

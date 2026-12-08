@@ -17,6 +17,7 @@ Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBiscean
 | [Diagonal intersections in a polygon on the integer parabola](papers/parabola-intersections/paper.pdf) | Almost every four vertices give a distinct crossing. Counting the repetitions on rational vertical lines sharpens the lower bound for the deficit. | [MO answer](https://mathoverflow.net/a/516751) · [Lean](MOResearchNotes/ParabolaAsymptotic.lean) |
 | [Even counts of rooted trees in checkerboard plane graphs](papers/rooted-tree-parity/paper.pdf) | The smallest member has 16 rooted trees. Each new block triples the count and adds a cyclic factor of order three to the Laplacian cokernel. | [MO answer](https://mathoverflow.net/a/514343) · [Lean](MOResearchNotes/CheckerboardEmbedding.lean) |
 | [The first variation of a turning cyclic polygon](papers/turning-cyclic-polygon/paper.pdf) | The area initially gained per radian is $\frac{1}{4}\sum_j s_j^2$, where the $s_j$ are the side lengths. Under many independent rotations, the mean deficit has the same expansion for every polygon with the same number of vertices. | [MO answer](https://mathoverflow.net/a/518260) · [Lean](MOResearchNotes/TurningHull.lean) |
+| [Pairwise products of four integers and an ideal tetrahedron](papers/six-products/paper.pdf) | The ordered positive count is a divisor sum with a Hurwitz class-number correction. Its summatory count has a second term from the tetrahedron’s faces. Every integer above 55 is represented. | [MO question](https://mathoverflow.net/q/402230) · [Lean certificate and scope](THEOREMS.md#pairwise-products-of-four-integers-and-an-ideal-tetrahedron) · [Python](checks/six_products.py) |
 
 ## Checking the proofs
 
@@ -32,3 +33,5 @@ lake env lean FurtherAudit.lean
 The first command downloads mathlib’s compiled library. The second builds the proofs. The two audits print the axioms used by the original results and their extensions. Both fail if a proof uses an axiom outside Lean’s three standard ones. The exact statements and their supporting files are in the [theorem guide](THEOREMS.md).
 
 Each paper has its LaTeX source beside its PDF. With Tectonic installed, `make papers` typesets any papers whose sources have changed.
+
+For the six-products paper, `python3 checks/six_products.py 3000` reproduces the numerical checks using the Python standard library.

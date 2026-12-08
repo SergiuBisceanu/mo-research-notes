@@ -10,5 +10,11 @@ import MOResearchNotes.ParabolaDefectLower
 import MOResearchNotes.CheckerboardEmbedding
 import MOResearchNotes.TurningGapLengths
 import MOResearchNotes.CircleSupport
+import MOResearchNotes.SixProductsStabilizers
+import MOResearchNotes.SixProductsOrbitMass
+import MOResearchNotes.SixProductsMordell
+import MOResearchNotes.SixProductsExceptions
+import MOResearchNotes.SixProductsValues
+import MOResearchNotes.SixProductsFive
 
 /-! Proofs accompanying the research notes from MathOverflow. -/

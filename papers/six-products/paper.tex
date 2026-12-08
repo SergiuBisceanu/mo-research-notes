@@ -257,20 +257,21 @@ Humbert's 1919 formula specializes to primitive Eisenstein classes with $3\nmid 
 $6\mu(n)=M(n)$.
 \end{lemma}
 \begin{proof}
-Count vectors instead of forms. For $\Re s>2$ let
+At determinant one the chamber consists of the six rearrangements of $(1,1,0,0)$. Each lies on an edge and has weight $\frac16$, so (3) gives $6\mu(1)=1$. We compare the vectors represented at determinant $n$ with those at determinant one. For $\Re s>2$ put
 \[
  Z_n(s)=\sum_F\frac{1}{\lvert\Aut F\rvert}\sum_{0\ne w\in\OO^2}F(w)^{-s},
 \]
-where $F$ runs over the classes in the definition of $\mu(n)$. We compute $Z_n$ twice.
+where $F$ runs over the classes in the definition of $\mu(n)$. The complex linear map $w\mapsto F^{1/2}w$ has real Jacobian $\det F=n$. Thus the ellipsoid $F(w)\le X$ has volume $\pi^2X^2/(2n)$. Since $\OO^2$ has covolume $\frac34$, the number of its nonzero lattice points in this ellipsoid is asymptotic to $2\pi^2X^2/(3n)$. By partial summation, $(s-2)\sum_{w\ne0}F(w)^{-s}$ tends to $4\pi^2/(3n)$ as $s$ decreases to $2$. The weights on the forms sum to $\mu(n)/2$, so
+\[
+ \lim_{s\downarrow2}\frac{Z_n(s)}{Z_1(s)}
+   =\frac{\mu(n)}{n\mu(1)}=\frac{6\mu(n)}{n}.
+\]
 
-The first computation is arithmetic. A primitive vector $w$ can be moved to $(1,0)$ by $\SL_2(\OO)$, because $\OO$ is a principal ideal domain. The matrix of $F$ is then $\left(\begin{smallmatrix}k&z\\ \bar z&\frac{n+|z|^2}{k}\end{smallmatrix}\right)$ with $k=F(w)$. The substitutions that fix $(1,0)$ change $z$ to $z+k\beta$ with $\beta\in\OO$, and only the identity fixes both $F$ and $w$. Thus the pairs $(F,w)$ with $w$ primitive and $F(w)=k$ are counted, up to equivalence, by
+To compute the quotient, first count primitive vectors. A primitive vector $w$ can be moved to $(1,0)$ by $\SL_2(\OO)$, because $\OO$ is a principal ideal domain. The matrix of $F$ is then $\left(\begin{smallmatrix}k&z\\ \bar z&\frac{n+|z|^2}{k}\end{smallmatrix}\right)$ with $k=F(w)$. The substitutions that fix $(1,0)$ change $z$ to $z+k\beta$ with $\beta\in\OO$, and only the identity fixes both $F$ and $w$. Thus the pairs $(F,w)$ with $w$ primitive and $F(w)=k$ are counted, up to equivalence, by
 \[
  \rho_n(k)=\#\{z\in\OO/k\OO:|z|^2\equiv-n\pmod k\}.
 \]
-This is the bijection of Elstrodt, Grunewald and Mennicke, whose paper treats these zeta functions in general \cite{EGM}. Any other $w$ is a primitive vector times some $\delta\in\OO$, unique up to the six units, and $\frac{1}{6}\sum_{\delta\ne0}|\delta|^{-2s}$ is the zeta function $\zeta_K(s)$ of $K=\mathbb Q(\sqrt{-3})$. Hence
-\[
- Z_n(s)=\zeta_K(s)\sum_{k\ge1}\rho_n(k)\,k^{-s}.
-\]
+This is the bijection of Elstrodt, Grunewald and Mennicke \cite{EGM}. Choose a generator for each nonzero ideal of $\OO$. A vector whose coordinates generate $(\delta)$ is $\delta w$ for a unique primitive $w$, using the chosen generator $\delta$. Since $F(\delta w)=|\delta|^2 F(w)$, the common factor $\sum_{(\delta)}|\delta|^{-2s}$ cancels from $Z_n/Z_1$.
 
 The function $\rho_n$ is multiplicative, so we only need it at prime powers. For a prime $p$, an exponent $\ell\ge1$ and $e=v_p(n)$, the value of $\rho_n(p^\ell)$ is
 \[
@@ -287,16 +288,20 @@ For a split prime, $\OO/p^\ell$ is $(\Z/p^\ell)^2$ with norm $(x,y)\mapsto xy$, 
  \frac{1-\chi(p)p^{-s}}{1-p^{1-s}}\sum_{j=0}^{e}\bigl(\chi(p)p^{1-s}\bigr)^j\quad(p\ne3),
  \qquad\frac{1-\chi(m)q^{1-s}}{1-3^{1-s}}\quad(p=3).
 \]
-Since $\zeta_K(s)=\zeta(s)L(s,\chi)$, the factors $1-\chi(p)p^{-s}$ cancel, and
+For $p\ne3$, division by the factor at determinant one leaves just the finite sum over $j$. Multiplying these finite sums gives $\sum_{d\mid m}\chi(d)d^{1-s}$. At $3$ the factor for determinant one is $1$, since the only norms modulo $3$ are $0$ and $1$. We obtain
+\[
+ \frac{Z_n(s)}{Z_1(s)}=
+ \frac{1-\chi(m)q^{1-s}}{1-3^{1-s}}\sum_{d\mid m}\chi(d)d^{1-s}.
+\]
+The sum over $(\delta)$ is $\zeta_{\mathbb Q(\omega)}(s)=\zeta(s)L(s,\chi)$, so the factors at determinant one give $Z_1(s)=(1-3^{1-s})\zeta(s)\zeta(s-1)$. Thus
 \[
  Z_n(s)=\zeta(s)\,\zeta(s-1)\,\bigl(1-\chi(m)q^{1-s}\bigr)\sum_{d\mid m}\chi(d)\,d^{1-s}.             \tag{5}
 \]
 
-The second computation is geometric. Each inner sum is an Epstein zeta function in four real variables, with a simple pole at $s=2$. The lattice $\OO^2$ has covolume $\frac{3}{4}$, so the residue is $\frac{\pi^2}{\frac{3}{4}\det F}=\frac{4\pi^2}{3n}$, whatever $F$ is. The weights $\frac{1}{\lvert\Aut F\rvert}$ add up to $\frac{\mu(n)}{2}$. In (5) the pole comes from $\zeta(s-1)$, and $\zeta(2)=\frac{\pi^2}{6}$. Equating residues,
+Letting $s$ decrease to $2$ in the quotient gives
 \[
- \frac{\mu(n)}{2}\cdot\frac{4\pi^2}{3n}=\frac{\pi^2}{6}\Bigl(1-\frac{\chi(m)}{q}\Bigr)\sum_{d\mid m}\frac{\chi(d)}{d},
- \qquad\text{hence}\qquad
- 6\mu(n)=\frac{3^{\nu+1}-\chi(m)}{2}\sum_{d\mid m}\chi(d)\,\frac{m}{d}.                    \tag{6}
+ 6\mu(n)=\frac{n}{1-1/3}\Bigl(1-\frac{\chi(m)}q\Bigr)\sum_{d\mid m}\frac{\chi(d)}d
+         =\frac{q-\chi(m)}2\sum_{d\mid m}\chi(d)\,\frac{m}{d}.                              \tag{6}
 \]
 The right side of (6) is $M(n)$. In $\sum_{d\mid n}d\,\chi(\frac{n}{d})$ only $d=3^\nu d'$ with $d'\mid m$ survive, and in $\sum_{d\mid n}d\,\chi(d)$ only $d\mid m$, where $\chi(d)=\chi(m)\chi(\frac{m}{d})$. At $13$ it is $\frac{3-1}{2}(13+1)=14$, as in (2).
 \end{proof}

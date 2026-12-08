@@ -211,7 +211,7 @@ theorem formulas_of_hermitian_mass (n : ℕ) (hn : 0 < n)
 
 /-- The arithmetic formula for the open and closed chambers from the projective
 index comparison and the common residue, with their normalizations exposed. -/
-theorem six_products_formula (v m : ℕ) (hm : ¬3 ∣ m) (μ : ℚ)
+theorem six_products_formula_of_comparisons (v m : ℕ) (hm : ¬3 ∣ m) (μ : ℚ)
     (indices : (chamberSix (3^v*m) : ℚ) = 36 * μ)
     (residue : μ / 2 * (4 / (3 * ((3 : ℚ)^v * m))) =
       (1 / 6) * (1 - chi3 m / (3 : ℚ)^(v+1)) *

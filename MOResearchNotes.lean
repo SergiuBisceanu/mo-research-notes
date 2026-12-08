@@ -12,7 +12,7 @@ import MOResearchNotes.TurningGapLengths
 import MOResearchNotes.CircleSupport
 import MOResearchNotes.SixProductsStabilizers
 import MOResearchNotes.SixProductsOrbitMass
-import MOResearchNotes.SixProductsMordell
+import MOResearchNotes.SixProductsFormula
 import MOResearchNotes.SixProductsExceptions
 import MOResearchNotes.SixProductsValues
 import MOResearchNotes.SixProductsFive

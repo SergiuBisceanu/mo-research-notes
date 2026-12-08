@@ -26,7 +26,7 @@ def stratum (B : ℕ) : ℕ → ℕ → CountState → CountState
   | p+1, z+1, f => stratum B (p+1) z f + prefixPositive B (stratum B p (z+1) f)
 termination_by p z _ => (p,z)
 
-private theorem prefixPositive_mul (B c : ℕ) (f : CountState) :
+theorem prefixPositive_mul (B c : ℕ) (f : CountState) :
     prefixPositive B (fun h e => c * f h e) = (fun h e => c * prefixPositive B f h e) := by
   funext h e
   simp only [prefixPositive, Finset.mul_sum]
@@ -57,7 +57,7 @@ def allWords (B : ℕ) : ℕ → CountState → CountState
 
 def closedCount (n : ℕ) := allWords n 4 (accepts n) 0 0
 
-private theorem prefixPositive_add (B : ℕ) (f g : CountState) :
+theorem prefixPositive_add (B : ℕ) (f g : CountState) :
     prefixPositive B (f+g) = prefixPositive B f + prefixPositive B g := by
   funext h e
   simp [prefixPositive, Finset.sum_add_distrib]

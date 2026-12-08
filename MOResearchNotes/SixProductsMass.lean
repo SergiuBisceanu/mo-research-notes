@@ -105,8 +105,7 @@ theorem mass_of_residue (v m : ℕ) (hm : ¬3 ∣ m) (μ : ℚ)
   rw [pow_succ] at residue
   linear_combination (norm := (field_simp [hmQ]; ring)) (9 * (3 : ℚ)^v * m) * residue
 
-/-- This exposes the two remaining inputs separately: the index comparison
-for the chamber and the common residue of the Epstein and Euler series. -/
+/-- The projective index comparison and common residue give the chamber mass. -/
 theorem chamber_mass_of_residue (v m : ℕ) (hm : ¬3 ∣ m) (μ : ℚ)
     (indices : (chamberSix (3^v*m) : ℚ) = 36 * μ)
     (residue : μ / 2 * (4 / (3 * ((3 : ℚ)^v * m))) =

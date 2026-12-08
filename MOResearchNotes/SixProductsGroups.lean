@@ -45,9 +45,9 @@ def coordinateMap (k : Fin 5) (x : Point) : Point :=
 
 /-- Pairs of integers denote the coefficients of 1 and ω, with ω² = -1-ω. -/
 abbrev Eisenstein := ℤ × ℤ
-private def omegaMul (v : Eisenstein) : Eisenstein := (-v.2, v.1 - v.2)
-private def conjugation (v : Eisenstein) : Eisenstein := (v.1 - v.2, -v.2)
-private def normSq (v : Eisenstein) : ℤ := v.1^2 - v.1*v.2 + v.2^2
+def omegaMul (v : Eisenstein) : Eisenstein := (-v.2, v.1 - v.2)
+def conjugation (v : Eisenstein) : Eisenstein := (v.1 - v.2, -v.2)
+def normSq (v : Eisenstein) : ℤ := v.1^2 - v.1*v.2 + v.2^2
 
 def hermitian (x : Point) (u v : Eisenstein) : ℤ :=
   x 0 * normSq (u+v) + x 1 * normSq (u-omegaMul v) + x 2 * normSq u + x 3 * normSq v

@@ -35,3 +35,5 @@ The first command downloads mathlib’s compiled library. The second builds the 
 Each paper has its LaTeX source beside its PDF. With Tectonic installed, `make papers` typesets any papers whose sources have changed.
 
 For the six-products paper, `python3 checks/six_products.py 3000` reproduces the numerical checks using the Python standard library.
+
+The Lean certificates are produced by LLMs.

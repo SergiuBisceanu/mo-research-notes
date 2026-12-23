@@ -109,30 +109,30 @@ we know \(t\). We shall let the length of a word do the counting.
 
 \newpage
 \section{A clock made of words}\label{wordclock}
-Try the idea first for rings. Start with \(\F[x]\). For each \(r\ge0\)
-run \(p\) for \(r\) steps, or until it stops, and impose the relation
+Try the idea first in \(\F[x]\). For each \(r\ge0\), run \(p\) for at
+most \(r\) steps and impose the relation
 \[
             x^{r+1}=0\qquad\text{if \(p\) has halted by then.}
 \]
-If \(p\) runs for ever we keep the whole polynomial ring. If it first
-halts at time \(t\), the first relation we write is \(x^{t+1}=0\).
-All later relations follow from this one. The quotient has basis
-\(1,x,\ldots,x^t\) and hence \(2^{t+1}\) elements.
+If \(p\) runs for ever we keep the whole ring. A first halt at time
+\(t\) gives \(x^{t+1}=0\). All later relations follow from this one,
+so the quotient has basis \(1,x,\ldots,x^t\) and order \(2^{t+1}\).
+At most one relation was needed, but we have no way of knowing
+when to stop looking for it.
 
-In either case at most one relation was needed. But we have no way
-of knowing when to stop looking for it. We want to finish writing the
-relations \emph{before} we run \(p\). To do so we shall make a long
-word supply the space for its own halting test.
-
-Replace powers of \(x\) by words in a finite alphabet. We allow
-two kinds of rules, applicable anywhere in a word,
+A power \(x^r\) is a word of length \(r\) in a one-letter alphabet.
+With several letters we can use the word itself to carry out the
+halting test. Take polynomials over \(\F\) in noncommuting variables.
+Their monomials are words, including the empty word \(1\), and
+multiplication is concatenation. Impose relations of the form
 \[
-              u\longleftrightarrow v\quad (|u|=|v|),
-                      \qquad u=0 .
+              u=v\quad (|u|=|v|),\qquad u=0 .
 \]
-Call a word a \emph{survivor} if no sequence of replacements exposes
-a subword declared zero. For instance, take \(ab\leftrightarrow ba\)
-and \(aa=0\).
+An equation \(u=v\) lets us replace \(u\) by \(v\) anywhere in a word,
+since \(aub=avb\) for any words \(a,b\). Call a word a \emph{survivor}
+if no sequence of replacements exposes a subword declared zero.
+For example, take \(ab=ba\) and \(aa=0\).
+
 \begin{center}
 \begin{tikzpicture}[ink]
  \foreach \y/\c/\l/\r in {33/aba/aab/baa,0/bab/abb/bba}{
@@ -148,18 +148,19 @@ and \(aa=0\).
  \node[anchor=west] at (260,0){one surviving class};
 \end{tikzpicture}
 \end{center}
-In the top row even \(aba\) vanishes, though it contains no \(aa\).
-In the bottom row every replacement preserves the single \(a\).
+Even \(aba\) vanishes. In the lower row there is only one \(a\),
+so no amount of rearranging can bring two together.
 
-In general the surviving classes form a basis for the associative
-algebra over \(\F\) with the given relations. Indeed, first identify the
-words in each connected component of the replacement graph, then
-discard the components meeting a zero. If a prefix could be killed, the same moves would kill
-the word. A survivor of length \(t\) therefore gives \(t+1\) nonzero
+The surviving classes form a basis of the quotient algebra.
+Indeed, start with the words as a basis, identify those joined by
+replacements and discard the classes meeting a zero. Every prefix
+of a survivor survives, since the same replacements could be made
+in the longer word. A survivor of length \(t\) gives \(t+1\) nonzero
 prefixes of different degrees, just as in the polynomial example.
 
-We can now state what will take the place of the infinite list.
-Words may be empty. The words in the rules are nonempty.
+We shall arrange that the same finite list of relations works for
+every program. Only the signs we allow along the word will vary.
+
 \begin{result}
 There is a fixed finite alphabet with a fixed table of one- and
 two-letter rules. Each letter bears one of the signs
@@ -176,8 +177,8 @@ are bounded, and one of them is at least \(t\).
 \end{itemize}
 \end{result}
 
-Only the circle depends on \(p\). We impose this restriction on signs
-in \S\ref{ring} and pass from the algebra to a group in \S\ref{group}.
+In \S\ref{ring} we enforce compatibility in the algebra. In
+\S\ref{group} we turn its sums and products into group relations.
 
 \newpage
 \section{A computation in a block}\label{space}
@@ -853,22 +854,22 @@ forget the checks and keep just the conclusions about lengths.
 
 \newpage
 \section{Putting the circle into the algebra}\label{ring}
-The rules so far are the same for every program. We now make the
-algebra remember where we are on the circle. Write \(A\) for the bottom
-alphabet, \(B_0\) for its word algebra, \(\sigma(a)\) for the first sign
-of \(a\in A\), and \(w(s)\) for the sign at place \(s\).
+The word algebra of \S\ref{wordclock} is the same for every \(p\).
+All that distinguishes one program from another is the circle of
+signs. A word can fit the circle at one starting place and fail to fit
+at another. We shall keep track of the starting place in the algebra.
 
-A letter read at \(s\) must have sign \(w(s)\) and takes us to \(s+1\).
-We want a symbol \(e_s\) for each place, with
+Write \(A\) for the bottom alphabet, \(B_0\) for its word algebra,
+\(\sigma(a)\) for the first sign of \(a\in A\), and \(w(s)\) for the sign
+at place \(s\). Think of \(e_s\) as selecting the starting place \(s\).
+Then \(e_s a\) should vanish if \(\sigma(a)\ne w(s)\). Reading \(a\)
+advances us one place. We can specify this step by either endpoint,
 \[
                         e_s a = a e_{s+1}.
 \]
-The two sides specify the same step by its start and by its finish.
-Even for one \(a\) this would require \(P\) relations. Instead we
-count in binary. Write \(k=\log P\) as before.
-
-To the presentation of \(B_0\) adjoin commuting idempotents
-\(z_0,\ldots,z_{k-1}\), with
+Even for one \(a\) this would cost \(P\) relations. Instead count in
+binary. Adjoin \(k=\log P\) commuting idempotents \(z_0,\ldots,z_{k-1}\)
+to \(B_0\), subject to
 \begin{equation}\label{carry}
        a z_i=\left(z_i+\prod_{r<i} z_r\right)a
             \qquad(a\in A,\ 0\le i<k).
@@ -883,9 +884,9 @@ denotes a bit. Hence \(e_s a e_t\) equals \(e_s a\) for \(t=s+1\)
 and is zero otherwise. Sum over \(s\) to get \(e_s a=a e_{s+1}\).
 For each sign put \(D_\lambda=\sum_{w(s)=\lambda}e_s\).
 
-Impose \(D_{\sigma(a)}a=a\) for \(a\in A\). Multiplying by \(e_s\)
-shows that \(e_s a=0\) whenever \(w(s)\ne\sigma(a)\). Call the
-resulting algebra \(R\).
+Finally impose \(D_{\sigma(a)}a=a\) for each \(a\in A\).
+Multiplying on the left by \(e_s\) gives \(e_s a=0\) for every wrong
+sign. Call the resulting algebra \(R\).
 
 \begin{center}
 \begin{tikzpicture}[ink]
@@ -931,46 +932,48 @@ but \(e_6 c=0\). Thus \(e_4abc=0\), whatever the original word rules.
 
 \newpage
 \section{A witness for every surviving word}\label{witness}
-To see that every compatible survivor is still nonzero,
-represent \(R\) in \(P\)-by-\(P\) matrices over \(B_0\). Represent
-\(z_i\) by the diagonal of the \(i\)-th bits and send
+We still have to show that the long word of \S\ref{last} survives
+the new relations. Use matrices over \(B_0\), with one row per
+starting place and one column per finishing place. In the picture,
+the path of \(abc\) contributes to entry \((1,4)\) because
+\(E_{12}E_{23}E_{34}=E_{14}\).
+
+Send \(z_i\) to the diagonal of the \(i\)-th bits and put
 \[
-              a\longmapsto
-     \sum_{s\,:\,w(s)=\sigma(a)} E_{s,s+1}\,\bar a .
+  a\longmapsto\sum_{s\,:\,w(s)=\sigma(a)} E_{s,s+1}\,\bar a ,
 \]
-Here \(\bar a\) is the image in \(B_0\), and the row and column
-indices are cyclic. These matrices satisfy the bit and sign relations.
-The product for \(u\) has entry \(\bar u\) at \((s,s+|u|)\) whenever
-the signs fit, and zero elsewhere. Thus the original zeros hold and
-so do the replacements, which preserve the entire sign sequence.
-The representation proves
+where \(\bar a\) is the class of \(a\) in \(B_0\) and indices are cyclic.
+These matrices satisfy the bit and sign relations. If \(u\) fits at
+\(s\), row \(s\) has entry \(\bar u\) at \(s+|u|\) and zeros elsewhere.
+Otherwise that row is zero. This respects the original zeros and
+the replacements, which preserve signs. Since \(e_s\) selects row \(s\),
 \[
        e_s u\ne0 \quad\Longleftrightarrow\quad
        u\text{ survives and fits at }s .
 \]
-If \(u\) survives and fits at \(s\), so does each prefix \(v\).
-Two prefixes a full turn apart occupy the same entry, but the
-coefficients have different degrees in \(B_0\). Thus the \(e_s v\)
-give \(|u|+1\) distinct elements. In particular
+
+For the prefixes \(v\) of such a word the matrices of \(e_s v\) are
+nonzero and linearly independent. Indeed, even prefixes ending in
+the same column have coefficients of different degrees in \(B_0\).
+Thus
 \[
   R\text{ is finite}\ \Longleftrightarrow\ U(p)\text{ halts},
   \qquad U(p)\text{ halts at }t\ \Longrightarrow\ |R|>t .
 \]
 
 \section{The cost of specifying the signs}\label{cost}
-The table for one sign has \(P\) bits. We can save a factor of
-order \(\log P\) by giving a name to each possible short row
-\cite{L}. Keep a list of ring elements. Each new entry, called a
-\emph{gate}, is the sum or product of two earlier entries, which
-we may use as often as we like. Take \(q=2^b\) maximal with
-\(q\le\frac{k}{2}\) and write the table in rows of \(q\) bits.
-The low \(b\) bits of the address give the column.
+To specify the \(P\) bits of a sign table, give each possible short
+row a name \cite{L}. Keep a list of ring elements. Each new entry
+or \emph{gate} is a sum or product of two earlier entries, both reusable.
+Write the table in rows of \(q=2^b\) bits, with \(q\) maximal subject
+to \(q\le\frac{k}{2}\). The low \(b\) bits of the address select the column.
 
-Build the \(q\) column idempotents and the \(\frac{P}{q}\) row idempotents
-by two binary trees. Each child appends a bit factor to its parent.
-Next build \emph{all} subset sums of column idempotents, with at most
-one addition per nonempty subset. A row is now specified by naming
-one of these sums. Multiply it by the row idempotent and add over rows.
+Build the \(q\) column idempotents and \(\frac{P}{q}\) row idempotents by two
+binary trees. Each child appends a bit factor. Build all subset sums
+of column idempotents with at most one addition per nonempty subset.
+For each row, multiply its idempotent by the sum named by the row.
+Add these products.
+
 \begin{center}
 \begin{tikzpicture}[ink]
  \foreach \r/\t in {0/5,1/6,2/2,3/5,4/9,5/3,6/5,7/10}{
@@ -1003,32 +1006,40 @@ This gives \(D_\lambda\) in
 \]
 gates since \(\frac{k}{4}<q\le\frac{k}{2}\), so \(2^q\le\sqrt P\).
 There are only three signs. The bit relations and \eqref{carry}
-cost \(O(k^2)\) further operations. It remains to pay for each gate
-in ordinary relator letters.
+cost \(O(k^2)\) more gates. This is the entire cost apart from the
+fixed word rules.
 
 \newpage
-\section{Five rows suffice}\label{group}
-Take \(G_p=\St_5(R)\). The Steinberg relations turn a sum into a product
-and a product into a commutator. For a ring \(T\) with identity its generators are
-\(x_{ij}(u)\), where \(u\in T\), \(1\le i\ne j\le5\), with relations
-\begin{align*}
- x_{ij}(u+v)&=x_{ij}(u)x_{ij}(v),\\
- [x_{ij}(u),x_{jl}(v)]&=x_{il}(uv) &&(i,j,l\text{ distinct}),\\
- [x_{ij}(u),x_{rs}(v)]&=1 &&(j\ne r,\ i\ne s).
-\end{align*}
-We use \([x,y]=xyx^{-1}y^{-1}\). With \(v=1\) the middle relation
-writes each generator as a commutator, so the group is perfect. The matrices \(1+uE_{ij}\) satisfy all
-three relations, so \(x_{12}\) embeds \((T,+)\) in the group. In the
-other direction, a finite ring gives a finite Steinberg group
-\cite[Lemma~17]{KS}. This needs a proof, since the matrix image
-alone gives only a lower bound. We give one in \S\ref{finite}.
+\section{Arithmetic with elementary matrices}\label{group}
+The additive group of \(R\) has the right size. But its generators
+must span \(R\) over \(\F\). The prefixes alone would force us to use at
+least \(t+1\) generators in the halting case. We need a group in which
+we can \emph{multiply} ring elements as well as add them.
 
-Suppose we already have names for the roots \(x_{ij}(u)\) and
-\(x_{ij}(v)\). To give \(x_{12}(uv)\) the name \(y_{12}\), add the relator
+Use \(E_{12}E_{23}=E_{13}\) once more. Over a ring \(T\) with identity
+put \(e_{ij}(u)=I+uE_{ij}\) for \(i\ne j\). In \(e_{12}(u)e_{23}(v)\)
+an entry \(uv\) appears at \((1,3)\). Reverse the factors and it disappears.
+The commutator isolates it. In general, with \([x,y]=xyx^{-1}y^{-1}\),
+\begin{align*}
+ e_{ij}(u)e_{ij}(v)&=e_{ij}(u+v),\\
+ [e_{ij}(u),e_{jl}(v)]&=e_{il}(uv) &&(i,j,l\text{ distinct}),\\
+ [e_{ij}(u),e_{rs}(v)]&=1 &&(j\ne r,\ i\ne s).
+\end{align*}
+Take these identities as defining relations on formal symbols
+\(x_{ij}(u)\), with \(1\le i\ne j\le5\) and \(u\in T\). This gives
+the Steinberg group \(\St_5(T)\). The map \(x_{ij}(u)\mapsto e_{ij}(u)\)
+shows that \(x_{12}\) embeds \((T,+)\). With \(v=1\) the middle relation writes
+every generator as a commutator. The group is therefore perfect.
+For finite \(T\), the entire group is finite
+\cite[Lemma~17]{KS}. We must control the kernel as well as the
+matrix image. We do this in \S\ref{finite}.
+
+Call the pair \(ij\) a root. Given names for \(x_{12}(u),x_{23}(v)\),
+we name \(x_{13}(uv)\) by a letter \(y_{13}\) and the relator
 \[
-  \underbrace{x_{13}(u)\,x_{32}(v)\,x_{13}(u)^{-1}\,x_{32}(v)^{-1}}_
+  \underbrace{x_{12}(u)\,x_{23}(v)\,x_{12}(u)^{-1}\,x_{23}(v)^{-1}}_
        {\text{four old letters}}\
-       \underbrace{y_{12}^{-1}}_{\text{one new letter}} .
+       \underbrace{y_{13}^{-1}}_{\text{one new letter}} .
 \]
 We pay five letters even if \(u\) and \(v\) took a million operations.
 
@@ -1040,32 +1051,28 @@ total length \(O((1+r)^4+s+b)\).
 \end{claim}
 
 \begin{proof}
-Begin with the free algebra on the \(r\) generators. Use the
-Krsti\'c--McCool presentation \cite[\S3]{KM} in the explicit form of
-\cite[Theorem~4.1]{O}. Take a name for each root and each word of length
-at most two, including the empty word. Impose their squares, the
-commutations above on all these names and the middle relation whenever
-the two word lengths sum to at most two. This is \(O((1+r)^4)\)
-letters. We recall the proof of sufficiency in \S\ref{cuts}.
+For the free algebra use the Krsti\'c--McCool presentation
+\cite[\S3]{KM} in the form of \cite[Theorem~4.1]{O}. Take a name
+for each root and each word of length at most two, including \(1\).
+Impose their squares, all prescribed commutations and the middle
+relation for words of total length at most two. This costs
+\(O((1+r)^4)\) letters. We prove sufficiency in \S\ref{cuts}.
 
-Go down the list, giving each new value its twenty root names.
-By the first two relations an addition costs three letters per root
-and a multiplication five. Each name merely abbreviates an expression
-in earlier names, so this leaves the group unchanged. Use \(1+1\) for the ring element \(0\).
+Give each gate \(5\cdot4=20\) root names, at three letters per root for
+addition and five for multiplication. These are abbreviations in
+earlier names, so the group is unchanged. For zero use \(1+1\).
 
-Set all root names of each required output equal to \(1\).
-In the resulting quotient the elements of the free algebra killed in
-every root form a two-sided ideal, by addition and the two possible
+Set every root of each required output equal to \(1\). The elements
+killed in every root form a two-sided ideal, by addition and the two
 orders of multiplication in the commutator formula. Thus all roots
-factor through the proposed algebra. Choosing lifts gives an inverse
-to the natural map onto its Steinberg group.
+factor through \(R\), giving the inverse map from \(\St_5(R)\).
 \end{proof}
 
-Here \(r=|A|+k\) with \(A\) fixed, so the polynomial in \(k\)
-is absorbed by \(O\bigl(\frac{2^k}{k}\bigr)\). Thus \(m\ge2\) bits
-give a perfect group \(G_p\) on \(O\bigl(\frac{m}{\log m}\bigr)\)
-relator letters. It is finite exactly when \(U(p)\) halts, and
-then \(|G_p|\ge |R|>t\).
+Take \(G_p=\St_5(R)\). Since \(r=|A|+k\) with \(A\) fixed, the
+polynomial in \(k\) is absorbed by \(O\bigl(\frac{2^k}{k}\bigr)\).
+Thus \(m\ge2\) bits cost \(O\bigl(\frac{m}{\log m}\bigr)\) relator letters.
+The group is finite exactly when \(U(p)\) halts, and then
+\(|G_p|\ge |R|>t\).
 
 \newpage
 \section{Finiteness over a finite ring}\label{finite}

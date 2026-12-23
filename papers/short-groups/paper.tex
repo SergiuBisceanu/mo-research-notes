@@ -182,34 +182,34 @@ In \S\ref{ring} we enforce compatibility in the algebra. In
 
 \newpage
 \section{A computation in a block}\label{space}
-A first idea is to write \(p\) at the left end of a word and let it
-use the rest as blank tape. When it halts, put the word equal to zero.
-There is a snag. A long stretch of blank tape is itself a word.
-It contains no starting mark, so no computation ever begins there.
-Arbitrarily long words would survive even if \(p\) halted at once.
+Try writing \(p\) at the left end of a word and using the rest as
+blank tape. When \(p\) halts, put the word equal to zero. The trouble
+is that the blank stretch is a word in its own right. It has no
+starting mark. Blanks alone could survive to arbitrary lengths.
 
-So we repeat \(p\) along the word, with a mark \(\ddelim\) between
-copies. A reader who starts in the middle can go on to the next mark
-and read a whole copy between that mark and the next. We shall
-arrange the signs on the circle so that this works even when the
-reader takes long strides.
+Instead, let a \(k\)-bit counter advance once per letter. It may
+start anywhere. After \(11\cdots1\) comes \(00\cdots0\), so a table
+with one sign per counter value prescribes the same \(P=2^k\)
+signs over and over. The table holds the bits of \(p\), some padding
+and a single mark \(\ddelim\). We put the counter in the algebra
+(\S\ref{ring}) so that the alphabet can stay fixed as \(p\) grows.
 
-Group the letters into blocks and read each block as a single
-letter. Then group the new letters into blocks, and so on. Only the
-original alphabet and the original rules occur in the presentation.
-Give each letter a \emph{window} of \(h\) signs.
-If it sees a whole program, run it for \(h\) steps. A halt makes the
-letter zero. At the next level we allow \(2h\) signs and \(2h\) steps.
+Group letters into blocks and read each block as one new letter.
+Repeat. Each new letter carries a \emph{window} of signs copied
+from inside its block. In any \(2P\) signs the first \(P\) contain a
+mark and the next \(P\) its successor. We shall arrange the table
+so that the bits between two marks come out in order, even though
+grouping makes us read in jumps.
 
-From outside, a block is one letter. From inside, it is a strip
-of tape on which we can check a proposed rule about that letter.
+At width \(h\) a letter sees \(h\) signs and has \(h\) steps to run
+any complete program it finds. A halt makes the letter zero. At
+each grouping we double both allowances. The space comes from
+the very letters we have grouped together.
 
-We can number \(2^h\) cells with \(h\) bits. This gives ample
-room for the longer test. In \(2h\) steps a tape
-head visits at most \(2h+1\) squares. Even if we write out the tape
-after \emph{every} step, one row below another, the resulting array
-has only \(O(h^2)\) entries. The entire array
-fits in the block for large \(h\).
+With \(h\) bits we can number \(2^h\) cells. In \(2h\) steps the head
+visits at most \(2h+1\) squares. Write the tape after every step,
+one row below another. The whole space-time diagram occupies
+only \(O(h^2)\) squares and fits in a block for large \(h\).
 \begin{center}
 % MO-FIGURE tape
 \begin{tikzpicture}[ink]
@@ -217,13 +217,25 @@ fits in the block for large \(h\).
  \foreach \i in {0,...,6}{\draw[black!32,line width=.45pt] (0,13*\i)--++(117,0);}
  \foreach \x in {39,52,65}{\fill[crimson,opacity=.14] (\x,39) rectangle ++(13,13);}
  \draw[crimson,line width=.85pt] (39,39) rectangle (78,52);
- \fill[crimson] (52,26) rectangle ++(13,13);
+ \foreach \t in {0,...,5}{
+   \pgfmathtruncatemacro{\head}{\t+1}
+   \foreach \i in {0,...,8}{
+     \pgfmathtruncatemacro{\bit}{mod(\i+(\i>0)*(\i<=\t),2)}
+     \ifnum\i=\head
+       \def\shade{black!72}
+       \ifnum\t=2 \def\shade{crimson}\fi
+       \ifnum\t=3 \def\shade{crimson}\fi
+       \fill[\shade] (13*\i,65-13*\t) rectangle ++(13,13);
+       \node[font=\footnotesize,white] at (13*\i+6.5,71.5-13*\t) {\(\bit\)};
+     \else
+       \node[font=\footnotesize,black!78] at (13*\i+6.5,71.5-13*\t) {\(\bit\)};
+     \fi
+   }
+ }
  \node[anchor=east] at (-5,45.5){\(r\)};
  \node[anchor=east] at (-5,32.5){\(r+1\)};
  \node at (58.5,91){One row per step};
- \foreach \x/\m in {45.5/{i-1},58.5/i,71.5/{i+1}}{
-   \fill[black!65] (\x,45.5) circle(.95pt);}
- \draw[black!55,densely dotted,line width=.7pt] (79,52)--(185,72) (66,26)--(227,7);
+ \draw[black!60,densely dotted,line width=.7pt] (79,52)--(118,52)--(185,72) (66,26)--(118,26)--(227,7);
  \foreach \x/\a/\b in {206/{i-1}/{(q,1)},248/{i}/{0},290/{i+1}/{1}}{
    \node at (\x,87){\(\a\)};
    \draw[crimson,fill=crimson,fill opacity=.09,line width=.7pt] (\x-21,50) rectangle ++(42,22);
@@ -235,31 +247,29 @@ fits in the block for large \(h\).
  \node[anchor=west] at (318,17){row \(r+1\)};
 \end{tikzpicture}
 % END-FIGURE tape
-\legendline{The head reads \(1\) in state \(q\) and moves right in state \(q'\).
-The square it enters contains \(0\).}
+\legendline{Here the head (dark squares) flips the bit, switches between \(q\) and \(q'\), and moves right.}
 \end{center}
-Record the state of the head in the square it occupies. To check
-column \(i\) of the next row we need only columns \(i-1,i,i+1\) of
-the present row. The head can reach \(i\) from nowhere else.
-Once the first row is fixed, these checks force all the others.
+Time runs down the page. Mark the head's square with its state.
+The tape is now a one-dimensional cellular automaton~\cite[\S1]{W}.
+The same rule fills each square from the three just above it.
+The head can come from no farther away.
 
-Now make the width an input. One program \(\mathcal A(h,r)\)
-decides whether \(r\) is a legal move or a zero at width \(h\).
-To test \(r\) at width \(2h\), a block guesses an accepting run of
-\(\mathcal A(2h,r)\) and checks it square by square as above.
-The same finite transition table works at every width.
+Now hand somebody the diagram to check. Once the top row is
+right, any error can be caught locally. In the first wrong row, a
+wrong square has three \emph{correct} squares above it.
 
-The rule \(r\) might itself be \emph{one step} in checking a rule
-at width \(4h\). We can tell whether the head moved one square
-correctly without knowing how that check will end. Even when
-the first row is supposed to contain a copy of \(\mathcal A\) itself,
-checking a bit of the copy only requires reading that bit of the
-original (\S\S\ref{table}--\ref{fixed}).
+Only the bottom rules go into the presentation. A single program
+\(\mathcal A(h,r)\) decides whether \(r\) is a move or a zero at width
+\(h\). A block guesses an accepting run of \(\mathcal A(2h,r)\) and checks
+it square by square. The \(2h\)-step limit applies to \(p\).
+The checker can take polynomial time and still fit in \(2^h\) cells.
 
-In fact \(\mathcal A(2h,r)\) takes only polynomial time in \(h\),
-so its whole computation fits in the block. The limit \(2h\) applies
-only to the run of \(p\). We may sweep the block many times to check
-a single step, changing at most two neighbouring cells at a time.
+The rule \(r\) might itself be \emph{one step} in a check at width
+\(4h\). We can check a single head movement without knowing how
+that check ends. Even a test on \(\mathcal A\)'s own text in row zero
+merely reads a bit (\S\S\ref{table}--\ref{fixed}). We sweep the block,
+changing at most two neighbouring cells at a time. To undo a check
+we retrace the sweeps. The automaton need never run backwards.
 
 \newpage
 \section{All sufficiently long words and one long word}\label{last}
@@ -341,27 +351,58 @@ window has two marks and every letter with such a window is zero.
 
 \newpage
 \section{What a letter can see}\label{sample}
-It remains to justify the two facts about surviving words and the
-assertion about windows. A reader interested first in the passage
-to groups can pick up the argument at \S\ref{ring}.
-The checking procedure in \S\S\ref{block}--\ref{read} adapts
-\cite[\S2]{O}, which uses the fixed-point method of Durand, Romashchenko
-and Shen~\cite{D}. Here we can dispense with the colours and
-cancellation argument of~\cite{O}.
+It remains to show that the letters read the right program and that
+we can pass between levels. Readers interested first in the group
+can turn to \S\ref{ring}. Our checking procedure in
+\S\S\ref{block}--\ref{read} adapts \cite[\S2]{O}, which uses the
+fixed-point method of Durand, Romashchenko and Shen~\cite{D}.
+Here we can dispense with the colours and cancellation argument
+of~\cite{O}.
 
-We may start anywhere on the circle. At each level we may also
-choose where to start grouping the letters into blocks. We have to ensure that \emph{any} window containing two marks
-shows the right program. Otherwise we might detect a halt
-of some quite unrelated program.
+Write \(W=\ddelim\,p\,1\,0\cdots0\), padding to the least power
+of two \(P=2^k\ge\max(16,m+2)\). The last \(1\) lets us peel off the
+padding even when \(p\) ends in zero.
 
-The width \(h\) of a letter is the number of signs in its window.
-To make a window of width \(2h\), take one sign from each of the
-first \(2h\) letters of a block, always the first sign. Thus the first sign of any letter, however many levels up,
-is the sign at the very first position it covers in the original word.
-
+The worst place to start reading is just \emph{after} the mark.
+It takes \(P\) signs to find the start of a copy and \(P\) more to
+know we have reached its end. Here is that case for \(p=110\).
+\begin{center}
+% MO-FIGURE periods
+\begin{tikzpicture}[ink]
+ \foreach \off/\labeltext in {0/first,192/next}{
+   \draw[black!55,line width=.55pt] (\off+1,14)--++(0,3)--++(190,0)--++(0,-3);
+   \node at (\off+96,26) {\labeltext\ \(16\) signs};
+   \foreach \i/\bit in {0/1,1/1,2/0,3/1,4/0,5/0,6/0,7/0,8/0,9/0,10/0,11/0,12/0,13/0,14/0}{
+     \ifnum\off=0
+       \node[black!55] at (\off+6+12*\i,0) {\(\bit\)};
+     \else
+       \ifnum\i<3
+         \fill[crimson,opacity=.11] (\off+12*\i,-9) rectangle ++(12,18);
+         \node[crimson] at (\off+6+12*\i,0) {\(\bit\)};
+       \else
+         \node at (\off+6+12*\i,0) {\(\bit\)};
+       \fi
+     \fi
+   }
+   \fill[crimson] (\off+180,-9) rectangle ++(12,18);
+   \node[white] at (\off+186,0) {\(\ddelim\)};
+ }
+ \draw[crimson,line width=.65pt] (192,-12)--++(0,-3)--++(36,0)--++(0,3);
+ \node[crimson,below] at (210,-17) {\(p\)};
+ \draw[black!50,line width=.55pt] (229,-12)--++(0,-3)--++(142,0)--++(0,3);
+ \node[below] at (300,-17) {padding};
+\end{tikzpicture}
+% END-FIGURE periods
+\end{center}
+This is the order in which we want to \emph{read} the signs.
+To find the order in which to \emph{store} them, look at how a window
+is made. Number the \(2^h\) cells of a block by writing \(i-1\) in
+\(h\) bits on cell \(i\). Take the first sign of each of the first \(2h\)
+cells. These signs form the window of the new letter. Even the
+last letter of a word has its whole window inside it.
 \begin{center}
 \begin{tikzpicture}[ink]
- \foreach \i/\a in {0/\ddelim,1/0,2/1,3/1,4/0,5/1,6/0,7/1,8/0}{
+ \foreach \i/\a in {0/\ddelim,1/0,2/1,3/0,4/1,5/0,6/0,7/0,8/0}{
   \pgfmathsetmacro{\xx}{32*\i}
   \draw[black!45,line width=.55pt] (\xx-12,0) rectangle ++(24,44);
   \foreach \y in {14,28}{\draw[black!28,line width=.4pt] (\xx-12,\y)--++(24,0);}
@@ -385,110 +426,98 @@ is the sign at the very first position it covers in the original word.
  \node[anchor=west] at (284,31){nine letters};
  \node[anchor=west] at (284,16){width \(3\) each};
 \end{tikzpicture}
-\legendline{The sampling rule drawn at \(h=3\) for illustration.
-The six red signs give the new window. The dots are entries we do not read.}
+\legendline{Take \(h=3\) just to illustrate the sampling rule. The six red signs give the new
+window. The grey dots stand for signs we skip.}
 \end{center}
 
-The new letter reads \(\ddelim\,01101\). We cannot tell where the
-program ends until we see a second \(\ddelim\). If the next block
-of blocks starts here, these nine letters contribute just one sign,
-the mark \(\ddelim\), to a window of twelve signs.
+This letter reads \(\ddelim\,01010\). The first bit is already
+wrong for \(p=110\). But the letter sees only one mark, so it
+tests nothing. We must get the order right by the time two
+marks fit in a window.
 
-Number the bottom level \(0\) and write \(h_j,L_j\) for the width
-and block length at level \(j\). To address cell \(i\) we store
-\(i-1\) in \(h_j\) bits. The extra stop makes the block length odd.
-The number \(d_j\) of original letters in one level \(j\) letter
-therefore satisfies
-\[
- h_j=2^jH,\qquad L_j=2^{h_j}+1,\qquad
- d_0=1,\quad d_{j+1}=L_jd_j .
-\]
-For example, adjacent letters at level one start \(2^H+1\)
-places apart. More generally, a letter at level \(j+1\) starting at
-\(s\) reads the signs at
-\[
-          s,\ s+d_j,\ s+2d_j,\ \ldots,\ s+(2h_j-1)d_j .
-\]
-We have gained room to see the program, but we are now reading
-it in jumps. We must arrange for the signs to come out in order.
+If the next grouping starts here, only the mark is passed on.
+In general, each block inherits its first sign from its first letter.
+If successive letters advance by \(a\) places in \(W\), then successive
+blocks advance by \((2^h+1)a\) places, since their starts are
+\(2^h+1\) letters apart. We count modulo \(P\) throughout.
+
+For instance, grouping in nines multiplies the stride by \(9\).
+The next factors are \(65,4097,\ldots\), all \(1\) modulo \(16\).
+If we stored \(W\) in the obvious order, we would go on reading
+every ninth sign for ever. So store every ninth sign to begin with.
+This works because \(9\cdot9\equiv1\pmod{16}\).
 
 \newpage
 \section{One permutation suffices}\label{permutation}
-Suppose for a moment that the stride were always \(d\), prime to \(P\).
-We would simply store the \(i\)-th sign at place \(di\bmod P\). To
-read the signs in order we would then walk in steps of \(d\).
-The stride changes at every level. Fortunately it stops changing
-modulo \(P\) by the time a window can recognize a complete program.
-
-Write \(W=\ddelim\,p\,1\,0\cdots0\), padding to the least power of two
-\(P=2^k\ge\max(16,m+2)\). The last \(1\) marks the end of the data.
-Since each \(L_j\) is odd, every \(d_j\) is prime to \(P\). Once
-\(h_j\ge k\) we have \(L_j\equiv1\pmod P\). Let \(d\) be the eventual
-residue of the \(d_j\) and put \(W_i\) at place \(di\bmod P\), as above.
-
+The counter advances by one. We choose which sign of \(W\) to
+store at each counter value. We want the stride in \(W\) to be \(1\)
+modulo larger and larger powers of two. Since grouping multiplies
+the stride by \(1+2^h\), try \(1-2^h\). Indeed,
+\[
+                 (1-2^h)(1+2^h)=1-2^{2h}.
+\]
+Number the signs of \(W\) from zero. At counter value \(s\) put
+\[
+                        w(s)=W_{(1-2^H)s\bmod P}.
+\]
+By induction the first signs at width \(h\) advance by \(1-2^h\)
+in \(W\). Changing the start of a block changes only the starting place.
 \begin{center}
 \begin{tikzpicture}[ink]
- \foreach \i in {0,...,5}{
-   \pgfmathsetmacro{\xx}{54*\i}
-   \node[font=\scriptsize] at (\xx,87){\(\i\)};
-   \foreach \y in {0,64}{
-     \draw[black!42,line width=.45pt] (\xx-27,\y-10) rectangle ++(54,20);
+ \foreach \i/\a/\b in {0/\ddelim/0,1/1/0,2/1/0,3/0/0,4/1/0,5/0/0,6/0/0,7/0/0}{
+   \pgfmathsetmacro{\xx}{42*\i}
+   \pgfmathtruncatemacro{\j}{8+\i}
+   \node[font=\scriptsize] at (\xx,70){\(\i\)};
+   \node[font=\scriptsize] at (\xx,-20){\(\j\)};
+   \foreach \y in {0,50}{
+     \draw[black!42,line width=.45pt] (\xx-21,\y-10) rectangle ++(42,20);
    }
-   \ifodd\i \def\hi{0}\def\lo{64}\else \def\hi{64}\def\lo{0}\fi
-   \fill[crimson,opacity=.085] (\xx-27,\hi-10) rectangle ++(54,20);
-   \ifnum\i=0
-     \node[crimson] at (\xx,\hi){\(\ddelim\)};
-     \node[black!64] at (\xx,\lo){\(W_M\)};
-   \else
-     \node[crimson] at (\xx,\hi){\(W_{\i}\)};
-     \node[black!64] at (\xx,\lo){\(W_{M+\i}\)};
-   \fi
-   \ifnum\i<5
+   \ifodd\i \def\hi{0}\def\lo{50}\else \def\hi{50}\def\lo{0}\fi
+   \fill[crimson,opacity=.085] (\xx-21,\hi-10) rectangle ++(42,20);
+   \node[crimson] at (\xx,\hi){\(\a\)};
+   \node[black!64] at (\xx,\lo){\(\b\)};
+   \ifnum\i<7
     \ifodd\i
-     \draw[sweep] (\xx+6,12)--(\xx+48,52);
+     \draw[sweep] (\xx+5,12)--(\xx+37,38);
     \else
-     \draw[sweep] (\xx+6,52)--(\xx+48,12);
+     \draw[sweep] (\xx+5,38)--(\xx+37,12);
     \fi
    \fi
  }
- \node[anchor=east,font=\scriptsize] at (-35,87){\(j\)};
- \node[anchor=east] at (-35,64){place \(j\)};
- \node[anchor=east] at (-35,0){place \(M+j\)};
- \foreach \y in {0,64}{\node at (311,\y){\(\cdots\)};}
+ \foreach \y in {70,-20}{\node[anchor=east,font=\scriptsize] at (-28,\y){\(s\)};}
+ \foreach \y in {50,0}{\node[anchor=east] at (-28,\y){\(w(s)\)};}
 \end{tikzpicture}
-\legendline{Take \(P=2^{H+1}=2M\), so \(d=M+1\). Even positions stay put.
-Odd positions trade halves. The first six signs are read along the arrows.}
+\legendline{In the example with \(H=3\) and \(P=16\), the counter reads the top row, then
+the bottom. The blocks start at \(0,9,2,11,4,\ldots\). Their first signs, in red,
+give \(\ddelim\,1101\ldots\) in order.}
 \end{center}
 
-Now suppose a window at level \(j+1\) sees two successive marks
-\(\ddelim\). With stride \(d_j\) it visits each place once per turn,
-so the marks are exactly \(P\) places apart in the window. Hence
+The \(2h\) signs in a new window come from the old letters.
+Their stride \(1-2^h\) is odd, hence prime to \(P\). We visit each
+position once in \(P\) steps, so the marks are exactly \(P\) steps
+apart even when the bits are out of order.
+
+Now suppose the window sees two marks. Then
 \[
-             P<2h_j\le 2^{h_j}.
+                        P<2h\le 2^h .
 \]
-It follows that \(L_j,L_{j+1},\ldots\) are all \(1\) modulo \(P\),
-so \(d_j\equiv d\pmod P\). Starting at the first mark we read exactly
-\(W\). A window of length \(2P\) suffices from any starting place.
+Since \(P\) is a power of two, \(P\mid 2^h\). The stride is already
+\(1\) modulo \(P\). Thus as soon as we can read a program, we read
+the right one. And by width \(2P\) we can read it from every start.
 
-Above the bottom the test works as follows. Between each pair of
-successive marks strip off the trailing zeroes and then the last \(1\).
-Thus \(\ddelim\,0101\,0^{11}\ddelim\) gives \(010\). Read an all-zero
-string as the empty program. Declare the letter zero if any program
-so obtained halts in at most \(h\) steps, where \(h\) is its width.
-With fewer than two marks there is no test.
+Above the bottom, take the string between each pair of successive
+marks, remove the trailing zeros and the last \(1\), and run the
+result for as many steps as the width allows. Treat an all-zero
+string as the empty program. Any halt makes the letter zero.
 
-For any one width we could list all the letters that this test
-declares zero. We need a single finite table to do the work at
-every width.
 
 \section{Admissible windows}\label{target}
-At the bottom choose a starting place and advance one place per
-letter. Each letter has \(H\) signs, of which only the first matters
-here. Higher up, partition the infinite sequence into blocks with any
-choice of origin and take windows as in \S\ref{sample}. Call any
-finite stretch of the resulting windows \emph{admissible}. It extends
-in both directions. Grouping complete blocks gives another admissible
-stretch, and every admissible stretch upstairs arises this way.
+Start with a doubly infinite sequence of bottom letters. The
+counter prescribes only the first of each letter's \(H\) signs.
+Group into blocks at any origin, form windows and repeat. Call
+any finite stretch of these windows \emph{admissible}. Grouping
+whole blocks preserves admissibility, and every admissible stretch
+upstairs arises this way.
 
 Write \(E(w)\) for any spelling of \(w\) in idle blocks with these
 windows. An idle block has no check in progress. Recall that a word
@@ -733,10 +762,9 @@ nothing about how the head got there.
 
 \newpage
 \section{A finite rule table}\label{table}
-We now build the program of \S\ref{space}. For the moment write
-\(a\) for any program text. Let \(\tau\) record a proposed accepting
-run of \(a\) on the width \(2h\) and a rule \(r\). To check a step of
-this run we need only the transition table of the interpreter.
+We now build the checker of \S\ref{space}. For any program text \(a\),
+let \(\tau\) record a proposed accepting run of \(a\) on \(2h\) and a rule \(r\).
+To check a step we need only the interpreter's transition table.
 
 Use a fixed one-tape interpreter, with a distinguished origin. On
 acceptance it returns there and freezes in a specified state and symbol.
@@ -755,22 +783,23 @@ the first signs of the first \(2h\) cells of its block, in a fixed
 two-bit alphabet, and its mutable bits from the indicated slot.
 Both sides have the same windows. For a zero we read slot zero.
 
-Encode a tape symbol and a possible head state in a fixed number
-of bits. With separate symbols for the two input bits, each bit of row
-zero is a constant, an input bit or its complement. As in \S\ref{space}, column \(i\) of the next row is a fixed
-function of columns \(i-1,i,i+1\). Express each output bit using
-two-input NAND gates and guess the output of each gate too.
-For example, one test checks
+Write \(c_i^{(u)}\) for the contents of site \(i\) at time \(u\),
+including the head state if present. The local rule has the form
 \[
-                        z=\neg(x\wedge y).
+           c_i^{(u+1)}=\varphi\bigl(c_{i-1}^{(u)},c_i^{(u)},c_{i+1}^{(u)}\bigr).
 \]
-It reads just three bits, however long the computations of \(x\) and
-\(y\). Check the initial row, the blank boundaries, all these updates
-and the accepting cell in row \(T-1\). This is Cook's computation
-tableau \cite{C}. The first row forces every subsequent row. The
-input occupies fewer than \(\frac{T}{4}\) cells, so the head cannot
-reach either boundary. Thus the tests can all pass exactly when
-\(a\) accepts in the allotted time.
+For example, the picture in \S\ref{space} shows
+\(\varphi((q,1),0,1)=(q',0)\). The value on triples with several heads
+is immaterial. A correct run has just one.
+
+Use a fixed number of bits per square. Each bit of row zero is
+a constant, an input bit or its complement. Write \(\varphi\) with NAND
+gates and guess the intermediate bits. Each gate gives one test
+\(z=\neg(x\wedge y)\). Check row zero, the blank boundaries, all gates
+and the accepting square in row \(T-1\). This is Cook's computation
+tableau~\cite{C}. The input occupies fewer than \(\frac{T}{4}\) squares, so the head
+cannot reach either boundary. Some guess passes all the tests
+precisely when \(a\) accepts in time.
 
 Number the cell bits in row order, then the gate bits in order of row,
 column and gate. Number the tests by the four families above, in the
@@ -872,10 +901,9 @@ This proves the assertion of \S\ref{wordclock} about word lengths.
 
 \newpage
 \section{Putting the circle into the algebra}\label{ring}
-The word algebra of \S\ref{wordclock} is the same for every \(p\).
-All that distinguishes one program from another is the circle of
-signs. A word can fit the circle at one starting place and fail to fit
-at another. We shall keep track of the starting place in the algebra.
+The counter need not fit inside a letter. We can put it between
+letters. In a product \(abc\) starting at \(s\), for instance, the four
+counter readings should be \(s,s+1,s+2,s+3\), taken modulo \(P\).
 
 Write \(A\) for the bottom alphabet, \(B_0\) for its word algebra,
 \(\sigma(a)\) for the first sign of \(a\in A\), and \(w(s)\) for the sign
@@ -892,8 +920,10 @@ to \(B_0\), subject to
        a z_i=\left(z_i+\prod_{r<i} z_r\right)a
             \qquad(a\in A,\ 0\le i<k).
 \end{equation}
-The empty product is \(1\). These are the rules for adding one in
-binary. Bit \(i\) changes just when every lower bit is set.
+The empty product is \(1\). On the left we read bit \(i\) after \(a\).
+On the right we compute it before \(a\). Over \(\F\) adding \(1\)
+flips the bit, and the product is \(1\) exactly when all lower bits
+are set. Thus \(011\) goes to \(100\), and \(111\) to \(000\).
 
 Let \(e_s\) be the product taking \(z_i\) if bit \(i\) of \(s\) is set
 and \(1+z_i\) otherwise. These orthogonal idempotents sum to \(1\).
@@ -950,36 +980,37 @@ but \(e_6 c=0\). Thus \(e_4abc=0\), whatever the original word rules.
 
 \newpage
 \section{A witness for every surviving word}\label{witness}
-To see that the long word of \S\ref{last} survives, use matrices over
-\(B_0\). Rows are starting places and columns are finishing places.
-In the picture \(abc\) contributes to entry \((1,4)\) because
-\(E_{12}E_{23}E_{34}=E_{14}\). Send \(z_i\) to the diagonal of the
-\(i\)-th bits and put
+In matrices over \(B_0\), let rows be starting places and columns
+finishing places. The path for \(abc\) gives \(E_{12}E_{23}E_{34}=E_{14}\).
+Send \(z_i\) to the diagonal of the \(i\)-th bits and put
 \[
   a\longmapsto\sum_{s\,:\,w(s)=\sigma(a)} E_{s,s+1}\,\bar a ,
 \]
 where \(\bar a\) is the class of \(a\) in \(B_0\) and indices are cyclic.
-These matrices satisfy the bit and sign relations. If \(u\) fits at
-\(s\), row \(s\) has entry \(\bar u\) at \(s+|u|\) and zeros elsewhere.
-Otherwise that row is zero. This respects the original zeros and
-the replacements, which preserve signs. Since \(e_s\) selects row \(s\),
+These matrices satisfy the bit and sign relations. Row \(s\) of
+\(u\) vanishes unless \(u\) fits there. Since replacements preserve
+signs, they and the original zeros hold in every row. The idempotent
+\(e_s\) selects row \(s\), so
 \[
-       e_s u\ne0 \quad\Longleftrightarrow\quad
-       u\text{ survives and fits at }s .
+                 e_s u \longmapsto E_{s,s+|u|}\,\bar u
+                 \qquad\text{if \(u\) fits at \(s\)}.
 \]
-For such a word \(u\), the matrices of \(e_s v\) for its prefixes \(v\) are linearly independent.
-Even prefixes ending in the same column have nonzero coefficients
-of different degrees. Thus
+Thus a basis of \(R\) consists of surviving word classes with a
+permitted starting place. Different pairs give different matrix
+entries or distinct basis elements of \(B_0\) in the same entry.
+We concatenate when endpoints match and get zero otherwise.
+Our long word has \(t+1\) independent prefixes, one in each degree
+from \(0\) to \(t\). Hence
 \[
   R\text{ is finite}\ \Longleftrightarrow\ U(p)\text{ halts},
   \qquad U(p)\text{ halts at }t\ \Longrightarrow\ |R|>t .
 \]
 
 \section{A name for each row}\label{cost}
-The table for one sign has \(P=2^k\) bits. For instance, \(256\)
-bits make \(64\) rows of four bits each. But there are only \(16\)
-possible rows. Write out \emph{all} sixteen once and refer to them
-afterwards by name \cite{L}.
+To specify \(D_\lambda\), put a \(1\) wherever the counter calls for
+\(\lambda\) and a \(0\) elsewhere. Suppose the table has \(256\) bits.
+Split it into \(64\) rows of four bits. There are only \(16\) possible
+rows. Write out all sixteen once and refer to them by name~\cite{L}.
 
 In general take \(q=2^b\) maximal with \(q\le\frac{k}{2}\).
 There are \(\frac{P}{q}\) rows of \(q\) bits but only \(2^q\le\sqrt P\)
@@ -1369,5 +1400,6 @@ puts us at the first halting problem.
 \bibitem[R]{R} T. Rokicki, \href{https://arxiv.org/abs/2612.24883}{The Gilbert--Howie groups \(H(9,4)\) and \(H(9,7)\) are finite} (2026).
 \bibitem[S]{S} A. Sipo\textcommabelow{s}, \href{https://mathoverflow.net/q/480631}{Function related to length of group presentations: is it computable?} MathOverflow 480631 (2024), with comments.
 \bibitem[V]{V} N. A. Vavilov, A. V. Smolensky and B. Sury, \href{https://arxiv.org/abs/1107.5414}{Unitriangular factorisations of Chevalley groups} (2011).
+\bibitem[W]{W} S. Wolfram, \href{https://content.wolfram.com/sw-publications/academic/1984/computation-theory-of-cellular-automata.pdf}{Computation theory of cellular automata}, Comm. Math. Phys. \textbf{96} (1984), 15--57.
 \end{thebibliography}
 \end{document}

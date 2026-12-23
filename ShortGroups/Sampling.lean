@@ -45,6 +45,16 @@ theorem level_lt_width (hH : 4 ≤ H) (j : ℕ) : j < width H j :=
 
 variable {m : ℕ}
 
+/-- Each block length supplies the next factor in a difference of squares. -/
+theorem stride_formula (H m j : ℕ) :
+    (1 - 2 ^ H : ZMod (2 ^ m)) * stride H j = 1 - 2 ^ width H j := by
+  induction j with
+  | zero => simp [stride, width]
+  | succ j ih =>
+    rw [stride, Nat.cast_mul, ← mul_assoc, ih, blockSize, Nat.cast_add, Nat.cast_pow,
+      Nat.cast_one, Nat.cast_ofNat, width_succ, two_mul, pow_add]
+    ring
+
 private theorem stable_from {j : ℕ} (hm : m ≤ width H j) {k : ℕ} (h : j ≤ k) :
     (stride H k : ZMod (2 ^ m)) = stride H j := by
   induction k, h using Nat.le_induction with
@@ -78,6 +88,15 @@ variable {α : Type*}
 /-- The bottom packet uses the inverse of the stabilized permutation. -/
 def encode (hH : 4 ≤ H) (w : ZMod (2 ^ m) → α) (x : ZMod (2 ^ m)) : α :=
   w ((perm hH m m).symm x)
+
+/-- The sign at bottom position `x` can be read directly from the packet. -/
+theorem encode_formula (hH : 4 ≤ H) (w : ZMod (2 ^ m) → α) (x : ZMod (2 ^ m)) :
+    encode hH w x = w ((1 - 2 ^ H) * x) := by
+  have hz : (2 : ZMod (2 ^ m)) ^ width H m = 0 := by
+    simpa using ZMod.natCast_pow_eq_zero_of_le 2 (level_lt_width hH m).le
+  apply congrArg w
+  rw [Equiv.symm_apply_eq, perm_apply, ← mul_assoc, mul_comm (stride H m : ZMod (2 ^ m)),
+    stride_formula, hz, sub_zero, one_mul]
 
 def sample (hH : 4 ≤ H) (w : ZMod (2 ^ m) → α)
     (j : ℕ) (x : ZMod (2 ^ m)) (i : ℕ) : α :=

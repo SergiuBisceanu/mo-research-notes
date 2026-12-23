@@ -1,6 +1,8 @@
 import ShortGroups
 import Lean.Util.CollectAxioms
 
+#print axioms ShortGroups.Sampling.stride_formula
+#print axioms ShortGroups.Sampling.encode_formula
 #print axioms ShortGroups.Sampling.stride_stable
 #print axioms ShortGroups.Sampling.decode
 #print axioms ShortGroups.Sampling.trigger_sound
@@ -183,7 +185,9 @@ run_cmd do
         unless roots.contains c.name do
           if let .thmInfo _ := c then thms := thms + 1
           roots := roots.insert c.name
-  for root in [`ShortGroups.Sampling.stride_stable,
+  for root in [`ShortGroups.Sampling.stride_formula,
+      `ShortGroups.Sampling.encode_formula,
+      `ShortGroups.Sampling.stride_stable,
       `ShortGroups.Sampling.decode,
       `ShortGroups.Sampling.trigger_sound,
       `ShortGroups.Sampling.trigger_iff,

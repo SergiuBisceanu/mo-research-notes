@@ -1,52 +1,55 @@
-For total relator length, $f$ is **not computable**. It has Turing degree $\mathbf 0'$ and satisfies
+For total relator length, $f$ is **not computable**. It has Turing degree $\mathbf 0'$ and, for some $c,C>0$ and all large $n$,
 
 $$
-S(\lfloor cn\rfloor)\le f(n)\le S(\lceil Cn\rceil)
+S(\lfloor cn\rfloor)\le f(n)\le S(\lceil Cn\rceil),
 $$
 
-for some $c,C>0$ and all large $n$, where $S$ counts steps in the two-symbol busy beaver problem. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [Lean proof](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L123-L180)
+where $S$ counts steps in the two-symbol busy beaver problem. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [Lean proof](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L123-L180)
 
-[Hamkins's idea](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1251342_480631) is to make $f(n)$ a deadline. From $p$ construct a presentation of length $n$ whose group, if $p$ halts at time $t$, is finite of order at least $t$.
+[Hamkins's idea](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1251342_480631) is to make $f(n)$ a deadline. Given $p$, construct a presentation of length $n$ whose group, if $p$ halts at time $t$, is finite of order at least $t$.
 
-In $\mathbf F_2[x]$ impose $x^{r+1}=0$ whenever $p$ halts within $r$ steps. A first halt at $t$ leaves the basis $1,x,\ldots,x^t$. One relation suffices, but we cannot tell when to stop looking for it.
+In $\mathbf F_2[x]$ impose $x^{r+1}=0$ whenever $p$ halts within $r$ steps. A first halt at $t$ leaves $1,x,\ldots,x^t$. The trouble is knowing when to stop looking for the relation.
 
-Now use words in noncommuting variables. Allow length-preserving substitutions and declare certain subwords zero. A word survives if no sequence of substitutions exposes a zero. Its prefixes survive in distinct degrees.
+Use noncommuting letters instead. A word *survives* if no length-preserving substitutions expose a subword declared zero. Every piece survives too, so we can't leave long stretches of blank tape.
 
-Repeat $p$ along the word using a binary counter. Each letter sees $h$ signs and vanishes if it sees a whole copy of $p$ halting within $h$ steps.
+Put $W=\sharp p1\,00\ldots0$ on a circle of $P=2^k$ places. A $k$-bit counter advances once per letter and wraps round. Even starting just after $\sharp$, we find a mark in the first $P$ signs and its successor in the next $P$. Strip the trailing zeros and final $1$ to recover $p$.
 
-Group $2^h$ cells and a stop sign into one letter and repeat, doubling $h$. The block easily holds the $O(h^2)$ entries recording $2h$ steps on $O(h)$ squares. Each new entry depends on three above it.
+![Two periods for p = 110](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/periods.png)
 
-![Checking one tape square](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/tape.png)
+Give each letter a window of $h$ signs. Group $2^h$ letters and a stop into one letter whose window takes the first signs of the first $2h$ letters. If it sees a whole program halting within $2h$ steps, it vanishes. Repeat, doubling $h$.
 
-*Only the bottom rules are written down.* Following [§2 of the periodic-group paper](https://github.com/openai/math/blob/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), make the width an input to one polynomial-time rule checker $\mathcal A(h,r)$. A block verifies a guessed accepting run of $\mathcal A(2h,r)$ square by square. Even if $r$ is one step in a check at width $4h$, we can verify that step without finishing the check.
-
-The first row must contain $\mathcal A$'s own text. Write $u[v]$ for program $u$ with $v$ attached as quoted data. First write a checker $B$ which, given $x$, expects $x[x]$ there. *Only then* set $\mathcal A=B[B]$. The first $B$ supplies the instructions, the second the value of $x$. Copying $x$ once verbatim and once in quotes reconstructs $\mathcal A$ without calling it.
-
-Suppose $ab\leftrightarrow cd$ and $ad=0$. Changing $b$ first would kill $ab$. Store both pairs. One bit selects which to read, and only a verified move can flip it.
-
-One path to zero kills a word. Make each step reversible and put the zero just *beyond* a failed test. A bad guess stops short and can turn back. Going backwards, if a failed test bars the way, we are already at zero.
-
-Trim off any checks cut short at the ends, losing at most two blocks per end. In a survivor we can undo the rest. The blocks spell a survivor, since any path to zero upstairs could be replayed below.
-
-Conversely, *survivors expand to survivors*. Starting with idle blocks, every change of reading is legal upstairs. A verified zero or a halt detected below would also give a zero upstairs.
-
-![Complete blocks and a block without its ends](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/blocks.png)
-
-If arbitrarily long words survived, they would do so at every fixed level. But if $p$ halts, eventually every letter detects it.
-
-Yet *one long word survives*. Cut both ends off an idle block at the last $h<t$ (or the bottom, where we omit the test). This level cannot detect the halt, and the next check needs cell $1$. The remaining $2^h-1\ge 2h\ge t$ letters expand to a survivor.
-
-Thus the word algebra $R$ over $\mathbf F_2$ is finite, but its additive group needs at least $t+1$ generators since the prefixes are independent. To exploit multiplication, take the Steinberg group $\operatorname{St}_5(R)$. It contains $(R,+)$, is [finite for finite $R$](https://arxiv.org/abs/0904.3153), and satisfies
+Grouping makes us read in jumps. At bottom width $H$, let counter value $i$ prescribe $W_{(1-2^H)i\bmod P}$. Successive width-$h$ letters then advance through $W$ by $1-2^h$, since
 
 $$
-x_{12}(a+b)=x_{12}(a)x_{12}(b),\qquad
-x_{13}(ab)=[x_{12}(a),x_{23}(b)].
+(1-2^h)(1+2^h)=1-2^{2h}.
 $$
 
-If $x,y$ name $x_{12}(a),x_{23}(b)$, the relator $xyx^{-1}y^{-1}z^{-1}$ names their commutator $z$. Five letters once, then one per use.
+The stride is odd, so marks are $P$ apart. Two marks require $P<2h\le 2^h$, hence the stride is already $1\bmod P$. We read the right program.
 
-An $s$-state machine takes $O(s\log s)$ bits. Make rows of $q$ bits by rounding $\frac{1}{2}\log_2 s$ down to a power of two. There are $O(s)$ rows but only $2^q\le\sqrt s$ patterns. Naming them costs $O(\sqrt s\log s)=o(s)$ letters. One name per row brings the total to $O(s)$.
+Mark the head's square with its state and the tape becomes a cellular automaton. The $O(h^2)$ squares recording $2h$ steps fit in the block. Fix the top row. A wrong square in the first wrong row has three *correct* squares above it, so a local test catches it.
 
-Conversely, enumerate finite quotients $Q$ of $G$ and finite lists $W$ of words containing $1$, provably closed in $G$ under appending generators and their inverses. Then $|Q|\le|G|\le|W|$ since we can read any word within $W$, letter by letter. For finite $G$ take $Q=G$ and one word per element. A halting oracle selects the terminating searches, giving $f(n)$.
+![One local update](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/tape.png)
 
-To [print the presentation](https://doi.org/10.1007/s00224-001-1052-0), split its $O(n\log n)$ bits into $O(n)$ rows of $b=\lfloor\log_2 n\rfloor$ bits. Each row gets one state pointing to a leaf of a shared binary tree. The path to the root spells the row, one bit per edge. The tree has $2^{b+1}-1<2n$ states. Run the search, wait another $|G|$ steps and halt.
+*Only the bottom rules are written down.* Adapting [§2 of the periodic-group paper](https://github.com/openai/math/blob/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), use one polynomial-time rule checker $\mathcal A(h,r)$. A block verifies a guessed accepting run of $\mathcal A(2h,r)$ square by square. Even if $r$ is one step in a further check, we can verify that step alone.
+
+Row zero needs $\mathcal A$'s text. Write $u[v]$ for $u$ with $v$ attached as quoted data. First write a checker $B$ which, given $x$, expects $x[x]$ there. Then set $\mathcal A=B[B]$. The second $B$ supplies $x$. Copying it verbatim and in quotes reconstructs $\mathcal A$ without calling it.
+
+To avoid passing through $ad=0$ on the way from $ab$ to $cd$, store both pairs and switch one bit after a reversible check. A bad guess stops before a failed test. Put zero just beyond it, so any obstruction to retracing a check already kills the word.
+
+Trim off checks cut short at the ends, losing at most two blocks per end. In a survivor we can undo the rest. The blocks spell a survivor since any path to zero upstairs could be replayed below. Conversely, survivors expand to survivors. Every switch is legal upstairs and any halt seen below is visible upstairs too.
+
+![Whole blocks and the interior of one block](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/blocks.png)
+
+Arbitrarily long survivors would persist at every fixed level. But once $h\ge\max(2P,t)$ above the bottom, every letter detects the halt.
+
+Yet *one long word survives*. At the last $h<t$ (or the bottom, where we omit the test), cut both ends off an idle block. This level can't detect the halt and the next check needs cell $1$. The remaining $2^h-1\ge 2h\ge t$ letters expand to a survivor.
+
+Take surviving word classes with a permitted starting position as a basis over $\mathbf F_2$. Concatenate when endpoints match, giving zero on a mismatch or a dead word. This finite algebra $R$ has $t+1$ independent prefixes in different degrees.
+
+The Steinberg group $\operatorname{St}_5(R)$ contains $(R,+)$, is [finite for finite $R$](https://arxiv.org/abs/0904.3153), and satisfies $x_{13}(ab)=[x_{12}(a),x_{23}(b)]$. If $x,y$ name the two factors, $xyx^{-1}y^{-1}z^{-1}$ names their commutator $z$. Five letters once, then one per use.
+
+For an $s$-state machine the counter table takes $O(s\log s)$ bits. Split it into rows of $q$ bits, rounding $\frac{1}{2}\log_2 s$ down to a power of two. Naming all $2^q\le\sqrt s$ patterns costs $O(\sqrt s\log s)=o(s)$ letters. One name per row gives $O(s)$ letters.
+
+Conversely, seek a quotient of $G$ of order $N$ and $N$ words including $1$, provably closed in $G$ under appending signed generators. They represent every element, so $N\le |G|\le N$. For finite $G$ take $G$ itself and one word per element. A halting oracle selects the successful searches, giving $f(n)$.
+
+To [print the presentation](https://doi.org/10.1007/s00224-001-1052-0), split its $O(n\log n)$ bits into $O(n)$ rows of $b=\lfloor\log_2 n\rfloor$ bits. Each row gets a state pointing into a shared binary tree of $2^{b+1}-1<2n$ states. The path from the chosen leaf to the root spells the row. Run the search, wait another $N$ steps and halt.

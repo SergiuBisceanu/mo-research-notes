@@ -17,7 +17,9 @@ def main : IO Unit := do
         if let .axiomInfo _ := ci then throw <| IO.userError s!"Local axiom {ci.name}"
         if base.contains ci.name then throw <| IO.userError s!"Already imported {ci.name}"
         cs := cs.insert ci.name ci
-  for root in [`ShortGroups.Sampling.stride_stable,
+  for root in [`ShortGroups.Sampling.stride_formula,
+      `ShortGroups.Sampling.encode_formula,
+      `ShortGroups.Sampling.stride_stable,
       `ShortGroups.Sampling.decode,
       `ShortGroups.Sampling.trigger_sound,
       `ShortGroups.Sampling.trigger_iff,

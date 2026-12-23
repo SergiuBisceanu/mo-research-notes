@@ -40,8 +40,9 @@ theorem Sheet.remove_empty (P : Sheet f r) :
       rfl
   unique := P.unique
 
-theorem raw_bound [Fintype A] [Fintype I] [Finite G] (P : Sheet f r) {n : ℕ}
-    (h : ∑ i, (r i).length ≤ n) : Nat.card G ≤ maxOrder n := by
+theorem bounded_syntax [Fintype A] [Fintype I] [Finite G] (P : Sheet f r) {n : ℕ}
+    (h : ∑ i, (r i).length ≤ n) :
+    ∃ p : SyntaxAt n, cost p ≤ n ∧ Nonempty (G ≃* groupOf p) := by
   have names : Fintype.card A ≤ n := by
     have e := Fintype.card_le_of_surjective _ P.used
     rw [Fintype.card_sigma] at e
@@ -56,6 +57,11 @@ theorem raw_bound [Fintype A] [Fintype I] [Finite G] (P : Sheet f r) {n : ℕ}
       (f := fun _ : J => 1) (g := fun j => (r j.val).length) (fun j _ => j.property)
     simpa using hh.trans sum
   obtain ⟨p,hp,⟨e⟩⟩ := toSyntax P.remove_empty (n := n) ⟨names,count,sum⟩
+  exact ⟨p,hp,⟨e⟩⟩
+
+theorem raw_bound [Fintype A] [Fintype I] [Finite G] (P : Sheet f r) {n : ℕ}
+    (h : ∑ i, (r i).length ≤ n) : Nat.card G ≤ maxOrder n := by
+  obtain ⟨p,hp,⟨e⟩⟩ := bounded_syntax P h
   rw [Nat.card_congr e.toEquiv]
   exact order_le _ hp
 
@@ -83,7 +89,8 @@ theorem arbitrary_presentation [Fintype A] [Fintype I] (r : I → Word A) {n : �
   raw_bound (canonical r) h
 
 
-theorem positive (n : ℕ) : 0 < maxOrder n := by
+theorem trivial_syntax (n : ℕ) :
+    ∃ p : SyntaxAt n, cost p ≤ n ∧ Nonempty (Unit ≃* groupOf p) := by
   let f : Fin 0 → Unit := Fin.elim0
   let r : Fin 0 → Word (Fin 0) := Fin.elim0
   have P : Sheet f r :=
@@ -93,7 +100,11 @@ theorem positive (n : ℕ) : 0 < maxOrder n := by
         ext u
         have h : u = 1 := Subsingleton.elim _ _
         exact h.symm ▸ (map_one φ).trans (map_one ψ).symm }
-  exact Nat.card_pos.trans_le (raw_bound P (by simp : ∑ i, (r i).length ≤ n))
+  exact bounded_syntax P (by simp)
+
+theorem positive (n : ℕ) : 0 < maxOrder n := by
+  obtain ⟨p,hp,⟨e⟩⟩ := trivial_syntax n
+  exact Nat.card_pos.trans_le ((Nat.card_congr e.toEquiv).le.trans (order_le p hp))
 
 theorem attained (n : ℕ) :
     ∃ p : SyntaxAt n, cost p ≤ n ∧ Finite (groupOf p) ∧ Nat.card (groupOf p) = maxOrder n := by

@@ -142,12 +142,13 @@ theorem program_groups :
 
 /-- Every fixed partial recursive clock has short perfect presentations.
 The interpreter reads a fixed prefix followed by the unmodified input,
-so both halting and divergence are preserved. -/
-theorem effective_program_groups {V : Machine} (ev : Invariance.Effective V) :
+so both halting and divergence are preserved. Its clock reports
+at least 2^(t+1) on an evaluation with output t. -/
+theorem exponential_program_groups {V : Machine} (ev : Invariance.Effective V) :
     ∃ C : ℕ, 0 < C ∧ ∀ m ≥ 16, ∀ p : List Bool, p.length ≤ m * Nat.log 2 m →
       ∃ d : SyntaxAt (C*m), cost d ≤ C*m ∧ commutator (groupOf d) = ⊤ ∧
         (Finite (groupOf d) ↔ ∃ t, V p = some t) ∧
-        ∀ t, V p = some t → t ≤ Nat.card (groupOf d) := by
+        ∀ t, V p = some t → 2^(t+1) ≤ Nat.card (groupOf d) := by
   unfold Invariance.Effective Partrec at ev
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ev
   obtain ⟨C,pos,groups⟩ := program_groups
@@ -176,8 +177,15 @@ theorem effective_program_groups {V : Machine} (ev : Invariance.Effective V) :
     cases V p <;> simp
   · intro t ht
     rw [ht] at eval
-    obtain ⟨s,hs,le⟩ := Interpreter.executes _ _ eval
-    exact le.trans (bound s hs)
+    obtain ⟨s,hs,_⟩ := Interpreter.executes _ _ eval
+    obtain ⟨k,hk,hclock⟩ := (Interpreter.spec _ _).mp hs
+    have ok := (Part.mem_some_iff.mp (Nat.rfind_spec hk)).symm
+    obtain ⟨x,lt,hx⟩ := (Interpreter.check_iff _ _).mp ok
+    have xt : x = t :=
+      Part.mem_unique (Nat.Partrec.Code.evaln_sound hx) (Part.eq_some_iff.mp eval)
+    refine le_trans ?_ (bound s hs)
+    rw [← hclock, Interpreter.clock]
+    exact Nat.pow_le_pow_right (by decide) (by omega)
 
 theorem states :
     ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ∃ N, ∀ n ≥ N,
@@ -233,5 +241,16 @@ theorem perfect_one_query :
   refine ⟨fun c => A * (budget c + 16), enlarge.comp computableBudget, ?_⟩
   intro f major
   exact cutoff (fun n => f (A * (n + 16))) (fun n => (bound n).trans (major _))
+
+theorem effective_program_groups {V : Machine} (ev : Invariance.Effective V) :
+    ∃ C : ℕ, 0 < C ∧ ∀ m ≥ 16, ∀ p : List Bool, p.length ≤ m * Nat.log 2 m →
+      ∃ d : SyntaxAt (C*m), cost d ≤ C*m ∧ commutator (groupOf d) = ⊤ ∧
+        (Finite (groupOf d) ↔ ∃ t, V p = some t) ∧
+        ∀ t, V p = some t → t ≤ Nat.card (groupOf d) := by
+  obtain ⟨C,pos,h⟩ := exponential_program_groups ev
+  refine ⟨C,pos,fun m hm p len => ?_⟩
+  obtain ⟨d,cost,perfect,finite,bound⟩ := h m hm p len
+  refine ⟨d,cost,perfect,finite,fun t ht => le_trans ?_ (bound t ht)⟩
+  exact (Nat.le_succ t).trans Nat.lt_two_pow_self.le
 
 end ShortGroups

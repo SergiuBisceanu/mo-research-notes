@@ -2,7 +2,7 @@ For total relator length, $f$ is **not computable**. It has Turing degree $\math
 $$
  S(\lfloor cn\rfloor)\le f(n)\le S(\lceil Cn\rceil)
 $$
-for all large $n$. The lower bound already holds for perfect groups. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [Lean proof](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L146-L235)
+for all large $n$. The lower bound already holds for perfect groups. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [Lean proof](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L190-L243)
 
 Following [Hamkins](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1251342_480631), construct from a program $p$ a presentation of length $n$ such that if $p$ halts at time $t$, the group is finite of order at least $t$. Then we need only run $p$ for $f(n)$ steps.
 

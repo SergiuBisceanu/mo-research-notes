@@ -149,26 +149,26 @@ theorem range (p : List Bool) (t i : ℕ) (hi : (M.input p).length + t ≤ i) :
 
 section Lists
 
-private abbrev Data := M.Λ × List M.Γ × List M.Γ
+abbrev Data := M.Λ × List M.Γ × List M.Γ
 
-private def view (s : M.Data) : M.Config := ⟨s.1,Turing.Tape.mk₂ s.2.1 s.2.2⟩
+def view (s : M.Data) : M.Config := ⟨s.1,Turing.Tape.mk₂ s.2.1 s.2.2⟩
 
-private def instruction (u : M.Λ × M.Γ) : M.Λ × M.Γ × Bool × Bool :=
+def instruction (u : M.Λ × M.Γ) : M.Λ × M.Γ × Bool × Bool :=
   match M.tm u.1 u.2 with
   | none => (u.1,u.2,false,false)
   | some (q,.move .left) => (q,u.2,true,false)
   | some (q,.move .right) => (q,u.2,false,true)
   | some (q,.write a) => (q,a,false,false)
 
-private def move (x : (M.Λ × M.Γ × Bool × Bool) × List M.Γ × List M.Γ) : M.Data :=
+def move (x : (M.Λ × M.Γ × Bool × Bool) × List M.Γ × List M.Γ) : M.Data :=
   let (q,a,l,r) := x.1
   let (L,R) := x.2
   (q,bif l then (L.tail,L.headI::a::R.tail) else
      bif r then (a::L,R.tail) else (L,a::R.tail))
 
-private def jump (s : M.Data) := M.move (M.instruction (s.1,s.2.2.headI),s.2)
+def jump (s : M.Data) := M.move (M.instruction (s.1,s.2.2.headI),s.2)
 
-private theorem project (s : M.Data) : M.view (M.jump s) = M.advance (M.view s) := by
+theorem project (s : M.Data) : M.view (M.jump s) = M.advance (M.view s) := by
   rcases s with ⟨q,l,r⟩
   simp only [jump,move,instruction,view,advance,TM0.step]
   rw [show (Turing.Tape.mk₂ l r).head = r.headI from rfl]
@@ -179,7 +179,7 @@ private theorem project (s : M.Data) : M.view (M.jump s) = M.advance (M.view s) 
     · cases d <;> rfl
     · rfl
 
-private theorem projects (s : M.Data) (k : ℕ) :
+theorem projects (s : M.Data) (k : ℕ) :
     M.view (M.jump^[k] s) = M.advance^[k] (M.view s) := by
   induction k with
   | zero => rfl

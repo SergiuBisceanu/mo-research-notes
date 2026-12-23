@@ -43,6 +43,8 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.Paper.attained
 #print axioms ShortGroups.Paper.present
 #print axioms ShortGroups.Paper.word_group
+#print axioms ShortGroups.finite_of_normal_torsion
+#print axioms ShortGroups.Steinberg.Family.finite_on_of_conj
 #print axioms ShortGroups.Steinberg.finite_ring
 #print axioms ShortGroups.Steinberg.perfect
 #print axioms ShortGroups.Steinberg.ShortFamily.extend_x
@@ -158,6 +160,7 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.Raw.Standard.Wiring.fixed
 #print axioms ShortGroups.Raw.Standard.Wiring.exists_rules
 #print axioms ShortGroups.program_groups
+#print axioms ShortGroups.exponential_program_groups
 #print axioms ShortGroups.effective_program_groups
 #print axioms ShortGroups.states
 #print axioms ShortGroups.bits
@@ -167,6 +170,172 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.dominates
 #print axioms ShortGroups.one_query
 #print axioms ShortGroups.perfect_one_query
+#print axioms ShortGroups.two_le_max
+#print axioms ShortGroups.two_attained
+#print axioms ShortGroups.two_power
+#print axioms ShortGroups.Paper.two_raw_bound
+#print axioms ShortGroups.Search.Raw.exactOrder_relative
+#print axioms ShortGroups.Search.Raw.two_upper_degree
+#print axioms ShortGroups.Balls.stable
+#print axioms ShortGroups.Balls.ball_large
+#print axioms ShortGroups.Balls.size_witness
+#print axioms ShortGroups.Balls.wordProblem_partrec
+#print axioms ShortGroups.Balls.wordProblem_spec
+#print axioms ShortGroups.Balls.ballSize_partrec
+#print axioms ShortGroups.Balls.ballSize_spec
+#print axioms ShortGroups.Balls.Family.one_query
+#print axioms ShortGroups.Balls.Family.no_finiteness_decider
+#print axioms ShortGroups.Balls.Family.no_computable_majorant
+#print axioms ShortGroups.Balls.Family.degree
+#print axioms ShortGroups.Steinberg.Congruence.heisenberg
+#print axioms ShortGroups.Steinberg.Congruence.natural
+#print axioms ShortGroups.Steinberg.Congruence.kernel_finite_iff
+#print axioms ShortGroups.Steinberg.Congruence.kernel_bound
+#print axioms ShortGroups.Steinberg.Congruence.matrix_power
+#print axioms ShortGroups.Steinberg.Congruence.transfer_two
+#print axioms ShortGroups.Steinberg.Congruence.transfer_detect
+#print axioms ShortGroups.Steinberg.Congruence.torsion
+#print axioms ShortGroups.Steinberg.Congruence.detect
+#print axioms ShortGroups.Steinberg.Congruence.residual
+#print axioms ShortGroups.Palette.matrix_cancel
+#print axioms ShortGroups.PowerWitness.top_term
+#print axioms ShortGroups.PowerWitness.no_return
+#print axioms ShortGroups.PowerWitness.finite_order_iff
+#print axioms ShortGroups.PowerWitness.matrix_finite_order_iff
+#print axioms ShortGroups.PowerWitness.packet_ne_zero
+#print axioms ShortGroups.PowerWitness.align
+#print axioms ShortGroups.PowerWitness.packet_nilpotent
+#print axioms ShortGroups.PowerWitness.program_order
+#print axioms ShortGroups.PowerWitness.witness_order
+#print axioms ShortGroups.PowerWitness.diagonal_ne_zero_iff
+#print axioms ShortGroups.PowerWitness.diagonal_order
+#print axioms ShortGroups.PowerWitness.named_presentation
+#print axioms ShortGroups.PowerWitness.program_generators
+#print axioms ShortGroups.PowerWitness.generator_bits
+#print axioms ShortGroups.PowerWitness.generator_states
+#print axioms ShortGroups.PowerWitness.generator_one_query
+#print axioms ShortGroups.PowerWitness.generator_degree
+#print axioms ShortGroups.OrderProblem.signs_eq
+#print axioms ShortGroups.OrderProblem.word_pr
+#print axioms ShortGroups.OrderProblem.order_iff
+#print axioms ShortGroups.OrderProblem.matrix_order_iff
+#print axioms ShortGroups.OrderProblem.undecidable_steinberg_subgroup
+#print axioms ShortGroups.OrderProblem.undecidable_matrix_subgroup
+#print axioms ShortGroups.OrderProblem.fixed_presentation
+#print axioms ShortGroups.OrderProblem.signed_undecidable
+#print axioms ShortGroups.OrderProblem.presented_undecidable
+#print axioms ShortGroups.Reader.loop
+#print axioms ShortGroups.Reader.stops
+#print axioms ShortGroups.Reader.path_laws
+#print axioms ShortGroups.Reader.path_ne
+#print axioms ShortGroups.FixedVector.packet_projection_iff
+#print axioms ShortGroups.FixedVector.witness_projection_iff
+#print axioms ShortGroups.FixedVector.witness_representation
+#print axioms ShortGroups.Markers.finite
+#print axioms ShortGroups.Markers.valid
+#print axioms ShortGroups.Markers.nonzero_model
+#print axioms ShortGroups.Markers.stops_of_nil
+#print axioms ShortGroups.Markers.test
+#print axioms ShortGroups.Markers.zero_iff
+#print axioms ShortGroups.Markers.marker_iff
+#print axioms ShortGroups.Markers.novikov_boone
+#print axioms ShortGroups.WordProblem.of_commutator
+#print axioms ShortGroups.WordProblem.of_roots
+#print axioms ShortGroups.Paper.finite_quotient
+#print axioms ShortGroups.Steinberg.Shift.embed_injective
+#print axioms ShortGroups.Steinberg.Shift.natural
+#print axioms ShortGroups.Steinberg.Collapse.preserve_algebra
+#print axioms ShortGroups.Steinberg.Collapse.pairwise_commute
+#print axioms ShortGroups.Steinberg.Collapse.square
+#print axioms ShortGroups.Steinberg.Collapse.nonidentity
+#print axioms ShortGroups.Steinberg.Collapse.collapse_iff
+#print axioms ShortGroups.Steinberg.Collapse.survives_subgroup
+#print axioms ShortGroups.Steinberg.Collapse.tensor_collapse_iff
+#print axioms ShortGroups.Steinberg.Collapse.tensor_survives
+#print axioms ShortGroups.OddPhases.token_interval
+#print axioms ShortGroups.OddPhases.Layer.read_interval
+#print axioms ShortGroups.OddPhases.Literal.different_offsets
+#print axioms ShortGroups.OddPhases.Hierarchy.arbitrarily_large
+#print axioms ShortGroups.OddPhases.decode_survives
+#print axioms ShortGroups.OddPhases.table_invariant
+#print axioms ShortGroups.OddPhases.long_words
+#print axioms ShortGroups.Truncations.System.finite_iff
+#print axioms ShortGroups.Truncations.System.two
+#print axioms ShortGroups.Truncations.System.rf
+#print axioms ShortGroups.Truncations.System.quotient_power
+#print axioms ShortGroups.Truncations.System.rf_two
+#print axioms ShortGroups.Truncations.System.size
+#print axioms ShortGroups.Truncations.family
+#print axioms ShortGroups.Truncations.lower
+#print axioms ShortGroups.OneRelation.marker_iff
+#print axioms ShortGroups.OneRelation.commute
+#print axioms ShortGroups.OneRelation.order_two
+#print axioms ShortGroups.OneRelation.collapse_iff
+#print axioms ShortGroups.OneRelation.normal_iff
+#print axioms ShortGroups.OneRelation.survives
+#print axioms ShortGroups.OneRelation.word_pr
+#print axioms ShortGroups.OneRelation.read_relation
+#print axioms ShortGroups.OneRelation.reduction
+#print axioms ShortGroups.OneRelation.undecidable_on_family
+#print axioms ShortGroups.OneRelation.words_undecidable
+#print axioms ShortGroups.OneRelation.normal_undecidable
+#print axioms ShortGroups.Higman.Grid.universal
+#print axioms ShortGroups.Higman.Machine.device
+#print axioms ShortGroups.Higman.Device.realize
+#print axioms ShortGroups.Higman.universal_algebra
+#print axioms ShortGroups.Higman.recursive_of_embedding
+#print axioms ShortGroups.Higman.higman
+#print axioms ShortGroups.OneRelation.fixed_ambient
+#print axioms ShortGroups.OneRelation.one_relation
+#print axioms ShortGroups.AdianRabin.one_word
+#print axioms ShortGroups.adian_rabin_markov
+#print axioms ShortGroups.WordGrading.grading
+#print axioms ShortGroups.WordGrading.truncates
+#print axioms ShortGroups.WordGrading.separated
+#print axioms ShortGroups.WordGrading.finite_iff
+#print axioms ShortGroups.WordGrading.prefix_sums
+#print axioms ShortGroups.WordGrading.matrix_nil
+#print axioms ShortGroups.Steinberg.Congruence.Grading.transfers
+#print axioms ShortGroups.Steinberg.Congruence.Grading.torsion
+#print axioms ShortGroups.Steinberg.Congruence.Offsets.odd_of_relocation
+#print axioms ShortGroups.Steinberg.Congruence.Offsets.long_representative
+#print axioms ShortGroups.Schreier.run_pr
+#print axioms ShortGroups.Schreier.run_spec
+#print axioms ShortGroups.Schreier.compile
+#print axioms ShortGroups.Truncations.kernel_family
+#print axioms ShortGroups.WordGrading.system
+#print axioms ShortGroups.WordGrading.kazhdan
+#print axioms ShortGroups.Colored.matrixNil
+#print axioms ShortGroups.Stability.pad_injective
+#print axioms ShortGroups.Colored.Hierarchy.bits
+#print axioms ShortGroups.Colored.Hierarchy.property_T
+#print axioms ShortGroups.Colored.Hierarchy.one_query
+#print axioms ShortGroups.Colored.Hierarchy.degree
+#print axioms ShortGroups.Colored.Hierarchy.undecidable
+#print axioms ShortGroups.Colored.Hierarchy.dominates
+#print axioms ShortGroups.Parameter.Compiled.tableau_selfpoint
+#print axioms ShortGroups.Parameter.compiled
+#print axioms ShortGroups.Parameter.Compiled.exists_hierarchy
+#print axioms ShortGroups.theorem_B
+#print axioms ShortGroups.two_degree
+#print axioms ShortGroups.two_one_query
+#print axioms ShortGroups.two_bits
+#print axioms ShortGroups.two_dominates
+#print axioms ShortGroups.Colored.Hierarchy.amenability_undecidable
+#print axioms ShortGroups.WordGrading.nil_of_exponent
+#print axioms ShortGroups.ProTwo.universal
+#print axioms ShortGroups.ProTwo.quotient
+#print axioms ShortGroups.ProTwo.presentation
+#print axioms ShortGroups.ProTwo.finite_iff
+#print axioms ShortGroups.WordGrading.long_powers
+#print axioms ShortGroups.Colored.Hierarchy.exponent_iff
+#print axioms ShortGroups.three_properties
+#print axioms ShortGroups.pro_two_undecidable
+#print axioms ShortGroups.OneRelation.Short.one_relation_short
+#print axioms ShortGroups.OneRelation.Short.bound
+#print axioms ShortGroups.Dictionary.signed
+#print axioms ShortGroups.Kazhdan.all_ranks
+#print axioms ShortGroups.Kazhdan.congruence
 #print axioms ShortGroups.not_computable
 
 open Lean Elab Command
@@ -229,6 +398,8 @@ run_cmd do
       `ShortGroups.Paper.attained,
       `ShortGroups.Paper.present,
       `ShortGroups.Paper.word_group,
+      `ShortGroups.finite_of_normal_torsion,
+      `ShortGroups.Steinberg.Family.finite_on_of_conj,
       `ShortGroups.Steinberg.finite_ring,
       `ShortGroups.Steinberg.perfect,
       `ShortGroups.Steinberg.ShortFamily.extend_x,
@@ -343,6 +514,7 @@ run_cmd do
       `ShortGroups.Raw.Standard.Wiring.fixed,
       `ShortGroups.Raw.Standard.Wiring.exists_rules,
       `ShortGroups.program_groups,
+      `ShortGroups.exponential_program_groups,
       `ShortGroups.effective_program_groups,
       `ShortGroups.states,
       `ShortGroups.bits,
@@ -352,6 +524,172 @@ run_cmd do
       `ShortGroups.dominates,
       `ShortGroups.one_query,
       `ShortGroups.perfect_one_query,
+      `ShortGroups.two_le_max,
+      `ShortGroups.two_attained,
+      `ShortGroups.two_power,
+      `ShortGroups.Paper.two_raw_bound,
+      `ShortGroups.Search.Raw.exactOrder_relative,
+      `ShortGroups.Search.Raw.two_upper_degree,
+      `ShortGroups.Balls.stable,
+      `ShortGroups.Balls.ball_large,
+      `ShortGroups.Balls.size_witness,
+      `ShortGroups.Balls.wordProblem_partrec,
+      `ShortGroups.Balls.wordProblem_spec,
+      `ShortGroups.Balls.ballSize_partrec,
+      `ShortGroups.Balls.ballSize_spec,
+      `ShortGroups.Balls.Family.one_query,
+      `ShortGroups.Balls.Family.no_finiteness_decider,
+      `ShortGroups.Balls.Family.no_computable_majorant,
+      `ShortGroups.Balls.Family.degree,
+      `ShortGroups.Steinberg.Congruence.heisenberg,
+      `ShortGroups.Steinberg.Congruence.natural,
+      `ShortGroups.Steinberg.Congruence.kernel_finite_iff,
+      `ShortGroups.Steinberg.Congruence.kernel_bound,
+      `ShortGroups.Steinberg.Congruence.matrix_power,
+      `ShortGroups.Steinberg.Congruence.transfer_two,
+      `ShortGroups.Steinberg.Congruence.transfer_detect,
+      `ShortGroups.Steinberg.Congruence.torsion,
+      `ShortGroups.Steinberg.Congruence.detect,
+      `ShortGroups.Steinberg.Congruence.residual,
+      `ShortGroups.Palette.matrix_cancel,
+      `ShortGroups.PowerWitness.top_term,
+      `ShortGroups.PowerWitness.no_return,
+      `ShortGroups.PowerWitness.finite_order_iff,
+      `ShortGroups.PowerWitness.matrix_finite_order_iff,
+      `ShortGroups.PowerWitness.packet_ne_zero,
+      `ShortGroups.PowerWitness.align,
+      `ShortGroups.PowerWitness.packet_nilpotent,
+      `ShortGroups.PowerWitness.program_order,
+      `ShortGroups.PowerWitness.witness_order,
+      `ShortGroups.PowerWitness.diagonal_ne_zero_iff,
+      `ShortGroups.PowerWitness.diagonal_order,
+      `ShortGroups.PowerWitness.named_presentation,
+      `ShortGroups.PowerWitness.program_generators,
+      `ShortGroups.PowerWitness.generator_bits,
+      `ShortGroups.PowerWitness.generator_states,
+      `ShortGroups.PowerWitness.generator_one_query,
+      `ShortGroups.PowerWitness.generator_degree,
+      `ShortGroups.OrderProblem.signs_eq,
+      `ShortGroups.OrderProblem.word_pr,
+      `ShortGroups.OrderProblem.order_iff,
+      `ShortGroups.OrderProblem.matrix_order_iff,
+      `ShortGroups.OrderProblem.undecidable_steinberg_subgroup,
+      `ShortGroups.OrderProblem.undecidable_matrix_subgroup,
+      `ShortGroups.OrderProblem.fixed_presentation,
+      `ShortGroups.OrderProblem.signed_undecidable,
+      `ShortGroups.OrderProblem.presented_undecidable,
+      `ShortGroups.Reader.loop,
+      `ShortGroups.Reader.stops,
+      `ShortGroups.Reader.path_laws,
+      `ShortGroups.Reader.path_ne,
+      `ShortGroups.FixedVector.packet_projection_iff,
+      `ShortGroups.FixedVector.witness_projection_iff,
+      `ShortGroups.FixedVector.witness_representation,
+      `ShortGroups.Markers.finite,
+      `ShortGroups.Markers.valid,
+      `ShortGroups.Markers.nonzero_model,
+      `ShortGroups.Markers.stops_of_nil,
+      `ShortGroups.Markers.test,
+      `ShortGroups.Markers.zero_iff,
+      `ShortGroups.Markers.marker_iff,
+      `ShortGroups.Markers.novikov_boone,
+      `ShortGroups.WordProblem.of_commutator,
+      `ShortGroups.WordProblem.of_roots,
+      `ShortGroups.Paper.finite_quotient,
+      `ShortGroups.Steinberg.Shift.embed_injective,
+      `ShortGroups.Steinberg.Shift.natural,
+      `ShortGroups.Steinberg.Collapse.preserve_algebra,
+      `ShortGroups.Steinberg.Collapse.pairwise_commute,
+      `ShortGroups.Steinberg.Collapse.square,
+      `ShortGroups.Steinberg.Collapse.nonidentity,
+      `ShortGroups.Steinberg.Collapse.collapse_iff,
+      `ShortGroups.Steinberg.Collapse.survives_subgroup,
+      `ShortGroups.Steinberg.Collapse.tensor_collapse_iff,
+      `ShortGroups.Steinberg.Collapse.tensor_survives,
+      `ShortGroups.OddPhases.token_interval,
+      `ShortGroups.OddPhases.Layer.read_interval,
+      `ShortGroups.OddPhases.Literal.different_offsets,
+      `ShortGroups.OddPhases.Hierarchy.arbitrarily_large,
+      `ShortGroups.OddPhases.decode_survives,
+      `ShortGroups.OddPhases.table_invariant,
+      `ShortGroups.OddPhases.long_words,
+      `ShortGroups.Truncations.System.finite_iff,
+      `ShortGroups.Truncations.System.two,
+      `ShortGroups.Truncations.System.rf,
+      `ShortGroups.Truncations.System.quotient_power,
+      `ShortGroups.Truncations.System.rf_two,
+      `ShortGroups.Truncations.System.size,
+      `ShortGroups.Truncations.family,
+      `ShortGroups.Truncations.lower,
+      `ShortGroups.OneRelation.marker_iff,
+      `ShortGroups.OneRelation.commute,
+      `ShortGroups.OneRelation.order_two,
+      `ShortGroups.OneRelation.collapse_iff,
+      `ShortGroups.OneRelation.normal_iff,
+      `ShortGroups.OneRelation.survives,
+      `ShortGroups.OneRelation.word_pr,
+      `ShortGroups.OneRelation.read_relation,
+      `ShortGroups.OneRelation.reduction,
+      `ShortGroups.OneRelation.undecidable_on_family,
+      `ShortGroups.OneRelation.words_undecidable,
+      `ShortGroups.OneRelation.normal_undecidable,
+      `ShortGroups.Higman.Grid.universal,
+      `ShortGroups.Higman.Machine.device,
+      `ShortGroups.Higman.Device.realize,
+      `ShortGroups.Higman.universal_algebra,
+      `ShortGroups.Higman.recursive_of_embedding,
+      `ShortGroups.Higman.higman,
+      `ShortGroups.OneRelation.fixed_ambient,
+      `ShortGroups.OneRelation.one_relation,
+      `ShortGroups.AdianRabin.one_word,
+      `ShortGroups.adian_rabin_markov,
+      `ShortGroups.WordGrading.grading,
+      `ShortGroups.WordGrading.truncates,
+      `ShortGroups.WordGrading.separated,
+      `ShortGroups.WordGrading.finite_iff,
+      `ShortGroups.WordGrading.prefix_sums,
+      `ShortGroups.WordGrading.matrix_nil,
+      `ShortGroups.Steinberg.Congruence.Grading.transfers,
+      `ShortGroups.Steinberg.Congruence.Grading.torsion,
+      `ShortGroups.Steinberg.Congruence.Offsets.odd_of_relocation,
+      `ShortGroups.Steinberg.Congruence.Offsets.long_representative,
+      `ShortGroups.Schreier.run_pr,
+      `ShortGroups.Schreier.run_spec,
+      `ShortGroups.Schreier.compile,
+      `ShortGroups.Truncations.kernel_family,
+      `ShortGroups.WordGrading.system,
+      `ShortGroups.WordGrading.kazhdan,
+      `ShortGroups.Colored.matrixNil,
+      `ShortGroups.Stability.pad_injective,
+      `ShortGroups.Colored.Hierarchy.bits,
+      `ShortGroups.Colored.Hierarchy.property_T,
+      `ShortGroups.Colored.Hierarchy.one_query,
+      `ShortGroups.Colored.Hierarchy.degree,
+      `ShortGroups.Colored.Hierarchy.undecidable,
+      `ShortGroups.Colored.Hierarchy.dominates,
+      `ShortGroups.Parameter.Compiled.tableau_selfpoint,
+      `ShortGroups.Parameter.compiled,
+      `ShortGroups.Parameter.Compiled.exists_hierarchy,
+      `ShortGroups.theorem_B,
+      `ShortGroups.two_degree,
+      `ShortGroups.two_one_query,
+      `ShortGroups.two_bits,
+      `ShortGroups.two_dominates,
+      `ShortGroups.Colored.Hierarchy.amenability_undecidable,
+      `ShortGroups.WordGrading.nil_of_exponent,
+      `ShortGroups.ProTwo.universal,
+      `ShortGroups.ProTwo.quotient,
+      `ShortGroups.ProTwo.presentation,
+      `ShortGroups.ProTwo.finite_iff,
+      `ShortGroups.WordGrading.long_powers,
+      `ShortGroups.Colored.Hierarchy.exponent_iff,
+      `ShortGroups.three_properties,
+      `ShortGroups.pro_two_undecidable,
+      `ShortGroups.OneRelation.Short.one_relation_short,
+      `ShortGroups.OneRelation.Short.bound,
+      `ShortGroups.Dictionary.signed,
+      `ShortGroups.Kazhdan.all_ranks,
+      `ShortGroups.Kazhdan.congruence,
       `ShortGroups.not_computable] do
     unless roots.contains root do throwError "Missing result {root}"
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}

@@ -14,8 +14,9 @@ abbrev ShortWord (A : Type) := {w : List A // w.length ≤ 2}
 noncomputable def monomial {A : Type} (w : ShortWord A) :=
   (w.val.map (FreeAlgebra.ι (ZMod 2))).prod
 
-structure ShortFamily (A G : Type) [Group G] where
-  x : Root 5 → ShortWord A → G
+/-- Short relations in rank five or higher. -/
+structure ShortFamily (A G : Type) [Group G] (extra : ℕ := 0) where
+  x : Root (extra + 5) → ShortWord A → G
   square : ∀ p u, x p u * x p u = 1
   commute : ∀ p q, p.col ≠ q.row → p.row ≠ q.col →
     ∀ u v, x p u * x q v = x q v * x p u

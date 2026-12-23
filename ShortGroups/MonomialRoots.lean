@@ -1,4 +1,5 @@
 import ShortGroups.ShortFamily
+import Mathlib.Data.Fintype.Card
 import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.Tactic.Group
 
@@ -39,34 +40,43 @@ private theorem associate {a b c : G} (ac : Commute a c)
   rw [commutatorElement_def a, conjugate_commutatorElement, eq, ac.eq, mul_inv_cancel_right,
     left_mul de, (commute_bracket de.symm ce.symm).eq, mul_inv_cancel_right]
 
-private theorem fifth : ∀ i j k l : Fin 5, ∃ t, t ≠ i ∧ t ≠ j ∧ t ≠ k ∧ t ≠ l := by
-  decide
+variable {extra : ℕ}
 
-private def hub (p : Root 5) : Fin 5 := (Family.spare (by decide : 3 ≤ 5) p.row p.col).choose
+private theorem fifth (i j k l : Fin (extra + 5)) : ∃ t, t ≠ i ∧ t ≠ j ∧ t ≠ k ∧ t ≠ l := by
+  have h : ({i,j,k,l} : Finset _).card ≤ 4 := by
+    exact (Finset.card_insert_le i _).trans (Nat.succ_le_succ
+      ((Finset.card_insert_le j _).trans (Nat.succ_le_succ
+        ((Finset.card_insert_le k _).trans (by simp)))))
+  obtain ⟨t,_,ht⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (show ({i,j,k,l} : Finset _).card < (Finset.univ : Finset (Fin (extra + 5))).card by
+      rw [Finset.card_univ,Fintype.card_fin]; omega)
+  exact ⟨t,by simpa using ht⟩
 
-private theorem hub_left (p : Root 5) : p.row ≠ hub p :=
-  (Family.spare (by decide : 3 ≤ 5) p.row p.col).choose_spec.1
+private def hub (p : Root (extra + 5)) : Fin (extra + 5) := (Family.spare (by omega : 3 ≤ extra + 5) p.row p.col).choose
 
-private theorem hub_right (p : Root 5) : hub p ≠ p.col :=
-  (Family.spare (by decide : 3 ≤ 5) p.row p.col).choose_spec.2
+private theorem hub_left (p : Root (extra + 5)) : p.row ≠ hub p :=
+  (Family.spare (by omega : 3 ≤ extra + 5) p.row p.col).choose_spec.1
 
-variable (f : ShortFamily A G)
+private theorem hub_right (p : Root (extra + 5)) : hub p ≠ p.col :=
+  (Family.spare (by omega : 3 ≤ extra + 5) p.row p.col).choose_spec.2
+
+variable (f : ShortFamily A G extra)
 
 /-- A provisional definition by the first cut, through one chosen index. -/
-noncomputable def word (p : Root 5) : List A → G
+noncomputable def word (p : Root (extra + 5)) : List A → G
   | [] => f.x p ⟨[], by simp⟩
   | a :: w =>
     if h : (a :: w).length ≤ 2 then f.x p ⟨a :: w, h⟩
     else ⁅f.x ⟨p.row,hub p,hub_left p⟩ ⟨[a],by simp⟩, word ⟨hub p,p.col,hub_right p⟩ w⁆
 
-theorem word_short (p : Root 5) (w : List A) (h : w.length ≤ 2) :
+theorem word_short (p : Root (extra + 5)) (w : List A) (h : w.length ≤ 2) :
     f.word p w = f.x p ⟨w,h⟩ := by
   cases w with
   | nil => rw [word]
   | cons a w => rw [word, dif_pos h]
 
 private def Comms (m : ℕ) : Prop :=
-  ∀ p q : Root 5, p.col ≠ q.row → p.row ≠ q.col →
+  ∀ p q : Root (extra + 5), p.col ≠ q.row → p.row ≠ q.col →
     ∀ u v : List A, u.length ≤ m → v.length ≤ m → Commute (f.word p u) (f.word q v)
 
 private def Products (m : ℕ) : Prop :=
@@ -79,7 +89,7 @@ private theorem comms_two : f.Comms 2 := by
   rw [f.word_short _ u hu, f.word_short _ v hv]
   exact f.commute p q hp hq _ _
 
-private theorem prod_two (i j k : Fin 5) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+private theorem prod_two (i j k : Fin (extra + 5)) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
     (u v : List A) (h : u.length + v.length ≤ 2) :
     ⁅f.word ⟨i,j,ij⟩ u, f.word ⟨j,k,jk⟩ v⁆ = f.word ⟨i,k,ik⟩ (u ++ v) := by
   rw [f.word_short _ u (by omega), f.word_short _ v (by omega),
@@ -90,7 +100,7 @@ variable {m : ℕ}
 
 /-- The two cuts of three blocks agree if the intermediate indices are distinct. -/
 private theorem move (hc : f.Comms m) (hp : f.Products m)
-    (i j k l : Fin 5) (ij : i ≠ j) (ik : i ≠ k) (il : i ≠ l) (jk : j ≠ k)
+    (i j k l : Fin (extra + 5)) (ij : i ≠ j) (ik : i ≠ k) (il : i ≠ l) (jk : j ≠ k)
     (jl : j ≠ l) (kl : k ≠ l) (u v w : List A) (hu : 0 < u.length)
     (hv : 0 < v.length) (hw : 0 < w.length) (ht : u.length + v.length + w.length ≤ m+1) :
     ⁅f.word ⟨i,j,ij⟩ u, f.word ⟨j,l,jl⟩ (v ++ w)⁆ =
@@ -108,11 +118,11 @@ private theorem move (hc : f.Comms m) (hp : f.Products m)
 
 /-- For the first cut, compare any two intermediate indices by moving to
 the second cut through an index distinct from both. -/
-private theorem first (hc : f.Comms m) (hp : f.Products m) (i j k : Fin 5)
+private theorem first (hc : f.Comms m) (hp : f.Products m) (i j k : Fin (extra + 5))
     (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k) (a : A) (v : List A) (hv : 2 ≤ v.length)
     (ht : v.length ≤ m) :
     ⁅f.word ⟨i,j,ij⟩ [a], f.word ⟨j,k,jk⟩ v⁆ = f.word ⟨i,k,ik⟩ (a :: v) := by
-  let p : Root 5 := ⟨i,k,ik⟩
+  let p : Root (extra + 5) := ⟨i,k,ik⟩
   have hh : f.word p (a :: v) = ⁅f.word ⟨i,hub p,hub_left p⟩ [a],
       f.word ⟨hub p,k,hub_right p⟩ v⁆ := by
     rw [word, dif_neg (by rw [List.length_cons]; omega), f.word_short _ [a] (by simp)]
@@ -122,7 +132,7 @@ private theorem first (hc : f.Comms m) (hp : f.Products m) (i j k : Fin 5)
   | cons b w =>
     rw [List.length_cons] at hv ht
     obtain ⟨l,li,lj,lk,lh⟩ := fifth i j k (hub p)
-    have h (t : Fin 5) (it : i ≠ t) (tk : t ≠ k) (tl : t ≠ l) :=
+    have h (t : Fin (extra + 5)) (it : i ≠ t) (tk : t ≠ k) (tl : t ≠ l) :=
       f.move hc hp i t l k it li.symm ik tl tk lk [a] [b] w
         (by simp) (by simp) (by omega) (by simp only [List.length_singleton]; omega)
     exact (h j ij jk lj.symm).trans (h (hub p) (hub_left p) (hub_right p) lh.symm).symm
@@ -147,8 +157,8 @@ private theorem next_products (hm : 2 ≤ m) (hc : f.Comms m) (hp : f.Products m
         (by omega) (by omega)
 
 private theorem next_left (hm : 2 ≤ m) (hp : f.Products (m+1))
-    (p q : Root 5) (pq : p.col ≠ q.row) (qp : p.row ≠ q.col) (u : List A)
-    (hu : u.length ≤ m+1) (g : G) (old : ∀ r : Root 5, r.col ≠ q.row → r.row ≠ q.col →
+    (p q : Root (extra + 5)) (pq : p.col ≠ q.row) (qp : p.row ≠ q.col) (u : List A)
+    (hu : u.length ≤ m+1) (g : G) (old : ∀ r : Root (extra + 5), r.col ≠ q.row → r.row ≠ q.col →
       ∀ v : List A, v.length ≤ m → Commute (f.word r v) g) : Commute (f.word p u) g := by
   by_cases h : u.length ≤ m
   · exact old p pq qp _ h
@@ -181,23 +191,23 @@ private theorem bounds (m : ℕ) (hm : 2 ≤ m) : f.Comms m ∧ f.Products m := 
     have hp := f.next_products hm ih.1 ih.2
     exact ⟨f.next_comms hm ih.1 hp,hp⟩
 
-theorem word_commute (p q : Root 5) (pq : p.col ≠ q.row) (qp : p.row ≠ q.col)
+theorem word_commute (p q : Root (extra + 5)) (pq : p.col ≠ q.row) (qp : p.row ≠ q.col)
     (u v : List A) : Commute (f.word p u) (f.word q v) :=
   (f.bounds (u.length + v.length + 2) (by omega)).1 p q pq qp u v (by omega) (by omega)
 
-private theorem positive (i j k : Fin 5) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+private theorem positive (i j k : Fin (extra + 5)) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
     (u v : List A) (hu : 0 < u.length) (hv : 0 < v.length) :
     ⁅f.word ⟨i,j,ij⟩ u, f.word ⟨j,k,jk⟩ v⁆ = f.word ⟨i,k,ik⟩ (u ++ v) :=
   (f.bounds (u.length + v.length) (by omega)).2 i j k ij jk ik u v hu hv le_rfl
 
-theorem word_square (p : Root 5) (u : List A) : f.word p u * f.word p u = 1 := by
+theorem word_square (p : Root (extra + 5)) (u : List A) : f.word p u * f.word p u = 1 := by
   by_cases h : u.length ≤ 2
   · rw [f.word_short _ _ h, f.square]
   cases u with
   | nil => simp at h
   | cons a t =>
     rw [List.length_cons] at h
-    obtain ⟨l,il,lj⟩ := Family.spare (by decide : 3 ≤ 5) p.row p.col
+    obtain ⟨l,il,lj⟩ := Family.spare (by omega : 3 ≤ extra + 5) p.row p.col
     have e := f.positive p.row l p.col il lj p.ne [a] t (by simp) (by omega)
     change _ = f.word p (a :: t) at e
     have h' := f.word_commute ⟨p.row,l,il⟩ p il.symm p.ne [a] (a :: t)
@@ -206,7 +216,7 @@ theorem word_square (p : Root 5) (u : List A) : f.word p u * f.word p u = 1 := b
 
 /-- At the ends of a word move the cut across one letter, using the original
 degree-one relation with the empty word. -/
-theorem word_product (i j k : Fin 5) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+theorem word_product (i j k : Fin (extra + 5)) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
     (u v : List A) :
     ⁅f.word ⟨i,j,ij⟩ u, f.word ⟨j,k,jk⟩ v⁆ = f.word ⟨i,k,ik⟩ (u ++ v) := by
   by_cases h : u.length + v.length ≤ 2

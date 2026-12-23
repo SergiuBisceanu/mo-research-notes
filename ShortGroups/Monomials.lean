@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ShortGroups.Steinberg
 
-variable {A G : Type} [Group G]
+variable {A G : Type} [Group G] {extra : ℕ}
 
 namespace ShortFamily
 
@@ -93,25 +93,25 @@ private theorem extension (g : List A → G) (hg : ∀ u v, g u * g v = g v * g 
     rw [e]
     rfl
 
-variable (f : ShortFamily A G)
+variable (f : ShortFamily A G extra)
 
-private theorem values (p : Root 5) :
+private theorem values (p : Root (extra + 5)) :
     ∃ x : Poly A → G, (∀ a b, x (a+b) = x a * x b) ∧ (∀ w, x (term w) = f.word p w) :=
   extension _ (fun u v => (f.word_commute p p p.ne.symm p.ne u v).eq) (f.word_square p)
 
-private def full (p : Root 5) : Poly A → G := (f.values p).choose
+private def full (p : Root (extra + 5)) : Poly A → G := (f.values p).choose
 
-private theorem full_add (p : Root 5) (a b : Poly A) :
+private theorem full_add (p : Root (extra + 5)) (a b : Poly A) :
     f.full p (a+b) = f.full p a * f.full p b := (f.values p).choose_spec.1 a b
 
-private theorem full_term (p : Root 5) (w : List A) :
+private theorem full_term (p : Root (extra + 5)) (w : List A) :
     f.full p (term w) = f.word p w := (f.values p).choose_spec.2 w
 
-private theorem full_zero (p : Root 5) : f.full p 0 = 1 := by
+private theorem full_zero (p : Root (extra + 5)) : f.full p 0 = 1 := by
   apply mul_left_cancel (a := f.full p 0)
   rw [← f.full_add, zero_add, mul_one]
 
-private theorem full_commute (p q : Root 5) (pq : p.col ≠ q.row) (qp : p.row ≠ q.col)
+private theorem full_commute (p q : Root (extra + 5)) (pq : p.col ≠ q.row) (qp : p.row ≠ q.col)
     (a b : Poly A) : Commute (f.full p a) (f.full q b) := by
   induction a using terms_induction with
   | zero => rw [f.full_zero]; exact Commute.one_left _
@@ -122,7 +122,7 @@ private theorem full_commute (p q : Root 5) (pq : p.col ≠ q.row) (qp : p.row �
     | add b b' h h' => rw [f.full_add]; exact h.mul_right h'
     | basis v => rw [f.full_term,f.full_term]; exact f.word_commute p q pq qp u v
 
-private theorem full_product (i j k : Fin 5) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+private theorem full_product (i j k : Fin (extra + 5)) (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
     (a b : Poly A) : ⁅f.full ⟨i,j,ij⟩ a, f.full ⟨j,k,jk⟩ b⁆ = f.full ⟨i,k,ik⟩ (a*b) := by
   induction a using terms_induction with
   | zero => rw [zero_mul, f.full_zero, f.full_zero, commutatorElement_one_left]
@@ -140,7 +140,7 @@ private theorem full_product (i j k : Fin 5) (ij : i ≠ j) (jk : j ≠ k) (ik :
     | basis v => rw [← term_mul, f.full_term, f.full_term, f.full_term, f.word_product]
 
 /-- Every solution of the short relations extends to the full root family. -/
-def extend : Family 5 (FreeAlgebra (ZMod 2) A) G where
+def extend : Family (extra + 5) (FreeAlgebra (ZMod 2) A) G where
   x := f.full
   add := f.full_add
   commute p q pq qp a b := (f.full_commute p q pq qp a b).eq
@@ -148,7 +148,7 @@ def extend : Family 5 (FreeAlgebra (ZMod 2) A) G where
     rw [← f.full_product i j k ij jk ik, commutatorElement_def]
     group
 
-theorem extend_x (p : Root 5) (w : ShortWord A) :
+theorem extend_x (p : Root (extra + 5)) (w : ShortWord A) :
     f.extend.x p (monomial w) = f.x p w :=
   (f.full_term p w.val).trans (f.word_short p w.val w.property)
 
@@ -157,9 +157,9 @@ end ShortFamily
 open ShortFamily
 
 /-- Agreement on short monomials implies agreement on every root parameter. -/
-theorem family_ext_short {f g : Family 5 (FreeAlgebra (ZMod 2) A) G}
+theorem family_ext_short {f g : Family (extra + 5) (FreeAlgebra (ZMod 2) A) G}
     (h : ∀ p w, f.x p (monomial w) = g.x p (monomial w))
-    (p : Root 5) (a : FreeAlgebra (ZMod 2) A) : f.x p a = g.x p a := by
+    (p : Root (extra + 5)) (a : FreeAlgebra (ZMod 2) A) : f.x p a = g.x p a := by
   induction a using terms_induction with
   | zero => rw [f.at_zero,g.at_zero]
   | add a b ha hb => rw [f.add,g.add,ha,hb]
@@ -168,15 +168,15 @@ theorem family_ext_short {f g : Family 5 (FreeAlgebra (ZMod 2) A) G}
     | nil => exact h p ⟨[], by simp⟩
     | cons c w ih =>
       obtain ⟨i,j,ij⟩ := p
-      obtain ⟨k,ik,kj⟩ := Family.spare (by decide : 3 ≤ 5) i j
+      obtain ⟨k,ik,kj⟩ := Family.spare (by omega : 3 ≤ extra + 5) i j
       have e : f.x ⟨i,k,ik⟩ (term [c]) = g.x ⟨i,k,ik⟩ (term [c]) :=
         h ⟨i,k,ik⟩ ⟨[c],by simp⟩
       change f.x _ (term ([c] ++ w)) = g.x _ (term ([c] ++ w))
       rw [term_mul, ← f.bracket i k j ik kj ij, ← g.bracket i k j ik kj ij, e, ih]
 
-theorem short_hom_ext {φ ψ : St 5 (FreeAlgebra (ZMod 2) A) →* G}
-    (h : ∀ p w, φ ((roots 5 (FreeAlgebra (ZMod 2) A)).x p (monomial w)) =
-      ψ ((roots 5 (FreeAlgebra (ZMod 2) A)).x p (monomial w))) : φ = ψ :=
+theorem short_hom_ext {φ ψ : St (extra + 5) (FreeAlgebra (ZMod 2) A) →* G}
+    (h : ∀ p w, φ ((roots (extra + 5) (FreeAlgebra (ZMod 2) A)).x p (monomial w)) =
+      ψ ((roots (extra + 5) (FreeAlgebra (ZMod 2) A)).x p (monomial w))) : φ = ψ :=
   hom_ext (family_ext_short (f := (roots _ _).map φ) (g := (roots _ _).map ψ) h)
 
 end ShortGroups.Steinberg

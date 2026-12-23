@@ -74,7 +74,11 @@ For the five-variable chamber, `evenLatticeEquiv` identifies the integral coordi
 
 Write $f(n)$ for the largest order of a finite group presented with at most $n$ relator letters and $f_{\mathrm{perf}}(n)$ for the same maximum over perfect groups. The [definitions](ShortGroups/Bounds.lean) count each occurrence of a generator or its inverse once. The [length argument](ShortGroups/Length.lean) removes empty relators and rules out unused generators. It proves that the finite list suffices and the maximum is attained. [Perfect groups](ShortGroups/Comparison.lean) use the same budget.
 
-The main results are at the end of [FixedRules.lean](ShortGroups/FixedRules.lean) in the namespace `ShortGroups`. The theorem `states` gives positive integers $a,b$ such that, for all large $n$,
+**What Lean proves.** [Theorem A](ShortGroups/FixedRules.lean) gives the two busy beaver comparisons. [Theorem B](ShortGroups/TheoremB.lean) gives the family with undecidable finiteness, including property (T), the uniform word algorithm and a polynomial cost bound. The [fixed presentation results](ShortGroups/Higman.lean) include Adian–Rabin for every Markov property, both directions of Higman’s theorem and the stronger conclusion with a single family of commuting involutions. The guide below records where the paper and the formal proofs take different routes.
+
+#### The two length scales · §§1–22
+
+The main statements are at the end of [FixedRules.lean](ShortGroups/FixedRules.lean) in the namespace `ShortGroups`. The theorem `states` gives positive integers $a,b$ such that, for all large $n$,
 
 $$
  S\left(\left\lfloor\frac{n}{a}\right\rfloor\right)
@@ -83,9 +87,11 @@ $$
 
 Here [S](ShortGroups/Beaver.lean) counts steps on a blank two-symbol tape with at most the indicated number of working states. The last write and move count. In `bits` the corresponding budgets are $\left\lfloor\frac{n\lfloor\log_2 n\rfloor}{a}\right\rfloor$ and $bn\lfloor\log_2 n\rfloor$. This holds for every [effective universal clock](ShortGroups/Invariance.lean) that can run a fixed routine on literal input with at least the reported running time. The [binary machine](ShortGroups/Driver.lean) and [printing argument](ShortGroups/BinaryPrinter.lean) supply the change of units.
 
-For a fixed effective machine $V$, `effective_program_groups` gives a constant $C$ with the following property. For $m\ge16$ and a program $p$ of at most $m\lfloor\log_2 m\rfloor$ bits, there is a perfect group presented with at most $Cm$ letters. It is finite exactly when $V(p)$ halts. If $V(p)$ reports $t$, the group has order at least $t$. The special case `program_groups` uses the [padded interpreter](ShortGroups/Interpreter.lean). A fixed prefix for $V$ preserves both halting and divergence. The [prefix argument](ShortGroups/Assembly.lean) in Lean uses distinctness, which suffices for the bound on $t$. The paper also counts linear combinations of the prefixes.
+For a fixed effective machine $V$, `exponential_program_groups` gives a constant $C$ with the following property. For $m\ge16$ and a program $p$ of at most $m\lfloor\log_2 m\rfloor$ bits, there is a perfect group presented with at most $Cm$ letters. It is finite exactly when $V(p)$ halts. If $V(p)$ reports $t$, the group has order at least $2^{t+1}$. The theorem `effective_program_groups` gives the weaker bound $t$ as a corollary.
 
-The proof uses [local rules](ShortGroups/UniversalRules.lean), [admissible nonzero words](ShortGroups/Tower.lean), a [binary counter](ShortGroups/Phases.lean), [short Steinberg presentations](ShortGroups/ShortFamily.lean) and the [length estimate](ShortGroups/Scale.lean).
+The paper counts all linear combinations of the prefixes of a word. Lean uses [distinct prefixes](ShortGroups/Assembly.lean) and gets the exponential bound from the clock of the [padded interpreter](ShortGroups/Interpreter.lean). A fixed prefix for $V$ preserves both halting and divergence. The statement quantifies over presentations for each input. The one-query reduction below computes the budget directly.
+
+The proof uses [local rules](ShortGroups/UniversalRules.lean), [admissible nonzero words](ShortGroups/Tower.lean), a [binary counter](ShortGroups/Phases.lean), [short Steinberg presentations](ShortGroups/ShortFamily.lean) and the [length estimate](ShortGroups/Scale.lean). In [the finite-ring argument](ShortGroups/FiniteRing.lean), the two rectangles of §19 give a finite set of conjugates. A [shortest word](ShortGroups/FiniteConjugates.lean) in this set uses each letter fewer times than its order.
 
 The [sampling argument](ShortGroups/Sampling.lean) explains why all sufficiently wide windows read the same program. In §6 of the paper, each grouping contributes a factor $1+2^h$. `stride_formula` multiplies this by $1-2^h$, and `encode_formula` identifies the resulting order of input symbols with the one used by the construction. `packet_visible` proves that two periods suffice from any starting position.
 
@@ -95,4 +101,62 @@ The paper describes one computation checking a proposed rule. Lean divides the w
 
 In the other direction, `one_query` and `perfect_one_query` compute a letter budget from a program code. One evaluation of any upper bound for $f$ or $f_{\mathrm{perf}}$, respectively, at the corresponding budget suffices to decide halting. The reduction only needs the budget, so it never has to print the presentation. `majorant`, `dominates` and `not_computable` give the oracle reduction, eventual strict domination of every computable function and noncomputability.
 
-Run `make replay-short-groups` to build the library, [check all dependencies on axioms](checks/short-groups/Audit.lean) and [replay the declarations in the kernel](checks/short-groups/Replay.lean) starting with mathlib. This includes the adapted files. The historical examples and the closing remarks on other length conventions are outside these statements. [Paper](papers/short-groups/paper.pdf) · [Proof sketch](papers/short-groups/sketch.md)
+#### Finiteness given a word algorithm · §§23–31
+
+Start with [theorem_B](ShortGroups/TheoremB.lean). A single primitive recursive function prints the presentations from bit strings. Their cost is polynomial in the input length. The same partial recursive procedure solves the word problem on every valid pair of words in these presentations. The groups are residually finite 2-groups with Kazhdan’s property (T). Finiteness is equivalent to halting, and no partial recursive test can answer it on the whole family, even if allowed to diverge elsewhere.
+
+The definition `coloured` instantiates the construction for the fixed interpreter. The existence proof is in [ParameterFamily.lean](ShortGroups/ParameterFamily.lean). Here are the steps that account for the uniformity in the program.
+
+* [Parameter.lean](ShortGroups/Parameter.lean) supplies a fixed program with its own text and the variable input. [ParallelStop.lean](ShortGroups/ParallelStop.lean) runs the input for as many steps as there are bits in the proposed rule. [ParameterTimed.lean](ShortGroups/ParameterTimed.lean) proves that a logarithmic starting width suffices, including the time spent copying and interpreting the input.
+* In the paper the extra test at width $h$ declares all letters zero at once. Lean uses the length of the query as its timer. This is between $h$ and $2{,}000{,}000h$. A halt makes that query succeed. At an intermediate level some extra rules may therefore be accepted. [ParameterLevels.lean](ShortGroups/ParameterLevels.lean) proves the three facts needed to cover this interval. All ordinary rules still work, early checks give exactly the old answers, and eventually every unary zero declaration succeeds.
+* [ParameterLayer.lean](ShortGroups/ParameterLayer.lean) proves the implications for one level. A surviving long word decodes to a survivor at the next level. Before the extra test can fire we can also expand a survivor. [ColoredIteration.lean](ShortGroups/ColoredIteration.lean) iterates these implications. The bound $2^h\ge 2{,}000{,}000D^2h$ ensures that a single expansion already covers the largest running time tested two levels later.
+
+The infinite case uses two different features of the same words.
+
+* [ColoredNil.lean](ShortGroups/ColoredNil.lean) proves nilpotence for matrices of every size over the augmentation ideal. Colours make a long product part of a sum over permutations. Two identical matrix units pair off the terms in characteristic two. The [higher levels](ShortGroups/Vendor/Algebra/PositiveMatrices.lean) supply enough colours even after increasing the matrix size to read whole blocks.
+* [ColoredLayer.lean](ShortGroups/ColoredLayer.lean) locates the cuts, and [OddPhases.lean](ShortGroups/OddPhases.lean) assigns positions modulo arbitrarily large odd periods. The [graded transfers](ShortGroups/CyclicTransfer.lean) and [relocation by positions](ShortGroups/Relocation.lean) compare two powers of the same element of the stable Steinberg kernel. One exponent is a power of two and the other is odd. [Stability.lean](ShortGroups/Stability.lean) proves injectivity from rank 12 upwards by the action on columns in §38. This brings separation and the order calculation back to rank 12.
+
+[ColoredKernels.lean](ShortGroups/ColoredKernels.lean) prints the kernel presentation using [Schreier rewriting](ShortGroups/SchreierKernels.lean). [Kazhdan.lean](ShortGroups/Kazhdan.lean) groups the twelve indices into three blocks of four and passes property (T) to this subgroup of finite index. [KazhdanAll.lean](ShortGroups/KazhdanAll.lean) also treats unequal blocks, including the rank five used in §35. The [source notes](ShortGroups/Vendor/README.md) identify the parts adapted from the OpenAI and SauersML formalizations.
+
+The [ball algorithm](ShortGroups/Balls.lean) searches for both an equality proof and a finite quotient witnessing inequality. At least one search succeeds. The number of distinct elements in the ball of radius $b$ decides finiteness if we know that every finite possibility has order at most $b$.
+
+In [TheoremB.lean](ShortGroups/TheoremB.lean), `two_degree`, `two_one_query` and `two_dominates` give degree $\mathbf 0'$, the one-query test and eventual strict domination of every computable function for the maximum $f_2$. With the [integer root](ShortGroups/ColoredGrowth.lean), `two_bits` gives positive integers $k,B$ such that for every sufficiently large $n$,
+
+$
+2^{\mathrm{BB}(\lfloor\sqrt[k]{n}\rfloor)}
+\le f_2(n)\le f(n)\le \mathrm{BB}(Bn\lfloor\log_2 n\rfloor).
+$
+
+[OtherProperties.lean](ShortGroups/OtherProperties.lean) proves all three undecidability assertions in §31 for the same family. [Amenable.lean](ShortGroups/Amenable.lean) uses the Følner condition and the left regular representation. [LongPowers.lean](ShortGroups/LongPowers.lean) uses positions to find elements of arbitrarily large nilpotence index. [KernelExponent.lean](ShortGroups/KernelExponent.lean) bounds that index by twice a common group exponent, giving the conclusion without the restricted Burnside theorem. [ProTwo.lean](ShortGroups/ProTwo.lean) constructs the pro-2 completion, verifies its universal property and checks that the original relators present it in the pro-2 category.
+
+#### One generator and two fixed presentations · §§32–34
+
+A second row, left free of substitutions, distinguishes words that could cancel in characteristic two. In [DoubleWitness.lean](ShortGroups/DoubleWitness.lean), `PowerWitness.program_generators` identifies a particular generator of a finite presentation. Its order is greater than the reported halting time and is infinite on divergence. For the maximal generator order in finite perfect groups, `generator_bits`, `generator_states`, `generator_one_query` and `generator_degree` give both length comparisons, the one-query bound and degree $\mathbf 0'$.
+
+For a fixed group, the input must go in a word. The distinction between order and equality is essential.
+
+* In [PowerWitness.lean](ShortGroups/PowerWitness.lean), a product $X_w$ is nilpotent precisely on halting inputs. The highest-degree term of a matrix power distinguishes every positive power from the identity on the other inputs. [OrderProblem.lean](ShortGroups/OrderProblem.lean) prints words on nine fixed names by primitive recursion. [FixedOrder.lean](ShortGroups/FixedOrder.lean) presents the entire Steinberg group and proves `OrderProblem.presented_undecidable` for signed words in its generators. Undecidability also holds in the generated matrix subgroup. The separate arguments for residual finiteness and decidable equality of the matrix group are in the paper.
+* To test equality introduce the marked word $u_w$. [Reader.lean](ShortGroups/Reader.lean) proves $u_w=X_wu_w$. Iteration gives zero when a power vanishes. For the converse, [FixedVector.lean](ShortGroups/FixedVector.lean) constructs a nonzero fixed vector, and [MarkerModel.lean](ShortGroups/MarkerModel.lean) uses it to distinguish $u_w$ from zero. The paper displays the path of suffixes. Lean represents all finite strings at once, with $s_\lambda$ prepending $\lambda$.
+* [Markers.lean](ShortGroups/Markers.lean) gives the finite relations and [MarkerTest.lean](ShortGroups/MarkerTest.lean) proves the test in their quotient. [FiniteQuotient.lean](ShortGroups/FiniteQuotient.lean) and [WordProblem.lean](ShortGroups/WordProblem.lean) turn this into an ordinary finite presentation and words in its generators. The conclusion [Markers.novikov_boone](ShortGroups/NovikovBoone.lean) quantifies over one finite presentation and asserts that equality to the identity is undecidable.
+
+The two fixed-group reductions in §§33–34 use the convenient period $2^{|p|+4}$. Computability is all that these reductions need. The sharp variable-presentation estimates use the shorter period.
+
+#### One extra relation and the shift · §§35–37
+
+[Higman.lean](ShortGroups/Higman.lean) proves three statements with no assumed universal group or machine.
+
+* `Higman.higman` gives a single finitely presented group in which a finitely generated group embeds exactly when it is [recursively presented](ShortGroups/HigmanEnumeration.lean). In the reverse direction, [EnumerateSubgroup.lean](ShortGroups/EnumerateSubgroup.lean) enumerates the words on the chosen generators that are trivial in the ambient presentation.
+* `OneRelation.one_relation` gives a single finitely presented perfect Kazhdan group and a primitive recursive list of signed words representing pairwise commuting involutions. Killing the indicated element collapses the group exactly on halting inputs. Every recursively presented group has an embedding chosen **before** the input is specified that remains injective in every nonhalting quotient.
+* `adian_rabin_markov` proves undecidability for every isomorphism-invariant property with a finitely presented positive example and a finitely presented group that embeds in no group having the property. [AdianRabin.lean](ShortGroups/AdianRabin.lean) constructs the presentations, including the free product with the positive example.
+
+The forward embedding passes through the units of one finitely presented algebra over $\mathbf F_2$. [HigmanGrid.lean](ShortGroups/HigmanGrid.lean) uses translations and permutations to select generators. [TapeModel.lean](ShortGroups/TapeModel.lean) and [TapeDevice.lean](ShortGroups/TapeDevice.lean) realize the machine equations by transformations of stacks. This implements the separation needed in §37 directly, where the paper uses history letters. [Shift.lean](ShortGroups/Shift.lean) proves the embedding of units into the Steinberg group, including multiplicativity in the group itself. [Collapse.lean](ShortGroups/Collapse.lean) and [OneRelation.lean](ShortGroups/OneRelation.lean) show what happens to the fixed copy after imposing a relator.
+
+[OneRelationCost.lean](ShortGroups/OneRelationCost.lean) gives the quantitative version `OneRelation.Short.one_relation_short`. For each input of length at most $m$, with $m\ge 2$, the quotient has a presentation of cost at most $b$ with $b\lfloor\log_2 m\rfloor\le Cm$. The [dictionary](ShortGroups/Dictionary.lean) names short pieces before assembling the product. The signed word in the original presentation is primitive recursive. The short presentation uses auxiliary generators.
+
+For comparison, [Google DeepMind’s Higman formalization](https://github.com/google-deepmind/formal-papers/blob/820146a0f38fccf07517ea32af5a3bb91f4d3ddc/PaperLib/GroupTheory/Presentation/HigmanEmbedding/Main.lean) gives the equivalence using benign subgroups. [Kegel, Li and Ren](https://github.com/LeanPool/lean-pool/blob/3391bb448634a1f234bac6e586887f2d54e2f4c6/LeanPool/SmallUndecidableGroups/AdianRabin.lean) formalize the Miller–Tancer and Gordon constructions from suitable presentations with undecidable word problem. These are independent approaches. The proofs here use the same algebra and root calculation for the universal embedding and the collapse.
+
+#### Verification
+
+Run `make replay-short-groups` to build the library, [audit the axioms](checks/short-groups/Audit.lean) and [replay the declarations](checks/short-groups/Replay.lean) starting with mathlib. The repository and standalone builds both passed with Lean and mathlib 4.24.0. All 21,366 declarations in 302 modules were replayed, including 14,378 theorem declarations and generated lemmas. The only axioms used were `propext`, `Quot.sound` and `Classical.choice`. Historical examples and the last remarks on other length conventions are outside these results.
+
+[Paper](papers/short-groups/paper.pdf) · [Proof sketch](papers/short-groups/sketch.md) · [Audit output](checks/short-groups/replay.txt)

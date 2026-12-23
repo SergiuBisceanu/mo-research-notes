@@ -173,6 +173,7 @@ def main : IO Unit := do
       `ShortGroups.Raw.Standard.Wiring.fixed,
       `ShortGroups.Raw.Standard.Wiring.exists_rules,
       `ShortGroups.program_groups,
+      `ShortGroups.effective_program_groups,
       `ShortGroups.states,
       `ShortGroups.bits,
       `ShortGroups.degree,
@@ -180,6 +181,7 @@ def main : IO Unit := do
       `ShortGroups.majorant,
       `ShortGroups.dominates,
       `ShortGroups.one_query,
+      `ShortGroups.perfect_one_query,
       `ShortGroups.not_computable] do
     unless cs.contains root do throw <| IO.userError s!"Missing result {root}"
   -- Private match equations from distinct modules can share a user name.

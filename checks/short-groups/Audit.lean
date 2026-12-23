@@ -158,6 +158,7 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.Raw.Standard.Wiring.fixed
 #print axioms ShortGroups.Raw.Standard.Wiring.exists_rules
 #print axioms ShortGroups.program_groups
+#print axioms ShortGroups.effective_program_groups
 #print axioms ShortGroups.states
 #print axioms ShortGroups.bits
 #print axioms ShortGroups.degree
@@ -165,6 +166,7 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.majorant
 #print axioms ShortGroups.dominates
 #print axioms ShortGroups.one_query
+#print axioms ShortGroups.perfect_one_query
 #print axioms ShortGroups.not_computable
 
 open Lean Elab Command
@@ -341,6 +343,7 @@ run_cmd do
       `ShortGroups.Raw.Standard.Wiring.fixed,
       `ShortGroups.Raw.Standard.Wiring.exists_rules,
       `ShortGroups.program_groups,
+      `ShortGroups.effective_program_groups,
       `ShortGroups.states,
       `ShortGroups.bits,
       `ShortGroups.degree,
@@ -348,6 +351,7 @@ run_cmd do
       `ShortGroups.majorant,
       `ShortGroups.dominates,
       `ShortGroups.one_query,
+      `ShortGroups.perfect_one_query,
       `ShortGroups.not_computable] do
     unless roots.contains root do throwError "Missing result {root}"
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}

@@ -140,6 +140,45 @@ theorem program_groups :
     obtain ⟨s,hs,le⟩ := u.exec p t h
     exact le.trans (d.time_le hs)
 
+/-- Every fixed partial recursive clock has short perfect presentations.
+The interpreter reads a fixed prefix followed by the unmodified input,
+so both halting and divergence are preserved. -/
+theorem effective_program_groups {V : Machine} (ev : Invariance.Effective V) :
+    ∃ C : ℕ, 0 < C ∧ ∀ m ≥ 16, ∀ p : List Bool, p.length ≤ m * Nat.log 2 m →
+      ∃ d : SyntaxAt (C*m), cost d ≤ C*m ∧ commutator (groupOf d) = ⊤ ∧
+        (Finite (groupOf d) ↔ ∃ t, V p = some t) ∧
+        ∀ t, V p = some t → t ≤ Nat.card (groupOf d) := by
+  unfold Invariance.Effective Partrec at ev
+  obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ev
+  obtain ⟨C,pos,groups⟩ := program_groups
+  let e := Interpreter.tag c
+  refine ⟨C * (e.length + 1),Nat.mul_pos pos (Nat.succ_pos _),fun m hm p len => ?_⟩
+  let n := (e.length + 1) * m
+  have mn : m ≤ n := Nat.le_mul_of_pos_left _ (Nat.succ_pos _)
+  have lg : 1 ≤ Nat.log 2 m :=
+    Nat.le_log_of_pow_le (by decide) (by rw [pow_one]; omega)
+  have room : (e ++ p).length ≤ n * Nat.log 2 n := by
+    rw [List.length_append]
+    refine le_trans ?_ (Nat.mul_le_mul_left n (Nat.log_mono_right mn))
+    unfold n
+    rw [add_mul,one_mul,add_mul]
+    exact Nat.add_le_add
+      ((Nat.le_mul_of_pos_right _ (by omega : 0 < m)).trans (Nat.le_mul_of_pos_right _ lg)) len
+  rw [Nat.mul_assoc]
+  obtain ⟨d,hd,perfect,finite,bound⟩ := groups n (hm.trans mn) (e ++ p) room
+  have eval : (Interpreter.program (e ++ p)).eval (Encodable.encode
+      (Interpreter.data (e ++ p))) = Part.ofOption (V p) := by
+    unfold e
+    rw [Interpreter.program_tag,Interpreter.data_tag,hc]
+    cases h : V p <;> simp [h]
+  refine ⟨d,hd,perfect,?_,?_⟩
+  · rw [finite,Interpreter.halts,eval]
+    cases V p <;> simp
+  · intro t ht
+    rw [ht] at eval
+    obtain ⟨s,hs,le⟩ := Interpreter.executes _ _ eval
+    exact le.trans (bound s hs)
+
 theorem states :
     ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ∃ N, ∀ n ≥ N,
       Beaver.S (n/a) ≤ perfectOrder n ∧ perfectOrder n ≤ maxOrder n ∧
@@ -178,5 +217,21 @@ theorem one_query :
 theorem not_computable : ¬ Computable maxOrder :=
   Rules.noncomputable_order universalRules.implements
     (universalRules.exec.trans Interpreter.deadline.choose_spec)
+
+/-- The same single query suffices when the oracle only bounds the
+orders of perfect groups. The larger budget is still computable from
+the program alone. -/
+theorem perfect_one_query :
+    ∃ budget : Nat.Partrec.Code → ℕ, Computable budget ∧
+      ∀ f : ℕ → ℕ, (∀ n, perfectOrder n ≤ f n) → ∀ c : Nat.Partrec.Code,
+        (c.eval 0).Dom ↔ (Nat.Partrec.Code.evaln (f (budget c)) c 0).isSome := by
+  obtain ⟨budget, computableBudget, cutoff⟩ := one_query
+  obtain ⟨A, bound⟩ := universalRules.perfect_majorant
+  have enlarge : Computable (fun n : ℕ => A * (n + 16)) :=
+    (Primrec.nat_mul.comp (Primrec.const A)
+      (Primrec.nat_add.comp .id (Primrec.const 16))).to_comp
+  refine ⟨fun c => A * (budget c + 16), enlarge.comp computableBudget, ?_⟩
+  intro f major
+  exact cutoff (fun n => f (A * (n + 16))) (fun n => (bound n).trans (major _))
 
 end ShortGroups

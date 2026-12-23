@@ -932,13 +932,11 @@ but \(e_6 c=0\). Thus \(e_4abc=0\), whatever the original word rules.
 
 \newpage
 \section{A witness for every surviving word}\label{witness}
-We still have to show that the long word of \S\ref{last} survives
-the new relations. Use matrices over \(B_0\), with one row per
-starting place and one column per finishing place. In the picture,
-the path of \(abc\) contributes to entry \((1,4)\) because
-\(E_{12}E_{23}E_{34}=E_{14}\).
-
-Send \(z_i\) to the diagonal of the \(i\)-th bits and put
+To see that the long word of \S\ref{last} survives, use matrices over
+\(B_0\). Rows are starting places and columns are finishing places.
+In the picture \(abc\) contributes to entry \((1,4)\) because
+\(E_{12}E_{23}E_{34}=E_{14}\). Send \(z_i\) to the diagonal of the
+\(i\)-th bits and put
 \[
   a\longmapsto\sum_{s\,:\,w(s)=\sigma(a)} E_{s,s+1}\,\bar a ,
 \]
@@ -951,29 +949,27 @@ the replacements, which preserve signs. Since \(e_s\) selects row \(s\),
        e_s u\ne0 \quad\Longleftrightarrow\quad
        u\text{ survives and fits at }s .
 \]
-
-For the prefixes \(v\) of such a word the matrices of \(e_s v\) are
-nonzero and linearly independent. Indeed, even prefixes ending in
-the same column have coefficients of different degrees in \(B_0\).
-Thus
+For such a word \(u\), the matrices of \(e_s v\) for its prefixes \(v\) are linearly independent.
+Even prefixes ending in the same column have nonzero coefficients
+of different degrees. Thus
 \[
   R\text{ is finite}\ \Longleftrightarrow\ U(p)\text{ halts},
   \qquad U(p)\text{ halts at }t\ \Longrightarrow\ |R|>t .
 \]
 
-\section{The cost of specifying the signs}\label{cost}
-To specify the \(P\) bits of a sign table, give each possible short
-row a name \cite{L}. Keep a list of ring elements. Each new entry
-or \emph{gate} is a sum or product of two earlier entries, both reusable.
-Write the table in rows of \(q=2^b\) bits, with \(q\) maximal subject
-to \(q\le\frac{k}{2}\). The low \(b\) bits of the address select the column.
+\section{A name for each row}\label{cost}
+The table for one sign has \(P=2^k\) bits. For instance, \(256\)
+bits make \(64\) rows of four bits each. But there are only \(16\)
+possible rows. Write out \emph{all} sixteen once and refer to them
+afterwards by name \cite{L}.
 
-Build the \(q\) column idempotents and \(\frac{P}{q}\) row idempotents by two
-binary trees. Each child appends a bit factor. Build all subset sums
-of column idempotents with at most one addition per nonempty subset.
-For each row, multiply its idempotent by the sum named by the row.
-Add these products.
-
+In general take \(q=2^b\) maximal with \(q\le\frac{k}{2}\).
+There are \(\frac{P}{q}\) rows of \(q\) bits but only \(2^q\le\sqrt P\)
+patterns. Even writing out the entire dictionary costs just
+\[
+           q2^q\ \le\ \frac{k}{2}\sqrt P
+                  =o\left(\frac{P}{k}\right).
+\]
 \begin{center}
 \begin{tikzpicture}[ink]
  \foreach \r/\t in {0/5,1/6,2/2,3/5,4/9,5/3,6/5,7/10}{
@@ -998,16 +994,18 @@ Add these products.
  \node at (242,1) {Rows \(0,3,6\) all read \(\textcolor{crimson}{1010}\)};
  \node at (242,-53) {One column sum, used three times};
 \end{tikzpicture}
-\legendline{Eight rows of a sample Boolean table for \(k=8\). Here \(e'_i\) selects row \(i\) and \(e''_j\) selects column \(j\).}
+\legendline{Eight rows of a sample table. The pattern \(1010\) selects columns \(0\) and \(2\).}
 \end{center}
-This gives \(D_\lambda\) in
-\[
-       O\left(q+\frac{P}{q}+2^q\right)=O\left(\frac{P}{k}\right)
-\]
-gates since \(\frac{k}{4}<q\le\frac{k}{2}\), so \(2^q\le\sqrt P\).
-There are only three signs. The bit relations and \eqref{carry}
-cost \(O(k^2)\) more gates. This is the entire cost apart from the
-fixed word rules.
+Keep a list of ring elements. A new entry, or \emph{gate}, is a sum
+or product of two earlier entries. Build row and column idempotents
+\(e'_i,e''_j\) in two binary trees, appending one bit factor per edge.
+Use the low \(b\) bits for columns. For each pattern name the sum of the \(e''_j\)
+in the columns marked \(1\). For row \(i\), multiply the corresponding
+sum by \(e'_i\).
+
+Adding these products gives \(D_\lambda\). Since \(q>\frac{k}{4}\), the total
+cost is \(O(q+q2^q+\frac{P}{q})=O(\frac{P}{k})\) gates, even allowing for
+three signs and \(O(k^2)\) bit operations.
 
 \newpage
 \section{Arithmetic with elementary matrices}\label{group}
@@ -1034,14 +1032,14 @@ For finite \(T\), the entire group is finite
 \cite[Lemma~17]{KS}. We must control the kernel as well as the
 matrix image. We do this in \S\ref{finite}.
 
-Call the pair \(ij\) a root. Given names for \(x_{12}(u),x_{23}(v)\),
-we name \(x_{13}(uv)\) by a letter \(y_{13}\) and the relator
+Call the pair \(ij\) a root. Suppose the letters \(x,y\) already name
+\(x_{12}(u),x_{23}(v)\). To give \(x_{13}(uv)\) the name \(z\) we add
+one generator and one relator,
 \[
-  \underbrace{x_{12}(u)\,x_{23}(v)\,x_{12}(u)^{-1}\,x_{23}(v)^{-1}}_
-       {\text{four old letters}}\
-       \underbrace{y_{13}^{-1}}_{\text{one new letter}} .
+              \underbrace{x\,y\,x^{-1}y^{-1}}_{\text{four old letters}}\quad
+              \underbrace{z^{-1}}_{\text{one new letter}} .
 \]
-We pay five letters even if \(u\) and \(v\) took a million operations.
+It costs five letters to introduce \(z\) and one each time we use it.
 
 \begin{claim}\label{gates}
 Let \(R\) be a unital associative \(\F\)-algebra given by \(r\) generators
@@ -1223,17 +1221,15 @@ from the short presentation and gives the inverse map. \hfill\(\square\)
 
 \newpage
 \section{Counting programs and presentations}\label{finish}
-Put \(m=\lfloor cn\log n\rfloor\) with \(c>0\) small. Since
+For small \(c>0\) put \(m=\lfloor cn\log n\rfloor\). Since
 \(\frac{m}{\log m}\sim cn\), every program of at most \(m\) bits fits
-in \(n\) letters for large \(n\). Take a longest halting run to
-get the lower bound in bits. In particular \(f\) eventually beats
-any computable \(g\). Given \(n\) in binary, a fixed routine can take
-more than \(g(n)\) steps and halt using \(O(\log n)\) bits of program.
+in \(n\) letters for large \(n\). A longest halting run gives the lower bound. Thus \(f\) eventually beats any computable
+\(g\). With \(n\) in binary, \(O(\log n)\) bits suffice to run for more
+than \(g(n)\) steps and halt.
 
-For the upper bound delete empty relators and number the generators.
-There are at most \(n\) names. Give their number and the index width
-in a short header, then an index, a sign and a separator bit per
-letter. This takes \(O(n\log n)\) bits. For all \(N\) in parallel seek
+Conversely, delete empty relators and number the generators.
+A short header and an index, sign and separator bit per letter
+take \(O(n\log n)\) bits. For all \(N\) in parallel seek
 \begin{itemize}
 \item a group table of order \(N\) with a generating tuple satisfying
 the relators, hence a quotient of order \(N\), and
@@ -1245,13 +1241,16 @@ induction on word length. Find proofs by enumerating products of
 conjugates of relators and their inverses. For a finite group the
 bounds meet at its order. Wait another \(N\) steps and halt.
 
-An \(n\)-state table fits in \(O(n\log n)\) bits, and simulation takes
-at least as many steps as the original run. This gives the lower bound.
-For the upper bound we print the presentation with \(O(n)\) states.
-As in \S\ref{cost}, split the data into chunks of \(b=\lfloor\log n\rfloor\)
-bits, appending a \(1\) and padding with zeroes first. A chain of \(O(n)\)
-states reads a unary index \(i\) and jumps to the leaf for chunk \(i\)
-in one shared tree \cite{BP,A}.
+An \(s\)-state machine takes \(O(s\log s)\) bits. In \S\ref{cost} round
+\(\frac{1}{2}\log s\) down to a power of two for the row length. We get
+\(O(s)\) rows but at most \(\sqrt s\) patterns. The dictionary costs
+\(O(\sqrt s\log s)=o(s)\) letters. Each row costs \(O(1)\) more, hence
+\(O(s)\) letters in all. Simulation takes at least the original running time.
+
+Conversely, print the presentation with \(O(n)\) states. Append \(1\)
+and pad with zeroes to a multiple of \(b=\lfloor\log n\rfloor\) bits.
+A chain of \(O(n)\) states reads a unary index \(i\) and jumps to the leaf
+for chunk \(i\) in one shared tree \cite{BP,A}.
 
 \begin{center}
 \begin{tikzpicture}[ink]
@@ -1279,26 +1278,23 @@ in one shared tree \cite{BP,A}.
 \end{tikzpicture}
 \legendline{The three rows of \S\ref{cost} again. All three exits choose the same leaf, which prints \(1010\).}
 \end{center}
-Walk to the root, printing \(0\) from an upper child and \(1\)
-from a lower one. The tree costs \(2^{b+1}-1\) states. A fixed routine
-saves the bits, advances the index and finally strips the padding
-and last \(1\). It runs the search and waits \(N\) more steps. Coding
-the tape alphabet in binary costs a constant factor.
+Walk to the root, printing \(0\) from an upper child and \(1\) from
+a lower one. This takes \(2^{b+1}-1\) states. A fixed routine stores
+the chunks, strips the padding and final \(1\), then runs the search
+with its \(N\)-step wait. Binary tape coding costs a constant factor.
 
 \section{One query}\label{degree}
-A halting oracle tells us which order searches finish. Take the
-largest of their answers. Conversely, compute a letter budget \(n\)
-for \(G_p\) from the length of \(p\). For any \(F\ge f\),
+A halting oracle selects the searches that finish. Take their largest
+answer. Conversely, the length of \(p\) gives a budget \(n\) for \(G_p\).
+For any \(F\ge f\),
 \[
        U(p)\text{ halts}\quad\Longleftrightarrow\quad
        U(p)\text{ halts within } F(n)\text{ steps}.
 \]
-Even a gross overestimate answers the halting question in one query.
-
-The groups \(G_p\) are perfect. For the reverse reduction, test
-perfection alongside the order search. Add the relations making the generators commute
-and seek proofs that each becomes trivial. This detects precisely
-the groups with trivial abelianization. \hfill\(\square\)
+One query suffices. The \(G_p\) are perfect. To restrict the upper
+bound search to perfect groups, add commutativity in a copy of
+the presentation and seek proofs that every generator becomes
+trivial. This detects precisely the groups with trivial abelianization. \hfill\(\square\)
 
 \newpage
 \section{Other length conventions}

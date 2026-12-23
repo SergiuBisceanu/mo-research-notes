@@ -36,11 +36,15 @@ $$
 
 That's the same prescription at twice the width. Pad the period $P$ to a power of two. Odd strides keep delimiters $P$ apart. Two in the new window imply $P<2h\le 2^h$, so $P\mid 2^h$. As soon as a whole program is visible we read it in order.
 
-**Finitely many rules.** Write down only the initial ones. As in [the periodic-group construction](https://github.com/openai/math/blob/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), a block checks a proposed accepting computation of one algorithm deciding the next level's rules. Each square in the diagram is determined by the three above it. A rule may itself move a head one step in a further check. To verify the move we need only see the two cells involved. To recognize its own text, give a template $B(x)$ its own text as $x$. It can print $B$ with $B$ attached as data without running the copy.
+**Finitely many rules.** One algorithm decides whether a proposed rule is legal, given the width. As in [the periodic-group construction](https://github.com/openai/math/blob/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), write down just the rules at the initial width $H$. These let a block check a space-time diagram of the algorithm approving a rule at $2H$. Each new square is determined by the three above it.
 
-Take $ab=ba,\ aa=0$. Then $aba=baa=0$ but $bab\ne0$. Swap the last pair of $bab$ one letter at a time, changing the last $b$ first, and we pass through the very same $baa$!
+Now try $4H$. The check is a sequence of moves at $2H$, and we have just seen how to carry out *each one* at $H$. To approve one step of a checking head the algorithm need only inspect two adjacent cells. It need never finish that head's check.
 
-Keep both versions on separate tracks. One verified switch changes the reading of *both* blocks.
+Even the algorithm's own text can occur in the diagram. Give a template $B(x)$ its own text as $x$. It can print $B$ with $B$ attached as data without running the copy.
+
+**Reading halfway through a check.** Take $ab=ba,\ aa=0$. We have $aba=baa=0$ but $bab\ne0$. Swap the last pair one letter at a time, changing the last $b$ first, and we'd pass through $baa=0$!
+
+Keep $ab$ and $ba$ on separate tracks. One bit selects the reading of *both* blocks. Only a verified move can flip it. We may even guess $aa$ on the other track. We can never switch to it.
 
 ![One switch for both blocks](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/tracks.png)
 
@@ -50,7 +54,9 @@ $$
  LM_{2h}\le M_h\le L(M_{2h}+4).
 $$
 
-On the left, expand a nonzero word into blocks. Every switch decodes to a legal move, and a halt seen at $h$ would be seen at $2h$ too. On the right, trim at most two blocks per end, since a check can span two. Retrace unfinished checks. A failed test allows retreat, and being stranded on the far side of one is declared zero. Decode the rest. Any proof of zero there could be replayed in the blocks.
+For the left inequality expand a nonzero word into blocks. Follow *any* path, reading the word after every move. Cross out consecutive repetitions. Only the switches remain, each a legal substitution. A verified zero would therefore give a path to zero in the original word. So would a halt detected by a finer cell, since every wider window would detect it too. This is the [projection argument](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/Transfer.lean#L165-L194).
+
+For the right inequality start with an arbitrary nonzero word. Trim at most two blocks per end, since a check can span two. Each test is reversible. On failure the forward move is missing, so we can retreat. Declare the state just *beyond* the missing move zero. That state is unreachable from the start, and now even a check found halfway through a nonzero word can be retraced. Decode the remaining blocks. Any proof of zero there could be replayed in the blocks.
 
 ![The interior of a block](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/blocks.png)
 

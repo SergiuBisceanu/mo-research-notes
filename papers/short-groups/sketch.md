@@ -1,65 +1,81 @@
-For total relator length, $f$ is **not computable**. It has Turing degree $\mathbf 0'$. For the two-symbol busy beaver function $S$ (steps versus states), there are $c,C>0$ with
+Given a presentation of a finite group, I can compute its order. Given just the length, I can't even give a computable upper bound.
+
+For total relator length, $f$ has Turing degree $\mathbf 0'$. For some $c,C>0$ and all large $n$,
+
 $$
- S(\lfloor cn\rfloor)\le f(n)\le S(\lceil Cn\rceil)
+ S(\lfloor cn\rfloor)\le f(n)\le S(\lceil Cn\rceil),
 $$
-for all large $n$. The lower bound already holds for perfect groups. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [Lean proof](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L190-L243)
 
-Following [Hamkins](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1251342_480631), construct from a program $p$ a presentation of length $n$ such that if $p$ halts at time $t$, the group is finite of order at least $t$. Then we need only run $p$ for $f(n)$ steps.
+where $S(n)$ is the longest halting run of an $n$-state two-symbol machine on a blank tape. The lower bound holds already for perfect groups. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [Lean](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L190-L243)
 
-**The lower bound.** In $\mathbf F_2[x]$ impose $x^{r+1}=0$ whenever $p$ halts within $r$ steps. A first halt at $t$ leaves $1,x,\ldots,x^t$. One relation suffices, but we can't tell when to stop looking for it.
+[Hamkins's suggestion](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1251342_480631) works. From an $s$-state machine $p$ make a group in $O(s)$ letters which, if $p$ stops at time $t$, is finite of order at least $t$. One value of $f$ then tells us when we may stop watching $p$.
 
-Use several letters, so the word itself supplies working space. Allow length-preserving substitutions and declare certain factors zero. We want *all sufficiently long words to vanish, yet one word of length $t$ to be nonzero*.
+I'd like to impose in $\mathbf F_2[x]$
 
-Every factor of a nonzero word is nonzero. To recover $p$ even with both ends missing, use a binary counter to repeat it with padding and one delimiter per period $P$, a power of two.
-
-Start with input windows of width $H$ and double repeatedly. Group $2^h$ cells and an end marker into one letter of width $2h$. Read the first symbol of each of the first $2h$ cells. A complete program halting within $2h$ steps makes the new letter zero. The whole block is available for this test. Even the space-time diagram needs only $O(h^2)$ squares, each new square determined by the three above it.
-
-![A local update](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/tape.png)
-
-Successive blocks start $1+2^h$ places apart. Modulo $16$, jumping by $9$ gives $0,9,2,11,\ldots$ — one step plus a half turn. Undo the half turn in storage. In general store with stride $1-2^h$ since
 $$
- (1-2^h)(1+2^h)=1-2^{2h},
+ x^{r+1}=0\quad\text{if }p\text{ stops within }r\text{ steps}.
 $$
-just the stride needed next. Odd strides keep delimiters $P$ apart. Two in a new window imply $P<2h\le 2^h$, so the stride is already $1$ modulo $P$.
+
+Each power can decide its own fate. A first halt at $t$ leaves $1,x,\ldots,x^t$. The trouble is to say this with finitely many relations.
+
+Use words as workspace. A word vanishes if length-preserving substitutions expose a forbidden factor. Every factor of a nonzero word is nonzero, so we can't leave $p$ at one end. Repeat it with a delimiter. Any two periods contain a whole copy.
+
+Give a letter a window of $h$ input symbols. Group $2^h$ cells and a marker into one new letter. One symbol from each of the first $2h$ cells doubles the window. Use the *whole block* to check $2h$ steps. Even the space-time diagram needs only $O(h^2)$ squares.
+
+Declare a letter of width $h$ zero if it sees a whole program halting within $h$ steps. Omit the test at the initial width $H$, where only the first input symbol is prescribed.
+
+**Reading in jumps.** The first cells of successive blocks are $1+2^h$ places apart. Modulo $16$, jumping by $9$ gives $0,9,2,11,\ldots$, one step plus a half turn. Undo the half turn in storage.
 
 ![Reading every ninth entry](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/jumps.png)
 
-Only the initial rules are written down. As in [§2 of the periodic-group paper](https://github.com/openai/math/blob/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), each block checks a proposed accepting run of one polynomial-time algorithm deciding the next level's rules. A rule may describe a step of another check. Verifying that step alone never requires finishing the check.
+The general trick is to cancel the two terms in $2^h$ by storing with stride $1-2^h$. Indeed,
 
-There is a trap. With $ab=ba$ and $aa=0$, we have $aba=baa=0$, but $bab\ne0$. Try swapping the last two letters of $bab$, changing the final $b$ first. Halfway through we get the very same $baa$!
+$$
+ (1-2^h)(1+2^h)=1-2^{2h}.
+$$
 
-Keep $ab$ and $ba$ on separate tracks. Only a verified move can flip the bit selecting the track for *both* blocks.
+That's the same prescription at twice the width. Pad the period $P$ to a power of two. Odd strides keep delimiters $P$ apart. Two in the new window imply $P<2h\le 2^h$, so $P\mid 2^h$. As soon as a whole program is visible we read it in order.
+
+**Finitely many rules.** Write down only the initial ones. As in [the periodic-group construction](https://github.com/openai/math/blob/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), a block checks a proposed accepting computation of one algorithm deciding the next level's rules. Each square in the diagram is determined by the three above it. A rule may itself move a head one step in a further check. To verify the move we need only see the two cells involved. To recognize its own text, give a template $B(x)$ its own text as $x$. It can print $B$ with $B$ attached as data without running the copy.
+
+Take $ab=ba,\ aa=0$. Then $aba=baa=0$ but $bab\ne0$. Swap the last pair of $bab$ one letter at a time, changing the last $b$ first, and we pass through the very same $baa$!
+
+Keep both versions on separate tracks. One verified switch changes the reading of *both* blocks.
 
 ![One switch for both blocks](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/tracks.png)
 
-Each test is reversible. Failure blocks the forward move. Declare the state just beyond the obstruction zero, so in a nonzero word nothing can obstruct retracing a check.
+Let $M_h$ be the supremum of nonzero lengths compatible with the input. For $L=2^h+1$,
 
-Let $M_h$ be the supremum of nonzero word lengths compatible with the input. For $L=2^h+1$,
 $$
  LM_{2h}\le M_h\le L(M_{2h}+4).
 $$
-On the left, expand a nonzero word into blocks. Every switch decodes to a legal substitution and any halt seen at width $h$ is seen at $2h$ too. On the right, trim at most two blocks per end (a check can span two), undo unfinished checks and decode. Any derivation of zero could be replayed in the blocks.
 
-![Complete blocks and the interior of one block](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/blocks.png)
+On the left, expand a nonzero word into blocks. Every switch decodes to a legal move, and a halt seen at $h$ would be seen at $2h$ too. On the right, trim at most two blocks per end, since a check can span two. Retrace unfinished checks. A failed test allows retreat, and being stranded on the far side of one is declared zero. Decode the rest. Any proof of zero there could be replayed in the blocks.
 
-After a halt, sufficiently wide windows contain two delimiters and allow enough time. Thus eventually $M_h=0$, so $M_H<\infty$ at the initial width $H$.
+![The interior of a block](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/blocks.png)
 
-Yet at the last width $h<t$ (or $H$ if $t\le H$), the interior of an idle block can't detect the halt. We omit the test at $H$, and the next check needs the missing cell $1$. Thus $M_H\ge 2^h-1\ge 2h\ge t$.
+If $p$ stops, at width $h>H$ with $h\ge\max(2P,t)$ every window sees the program and has time to see it stop. Thus $M_h=0$. Lengths are therefore bounded all the way down.
 
-**The group.** Take nonzero word classes with permitted starts as a basis over $\mathbf F_2$. Concatenate, giving zero for mismatched endpoints or vanishing words. For a halt at $t$ this algebra $R$ is finite, with $t+1$ independent prefixes in different degrees.
+Yet at the last width $h<t$ (or $H$ if $t\le H$), cut both ends off an idle block. The current test runs out of time (at $H$ we omit it). The next one can't start without cell $1$. This gives a nonzero word of length $2^h-1\ge t$, which we can expand back down. If $p$ runs forever we can do this at *any* width.
 
-The additive group alone needs at least $t+1$ generators. To recover multiplication put $X=I+uE_{12}$ and $Y=I+vE_{23}$. Only $XY$ picks up the cross term $uvE_{13}$, so
+**The group.** Put a binary counter between letters to record our place in the periodic input. Take nonzero word classes with permitted starts as a basis over $\mathbf F_2$. Concatenate when endpoints match, giving zero otherwise. On halting we get a finite algebra $R$ with $t+1$ independent prefixes in different degrees.
+
+Presenting $(R,+)$ would cost at least $t+1$ generators. Use $\operatorname{St}_5(R)$, which contains it and is [finite for finite $R$](https://arxiv.org/abs/0904.3153). Put $X=I+uE_{12}$ and $Y=I+vE_{23}$. Only $XY$ picks up the term $uvE_{13}$. The Steinberg relation is
+
 $$
- [X,Y]=XY(YX)^{-1}=I+uvE_{13}.
+ [x_{12}(u),x_{23}(v)]=x_{13}(uv).
 $$
-The Steinberg group $\operatorname{St}_5(R)$ takes these identities as relations, contains $(R,+)$ and is [finite for finite $R$](https://arxiv.org/abs/0904.3153). By the short presentation in §17 we can charge by arithmetic operation. Naming a commutator costs five letters $xyx^{-1}y^{-1}z^{-1}$, then one per use.
 
-To specify the counter table, split an $s$-state machine's $O(s\log s)$ bits into rows of $q$ bits, rounding $\frac{1}{2}\log_2 s$ down to a power of two. High and low counter bits select rows and columns. For instance, rows reading $1010$ all use the same sum $\gamma_0+\gamma_2$ selecting columns $0$ and $2$. Multiply by $\rho_i$ to restrict it to row $i$.
+Naming a product by $z=[x,y]$ costs five letters $xyx^{-1}y^{-1}z^{-1}$, then one per use.
 
-![One column sum used three times](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/patterns.png)
+Split the $O(s\log s)$ input bits into rows of $\frac{1}{2}\log_2 s$ bits, rounded down to a power of two. At most $\sqrt s$ patterns, so name them all. High and low counter bits select row and column. Each row reading $1010$, say, uses the same sum selecting columns $0,2$. Sharing prefixes of binary addresses gives all the selectors in $O(s)$ operations. Each row then needs just a product and a sum, hence $O(s)$ letters altogether (§§14–18).
 
-Naming all $2^q\le\sqrt s$ patterns costs $O(\sqrt s\log s)=o(s)$ letters. Sharing binary prefixes gives the selectors in $O(s)$ operations. Each row then costs one product and one sum, hence $O(s)$ letters altogether.
+![Three rows use the same sum](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/patterns.png)
 
-**Conversely**, given a presentation of $G$, seek a quotient of order $N$ and $N$ words including $1$, provably closed in $G$ under appending generators and inverses. They represent every element, so $N\le |G|\le N$. For finite $G$ take $G$ itself and one word per element. Unused generators force infinitude, so up to renaming and deleting empty relators the list is finite. A halting oracle selects the successful searches, giving $f(n)$.
+**Conversely**, seek a finite quotient $Q$ of $G$ and a finite list $W$ of words containing $1$, provably closed in $G$ under appending generators and inverses. Every group element is represented on the list, so $|Q|\le|G|\le|W|$. For finite $G$ take $Q=G$ and one word per element. When the bounds meet, wait $|Q|$ steps and halt.
 
-To [print the presentation](https://doi.org/10.1007/s00224-001-1052-0), split its $O(n\log n)$ bits into $O(n)$ rows of $\lfloor\log_2 n\rfloor$ bits. One state per row points to a leaf in a shared binary tree of fewer than $2n$ states. The path to the root spells the row. Run the search, wait another $N$ steps and halt.
+An unused generator forces infinitude. Thus we need at most $n$ generators. Number them and drop empty relators. [Print](https://doi.org/10.1007/s00224-001-1052-0) the $O(n\log n)$ presentation bits in rows of $\lfloor\log_2 n\rfloor$ bits. One state per row points to a leaf in a shared binary tree. The walk to the root prints the row. The tree has fewer than $2n$ states, so $O(n)$ states suffice.
+
+Run all the searches of budget $n$ together. Write down each new record. The last is $f(n)$. The difficulty is knowing it was the last. A halting oracle picks out precisely the searches that finish.
+
+For [Rauzy's variant](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1252632_480631), [Theorem B](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/TheoremB.lean#L20-L42) gives finitely presented residually finite $2$-groups with property (T), a uniform solution to the word problem and undecidable finiteness.

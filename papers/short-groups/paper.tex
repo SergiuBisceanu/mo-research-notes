@@ -268,11 +268,11 @@ To check a rule at \(2h\), however, we must start at cell \(1\) and
 collect a whole block.
 
 Call a survivor \emph{live} if its windows come from the prescribed
-circle of signs. Here are the two facts about the rules that we shall
-prove in Lemma~\ref{transfer}. A live word expands to a live word when
-we spell out each of its letters as a block. Conversely, given any live
-word, we can trim at most two blocks from each end, undo unfinished
-checks in the middle and read a live word one level up.
+circle of signs. Lemma~\ref{transfer} lets us read the top picture
+in either direction. Going up, trim at most two blocks from each end
+of a live word and undo any unfinished checks. The remaining blocks
+spell a live word. Going down, expand each letter of a live word into
+a block at rest. The result survives every choice of checks.
 \begin{center}
 % MO-FIGURE blocks
 \begin{tikzpicture}[ink]
@@ -499,10 +499,10 @@ of some length \(r\) upstairs with \(N\le L(r+4)\).
 \newpage
 
 \section{How to change a letter}\label{block}
-To replace two letters we must change two whole blocks, one or
-two cells at a time. Every replacement can
-be run backwards or abandoned midway. At each instant we must
-be able to say which two letters we are looking at.
+Suppose the rules upstairs include \(ab\leftrightarrow cd\) and
+\(ad=0\). Downstairs we must change two whole blocks, one or two
+cells at a time. If we replace \(b\) first, we read \(ad\) halfway
+through. By reversibility, both \(ab\) and \(cd\) now have a path to zero.
 
 Call the letters at width \(h\) \emph{cells} and put \(q=2^h\),
 \(L=q+1\). Each cell carries a fixed window of \(h\) signs and a
@@ -517,41 +517,42 @@ ill-formed strings zero. In an idle block the first \(2\kappa h\)
 cells hold one bit each. They spell one letter of width \(2h\),
 apart from its window, which comes from the first \(2h\) cells.
 
-Consider a proposed replacement \(u_1u_2\leftrightarrow v_1v_2\).
-If we overwrite the bits one by one, the blocks might for a while
-spell \(v_1u_2\), or even nonsense. Instead we keep both spellings
-in two rows, called slots \(0\) and \(1\). A single bit \(\epsilon\)
-carried by the head tells us which row to read across \emph{both} blocks.
+So we keep \(ab\) and \(cd\) in two rows, called slots \(0\) and \(1\).
+The head carries a single bit \(\epsilon\) telling us which row to
+read across \emph{both} blocks. Only after verifying the rule may
+we flip this bit. We go straight from \(ab\) to \(cd\).
 
 \begin{center}
 \vspace*{5pt}
 \begin{tikzpicture}[ink]
  \foreach \y/\lbl in {64/slot \(0\),44/slot \(1\),24/signs,5/check}{
     \node[anchor=east,font=\footnotesize] at (-5,\y){\lbl};}
- \foreach \x/\e/\y/\a/\b in {0/0/64/u/v,234/1/44/v/u}{
+ \foreach \x/\e/\y/\first/\second/\otherfirst/\othersecond in
+    {0/0/64/a/b/c/d,234/1/44/c/d/a/b}{
    \begin{scope}[shift={(\x,0)}]
-   \node at (75,90){With \(\epsilon=\e\) we read \(\a_1\a_2\)};
+   \node at (75,90){With \(\epsilon=\e\) we read \(\first\second\)};
    \fill[black,opacity=.055] (0,14) rectangle (150,34);
    \fill[black,opacity=.055] (0,-4) rectangle (75,14);
    \fill[crimson,opacity=.095] (0,\y-10) rectangle (150,\y+10);
    \draw[black!60,line width=.55pt] (0,-4)--(0,74)--(150,74)--(150,14)--(75,14)--(75,-4)--cycle;
    \draw[fine] (0,14)--(75,14) (0,34)--(150,34) (0,54)--(150,54) (75,14)--(75,74);
-   \foreach \i/\xx in {1/37.5,2/112.5}{
+   \foreach \i/\xx/\picked/\other in
+      {1/37.5/\first/\otherfirst,2/112.5/\second/\othersecond}{
      \node at (\xx,24){\(\omega_{\i}\)};
-     \node[black!70] at (\xx,108-\y){\(\b_{\i}\)};
-     \node[crimson,font=\normalsize] at (\xx,\y){\(\a_{\i}\)};
+     \node[black!70] at (\xx,108-\y){\(\other\)};
+     \node[crimson,font=\normalsize] at (\xx,\y){\(\picked\)};
    }
    \node at (37.5,5){\(\tau\)};
    \draw[crimson,line width=1pt] (0,\y-10) rectangle (150,\y+10);
    \fill[crimson] (153,\y)--(160,\y+4)--(160,\y-4)--cycle;
    \end{scope}}
  \draw[<->,>=stealth,line width=.95pt] (170,54)--(218,54);
- \node[font=\footnotesize] at (194,66){at success};
+ \node[font=\footnotesize] at (194,66){if valid};
  \node[font=\footnotesize] at (194,42){flip \(\epsilon\)};
 \end{tikzpicture}
-\legendline{Each column is a block. The head at the last stop selects the row to read.
-The windows \(\omega_1,\omega_2\) stay fixed, as does the guessed computation
-\(\tau\) in the first block.}
+\legendline{Each column is a block. Only the choice of row changes.
+The windows \(\omega_1,\omega_2\) and the guessed computation \(\tau\)
+stay put.}
 \end{center}
 
 A cursor starts at an idle cell \(1\), which it counts as the
@@ -572,8 +573,8 @@ Thus the existence of a successful check kills the word.
 
 Now run the check backwards. The cursor releases the cells in reverse
 order, keeping the selected bit, and disappears on releasing the
-first cell. Turn back early and we recover \(u_1u_2\). Turn back
-after the switch and we obtain \(v_1v_2\).
+first cell. Turn back before the switch and we recover \(ab\).
+Turn back afterwards and we obtain \(cd\).
 
 \newpage
 \section{The boundaries of a check}\label{ownership}
@@ -654,10 +655,10 @@ Hence distinct checks, begun at rest, never share a block.
 
 \newpage
 \section{A failed check}\label{verifier}
-A single path to zero kills a word. We must therefore allow a bad
-guess to be withdrawn. There is a second difficulty. The word we
-are given might already contain a head on the far side of a test it
-could never have passed.
+A single path to zero kills a word. So a bad guess must be harmless.
+A head that fails a test must be free to turn back. But we may
+also be handed a word with a check half done, the head already
+past a test it could never have passed.
 
 Take a test \(\phi\) on three bits \(a\). The head has three register
 bits \(r\), initially \(000\). It makes a round trip, adding \(a\)
@@ -688,13 +689,15 @@ For example, let the test be equality of the last two bits.
  \node[below,crimson] at (230,-12){forbidden};
  \node[below] at (116,-12){turn back};
 \end{tikzpicture}
-\legendline{The boxes show the registers. Each outer arrow stands for a round trip.
-On the lower line the head can return to the entry, but it cannot cross the gap.}
+\legendline{Each outer arrow stands for a round trip. On the lower line the
+two boxes marked \(101\) have identical registers. Only the one on the right is forbidden.}
 \end{center}
 
-It is safe to forbid the state just \emph{after} the gap. A head starting with
-blank registers at the entry could never get there with \(101\). Forbidding the state just \emph{before} it would be fatal.
-A perfectly good word could reach it by making a bad guess.
+Put the zero just \emph{beyond} the failed test. Read the lower
+line from the left. We reach \(101\), find the gate shut and can
+return safely to \(000\). Now read it from the right. The gate
+again bars our way, but this time we are at the forbidden \(101\).
+The word is already zero.
 
 Entry, the two sides of the gate, exit and final success are
 states at the last stop. Each trip has its own outward and return
@@ -714,14 +717,16 @@ at blank registers. The only connection to the cursor is the first
 entry with blank registers. Neither the tests nor the trips use the
 selected side. To check a zero they ignore slot one.
 
-Starting at entry with blank registers, a head reaches success precisely
-when all tests pass. A false gate stops it on the safe side. Reversing
-a trip merely undoes its additions. Conversely, start anywhere in a
-complete marked region, with arbitrary registers. Follow the trips
-backwards. On the far side of a gate we can cross back or the word is already zero. At each entry the registers must be blank or again the word is
-zero. Continuing in this way returns the head to the cursor, which can
-release its entire region. This proves the required assertion even for
-states that no honest check could have reached.
+From the first entry with blank registers, success is reachable
+precisely when all tests pass. A failed test stops the head on the
+safe side. Reversing a trip undoes its additions.
+
+Now start anywhere in a complete marked region, with arbitrary
+registers. Run the trips backwards. At every gate we can cross back
+or the word is zero. At every entry the registers are blank or again
+the word is zero. Thus in a survivor we always get back to the cursor,
+which can release the whole region. This works even if we know
+nothing about how the head got there.
 
 \newpage
 \section{A finite rule table}\label{table}
@@ -808,49 +813,49 @@ halting test there. No lower level has to reproduce this exception.
 
 \section{Reading in both directions}\label{read}
 \noindent
-We now prove Lemma~\ref{transfer}. The two assertions have different
-starting points. In the first we know that the blocks are idle.
-In the second we may find a check already half done.
+In Lemma~\ref{transfer} an expansion must survive \emph{every} sequence
+of moves. To read a survivor one level up we need only \emph{one}
+way back to idle blocks.
 
 \begin{proof}
-Every upper move can be performed on the blocks it concerns. Guess the
-new bits and the accepting tableau, check it, switch sides, run the
-check backwards and release. An upper zero can likewise be reached.
-Thus a surviving concatenation of idle blocks always spells a survivor.
+Let \(w\) be live upstairs. Follow any sequence of moves from \(E(w)\).
+Read idle bits directly. On marked cells read the slot selected by
+the unique head or cursor of the region. Taking or releasing a cell
+preserves this reading, even halfway through a block. Both slots and
+all guesses stay fixed during a check. Only a successful switch changes
+the reading, and then by a legal move upstairs.
 
-Now suppose \(w\) is live. Follow \emph{any} sequence from \(E(w)\).
-Read idle bits directly. For a marked cell read the slot selected by
-the unique head or cursor of its region. This prescription also covers
-a partly acquired block. Acquisition and release do not change this
-reading. During a check neither slot nor any guessed bit changes.
-The only change of reading is a successful switch, hence a genuine
-upper move. A successful zero check would give an upper zero.
-Syntax is preserved by \S\ref{ownership}. A check begun at rest
-cannot reach a register error by \S\ref{verifier}. A lower
-window that saw a halt would have \(P<h\) and \(t\le h\), by
-\S\ref{permutation}. \emph{Every} upper window then sees the same
-halt, since \(2h>2P\). This contradicts survival upstairs. For the
-empty word there is nothing to check.
+Strike out consecutive repetitions. What remains is a path from
+\(w\) upstairs, however many bad guesses we made downstairs.
+A successful check for zero would therefore kill \(w\). The markings
+stay legal by \S\ref{ownership}, and by \S\ref{verifier} a check begun
+at rest can reach neither a register error nor the forbidden side of
+a failed test. If even one cell detected a halt, we would have \(P<h\)
+and \(t\le h\) by \S\ref{permutation}. Since \(2h>2P\), \emph{every}
+upper window would see the halt. Thus \(E(w)\) is live.
 
-Conversely, start with any live word below. Cut before each cell \(1\)
-whose left edge is free. Between consecutive cuts we find an idle
-block, a cursor \(L^*B\) followed by the idle remainder of its last
-occupied block, or a check \(L^*FR^*\) ending at a stop. The stars
-allow any number of repetitions. The table in \S\ref{ownership}
-forces these three forms. A join into
-cell \(1\) must enter block two, so the next block start is free.
-Each end piece therefore has length at most \(2L\). With fewer than
-two cuts the whole word has length at most \(4L\), and we use the
-empty upper word.
+Conversely, take a live word below. Cut before each cell \(1\)
+whose left edge is free. By \S\ref{ownership} consecutive cuts enclose
+an idle block, a cursor \(L^*B\) followed by the idle remainder of its
+last block, or a check \(L^*FR^*\) ending at a stop. A star allows
+any number of repetitions. A join into cell \(1\) must enter block
+two, so the next block start is free. We lose at most \(2L\) cells
+at either end. With fewer than two cuts we have \(N\le4L\) and
+use the empty word upstairs.
 
-Between the first and last cuts undo each region by \S\ref{verifier}.
-A zero is impossible, and the undoing uses no outside cell. We now have
-\(r\) complete idle blocks. Their windows are admissible, so the first
-paragraph gives a live upper word and \(N\le L(r+4)\).
+Between the first and last cuts run each check backwards and
+release the cells. By \S\ref{verifier} we can get stuck only at zero,
+impossible in a survivor. No outside cell is needed. This leaves
+\(r\) idle blocks with admissible windows and \(N\le L(r+4)\).
+
+If the word they spell had a path to zero, we could replay it below.
+For each move guess the new bits and an accepting tableau, verify
+it, switch rows, run the check backwards and release the cells.
+For the final zero a successful check already kills the word.
+Hence the word upstairs is live.
 \end{proof}
 
-This finishes the construction of \S\ref{wordclock}. We can now
-forget the checks and keep just the conclusions about lengths.
+This proves the assertion of \S\ref{wordclock} about word lengths.
 
 \newpage
 \section{Putting the circle into the algebra}\label{ring}

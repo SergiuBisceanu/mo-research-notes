@@ -14,3 +14,10 @@ proofs:
 audit: proofs
 	lake env lean Audit.lean
 	lake env lean FurtherAudit.lean
+	lake env lean -DwarningAsError=true checks/short-groups/Audit.lean
+
+.PHONY: replay-short-groups
+replay-short-groups:
+	lake build ShortGroups
+	lake env lean -DwarningAsError=true checks/short-groups/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/short-groups/Replay.lean

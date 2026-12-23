@@ -1,0 +1,7 @@
+# The arithmetic interpreter and the computation tableau
+
+These files adapt a portion of the Lean proof accompanying OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf), §2. The [upstream files](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/GroupTheory/PeriodicGroups) are from revision `25d68c071b4859f800ddbe07a3d51f37830104d2` and carry the [Apache 2.0 license](LICENSE).
+
+The main change is in [TimedExecution](Machines/TimedExecution.lean). The time bound and the fixed point now take an arbitrary bounded arithmetic expression with Boolean values. [Physical](../Physical.lean) reads the three addresses and truth table of one of its tests. [Copies](../Copies.lean) applies specialization to this expression, and [FixedRules](../FixedRules.lean) supplies the expression for the group-order problem.
+
+The port retains upstream namespaces, separates the syntax in [Syntax](Syntax.lean), shortens the import chain, and adjusts proofs to Lean and mathlib 4.24. Definitions used only in proofs are noncomputable to omit the compiler's auxiliary recursive implementations. The audit and kernel replay include every Lean module in this directory. The proof of the periodic-group theorem itself is not a dependency.

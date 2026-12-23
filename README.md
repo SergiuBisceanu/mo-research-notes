@@ -18,6 +18,7 @@ Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBiscean
 | [Even counts of rooted trees in checkerboard plane graphs](papers/rooted-tree-parity/paper.pdf) | The smallest member has 16 rooted trees. Each new block triples the count and adds a cyclic factor of order three to the Laplacian cokernel. | [MO answer](https://mathoverflow.net/a/514343) · [Lean](MOResearchNotes/CheckerboardEmbedding.lean) |
 | [The first variation of a turning cyclic polygon](papers/turning-cyclic-polygon/paper.pdf) | The area initially gained per radian is $\frac{1}{4}\sum_j s_j^2$, where the $s_j$ are the side lengths. Under many independent rotations, the mean deficit has the same expansion for every polygon with the same number of vertices. | [MO answer](https://mathoverflow.net/a/518260) · [Lean](MOResearchNotes/TurningHull.lean) |
 | [Pairwise products of four integers and an ideal tetrahedron](papers/six-products/paper.pdf) | The ordered positive count is a divisor sum with a Hurwitz class-number correction. Its summatory count has a second term from the tetrahedron’s faces. Every integer above 55 is represented. | [MO question](https://mathoverflow.net/q/402230) · [Lean](THEOREMS.md#pairwise-products-of-four-integers-and-an-ideal-tetrahedron) · [Python](checks/six_products.py) |
+| [Short presentations, large finite groups and busy beavers](papers/short-groups/paper.pdf) | The largest finite group order on $n$ relator letters grows like the two-symbol busy beaver function up to constant factors in the state budget. The same holds for perfect groups. | [MO question](https://mathoverflow.net/q/480631) · [Lean](THEOREMS.md#short-presentations-large-finite-groups-and-busy-beavers) · [Proof sketch](papers/short-groups/sketch.md) |
 
 ## Checking the proofs
 
@@ -31,6 +32,8 @@ lake env lean FurtherAudit.lean
 ~~~
 
 The first command downloads mathlib’s compiled library. The second builds the proofs. The two audits print the axioms used by the original results and their extensions. Both fail if a proof uses an axiom outside Lean’s three standard ones. The exact statements and their supporting files are in the [theorem guide](THEOREMS.md).
+
+For the paper on short group presentations, run `make replay-short-groups`. This checks the axioms of every declaration in the new library and replays its proofs in the Lean kernel starting from mathlib.
 
 Each paper has its LaTeX source beside its PDF. With Tectonic installed, `make papers` typesets any papers whose sources have changed.
 

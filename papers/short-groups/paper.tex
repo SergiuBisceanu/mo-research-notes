@@ -797,20 +797,24 @@ fix \(\kappa=100\) before choosing \(a\). For fixed \(a\) the decision
 takes polynomial time in \(h\).
 
 \newpage
-\section{The choice of program}\label{fixed}
-It remains to put the text of \(\mathcal A\) itself in row zero.
-Write \(s(b,v)\) for the code obtained by fixing the first input
-of program \(b\) at \(v\). Take for \(b\) the program
+\section{How the checker gets its own text}\label{fixed}
+The checker must recognize its own text in row zero.
+Write \(u[v]\) for the text of program \(u\) with \(v\) attached
+as a quoted first input, so \(u[v](h,r)=u(v,h,r)\). First write
 \[
-                (v,h,r)\longmapsto D(s(v,v),h,r)
+                \mathcal B(x,h,r)=D(x[\textcolor{crimson}{x}],h,r).
 \]
-and give it its own text as first input. The resulting program
-\(\mathcal A=s(b,b)\) satisfies
+So far \(x\) is arbitrary. Only now put
+\(\mathcal A=\mathcal B[\textcolor{crimson}{\mathcal B}]\).
+The first \(\mathcal B\) supplies the instructions.
+The second, in red, supplies the value of \(x\). Thus
 \[
-                \mathcal A(h,r)=D(s(b,b),h,r)=D(\mathcal A,h,r).
+   \mathcal A(h,r)=\mathcal B(\textcolor{crimson}{\mathcal B},h,r)
+     =D(\mathcal B[\textcolor{crimson}{\mathcal B}],h,r)
+     =D(\mathcal A,h,r).
 \]
-On the left \(\mathcal A\) runs. On the right it is a string of bits
-constructed in constant time. There is no recursive call.
+The checker reconstructs its own text by copying \(x\) once verbatim
+and once in quotes. This takes constant time. It never runs the copy.
 
 Choose a power of two \(H\ge16\) so large that for every \(h\ge H\)
 all fields fit, the input uses fewer than \(\frac{T}{4}\) cells and

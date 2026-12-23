@@ -1227,19 +1227,21 @@ in \(n\) letters for large \(n\). A longest halting run gives the lower bound. T
 \(g\). With \(n\) in binary, \(O(\log n)\) bits suffice to run for more
 than \(g(n)\) steps and halt.
 
-Conversely, delete empty relators and number the generators.
+Conversely, number the generators of \(G\) and drop empty relators.
 A short header and an index, sign and separator bit per letter
-take \(O(n\log n)\) bits. For all \(N\) in parallel seek
+take \(O(n\log n)\) bits. Enumerate in parallel
 \begin{itemize}
-\item a group table of order \(N\) with a generating tuple satisfying
-the relators, hence a quotient of order \(N\), and
-\item \(N\) words including the empty word, with proofs that right
-multiplication by each signed generator stays in the list.
+\item finite groups \(Q\) given by tables, with a generating tuple
+satisfying the relators, and
+\item finite lists \(W\) of words containing \(1\), with proofs that
+appending any generator or its inverse gives a word equal in \(G\)
+to one on the list.
 \end{itemize}
-The quotient gives a lower bound, the list an upper bound by
-induction on word length. Find proofs by enumerating products of
-conjugates of relators and their inverses. For a finite group the
-bounds meet at its order. Wait another \(N\) steps and halt.
+For the proofs, enumerate products of conjugates of relators and their
+inverses. Then \(|Q|\le |G|\le |W|\). Indeed, \(G\) maps onto \(Q\), and
+we can read any word one letter at a time without ever leaving the list.
+For finite \(G\), take \(Q=G\) and one word per element. When the bounds
+meet at \(N\), wait another \(N\) steps and halt.
 
 An \(s\)-state machine takes \(O(s\log s)\) bits. In \S\ref{cost} round
 \(\frac{1}{2}\log s\) down to a power of two for the row length. We get
@@ -1247,10 +1249,11 @@ An \(s\)-state machine takes \(O(s\log s)\) bits. In \S\ref{cost} round
 \(O(\sqrt s\log s)=o(s)\) letters. Each row costs \(O(1)\) more, hence
 \(O(s)\) letters in all. Simulation takes at least the original running time.
 
-Conversely, print the presentation with \(O(n)\) states. Append \(1\)
-and pad with zeroes to a multiple of \(b=\lfloor\log n\rfloor\) bits.
-A chain of \(O(n)\) states reads a unary index \(i\) and jumps to the leaf
-for chunk \(i\) in one shared tree \cite{BP,A}.
+To print the presentation, use the dictionary idea again \cite{BP,A}.
+Append \(1\), pad with zeroes and split into \(O(n)\) rows of
+\(b=\lfloor\log n\rfloor\) bits. A chain of states reads the row number
+\(i\) in unary. State \(i\) jumps to the leaf for row \(i\) in a shared
+binary tree of depth \(b\).
 
 \begin{center}
 \begin{tikzpicture}[ink]
@@ -1276,17 +1279,18 @@ for chunk \(i\) in one shared tree \cite{BP,A}.
  \node[right] at (275,0){root};
  \node[anchor=east,font=\footnotesize] at (53,42){bits printed};
 \end{tikzpicture}
-\legendline{The three rows of \S\ref{cost} again. All three exits choose the same leaf, which prints \(1010\).}
+\legendline{One jump specifies all four bits. Rows \(0,3,6\) of \S\ref{cost} all choose the leaf for \(1010\).}
 \end{center}
 Walk to the root, printing \(0\) from an upper child and \(1\) from
-a lower one. This takes \(2^{b+1}-1\) states. A fixed routine stores
-the chunks, strips the padding and final \(1\), then runs the search
-with its \(N\)-step wait. Binary tape coding costs a constant factor.
+a lower one. The tree has \(2^{b+1}-1<2n\) states, the chain one per row.
+A fixed routine saves each row and increments \(i\) on tape, then strips
+the padding and final \(1\) and runs the search with its \(N\)-step wait.
+Even on a binary tape this takes \(O(n)\) states, so \(N\le\steps(\lceil Cn\rceil)\).
 
 \section{One query}\label{degree}
-A halting oracle selects the searches that finish. Take their largest
-answer. Conversely, the length of \(p\) gives a budget \(n\) for \(G_p\).
-For any \(F\ge f\),
+For the finite list of presentations a halting oracle tells us which
+searches finish. Their largest answer is \(f(n)\). Conversely, the length
+of \(p\) gives a budget \(n\) for \(G_p\). For any \(F\ge f\),
 \[
        U(p)\text{ halts}\quad\Longleftrightarrow\quad
        U(p)\text{ halts within } F(n)\text{ steps}.

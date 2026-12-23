@@ -94,38 +94,35 @@ have to decide whether any of the quotient maps was an isomorphism.
 The trivial quotient, for instance, turns up every time.
 
 \commentlink{1251342}{Hamkins} suggests turning the argument round.
-Given a program \(p\), we shall write down a presentation before
-running it. If \(p\) halts at time \(t\), the group will be finite
-of order at least \(t\). If \(p\) runs for ever, the group will be
-infinite. A bound on the order will then tell us when to stop watching
-the \emph{program}. We never need to test the group for finiteness.
+Given a program \(p\), write down a presentation of length \(n\)
+before running \(p\). Arrange that if \(p\) first halts at time \(t\),
+the group is finite of order at least \(t\). Then \(t\le f(n)\).
+We can stop watching the \emph{program} after \(f(n)\) steps.
+We never have to decide whether the group is finite.
 
 For comparison, take \(Q\) trivial precisely when \(p\) halts, as in
 the Adian--Rabin construction. Then \commentlink{1251484}{HJRW}'s
 group \(C_N\times(Q*Q)\) has order \(N\) in that case and is infinite
-otherwise. But, as \commentlink{1251488}{HJRW} and
-\commentlink{1251505}{Hamkins} observed, we must choose \(N\)
-before we know~\(t\).
-The trick will be to make the \emph{length of a word} do the
-counting for us.
+otherwise. The difficulty, as \commentlink{1251488}{HJRW} and
+\commentlink{1251505}{Hamkins} observed, is to choose \(N\) before
+we know \(t\). We shall let the length of a word do the counting.
 
 \newpage
 \section{A clock made of words}\label{wordclock}
-Suppose we could go on writing relations for ever. Start with
-\(\F[x]\). For each \(r\ge0\), run \(p\) for at most \(r\) steps,
-and impose the relation
+Try the idea first for rings. Start with \(\F[x]\). For each \(r\ge0\)
+run \(p\) for \(r\) steps, or until it stops, and impose the relation
 \[
             x^{r+1}=0\qquad\text{if \(p\) has halted by then.}
 \]
-If \(p\) never halts we keep the whole polynomial ring. If it first
+If \(p\) runs for ever we keep the whole polynomial ring. If it first
 halts at time \(t\), the first relation we write is \(x^{t+1}=0\).
-The remaining ones add nothing. Our algebra now has basis
+All later relations follow from this one. The quotient has basis
 \(1,x,\ldots,x^t\) and hence \(2^{t+1}\) elements.
 
-In either case at most one relation was needed. The difficulty
-is that we cannot tell when we have written enough. We shall give a
-finite list of rules once and for all, and let a long word supply
-the space to carry out the test.
+In either case at most one relation was needed. But we have no way
+of knowing when to stop looking for it. We want to finish writing the
+relations \emph{before} we run \(p\). To do so we shall make a long
+word supply the space for its own halting test.
 
 Replace powers of \(x\) by words in a finite alphabet. We allow
 two kinds of rules, applicable anywhere in a word,
@@ -161,8 +158,8 @@ discard the components meeting a zero. If a prefix could be killed, the same mov
 the word. A survivor of length \(t\) therefore gives \(t+1\) nonzero
 prefixes of different degrees, just as in the polynomial example.
 
-Here is the precise substitute for the infinite list. We include
-the empty word, but use only nonempty words in the rules.
+We can now state what will take the place of the infinite list.
+Words may be empty. The words in the rules are nonempty.
 \begin{result}
 There is a fixed finite alphabet with a fixed table of one- and
 two-letter rules. Each letter bears one of the signs
@@ -183,28 +180,180 @@ Only the circle depends on \(p\). We impose this restriction on signs
 in \S\ref{ring} and pass from the algebra to a group in \S\ref{group}.
 
 \newpage
-\section{What a letter can see}\label{sample}
-It is tempting to mark a starting cell, put the program there, and
-let it use the rest of the word as tape. Declare a halt to be zero.
-Even if the program halts, this leaves a problem. A long stretch of
-blank tape is itself a word. It has no starting cell.
+\section{A computation in a block}\label{space}
+A first idea is to write \(p\) at the left end of a word and let it
+use the rest as blank tape. When it halts, put the word equal to zero.
+There is a snag. A long stretch of blank tape is itself a word.
+It contains no starting mark, so no computation ever begins there.
+Arbitrarily long words would survive even if \(p\) halted at once.
 
-So we repeat the program all along the word, using the circle
-of signs. Now we have to overcome two limitations. A rule on two
-neighbouring letters can see very few signs. And even a very short
-program may need an enormous amount of time.
+So we repeat \(p\) along the word, with a mark \(\ddelim\) between
+copies. A reader who starts in the middle can go on to the next mark
+and read a whole copy between that mark and the next. We shall
+arrange the signs on the circle so that this works even when the
+reader takes long strides.
 
 Group the letters into blocks and read each block as a single
-letter. Then group these new letters into blocks, and so on. Only
-the bottom alphabet occurs in the presentation. Every higher letter
-stands for a stretch of the original word.
+letter. Then group the new letters into blocks, and so on. Only the
+original alphabet and the original rules occur in the presentation.
+Give each letter a \emph{window} of \(h\) signs.
+If it sees a whole program, run it for \(h\) steps. A halt makes the
+letter zero. At the next level we allow \(2h\) signs and \(2h\) steps.
 
-Each letter carries a list of signs, its \emph{window}. The
-\emph{width} \(h\) simply counts the signs on this list. To give the next letter
-twice as wide a window, take one sign from each of the first \(2h\)
-letters in its block. Double the time allowance too. Above the bottom,
-a letter of width \(h\) that sees a complete copy of the program tests
-it for \(h\) steps.
+From outside, a block is one letter. From inside, it is a strip
+of tape on which we can check a proposed rule about that letter.
+
+We can number \(2^h\) cells with \(h\) bits. This gives ample
+room for the longer test. In \(2h\) steps a tape
+head visits at most \(2h+1\) squares. Even if we write out the tape
+after \emph{every} step, one row below another, the resulting array
+has only \(O(h^2)\) entries. The entire array
+fits in the block for large \(h\).
+\begin{center}
+% MO-FIGURE tape
+\begin{tikzpicture}[ink]
+ \foreach \i in {0,...,9}{\draw[black!32,line width=.45pt] (13*\i,0)--++(0,78);}
+ \foreach \i in {0,...,6}{\draw[black!32,line width=.45pt] (0,13*\i)--++(117,0);}
+ \foreach \x in {39,52,65}{\fill[crimson,opacity=.14] (\x,39) rectangle ++(13,13);}
+ \draw[crimson,line width=.85pt] (39,39) rectangle (78,52);
+ \fill[crimson] (52,26) rectangle ++(13,13);
+ \node[anchor=east] at (-5,45.5){\(r\)};
+ \node[anchor=east] at (-5,32.5){\(r+1\)};
+ \node at (58.5,91){One row per step};
+ \foreach \x/\m in {45.5/{i-1},58.5/i,71.5/{i+1}}{
+   \fill[black!65] (\x,45.5) circle(.95pt);}
+ \draw[black!55,densely dotted,line width=.7pt] (79,52)--(185,72) (66,26)--(227,7);
+ \foreach \x/\a/\b in {206/{i-1}/{(q,1)},248/{i}/{0},290/{i+1}/{1}}{
+   \node at (\x,87){\(\a\)};
+   \draw[crimson,fill=crimson,fill opacity=.09,line width=.7pt] (\x-21,50) rectangle ++(42,22);
+   \node at (\x,61){\(\b\)};
+   \draw[sweep] (\x,47)--({248+(\x-248)*.36},31);}
+ \fill[crimson] (227,6) rectangle ++(42,22);
+ \node[white] at (248,17){\((q',0)\)};
+ \node[anchor=west] at (318,61){row \(r\)};
+ \node[anchor=west] at (318,17){row \(r+1\)};
+\end{tikzpicture}
+% END-FIGURE tape
+\legendline{The head reads \(1\) in state \(q\) and moves right in state \(q'\).
+The square it enters contains \(0\).}
+\end{center}
+Record the state of the head in the square it occupies.
+To check column \(i\) of the next row we now need only columns
+\(i-1,i,i+1\) of the present row. The head can reach \(i\) from
+nowhere else. Once the first row is fixed, these checks
+force every entry in every subsequent row.
+
+The same idea works for the more expensive task we actually
+give the block. It checks a proposed \emph{rule} at the next level.
+One such rule declares a letter zero on detecting a halt. Another
+changes a pair of neighbouring letters. A single program decides
+whether a proposed rule is correct in time polynomial in \(h\).
+Its entire computation still fits in \(2^h\) bits for large \(h\).
+The cells of a block can therefore check the rules for the next
+level without our having to list those rules in the presentation.
+
+To check two entries far apart we simply walk from one to the
+other, changing at most two neighbouring cells at a time. The limit \(2h\)
+applies only to the run of \(p\). We may make many sweeps of the
+block to check a single step.
+
+\newpage
+\section{All sufficiently long words and one long word}\label{last}
+Let \(H\) be a large power of two. Double \(h\) at each level, starting at \(H\).
+At the bottom, \(h=H\), we omit the halting test. At each level a block consists of
+\(2^h\) numbered cells and a stop \(\stopcell\). Put \(L=2^h+1\).
+A letter can vanish by its own \(h\)-step test.
+To check a rule at \(2h\), however, we must start at cell \(1\) and
+collect a whole block.
+
+Call a survivor \emph{live} if its windows come from the prescribed
+circle of signs. Here are the two facts about the rules that we shall
+prove in Lemma~\ref{transfer}. A live word expands to a live word when
+we spell out each of its letters as a block. Conversely, given any live
+word, we can trim at most two blocks from each end, undo unfinished
+checks in the middle and read a live word one level up.
+\begin{center}
+% MO-FIGURE blocks
+\begin{tikzpicture}[ink]
+ \foreach \x/\a in {28/a,119/b,210/c,301/d}{
+   \fill[black,opacity=.055] (\x,89)--(\x+23,109)--(\x+62,109)--(\x+85,89)--cycle;
+   \draw[black!35,line width=.5pt] (\x,89)--(\x+23,109) (\x+62,109)--(\x+85,89);
+   \draw[black!68,fill=white,line width=.6pt] (\x+23,109) rectangle ++(39,18);
+   \node at (\x+42.5,118){\(\a\)};
+   \draw[black!45,line width=.6pt] (\x,69) rectangle ++(85,19);
+   \fill[crimson,opacity=.10] (\x,69) rectangle ++(17,19);
+   \draw[crimson,line width=.8pt] (\x,69) rectangle ++(17,19);
+   \draw[fine] (\x+68,69)--++(0,19);
+   \node[crimson] at (\x+8.5,78.5){\(1\)};
+   \node at (\x+42.5,78.5){\(\cdots\)};
+   \node at (\x+76.5,78.5){\(\stopcell\)};}
+ \foreach \x in {0,8,16,392,400,408}{\fill[black,opacity=.1] (\x,69) rectangle ++(6,19);}
+ \node at (11,102){\(\cdots\)};
+ \node at (403,102){\(\cdots\)};
+ \foreach \x/\v in {36/1,74/2,112/3,150/4,226/{2^h-1},264/{2^h},302/\stopcell}{
+   \draw[black!42,line width=.55pt] (\x+19,17) rectangle ++(38,21);
+   \node at (\x+38,27.5){\(\v\)};}
+ \node at (226,27.5){\(\cdots\)};
+ \fill[crimson,opacity=.075] (93,17) rectangle (321,38);
+ \draw[crimson,line width=.95pt] (93,17) rectangle (321,38);
+ \foreach \x in {55,321}{
+   \fill[white,opacity=.19] (\x,17) rectangle ++(38,21);
+   \draw[black!65,line width=.85pt] (\x+2,19)--++(10,6) (\x+26,30)--++(10,6);}
+ \draw[crimson,line width=.65pt] (93,13)--++(0,-4)--++(228,0)--++(0,4);
+ \node[below,crimson] at (207,6){\(2^h-1\) letters, no starting cell};
+ \node at (207,53){The interior of a single block};
+\end{tikzpicture}
+% END-FIGURE blocks
+\legendline{Four whole blocks remain after we trim the ends of the top word.
+The word below has no whole block, though it lacks only two cells.}
+\end{center}
+Suppose \(p\) halts at time \(t\). If arbitrarily long words were
+live at the bottom, the same would hold one level up. Indeed, a
+word of length \(N\) gives one of length at least \(\frac{N}{L}-4\).
+Repeat this argument up to any \emph{fixed} level. But once
+\(h\ge\max(2P,t)\) above the bottom, every window sees a complete
+copy of \(p\), wherever it starts, and the test has time to finish.
+Every such letter is zero. Only the empty word is live.
+
+To save \emph{one} long word, stop earlier. If \(t>H\), take the
+last \(h<t\), so \(h<t\le2h\). If \(t\le H\), take \(h=H\).
+Choose a block at rest with the prescribed windows and cut off both
+ends. Even a window that sees all of \(p\) cannot detect the halt
+at this level. Either we have too little time or we omit the test.
+A check for the next level cannot even begin, since cell \(1\) is
+missing. There is no move to undo. So this piece is live and has length
+\[
+                        2^h-1\ \ge\ 2h\ \ge\ t .
+\]
+Expand it back to the original alphabet. Its first \(t+1\) prefixes,
+starting with the empty word, are precisely what we wanted in
+\S\ref{wordclock}. If \(p\) runs for ever the same argument works at
+every level and gives unbounded lengths.
+
+For instance, take \(P=4H\) and \(t=3H\). At \(2H\) the interior
+of a block gives our long survivor. At \(4H\) we have time enough,
+but a window of \(P\) signs contains only one mark. At \(8H\) every
+window has two marks and every letter with such a window is zero.
+
+\newpage
+\section{What a letter can see}\label{sample}
+It remains to justify the two facts about surviving words and the
+assertion about windows. A reader interested first in the passage
+to groups can pick up the argument at \S\ref{ring}.
+The checking procedure in \S\S\ref{block}--\ref{read} adapts
+\cite[\S2]{O}, which uses the fixed-point method of Durand, Romashchenko
+and Shen~\cite{D}. Here we can dispense with the colours and
+cancellation argument of~\cite{O}.
+
+We may start anywhere on the circle. At each level we may also
+choose where to start grouping the letters into blocks. We have to ensure that \emph{any} window containing two marks
+shows the right program. Otherwise we might detect a halt
+of some quite unrelated program.
+
+The width \(h\) of a letter is the number of signs in its window.
+To make a window of width \(2h\), take one sign from each of the
+first \(2h\) letters of a block, always the first sign. Thus the first sign of any letter, however many levels up,
+is the sign at the very first position it covers in the original word.
 
 \begin{center}
 \begin{tikzpicture}[ink]
@@ -232,28 +381,27 @@ it for \(h\) steps.
  \node[anchor=west] at (284,31){nine letters};
  \node[anchor=west] at (284,16){width \(3\) each};
 \end{tikzpicture}
-\legendline{The sampling rule, drawn for \(h=3\). Take the first sign of
-each of the first \(2h\) letters. The other signs stay where they are.}
+\legendline{The sampling rule drawn at \(h=3\) for illustration.
+The six red signs give the new window. The dots are entries we do not read.}
 \end{center}
 
-The new letter reads \(\ddelim\,01101\). It cannot tell where the
-program ends until it sees a second \(\ddelim\). The next window
-will have room for twelve signs.
+The new letter reads \(\ddelim\,01101\). We cannot tell where the
+program ends until we see a second \(\ddelim\). If the next block
+of blocks starts here, these nine letters contribute just one sign,
+the mark \(\ddelim\), to a window of twelve signs.
 
-We leave plenty of room in the block for checking computations.
-It has \(2^h\) numbered cells and one stop \(\stopcell\). The address
-of cell \(i\) still fits in \(h\) bits, by storing \(i-1\).
-The stop makes the length odd, which will matter in a moment.
-
-Start at a sufficiently large width \(H\). At level \(j\) write
-\(h_j\) for the width, \(L_j\) for the block length and \(d_j\) for
-the distance between successive letters measured in original letters.
-Thus
+Number the bottom level \(0\) and write \(h_j,L_j\) for the width
+and block length at level \(j\). To address cell \(i\) we store
+\(i-1\) in \(h_j\) bits. The extra stop makes the block length odd.
+The number \(d_j\) of original letters in one level \(j\) letter
+therefore satisfies
 \[
  h_j=2^jH,\qquad L_j=2^{h_j}+1,\qquad
  d_0=1,\quad d_{j+1}=L_jd_j .
 \]
-A letter one level up, starting at \(s\), reads
+For example, adjacent letters at level one start \(2^H+1\)
+places apart. More generally, a letter at level \(j+1\) starting at
+\(s\) reads the signs at
 \[
           s,\ s+d_j,\ s+2d_j,\ \ldots,\ s+(2h_j-1)d_j .
 \]
@@ -318,17 +466,16 @@ It follows that \(L_j,L_{j+1},\ldots\) are all \(1\) modulo \(P\),
 so \(d_j\equiv d\pmod P\). Starting at the first mark we read exactly
 \(W\). A window of length \(2P\) suffices from any starting place.
 
-Here is the precise test above the bottom. Between each pair of
+Above the bottom the test works as follows. Between each pair of
 successive marks strip off the trailing zeroes and then the last \(1\).
 Thus \(\ddelim\,0101\,0^{11}\ddelim\) gives \(010\). Read an all-zero
 string as the empty program. Declare the letter zero if any program
 so obtained halts in at most \(h\) steps, where \(h\) is its width.
 With fewer than two marks there is no test.
 
-The test is a property of a single letter. For a fixed width
-we could run all these bounded tests in advance and list the letters
-to declare zero. We need a way for the table at one width to enforce
-the table at the next.
+For any one width we could list all the letters that this test
+declares zero. We need a single finite table to do the work at
+every width.
 
 \section{Admissible windows}\label{target}
 At the bottom choose a starting place and advance one place per
@@ -339,19 +486,22 @@ finite stretch of the resulting windows \emph{admissible}. It extends
 in both directions. Grouping complete blocks gives another admissible
 stretch, and every admissible stretch upstairs arises this way.
 
-The next few pages prove that survivors expand to survivors and
-that we can read a survivor one level up at a loss of at most four
-blocks. The reader willing to grant Lemma~\ref{transfer} on a first
-reading can go straight to \S\ref{last}.
+Write \(E(w)\) for any spelling of \(w\) in idle blocks with these
+windows. An idle block has no check in progress. Recall that a word
+is live if it survives and its windows are admissible.
+\begin{claim}\label{transfer}
+If \(w\) is live upstairs then \(E(w)\) is live downstairs.
+Conversely a live word of length \(N\) downstairs gives a live word
+of some length \(r\) upstairs with \(N\le L(r+4)\).
+\end{claim}
 
 \newpage
 
 \section{How to change a letter}\label{block}
-We must arrange for a move on two letters upstairs to be carried
-out on two whole blocks downstairs, changing at most two neighbouring
-cells at a time. We adapt the construction of \cite[\S2]{O}, which
-uses the fixed-point method of Durand, Romashchenko and Shen \cite{D}.
-We can dispense with the colours and cancellation argument of \cite{O}.
+To replace two letters we must change two whole blocks, one or
+two cells at a time. Every replacement can
+be run backwards or abandoned midway. At each instant we must
+be able to say which two letters we are looking at.
 
 Call the letters at width \(h\) \emph{cells} and put \(q=2^h\),
 \(L=q+1\). Each cell carries a fixed window of \(h\) signs and a
@@ -414,9 +564,10 @@ takes one further guessed bit. Together these \(q\) guesses form
 
 At the last stop the cursor becomes a checking head. It checks the
 proposed rule using \(\tau\), at most three bits at a time (\S\ref{table}).
-Some choice of \(\tau\) passes all the tests precisely when the rule
-is genuine. Only at success with blank registers may the head flip
-\(\epsilon\). For a zero, success itself is forbidden.
+A guess passes only for a genuine rule, and every genuine rule
+admits a passing guess. Only at success with blank registers may
+the head flip \(\epsilon\). For a zero, success itself is forbidden.
+Thus the existence of a successful check kills the word.
 
 Now run the check backwards. The cursor releases the cells in reverse
 order, keeping the selected bit, and disappears on releasing the
@@ -425,8 +576,9 @@ after the switch and we obtain \(v_1v_2\).
 
 \newpage
 \section{The boundaries of a check}\label{ownership}
-Two checks might try to use the same block. To keep them apart it
-suffices to mark each cell. A cell is idle, or bears one of four marks
+Two checks might try to use the same block. To keep track of the cells
+already in use, leave an idle cell unmarked and give each busy cell
+one of four marks
 \(L,B,F,R\). The cursor \(B\) leaves \(L\)'s behind it. The checking
 head \(F\) has \(L\)'s to its left and \(R\)'s to its right.
 Every marked cell records the kind of rule, \(\ell\), and its own block
@@ -435,7 +587,8 @@ The first position means \(b=1\) at cell \(1\), the last means \(b=\ell\)
 at \(\stopcell\). An \(R\) at the first or an \(L\) at the last is zero.
 
 In this table a dash leaves an edge free. Other entries list the marks
-allowed on the adjoining cell of the same region.
+allowed on the adjoining cell of the same region. For instance, \(B\)
+always has its right edge free, even when it wants another cell.
 \[
 \begin{array}{c|cc}
      &\text{left}&\text{right}\\ \hline
@@ -456,7 +609,7 @@ the two slot bits on each marked cell must agree. All unused fields are
 padded with zeros. An out-of-range index is ill-formed.
 Every violation of the formats or pair conditions is a zero. Use all
 instances of the moves with well-formed endpoints, including those
-incident to the semantic zeros in \S\ref{verifier}.
+that lead to a forbidden register state in \S\ref{verifier}.
 
 Moves are reversible and retain unmentioned fields.
 The cursor advances by \(B\,\idle\leftrightarrow L\,B\), checking
@@ -500,10 +653,10 @@ Hence distinct checks, begun at rest, never share a block.
 
 \newpage
 \section{A failed check}\label{verifier}
-A wrong guess must be harmless. Otherwise, as soon as a word was
-long enough to admit a check, we could kill it by guessing badly.
-On the other hand, an arbitrary word might already contain a head
-on the far side of a test it could never have passed.
+A single path to zero kills a word. We must therefore allow a bad
+guess to be withdrawn. There is a second difficulty. The word we
+are given might already contain a head on the far side of a test it
+could never have passed.
 
 Take a test \(\phi\) on three bits \(a\). The head has three register
 bits \(r\), initially \(000\). It makes a round trip, adding \(a\)
@@ -571,10 +724,10 @@ states that no honest check could have reached.
 
 \newpage
 \section{A finite rule table}\label{table}
-It seems we need the table at width \(2h\) before we can write
-the one at \(h\). Instead, let \(\tau\) record a proposed accepting
-run of a program \(a\) on the rule at width \(2h\). For any \(a\)
-we can check one step of this run without running \(a\) ourselves.
+We can check a rule at width \(2h\) without having the table at
+width \(2h\). Let \(\tau\) record a proposed accepting run of a
+program \(a\) deciding that rule. To check a step of this run we need
+only the transition table of the machine that interprets \(a\).
 
 Use a fixed one-tape interpreter, with a distinguished origin. On
 acceptance it returns there and freezes in a specified state and symbol.
@@ -593,12 +746,11 @@ the first signs of the first \(2h\) cells of its block, in a fixed
 two-bit alphabet, and its mutable bits from the indicated slot.
 Both sides have the same windows. For a zero we read slot zero.
 
-Write the tape symbols, with a possible head state, in a fixed number
+Encode a tape symbol and a possible head state in a fixed number
 of bits. With separate symbols for the two input bits, each bit of row
-zero is a constant, an input bit or its complement. For later rows the
-only information needed at column \(i\) lies in columns \(i-1,i,i+1\)
-of the preceding row. This is a fixed Boolean function. Express it
-with two-input NAND gates and guess the output of each gate too.
+zero is a constant, an input bit or its complement. As in \S\ref{space}, column \(i\) of the next row is a fixed
+function of columns \(i-1,i,i+1\). Express each output bit using
+two-input NAND gates and guess the output of each gate too.
 For example, one test checks
 \[
                         z=\neg(x\wedge y).
@@ -625,7 +777,7 @@ specified in \S\S\ref{permutation}--\ref{verifier} with this choice of
 tableau program. It checks field formats, neighbouring marks and a
 single move or zero, including the bounded halting test. It accepts
 either orientation of a move. A proposed head step needs only its
-indexed test. In particular \(D\) never runs \(a\). If the layout does
+indexed test. Thus \(D\) never runs \(a\). If the layout does
 not fit, take the auxiliary convention that all letters are zero with
 no moves. The fit checks are integer inequalities. The position and test
 index are the only unbounded control fields, each of at most \(h+1\)
@@ -634,34 +786,30 @@ bits. We can fix \(\kappa\), say \(100\), before choosing \(a\). For fixed
 
 \newpage
 \section{The choice of program}\label{fixed}
-Let \(s(b,v)\) be the code that runs the two-input program \(b\)
+We want \(a\) to decide the rules that use \(a\). Since \(D\) only
+reads its first argument as data, we can give a program its own
+code as follows. Let \(s(b,v)\) be the code that runs the two-input program \(b\)
 with first input fixed at \(v\). Take for \(b\) the program
 \[
                 (v,h,x)\longmapsto D(s(v,v),h,x)
 \]
 and put \(a=s(b,b)\). Thus \(a(h,x)=D(a,h,x)\).
-In words, \(a\) decides the very rules that use \(a\) to check the
-next level. Constructing the constant \(s(b,b)\) and using the fixed
-interpreter preserve the polynomial bound. Choose \(H\ge 16\)
+Constructing
+the constant \(s(b,b)\) and using the fixed interpreter preserve
+the polynomial bound. Choose a power of two \(H\ge 16\)
 so large that for every \(h\ge H\) all fields fit, the initial data
 use fewer than \(\frac{T}{4}\) cells and the run on a rule at width \(2h\),
 including the return on acceptance, finishes in fewer than \(T\) steps.
-Fix such an \(H\) once for all. No level simulates the bottom.
+Fix this \(H\) once for all.
 
-Thus the entire bottom table comes from running \(a\) on finitely
-many candidates, with the halting test omitted at this level only.
+Run \(a\) on the finitely many candidates at \(H\) and omit the
+halting test there. No lower level has to reproduce this exception.
 
 \section{Reading in both directions}\label{read}
-Fix admissible windows and write \(E(w)\) for the corresponding
-concatenation of idle blocks spelling \(w\). A word is called \emph{live}
-at level \(j\) if its windows are admissible and it survives the
-rules of that level.
-
-\begin{claim}\label{transfer}
-If \(w\) is live upstairs then \(E(w)\) is live downstairs.
-Conversely a live word of length \(N\) downstairs gives a live word
-of some length \(r\) upstairs with \(N\le L(r+4)\).
-\end{claim}
+\noindent
+We now prove Lemma~\ref{transfer}. The two assertions have different
+starting points. In the first we know that the blocks are idle.
+In the second we may find a check already half done.
 
 \begin{proof}
 Every upper move can be performed on the blocks it concerns. Guess the
@@ -669,21 +817,21 @@ new bits and the accepting tableau, check it, switch sides, run the
 check backwards and release. An upper zero can likewise be reached.
 Thus a surviving concatenation of idle blocks always spells a survivor.
 
-For the other direction, follow \emph{any} sequence starting at \(E(w)\).
+Now suppose \(w\) is live. Follow \emph{any} sequence from \(E(w)\).
 Read idle bits directly. For a marked cell read the slot selected by
 the unique head or cursor of its region. This prescription also covers
 a partly acquired block. Acquisition and release do not change this
 reading. During a check neither slot nor any guessed bit changes.
 The only change of reading is a successful switch, hence a genuine
 upper move. A successful zero check would give an upper zero.
-Syntax is preserved by \S\ref{ownership}. A check started correctly
+Syntax is preserved by \S\ref{ownership}. A check begun at rest
 cannot reach a register error by \S\ref{verifier}. A lower
 window that saw a halt would have \(P<h\) and \(t\le h\), by
 \S\ref{permutation}. \emph{Every} upper window then sees the same
 halt, since \(2h>2P\). This contradicts survival upstairs. For the
 empty word there is nothing to check.
 
-Now start with an arbitrary survivor. Cut before each cell \(1\)
+Conversely, start with any live word below. Cut before each cell \(1\)
 whose left edge is free. Between consecutive cuts we find an idle
 block, a cursor \(L^*B\) followed by the idle remainder of its last
 occupied block, or a check \(L^*FR^*\) ending at a stop. The stars
@@ -700,102 +848,24 @@ A zero is impossible, and the undoing uses no outside cell. We now have
 paragraph gives a live upper word and \(N\le L(r+4)\).
 \end{proof}
 
+This finishes the construction of \S\ref{wordclock}. We can now
+forget the checks and keep just the conclusions about lengths.
+
 \newpage
-\section{Two bounds from the scales}\label{last}
-Here is all we need from Lemma~\ref{transfer}. A survivor with the
-prescribed windows expands to one \(L\) times as long. Reading the
-other way costs at most two blocks at each end.
-
-\begin{center}
-\begin{tikzpicture}[ink]
-\foreach \x in {40,90,140,190,240,290}{
- \draw[fine] (\x,0) rectangle ++(48,18);
- \foreach \i in {1,...,5}{\draw[black,opacity=.19] (\x+8*\i,0)--++(0,18);}
-}
-\foreach \x in {40,140,190,290,340}{
- \draw[crimson,line width=1.05pt] (\x-1,-3)--++(0,24);}
-\foreach \x in {40,90,140,190,240,290}{
- \draw[black,opacity=.14,fill=black,fill opacity=.05]
-   (\x,20)--(\x+6,47)--(\x+42,47)--(\x+48,20);
- \draw[black!65,fill=white] (\x+6,47) rectangle ++(36,18);
-}
-\foreach \x/\m in {40/a,90/b,140/c,190/d,240/e,290/f}{
- \node at (\x+24,56) {\(\m\)};}
-\foreach \x/\m in {39/2,139/1,189/2,289/1}{
- \pgfmathsetmacro{\xx}{\x+50*\m}
- \draw[black!72] (\x,-7)--++(0,-4)--(\xx,-11)--++(0,4);
- \node[below] at (\x+25*\m,-14) {\(\ifnum\m=2 2\fi L\)};}
-\foreach \x in {0,8,16,24,32,340,348,356,364,372}{
- \fill[black,opacity=.095] (\x,0) rectangle ++(6.6,18);}
-\node at (20,33){\(\cdots\)};
-\node at (359,33){\(\cdots\)};
-\end{tikzpicture}
-\legendline{Cut at the red strokes. Four separate checks can be undone
-within their intervals. The six complete blocks then read \(abcdef\).}
-\end{center}
-
-Suppose \(U(p)\) halts at time \(t\). To bound \emph{all} surviving
-lengths we must allow for a bad starting place as well as a long run.
-Go to any level \(j>0\) with \(h_j\ge\max(2P,t)\). The first \(2P\)
-signs show the whole program from any starting place, and the test
-lasts long enough. Every admissible letter is zero. Only the empty
-word survives. If \(M\) bounds live lengths one level up, the bound
-here is \(L(M+4)\). Descend to the bottom.
-
-For \emph{one long survivor} we need only watch the time.
-Choose the last width \(h\) with \(h<t\), so that \(h<t\le2h\).
-If there is none use the bottom width \(H\), where we omit the test.
-In either case take the interior of a single idle block.
-\begin{center}
-\begin{tikzpicture}[ink]
- \foreach \x/\v in {0/1,38/2,76/3,114/4,228/{2^h-1},266/{2^h},304/\stopcell}{
-   \draw[black!45,line width=.5pt] (\x,0) rectangle ++(38,20);
-   \node at (\x+19,10){\(\v\)};}
- \draw[fine] (152,0)--(228,0) (152,20)--(228,20);
- \node at (190,10){\(\cdots\)};
- \fill[crimson,opacity=.075] (38,0) rectangle (304,20);
- \draw[crimson,line width=.95pt] (38,0) rectangle (304,20);
- \foreach \x in {0,304}{
-    \draw[black!55,line width=.8pt] (\x+1,1)--++(36,18);}
- \draw[crimson,line width=.6pt] (38,-4)--++(0,-4)--++(266,0)--++(0,4);
- \node[below,crimson] at (171,-10){\(2^h-1\ \ge\ 2h\ \ge\ t\)};
-\end{tikzpicture}
-\end{center}
-No cursor can start, since cell \(1\) is missing. No inverse move
-applies, and the halting test cannot kill the word. Choose any
-admissible windows and expand to the bottom. This explains the two
-scales. While \(h\) is still too small to detect the halt, \(2^h-1\)
-is already large enough to count its steps.
-
-For example, suppose \(P=4H\) and \(t=3H\). At width \(2H\)
-we get our long survivor. At width \(4H\) we have time enough, but
-a window of length \(P\) still has only one mark. At width \(8H\)
-both requirements are met, whatever the starting place.
-
-If the program runs for ever, this same fragment survives at every
-level. Its length tends to infinity. This proves the construction
-of \S\ref{wordclock}.
-
 \section{Putting the circle into the algebra}\label{ring}
-It remains to enforce the signs in the algebra. The same letter can
-be right at one place and wrong at another. Give each word a starting
-place on the circle, recorded by \(k\) binary digits.
+The rules so far are the same for every program. We now make the
+algebra remember where we are on the circle. Write \(A\) for the bottom
+alphabet, \(B_0\) for its word algebra, \(\sigma(a)\) for the first sign
+of \(a\in A\), and \(w(s)\) for the sign at place \(s\).
 
-Let \(A\) be the bottom alphabet, \(B_0\) the unital word algebra of
-\S\ref{wordclock}, \(\sigma(a)\) the first sign of \(a\in A\), and
-\(w(s)\) the prescribed sign at place \(s\). Reading \(a\) is allowed
-only if \(\sigma(a)=w(s)\), and moves us to \(s+1\).
-
-\newpage
-Imagine a separate symbol \(e_s\) for each place. The same step can
-be described by giving its starting place or by giving its finishing
-place. For a letter \(a\) this says
+A letter read at \(s\) must have sign \(w(s)\) and takes us to \(s+1\).
+We want a symbol \(e_s\) for each place, with
 \[
                         e_s a = a e_{s+1}.
 \]
-It would cost too much to write even these equations down one at a
-time. We can get them all by writing the equations for the individual
-bits of \(s\).
+The two sides specify the same step by its start and by its finish.
+Even for one \(a\) this would require \(P\) relations. Instead we
+count in binary. Write \(k=\log P\) as before.
 
 To the presentation of \(B_0\) adjoin commuting idempotents
 \(z_0,\ldots,z_{k-1}\), with
@@ -806,17 +876,16 @@ To the presentation of \(B_0\) adjoin commuting idempotents
 The empty product is \(1\). These are the rules for adding one in
 binary. Bit \(i\) changes just when every lower bit is set.
 
-For each residue \(s\) modulo \(P\) let \(e_s\) be the product which takes \(z_i\)
-if bit \(i\) of \(s\) is set and \(1+z_i\) otherwise. These orthogonal
-idempotents sum to \(1\). Multiplying \eqref{carry} on the left by
-\(e_s\) gives \(e_s a z_i=(s+1)_i e_s a\), where the subscript
-denotes a bit. Hence \(e_s a=a e_{s+1}\), including the wrap at zero.
-For each sign \(\lambda\) form
-\[
-            D_\lambda=\sum_{w(s)=\lambda}e_s .
-\]
-Our last relations are \(D_{\sigma(a)}a=a\) for \(a\in A\). Denote
-the resulting algebra by \(R\).
+Let \(e_s\) be the product taking \(z_i\) if bit \(i\) of \(s\) is set
+and \(1+z_i\) otherwise. These orthogonal idempotents sum to \(1\).
+By \eqref{carry}, \(e_s a z_i=(s+1)_i e_s a\), where the subscript
+denotes a bit. Hence \(e_s a e_t\) equals \(e_s a\) for \(t=s+1\)
+and is zero otherwise. Sum over \(s\) to get \(e_s a=a e_{s+1}\).
+For each sign put \(D_\lambda=\sum_{w(s)=\lambda}e_s\).
+
+Impose \(D_{\sigma(a)}a=a\) for \(a\in A\). Multiplying by \(e_s\)
+shows that \(e_s a=0\) whenever \(w(s)\ne\sigma(a)\). Call the
+resulting algebra \(R\).
 
 \begin{center}
 \begin{tikzpicture}[ink]
@@ -846,22 +915,19 @@ the resulting algebra by \(R\).
 \node at (44,-14) {The shift by three};
 \end{scope}
 \end{tikzpicture}
-\legendline{Read \(0,1,1\) along the arrows. The only possible start is \(1\), the finish is \(4\).
-The grey cells show the other shifts by three, all ruled out by the signs.}
+\legendline{On this smaller circle of eight places only the path from \(1\) to \(4\)
+reads \(0,1,1\). The other shifts by three, in grey, have the wrong signs.}
 \end{center}
 
-Every element of \(R\) is a sum of terms \(e_s u\), with \(u\) a
-word on \(A\). Indeed, move the bits left by \eqref{carry} and expand.
-The term is zero unless \(u\) survives and reads the prescribed signs
-starting at \(s\). To see this, move the idempotent through \(u\)
-one letter at a time. Thus bounded live lengths imply that \(R\) is
+Move the bits left by \eqref{carry} and expand. The terms \(e_s u\),
+with \(u\) a word, span \(R\). Each is zero unless \(u\) survives and
+its signs fit at \(s\). Thus bounded live lengths imply that \(R\) is
 finite, since its ground field is finite.
 
-For instance, in the picture \(a,b,c\) have signs \(0,1,1\).
-Thus \(e_1abc=ae_2bc=abe_3c=abc\,e_4\).
-Starting instead at place \(4\) would give \(0,1,0\). The first two
-steps are legal, but \(e_6 c=0\). Thus \(e_4abc=0\), regardless of
-the original word rules.
+For example, give \(a,b,c\) the signs \(0,1,1\) as in the picture.
+We get \(e_1abc=ae_2bc=abe_3c=abc\,e_4\).
+Starting instead at \(4\) gives \(0,1,0\). The first two steps are legal,
+but \(e_6 c=0\). Thus \(e_4abc=0\), whatever the original word rules.
 
 \newpage
 \section{A witness for every surviving word}\label{witness}
@@ -882,9 +948,10 @@ The representation proves
        e_s u\ne0 \quad\Longleftrightarrow\quad
        u\text{ survives and fits at }s .
 \]
-Two prefixes a full turn apart occupy the same entry, but their
-nonzero coefficients in \(B_0\) have different degrees. So a survivor
-\(u\) gives \(|u|+1\) distinct elements. In particular
+If \(u\) survives and fits at \(s\), so does each prefix \(v\).
+Two prefixes a full turn apart occupy the same entry, but the
+coefficients have different degrees in \(B_0\). Thus the \(e_s v\)
+give \(|u|+1\) distinct elements. In particular
 \[
   R\text{ is finite}\ \Longleftrightarrow\ U(p)\text{ halts},
   \qquad U(p)\text{ halts at }t\ \Longrightarrow\ |R|>t .
@@ -928,36 +995,36 @@ one of these sums. Multiply it by the row idempotent and add over rows.
  \node at (242,1) {Rows \(0,3,6\) all read \(\textcolor{crimson}{1010}\)};
  \node at (242,-53) {One column sum, used three times};
 \end{tikzpicture}
-\legendline{Eight of the \(64\) rows for \(k=8\). Here \(e'_i\) selects row \(i\) and \(e''_j\) selects column \(j\).}
+\legendline{Eight rows of a sample Boolean table for \(k=8\). Here \(e'_i\) selects row \(i\) and \(e''_j\) selects column \(j\).}
 \end{center}
 This gives \(D_\lambda\) in
 \[
        O\left(q+\frac{P}{q}+2^q\right)=O\left(\frac{P}{k}\right)
 \]
-gates since \(\frac{k}{4}<q\le\frac{k}{2}\).
+gates since \(\frac{k}{4}<q\le\frac{k}{2}\), so \(2^q\le\sqrt P\).
 There are only three signs. The bit relations and \eqref{carry}
 cost \(O(k^2)\) further operations. It remains to pay for each gate
 in ordinary relator letters.
 
 \newpage
 \section{Five rows suffice}\label{group}
-Take \(G_p=\St_5(R)\). The point of the Steinberg group is that
-it turns addition into multiplication and multiplication into a
-commutator. For a ring \(T\) with identity its generators are
+Take \(G_p=\St_5(R)\). The Steinberg relations turn a sum into a product
+and a product into a commutator. For a ring \(T\) with identity its generators are
 \(x_{ij}(u)\), where \(u\in T\), \(1\le i\ne j\le5\), with relations
 \begin{align*}
  x_{ij}(u+v)&=x_{ij}(u)x_{ij}(v),\\
  [x_{ij}(u),x_{jl}(v)]&=x_{il}(uv) &&(i,j,l\text{ distinct}),\\
  [x_{ij}(u),x_{rs}(v)]&=1 &&(j\ne r,\ i\ne s).
 \end{align*}
-We use \([x,y]=xyx^{-1}y^{-1}\). Taking \(v=1\) in the middle
-relation proves perfection. The matrices \(1+uE_{ij}\) satisfy all
+We use \([x,y]=xyx^{-1}y^{-1}\). With \(v=1\) the middle relation
+writes each generator as a commutator, so the group is perfect. The matrices \(1+uE_{ij}\) satisfy all
 three relations, so \(x_{12}\) embeds \((T,+)\) in the group. In the
 other direction, a finite ring gives a finite Steinberg group
 \cite[Lemma~17]{KS}. This needs a proof, since the matrix image
 alone gives only a lower bound. We give one in \S\ref{finite}.
 
-Here is how we save letters. To name the \(12\)-root of \(uv\), add the relator
+Suppose we already have names for the roots \(x_{ij}(u)\) and
+\(x_{ij}(v)\). To give \(x_{12}(uv)\) the name \(y_{12}\), add the relator
 \[
   \underbrace{x_{13}(u)\,x_{32}(v)\,x_{13}(u)^{-1}\,x_{32}(v)^{-1}}_
        {\text{four old letters}}\
@@ -979,13 +1046,12 @@ Krsti\'c--McCool presentation \cite[\S3]{KM} in the explicit form of
 at most two, including the empty word. Impose their squares, the
 commutations above on all these names and the middle relation whenever
 the two word lengths sum to at most two. This is \(O((1+r)^4)\)
-letters. The cited theorem says that these relations suffice.
+letters. We recall the proof of sufficiency in \S\ref{cuts}.
 
 Go down the list, giving each new value its twenty root names.
 By the first two relations an addition costs three letters per root
 and a multiplication five. Each name merely abbreviates an expression
-in earlier names, so this leaves the group unchanged. For zero
-use \(1+1\).
+in earlier names, so this leaves the group unchanged. Use \(1+1\) for the ring element \(0\).
 
 Set all root names of each required output equal to \(1\).
 In the resulting quotient the elements of the free algebra killed in
@@ -1015,7 +1081,7 @@ generated by roots of distance at least \(d+1\) is normal in the one
 for \(d\), with quotient generated by finitely many commuting finite
 subgroups. Descend from \(d=5\).
 
-The difficulty is to handle opposite roots, say
+There is no commutator relation for opposite roots. Consider
 \(K=\langle X_{23},X_{32}\rangle\). Look at the two rectangles
 joining indices \(2,3\) to the other three.
 \begin{center}
@@ -1069,7 +1135,7 @@ multiplication by every adjacent root group. These generate by
 successive commutators. Hence \(\operatorname{Inn}(G)\) is finite,
 so \(Z=Z(G)\) has finite index \(d\) in \(G\).
 
-Here is the last step of Schur's theorem in this case. Take coset
+We finish as in Schur's theorem. Take coset
 representatives \(g_1,\dots,g_d\) for \(Z\). Left multiplication by
 \(g\) gives \(gg_i=g_{\pi(i)}z_i\), with \(z_i\in Z\).
 The product \(\prod_i z_i\) is a homomorphism in \(g\), since a second
@@ -1117,8 +1183,9 @@ both \(c\) and \(d=[a,b]\), by induction. Consequently
               [a,[b,c]]=[[a,b],c].
 \]
 Indeed \(aea^{-1}=[db,c]=e[d,c]\), and \(e\) commutes with
-\([d,c]\). Here is where the fifth index comes in. To change the
-index at a single cut, pass through a different cut. For example,
+\([d,c]\). This explains the fifth index. To change the index at a
+single cut we pass through a different cut, using a spare index there.
+For example,
 \[
  [X_{12}(u),X_{25}(vw)]
    =[X_{1\textcolor{crimson}{4}}(uv),X_{\textcolor{crimson}{4}5}(w)]
@@ -1171,12 +1238,14 @@ induction on word length. Find proofs by enumerating products of
 conjugates of relators and their inverses. For a finite group the
 bounds meet at its order. Wait another \(N\) steps and halt.
 
-An \(n\)-state table takes \(O(n\log n)\) bits, giving the lower
-bound in states. For the converse, reuse the idea of \S\ref{cost}.
-Append \(1\) to the data and pad with zeroes to a multiple of
-\(b=\lfloor\log n\rfloor\). A chain of \(O(n)\) states reads a unary
-index \(i\) and jumps to the leaf for chunk \(i\) in a single binary
-tree. This is introspective encoding \cite{BP,A}.
+An \(n\)-state table fits in \(O(n\log n)\) bits, and simulation takes
+at least as many steps as the original run. This gives the lower bound.
+For the upper bound we print the presentation with \(O(n)\) states.
+As in \S\ref{cost}, split the data into chunks of \(b=\lfloor\log n\rfloor\)
+bits, appending a \(1\) and padding with zeroes first. A chain of \(O(n)\)
+states reads a unary index \(i\) and jumps to the leaf for chunk \(i\)
+in one shared tree \cite{BP,A}.
+
 \begin{center}
 \begin{tikzpicture}[ink]
  \foreach \i/\y in {0/31,3/12.5,6/-6}{
@@ -1204,10 +1273,10 @@ tree. This is introspective encoding \cite{BP,A}.
 \legendline{The three rows of \S\ref{cost} again. All three exits choose the same leaf, which prints \(1010\).}
 \end{center}
 Walk to the root, printing \(0\) from an upper child and \(1\)
-from a lower one. The tree costs \(2^{b+1}-1\) states. A fixed routine saves
-the bits, advances the index and, after the last chunk, strips the
-padding and final \(1\) and starts the interpreter. Binary coding of
-the tape alphabet costs a constant factor.
+from a lower one. The tree costs \(2^{b+1}-1\) states. A fixed routine
+saves the bits, advances the index and finally strips the padding
+and last \(1\). It runs the search and waits \(N\) more steps. Coding
+the tape alphabet in binary costs a constant factor.
 
 \section{One query}\label{degree}
 A halting oracle tells us which order searches finish. Take the
@@ -1217,12 +1286,12 @@ for \(G_p\) from the length of \(p\). For any \(F\ge f\),
        U(p)\text{ halts}\quad\Longleftrightarrow\quad
        U(p)\text{ halts within } F(n)\text{ steps}.
 \]
-One query suffices, even if the answer is a gross overestimate.
+Even a gross overestimate answers the halting question in one query.
 
 The groups \(G_p\) are perfect. For the reverse reduction, test
-perfection alongside the order search. In a copy of the presentation
-kill the commutators of generators and look for proofs that the
-generators become trivial. This detects trivial abelianization. \hfill\(\square\)
+perfection alongside the order search. Add the relations making the generators commute
+and seek proofs that each becomes trivial. This detects precisely
+the groups with trivial abelianization. \hfill\(\square\)
 
 \newpage
 \section{Other length conventions}

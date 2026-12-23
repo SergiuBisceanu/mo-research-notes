@@ -238,25 +238,28 @@ fits in the block for large \(h\).
 \legendline{The head reads \(1\) in state \(q\) and moves right in state \(q'\).
 The square it enters contains \(0\).}
 \end{center}
-Record the state of the head in the square it occupies.
-To check column \(i\) of the next row we now need only columns
-\(i-1,i,i+1\) of the present row. The head can reach \(i\) from
-nowhere else. Once the first row is fixed, these checks
-force every entry in every subsequent row.
+Record the state of the head in the square it occupies. To check
+column \(i\) of the next row we need only columns \(i-1,i,i+1\) of
+the present row. The head can reach \(i\) from nowhere else.
+Once the first row is fixed, these checks force all the others.
 
-The same idea works for the more expensive task we actually
-give the block. It checks a proposed \emph{rule} at the next level.
-One such rule declares a letter zero on detecting a halt. Another
-changes a pair of neighbouring letters. A single program decides
-whether a proposed rule is correct in time polynomial in \(h\).
-Its entire computation still fits in \(2^h\) bits for large \(h\).
-The cells of a block can therefore check the rules for the next
-level without our having to list those rules in the presentation.
+Now make the width an input. One program \(\mathcal A(h,r)\)
+decides whether \(r\) is a legal move or a zero at width \(h\).
+To test \(r\) at width \(2h\), a block guesses an accepting run of
+\(\mathcal A(2h,r)\) and checks it square by square as above.
+The same finite transition table works at every width.
 
-To check two entries far apart we simply walk from one to the
-other, changing at most two neighbouring cells at a time. The limit \(2h\)
-applies only to the run of \(p\). We may make many sweeps of the
-block to check a single step.
+The rule \(r\) might itself be \emph{one step} in checking a rule
+at width \(4h\). We can tell whether the head moved one square
+correctly without knowing how that check will end. Even when
+the first row is supposed to contain a copy of \(\mathcal A\) itself,
+checking a bit of the copy only requires reading that bit of the
+original (\S\S\ref{table}--\ref{fixed}).
+
+In fact \(\mathcal A(2h,r)\) takes only polynomial time in \(h\),
+so its whole computation fits in the block. The limit \(2h\) applies
+only to the run of \(p\). We may sweep the block many times to check
+a single step, changing at most two neighbouring cells at a time.
 
 \newpage
 \section{All sufficiently long words and one long word}\label{last}
@@ -730,17 +733,17 @@ nothing about how the head got there.
 
 \newpage
 \section{A finite rule table}\label{table}
-We can check a rule at width \(2h\) without having the table at
-width \(2h\). Let \(\tau\) record a proposed accepting run of a
-program \(a\) deciding that rule. To check a step of this run we need
-only the transition table of the machine that interprets \(a\).
+We now build the program of \S\ref{space}. For the moment write
+\(a\) for any program text. Let \(\tau\) record a proposed accepting
+run of \(a\) on the width \(2h\) and a rule \(r\). To check a step of
+this run we need only the transition table of the interpreter.
 
 Use a fixed one-tape interpreter, with a distinguished origin. On
 acceptance it returns there and freezes in a specified state and symbol.
-For a fixed program, scanning the used tape at each simulated step
-costs only polynomial overhead. We can afford a time limit much
-larger than any polynomial in \(h\) and still fit the whole record
-into \(2^h\) bits. Put
+For fixed \(a\), scanning the used tape at each simulated step costs
+only polynomial overhead. We pad the run to a time limit larger
+than any polynomial in \(h\), still leaving room for the whole record.
+Put
 \[
              T=2^{\lfloor \frac{h}{5}\rfloor}.
 \]
@@ -778,38 +781,44 @@ During a sweep the head compares each address with its present block
 and position. For each match it adds the local bit to the corresponding
 register. No bit at a stop is read.
 
-Now let \(D(a,h,x)\) test whether \(x\) is one of the local rules
-specified in \S\S\ref{permutation}--\ref{verifier} with this choice of
-tableau program. It checks field formats, neighbouring marks and a
-single move or zero, including the bounded halting test. It accepts
-either orientation of a move. A proposed head step needs only its
-indexed test. Thus \(D\) never runs \(a\). If the layout does
-not fit, take the auxiliary convention that all letters are zero with
-no moves. The fit checks are integer inequalities. The position and test
-index are the only unbounded control fields, each of at most \(h+1\)
-bits. We can fix \(\kappa\), say \(100\), before choosing \(a\). For fixed
-\(a\) this whole decision takes polynomial time in \(h\).
+Let \(D(a,h,r)\) decide whether \(r\) is a rule of
+\S\S\ref{permutation}--\ref{verifier} at width \(h\) with \(a\) in
+row zero. Check the fields, neighbouring marks and one move
+(either way) or zero, including the bounded halting test.
+A head step needs only the current test. For a register update,
+for instance, check the address and the bit added there.
+Even a test on the code in row zero merely reads a bit of \(a\).
+Thus \(D\) never runs \(a\).
+
+If the layout does not fit, declare all letters zero and allow no moves.
+This takes only integer comparisons. Of the control fields only the
+position and test index grow, each using at most \(h+1\) bits. We can
+fix \(\kappa=100\) before choosing \(a\). For fixed \(a\) the decision
+takes polynomial time in \(h\).
 
 \newpage
 \section{The choice of program}\label{fixed}
-We want \(a\) to decide the rules that use \(a\). Since \(D\) only
-reads its first argument as data, we can give a program its own
-code as follows. Let \(s(b,v)\) be the code that runs the two-input program \(b\)
-with first input fixed at \(v\). Take for \(b\) the program
+It remains to put the text of \(\mathcal A\) itself in row zero.
+Write \(s(b,v)\) for the code obtained by fixing the first input
+of program \(b\) at \(v\). Take for \(b\) the program
 \[
-                (v,h,x)\longmapsto D(s(v,v),h,x)
+                (v,h,r)\longmapsto D(s(v,v),h,r)
 \]
-and put \(a=s(b,b)\). Thus \(a(h,x)=D(a,h,x)\).
-Constructing
-the constant \(s(b,b)\) and using the fixed interpreter preserve
-the polynomial bound. Choose a power of two \(H\ge 16\)
-so large that for every \(h\ge H\) all fields fit, the initial data
-use fewer than \(\frac{T}{4}\) cells and the run on a rule at width \(2h\),
-including the return on acceptance, finishes in fewer than \(T\) steps.
-Fix this \(H\) once for all.
+and give it its own text as first input. The resulting program
+\(\mathcal A=s(b,b)\) satisfies
+\[
+                \mathcal A(h,r)=D(s(b,b),h,r)=D(\mathcal A,h,r).
+\]
+On the left \(\mathcal A\) runs. On the right it is a string of bits
+constructed in constant time. There is no recursive call.
 
-Run \(a\) on the finitely many candidates at \(H\) and omit the
-halting test there. No lower level has to reproduce this exception.
+Choose a power of two \(H\ge16\) so large that for every \(h\ge H\)
+all fields fit, the input uses fewer than \(\frac{T}{4}\) cells and
+the interpreter finishes \(\mathcal A(2h,r)\), including the return
+on acceptance, in fewer than \(T\) steps. This is possible by the
+polynomial bound. Run \(\mathcal A\) on the finitely many candidates
+at \(H\), omitting the halting test there. This is the only table
+we write down.
 
 \section{Reading in both directions}\label{read}
 \noindent

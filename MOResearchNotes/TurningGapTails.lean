@@ -113,30 +113,52 @@ theorem regular_recurrence {K : ℝ} (hK : 0<K) (k : ℕ) :
   change K/((k:ℝ)+1)*(K/((k:ℝ)+2)*(1+ -regular K (k+2)))=K^2/(((k:ℝ)+1)*((k:ℝ)+2))*(1-regular K (k+2))
   field_simp [h₁,h₂];ring
 
-private lemma regular_bound {K : ℝ} (hK : 0<K) (k : ℕ) : |regular K k|≤K := by
-  have H := norm_integral_le_of_norm_le_const (a:=(0:ℝ)) (b:=K)
-    (f:=fun s => Real.sin s*(1-s/K)^k) (C:=1) (fun s hs => by
-      rw [uIoc_of_le hK.le] at hs
-      have u₀ : 0≤1-s/K := sub_nonneg.mpr ((div_le_one hK).2 hs.2)
-      have u₁ : 1-s/K≤1 := by have := div_nonneg hs.1.le hK.le;linarith
-      rw [Real.norm_eq_abs,abs_mul,abs_pow,abs_of_nonneg u₀]
-      simpa using mul_le_mul (abs_le.mpr ⟨Real.neg_one_le_sin s,Real.sin_le_one s⟩)
-        (pow_le_one₀ u₀ u₁) (pow_nonneg u₀ _) (by norm_num : (0:ℝ)≤1))
-  simpa [regular,Real.norm_eq_abs,abs_of_pos hK] using H
+/-- Replacing |sin s| by s already bounds the entire tail needed below. -/
+theorem regular_factor_bound {K : ℝ} (hK : 0 < K) (k : ℕ) :
+    |regular K k| ≤ factor K k := by
+  have I := by_parts hK k id (fun _ => 1) hasDerivAt_id continuous_const
+  have J := by_parts hK (k+1) (fun _ => 1) (fun _ => 0)
+    (fun s => hasDerivAt_const s (1:ℝ)) continuous_const
+  simp only [id_eq,zero_add,one_mul] at I
+  simp [Nat.cast_add] at J
+  calc |regular K k| ≤ ∫ s in (0:ℝ)..K, |Real.sin s*(1-s/K)^k| :=
+          abs_integral_le_integral_abs hK.le
+       _ ≤ ∫ s in (0:ℝ)..K, s*(1-s/K)^k := by
+          refine integral_mono_on hK.le (Continuous.intervalIntegrable (by fun_prop) _ _)
+            (Continuous.intervalIntegrable (by fun_prop) _ _) ?_
+          intro s hs
+          have a : 0 ≤ (1-s/K)^k := pow_nonneg (sub_nonneg.mpr ((div_le_one hK).mpr hs.2)) _
+          rw [abs_mul,abs_of_nonneg a]
+          exact mul_le_mul_of_nonneg_right (Real.abs_sin_le_abs.trans_eq (abs_of_nonneg hs.1)) a
+       _ = factor K k := by
+          rw [I,J,show (k:ℝ)+1+1=(k:ℝ)+2 by ring]
+          unfold factor
+          rw [div_mul_div_comm,pow_two]
+
+/-- Stop after m substitutions into the two-step recurrence. -/
+noncomputable def truncation (K : ℝ) (k : ℕ) : ℕ → ℝ
+  | 0 => 0
+  | m+1 => factor K k * (1 - truncation K (k+2) m)
+
+/-- At every order the error is bounded by the first omitted product. -/
+theorem all_order_error {K : ℝ} (hK : 0 < K) (k m : ℕ) :
+    |regular K k - truncation K k m| ≤ ∏ i ∈ Finset.range (m+1), factor K (k+2*i) := by
+  induction m generalizing k with
+  | zero => simpa [truncation] using regular_factor_bound hK k
+  | succ m ih =>
+    rw [truncation,regular_recurrence hK k,←mul_sub,sub_sub_sub_cancel_left,
+      abs_mul,abs_sub_comm (truncation K (k+2) m),abs_of_nonneg
+      (show 0 ≤ factor K k by unfold factor; positivity),prod_range_succ']
+    simp only [mul_zero,add_zero,show ∀ i : ℕ, k+2*(i+1)=k+2+2*i by intro i;omega]
+    rw [mul_comm _ (factor K k)]
+    exact mul_le_mul_of_nonneg_left (ih (k+2)) (by unfold factor; positivity)
 
 /-- The first two terms have an explicit sixth-order remainder for all k. -/
 theorem two_term_error {K : ℝ} (hK : 0<K) (k : ℕ) :
     |regular K k-(factor K k-factor K k*factor K (k+2))| ≤
       factor K k*factor K (k+2)*factor K (k+4)*(1+K) := by
-  have pos (j : ℕ) : 0≤factor K j := by unfold factor; positivity
-  have eq : regular K k-(factor K k-factor K k*factor K (k+2)) =
-      factor K k*factor K (k+2)*factor K (k+4)*(1-regular K (k+6)) := by
-    rw [regular_recurrence hK k,regular_recurrence hK (k+2),regular_recurrence hK (k+4)]
-    ring
-  rw [eq,abs_mul,abs_of_nonneg (mul_nonneg (mul_nonneg (pos _) (pos _)) (pos _))]
-  apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (pos _) (pos _)) (pos _))
-  calc |1-regular K (k+6)| ≤ |(1:ℝ)|+|regular K (k+6)| := abs_sub _ _
-       _ ≤ _ := by rw [abs_one];exact add_le_add_left (regular_bound hK _) 1
+  refine le_trans ?_ (le_mul_of_one_le_right (by unfold factor;positivity) (by linarith))
+  simpa [truncation,prod_range_succ,mul_sub] using all_order_error hK k 2
 
 private theorem uniform_shortfall {L K : ℝ} (hK : 0<K) (hL : 0<L) (hKL : K≤L)
     (len : (n:ℝ)*K=L) (k : ℕ) (hk : k≠0) :
@@ -167,12 +189,11 @@ private theorem factor_zero (K : ℝ) : Tendsto (factor K) atTop (𝓝 0) := by
   simpa [div_eq_mul_inv,mul_comm] using H
 
 private theorem regular_zero {K : ℝ} (hK : 0<K) : Tendsto (regular K) atTop (𝓝 0) := by
-  apply squeeze_zero_norm' (a:=fun k => factor K k*(1+K))
+  apply squeeze_zero_norm' (a:=factor K)
   · filter_upwards with k
-    rw [Real.norm_eq_abs,regular_recurrence hK k,abs_mul,abs_of_nonneg (show 0≤factor K k by unfold factor;positivity)]
-    apply mul_le_mul_of_nonneg_left _ (by unfold factor;positivity)
-    exact (abs_sub _ _).trans (by rw [abs_one];exact add_le_add_left (regular_bound hK _) 1)
-  · simpa using (factor_zero K).mul_const (1+K)
+    rw [Real.norm_eq_abs]
+    exact regular_factor_bound hK k
+  · exact factor_zero K
 
 private theorem regular_leading {K : ℝ} (hK : 0<K) :
     Tendsto (fun k : ℕ => (k:ℝ)^2*regular K k) atTop (𝓝 (K^2)) := by

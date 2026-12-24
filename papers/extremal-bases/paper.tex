@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,7 +16,13 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\linespread{1.055}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\renewcommand{\bibliofont}{\normalfont\fontsize{10.15}{12.7}\selectfont}
+
+\geometry{paperwidth=7.65in,paperheight=8.31in,top=.63in,bottom=.69in,footskip=22pt,left=0.83in,right=0.79in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -24,137 +30,141 @@
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-A basis of a real normed space is extremal if, at some point of its unit sphere, none of its directions enters the open unit ball. We answer a question of Banakh by showing that every basis of $\ell_\infty^n$ is extremal for $n\ge3$. At least $2^n-2n$ vertices of the cube witness this for any given basis, and we characterize exactly which corner sets a basis can reach. Every allowable set occurs arbitrarily close to the coordinate basis.
+For $n\ge3$ every basis of $\ell_\infty^n$ misses at least $2^n-2n$ corners, answering a question of Banakh. Subject to this bound and antipodal symmetry, the missed corners can be prescribed even near the coordinate basis.
 \end{abstract}
 \maketitle
 
-In the square $[-1,1]^2$, the two coordinate directions both miss the interior when drawn through a corner. The two diagonal directions behave differently. At every boundary point one of the diagonals enters the open square. Banakh asked whether every finite-dimensional real Banach space has a basis with this latter property. He recorded the problem in the \emph{Lviv Scottish Book} on 30 March 2021 \cite{book,question}. The first counterexample is the three-dimensional cube \cite{answer}.
+\section{How many directions does a cube need?}
+At a corner of a square both axes run along edges. One diagonal takes us straight to the centre. Two directions suffice for the square. Do three suffice for the cube?
 
-Let $B$ be the closed unit ball. A basis $(v_i)_{i=1}^n$ is \emph{extremal} if there exists $s\in\partial B$ such that
-\[
-             (s+\mathbb R v_i)\cap\operatorname{int} B=\varnothing
-             \qquad(1\le i\le n).
-\]
-A diagonal enters the square from either of its endpoints. How many corners can a single direction serve in higher dimensions?
-
-\begin{center}
-\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,line cap=round,line join=round,>=stealth,
-  face/.style={draw=diagramgray,fill=diagramlight,line width=.53pt},
-  direction/.style={draw=diagramink,line width=.83pt},
-  reached/.style={circle,draw=diagramink,fill=diagramink,minimum size=4.5pt,inner sep=0pt},
-  missed/.style={circle,draw=diagramink,fill=white,line width=.78pt,minimum size=4.8pt,inner sep=0pt}]
-  \foreach \x/\heading in {0/Coordinate directions,133/Diagonal directions}
-    {\node at (\x,59) {\heading};}
-  \begin{scope}[shift={(-24,0)}]
-    \path[face] (0,0) rectangle (48,48);
-    \draw[direction,->] (48,48)--(15,48);
-    \draw[direction,->] (48,48)--(48,15);
-    \foreach \p in {(0,0),(0,48),(48,0),(48,48)}{\node[missed] at \p {};}
-  \end{scope}
-  \begin{scope}[shift={(109,0)}]
-    \path[face] (0,0) rectangle (48,48);
-    \draw[direction] (0,0)--(48,48) (0,48)--(48,0);
-    \foreach \p in {(0,0),(0,48),(48,0),(48,48)}{\node[reached] at \p {};}
-  \end{scope}
-\end{tikzpicture}
-\end{center}
+Let $B$ be the closed unit ball of a real normed space. A direction $v$ \emph{X-rays} a point $x\in\partial B$ if the line $x+\mathbb Rv$ meets the interior of $B$ \cite{bezdek}. A basis is \emph{extremal} if some boundary point escapes all its directions. Such a point is a \emph{witness}. Banakh asked in the \emph{Lviv Scottish Book} whether every finite-dimensional space has a non-extremal basis \cite{book,question}.
 
 \principalresult
 \begin{theorem}
-For $n\ge1$, the real space $\ell_\infty^n$ admits a non-extremal basis exactly when $n\le2$. If $n\ge3$, every basis admits at least $2^n-2n$ distinct witnesses among the vertices of the unit ball.
+It takes exactly $2^{n-1}$ directions to X-ray $[-1,1]^n$, $n\ge1$. For $n\ge3$ every basis of $\ell_\infty^n$ is extremal, with at least $2^n-2n$ witnesses among the corners. In dimensions one and two there are non-extremal bases.
 \end{theorem}
-
 \begin{proof}
-Write $C=[-1,1]^n$. Fix a vertex $s\in\{-1,1\}^n$ and a direction $v\ne0$. At coordinate $j$ the condition $|s_j+t v_j|<1$ is equivalent to
+At a corner $s$ the test in coordinate $j$ is
 \[
-                      -2<t s_jv_j<0.
+ |s_j+t v_j|<1\quad\Longleftrightarrow\quad -2<t\,s_jv_j<0.
 \]
-A common value of $t$ exists precisely when the numbers $s_jv_j$ are all strictly positive or all strictly negative. Indeed, once their signs agree, choose $t$ of the opposite sign and sufficiently small magnitude. If $v_j=0$, a line through a corner keeps its $j$th coordinate at $1$ or $-1$ and stays out of the open cube. Otherwise the line direction enters the interior from precisely the pair of opposite vertices $\pm\operatorname{sgn}(v)$, with the sign taken coordinatewise.
+A small $t$ works in every coordinate precisely when the products $s_jv_j$ have the same strict sign. Thus $v$ reaches the two corners $\pm\operatorname{sgn}v$ if all its entries are nonzero, and none otherwise. So $r$ directions reach at most $2r$ corners~\cite{answer}.
 
-The $n$ basis directions therefore account for at most $2n$ of the $2^n$ vertices. Every remaining vertex witnesses extremality. For $n\ge3$ this leaves at least one antipodal pair. In dimension one the basis direction enters the interval from either endpoint. In dimension two use the basis $(1,1),(1,-1)$. At a corner choose its diagonal, and at an interior point of any side choose a sign pointing inward.
+Conversely, take all the diagonals. Given $x$, take $s_j=\operatorname{sgn}x_j$, choosing either sign at zero. Then
+\[
+          \bigl\|x-\tfrac12s\bigr\|_\infty\le\tfrac12 .
+\]
+Indeed each coordinate has absolute value $\bigl||x_j|-\frac12\bigr|$ after the step. The diagonals form a basis for $n=1,2$. From $n=3$ on, there are more diagonals than basis vectors.
 \end{proof}
 
-\newpage
-\section{Which bases attain the bound?}
-A direction parallel to a coordinate hyperplane enters the cube from no corner. Two directions in opposite open orthants reach the same corners, as do two directions in the same orthant. Thus if $m$ antipodal pairs of open orthants contain at least one of the vectors $v_i$, then exactly $2^n-2m$ corners witness extremality.
-
-\begin{proposition}
-For every $n\ge3$ some basis has exactly $2^n-2n$ witnesses among the vertices.
-\end{proposition}
-\begin{proof}
-Take $v_i=\mathbf 1-2e_i$, so that the $i$th coordinate is negative and all others are positive. For $n\ge3$ their $n$ sign patterns lie in different pairs of opposite orthants. To see that the vectors form a basis, suppose $\sum_i c_i v_i=0$ and write $s=\sum_i c_i$. The $j$th coordinate gives $2c_j=s$. Summing gives $2s=ns$, hence $s=0$ and then every $c_j=0$. The exact count follows.
-\end{proof}
+\newcommand{\cubeedges}{%
+  \draw[black!42,densely dashed,line width=.48pt] (0,2,0)--(2,2,0) (0,2,0)--(0,0,0) (0,2,0)--(0,2,2);
+  \draw[black!65,line width=.62pt] (0,0,0)--(2,0,0)--(2,0,2)--(0,0,2)--cycle
+    (0,0,2)--(0,2,2)--(2,2,2)--(2,0,2) (2,0,0)--(2,2,0)--(2,2,2);}
 \begin{center}
-\begin{minipage}[c]{.49\linewidth}\centering
-\begin{tikzpicture}[x={(1.28cm,-.18cm)},y={(.71cm,.46cm)},z={(0cm,1.20cm)},
-  font=\footnotesize,line cap=round,line join=round,
-  edge/.style={draw=diagramgray,line width=.52pt},
-  hidden/.style={draw=diagramguide,line width=.48pt,dash pattern=on 1.4pt off 1.8pt},
-  ray/.style={draw=diagramink,line width=.83pt},
-  reached/.style={circle,draw=diagramink,fill=diagramink,minimum size=4.5pt,inner sep=0pt},
-  missed/.style={circle,draw=diagramink,fill=white,line width=.8pt,minimum size=5.6pt,inner sep=0pt}]
-  % Back edges converge at (-1,1,-1); all remaining edges are visible.
-  \draw[hidden] (0,2,0)--(0,0,0) (0,2,0)--(2,2,0) (0,2,0)--(0,2,2);
-  \draw[edge] (0,0,0)--(2,0,0)--(2,0,2)--(0,0,2)--cycle;
-  \draw[edge] (0,0,2)--(0,2,2)--(2,2,2)--(2,0,2);
-  \draw[edge] (2,0,0)--(2,2,0)--(2,2,2);
-  \draw[ray] (2,0,0)--(0,2,2) (0,2,0)--(2,0,2) (0,0,2)--(2,2,0);
-  \foreach \p in {(2,0,0),(0,2,2),(0,2,0),(2,0,2),(0,0,2),(2,2,0)}
-    {\node[reached] at \p {};}
-  \node[missed] at (0,0,0) {}; \node[missed] at (2,2,2) {};
-  \node[below left=2pt,inner sep=.8pt] at (0,0,0) {$-\mathbf1$};
-  \node[above right=2pt,inner sep=.8pt] at (2,2,2) {$\mathbf1$};
-  \node[above=2pt,inner sep=.8pt] at (0,2,2) {$v_1$};
-  \node[below right=1pt,inner sep=.8pt] at (2,0,2) {$v_2$};
-  \node[right=3pt,inner sep=.8pt] at (2,2,0) {$v_3$};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{.45\linewidth}\small
-In dimension three the chosen directions are
-\[
- \begin{aligned}
- v_1&=(-1,1,1),\\
- v_2&=(1,-1,1),\\
- v_3&=(1,1,-1).
- \end{aligned}
-\]
-Their lines through the centre meet the six filled corners. At each open corner, $\pm\mathbf1$, every one of the three directions has an outward coordinate in either orientation.
-\end{minipage}
+\begin{tikzpicture}[x={(32pt,-7pt)},y={(14pt,14pt)},z={(0pt,32pt)},font=\small,line cap=round,line join=round,>=stealth]
+ \fill[black!3] (0,0,2)--(0,2,2)--(2,2,2)--(2,0,2)--cycle;
+ \fill[black!9] (2,0,0)--(2,2,0)--(2,2,2)--(2,0,2)--cycle;
+ \cubeedges
+ \draw[black!85,line width=.92pt] (2,0,0)--(0,2,2) (0,2,0)--(2,0,2) (0,0,2)--(2,2,0);
+ \foreach \p in {(2,0,0),(0,2,2),(0,2,0),(2,0,2),(0,0,2),(2,2,0)}{\fill \p circle[radius=2pt];}
+ \foreach \p in {(0,0,0),(2,2,2)}{\draw[draw=crimson,fill=white,line width=1.2pt] \p circle[radius=3pt];}
+ \node[crimson,left=3pt] at (0,0,0) {$-\mathbf1$};
+ \node[crimson,right=3pt] at (2,2,2) {$\mathbf1$};
+ \begin{scope}[xshift=190pt]
+  \cubeedges
+  \fill[crimson!7] (.5,.5,.5)--(1.5,.5,.5)--(1.5,1.5,.5)--(1.5,1.5,1.5)--(.5,1.5,1.5)--(.5,.5,1.5)--cycle;
+  \fill[crimson!20] (1.5,.5,.5)--(1.5,1.5,.5)--(1.5,1.5,1.5)--(1.5,.5,1.5)--cycle;
+  \begin{scope}[shift={(.5,.5,.5)},scale=.5]
+   \cubeedges
+  \end{scope}
+  \draw[crimson,line width=1.1pt,->,shorten >=2.3pt] (2,1.48,1.76)--(1.5,.98,1.26);
+  \fill[crimson] (2,1.48,1.76) circle[radius=2.2pt] (1.5,.98,1.26) circle[radius=1.7pt];
+  \node[right=9pt,crimson] at (2,1.48,1.76) {$x$};
+  \draw[crimson,line width=.42pt] (1.5,.98,1.26)--(1.63,.98,.89)--(2.75,.98,.89);
+  \node[crimson,right,inner sep=2pt] at (2.75,.98,.89) {$x-\frac12s$};
+ \end{scope}
+\end{tikzpicture}\par\nobreak\smallskip
+{\footnotesize The three diagonals miss the open corners. A step along the fourth puts $x$ in the smaller cube.}
 \end{center}
 
-\section{The connection with X-rays}
-In the terminology of convex geometry, a direction \emph{X-rays} a boundary point if the parallel line through that point meets the interior \cite{bezdek}. The same sign test gives the exact number of unrestricted directions needed to X-ray the entire cube. Each direction covers at most one antipodal pair of corners, so $2^{n-1}$ are necessary. The body diagonals attain the bound. Given $x\in\partial C$, let $J=\{j:|x_j|=1\}$. Choose a sign vector $u$ with $u_j=x_j$ for $j\in J$. Then $x-tu$ belongs to the open cube for every
-\[
-  0<t<\min\bigl(\{1\}\cup\{1-|x_j|:j\notin J\}\bigr).
-\]
-Indeed each active coordinate has absolute value $1-t$, and the displayed bound keeps all the others inside. The obstruction in Banakh's question is thus the excess of $2^{n-1}$ antipodal pairs over the $n$ lines supplied by a basis.
-
 \section{Prescribing the corners}
-Can we prescribe which corners the lines of a basis reach? Start with the coordinate basis and tilt each axis slightly towards its assigned corner.
+The three diagonals in the first drawing have directions
+\[
+       (-1,1,1),\qquad (1,-1,1),\qquad (1,1,-1).
+\]
+They form a basis. In fact, for $n\ge3$ the matrix with columns $\mathbf1-2e_i$ acts by $n-2$ on the constant vectors and by $-2$ on their orthogonal complement. Its columns reach $n$ different pairs of corners. Thus the bound $2^n-2n$ is sharp.
+
+If the basis vectors occupy $m$ opposite pairs of open orthants, exactly $2^n-2m$ corners escape. Might linear independence restrict which $m$ pairs we can choose?
 
 \begin{proposition}
-For $n\ge2$, the corner sets X-rayed by a basis of the cube are exactly the unions of at most $n$ antipodal pairs. Every such set occurs for bases approaching $(e_1,\ldots,e_n)$.
+For $n\ge2$ the corners X-rayed by a basis are precisely the unions of at most $n$ antipodal pairs. Every such union occurs arbitrarily close to the coordinate basis.
 \end{proposition}
-\newpage
 \begin{proof}
-The vertex sign test proves necessity. Assign each prescribed pair to a different index $i$ and choose its representative $s^{(i)}$ with $s^{(i)}_i=1$. Give $v_i$ its $i$th coordinate $1$ and its other coordinates $\eta s^{(i)}_j$, with $0<\eta<\frac{1}{n}$. At each unused index take $v_i=e_i$. The resulting matrix is strictly diagonally dominant, hence invertible. Indeed, in a nonzero relation take a coefficient of largest modulus. The other coefficients contribute less than its modulus in its own coordinate. The assigned lines have the required signs, and each unused line has a zero coordinate. Letting $\eta$ tend to zero proves the last assertion.
+Assign the desired pairs to distinct axes. For the pair assigned to axis $i$, take the representative $s^{(i)}$ with $s^{(i)}_i=1$. Tilt $e_i$ towards that corner by setting
+\[
+             v_i=(1-\eta)e_i+\eta s^{(i)},\qquad 0<\eta<1/n .
+\]
+Keep the remaining coordinate vectors. They reach no corners, and each tilted vector has precisely the prescribed signs. The matrix tends to the identity as $\eta\to0$. In fact its diagonal entries are $1$ and the other entries in each row have total absolute value at most $(n-1)\eta<1$, so it is invertible throughout the stated range.
 \end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,>=stealth,font=\small,line cap=round]
+\foreach \p/\u/\v in {0/0/0,132/1/1,264/1/-1}{
+ \begin{scope}[xshift=\p pt]
+  \fill[black!3] (-37,-37) rectangle (37,37);
+  \draw[black!45] (-37,-37) rectangle (37,37);
+  \draw[black!40,dashed] (-37,0)--(37,0) (0,-37)--(0,37);
+  \draw[crimson,->,line width=1pt] (0,0)--(37,{8*\u});
+  \draw[crimson,->,line width=1pt] (0,0)--({8*\v},37);
+  \foreach \a/\b in {-1/-1,-1/1,1/1,1/-1}{
+    \draw[black!60,fill=white] ({37*\a},{37*\b}) circle[radius=2.3pt];}
+  \ifnum\u=1
+    \foreach \a in {-1,1}{\fill[crimson] ({37*\a},{37*\a}) circle[radius=2.5pt];}
+  \fi
+  \ifnum\v=-1
+    \foreach \a in {-1,1}{\fill[crimson] ({37*\a},{-37*\a}) circle[radius=2.5pt];}
+  \fi
+ \end{scope}}
+ \node at (0,-53) {No pair};
+ \node at (132,-53) {One pair};
+ \node at (264,-53) {Two pairs};
+\end{tikzpicture}\par\nobreak\smallskip
+{\footnotesize Translate both lines through each corner. Mark the corner if either line enters the square.}
+\end{center}
+
+\section{Looking along a face}
+On the relative interior of a face we need only test the coordinates for which $|x_j|=1$. The others already lie in $(-1,1)$ and stay there for every sufficiently short step.
+
+For example, on a cube edge two signs are prescribed. To reach the edges with $x_1=x_2=\pm1$ we need a direction with its first two signs alike. To reach those with $x_1=-x_2=\pm1$ we need them unlike. Even a direction which misses a corner may reach an entire open edge ending there. In the first drawing consider the edge from $(-1,1,1)$ to $\mathbf1$. The last two coordinates are fixed, and a step along the first diagonal gives
+\[
+           (u,1,1)-t(-1,1,1)=(u+t,1-t,1-t).
+\]
+For $-1<u<1$ the admissible steps are exactly $0<t<1-u$. As we approach $\mathbf1$, this interval shrinks to nothing. The other two diagonals each have opposite signs in the last two coordinates, so neither of them can help.
 
 \section{Two active coordinates}
-At a relative interior point of a codimension-two face, only two coordinates have absolute value one. How many directions X-ray all such points?
-
 \begin{proposition}
-For $n\ge2$ the minimum is $1+\lceil\log_2 n\rceil$.
+For $n\ge2$, the least number of directions X-raying the relative interiors of all codimension-two faces of the cube is $1+\lceil\log_2 n\rceil$.
 \end{proposition}
 \begin{proof}
-Write the coordinate signs of $r$ directions in an $r\times n$ array and replace any zero entry by either sign. For each pair of coordinate columns $j,k$, the equal-sign faces need a row where the signs agree, and the opposite-sign faces need a row where they differ. Replacing a zero preserves every pair previously reached. Thus no two columns may be equal or opposite. The $2^r$ sign columns make $2^{r-1}$ opposite pairs, giving $n\le2^{r-1}$.
+Write the signs of the $r$ directions in rows, one column per coordinate. We may replace each zero by either sign. Indeed, a direction that reaches a face already has nonzero entries in both coordinates fixed on that face.
 
-Conversely, take $n$ distinct sign columns beginning with $+$. Any two columns agree in their first entry and differ in a later one. At any point of the indicated face, the two active coordinates can therefore be moved strictly inward along a selected row. A sufficiently short step keeps every other coordinate in $(-1,1)$. This works at every relative interior point of every such face.
+Each pair of columns must agree in some row and differ in another, to account for the two possible relative signs on the face. Negating a column interchanges agreement and disagreement with each of the others. We can therefore make the first row entirely positive. The columns must still be distinct below that row, whence $n\le2^{r-1}$.
+
+Conversely, let $m=\lceil\log_2 n\rceil$. Give each coordinate a different binary label of length $m$, say the numbers $0,\ldots,n-1$ padded on the left with zeros. One direction is $(1,\ldots,1)$. For each of the $m$ digits take one further direction, reading $0$ as $+$ and $1$ as $-$. The first direction takes care of like signs. For unlike signs use any digit where the two labels differ.
 \end{proof}
-For $n=4$ the sign rows $({+}{+}{+}{+})$, $({+}{+}{-}{-})$ and $({+}{-}{+}{-})$ cover all square face interiors. They reach six corners and miss the edge $\{(1,-1,-1,t):|t|\le1\}$ because no row has its first three entries proportional to $(1,-1,-1)$.
 
-This sign array is a binary covering scheme of strength two. Its exact minimum was obtained in that language by Castoldi and coauthors \cite[Theorem~4]{schemes}.
+For $n=4$ the construction gives the rows
+$({+}{+}{+}{+})$, $({+}{+}{-}{-})$ and $({+}{-}{+}{-})$.
+They reach all the square face interiors and six of the sixteen corners.
+Yet they miss the whole edge $\{(1,-1,-1,t):|t|\le1\}$.
+Each pair of the first three signs can be matched up to a common reversal, but no row begins with $({+}{-}{-})$ or $({-}{+}{+})$.
+
+The same question arises in the study of binary covering schemes of strength two.
+Castoldi and coauthors obtained the same minimum in that setting \cite[Theorem~4]{schemes}.
 
 \begin{thebibliography}{9}
 \bibitem{book} T. Banakh, problem of 30 March 2021, \href{https://www.math.lviv.ua/szkocka/viewpage.php?vol=3\&page=64}{\emph{The Lviv Scottish Book}, vol.~3, p.~64}.

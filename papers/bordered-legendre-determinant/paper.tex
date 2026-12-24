@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,7 +16,13 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{left=.83in,right=.77in,top=.72in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\renewcommand{\bibliofont}{\normalfont\fontsize{10.1}{12.4}\selectfont}
+
+\geometry{paperwidth=7.65in,paperheight=9.35in,top=.63in,bottom=.69in,footskip=22pt,left=.81in,right=.77in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -24,166 +30,192 @@
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Let $p=4m+1=x^2+4y^2$ be prime, with $y>0$. For a quadratic nonresidue $d$, Sun conjectured that the absolute determinant of the matrix
-$[\chi(i^2+dj^2)]_{0\le i,j\le 2m}$ is $2^{2m}y$ times an integer square. We complete Sawin's character diagonalization by dividing the nonexceptional eigenvalues by $2(z-1)$. The resulting values agree at $z$ and $z^{-1}$. The product of one value from each pair is an integer $q$, and the square in Sun's formula is $(mq)^2$. We express $q$ as a resultant over the integers.
-A binomial congruence determines the sign of the determinant.
+Let $p=4m+1=x^2+4y^2$ be prime, with $y>0$. For every quadratic nonresidue $d$, the absolute value of Sun's bordered determinant is $2^{2m}y(mq)^2$. We compute $q$ by an integer recurrence. The square comes from pairing inverse roots of unity, and one binomial coefficient gives the sign.
 \end{abstract}
 \maketitle
 
-\section{The bordered matrix}
-For $p=5$ and $d=2$, the bordered matrix
-$\left(\begin{smallmatrix}0&-1&-1\\1&-1&1\\1&1&-1\end{smallmatrix}\right)$ has determinant $-4$ although its lower right block is singular. Its border couples the constant vector to the extra coordinate. All other Fourier modes survive unchanged.
-
-Write $\chi$ for the quadratic character modulo $p$, extended by $\chi(0)=0$, and put
+\section{What the border does}
+The smallest case of Sun's question \cite{Q} already shows what the border does. Take $p=5$ and $d=2$. The matrix is
 \[
- T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le\frac{p-1}{2}}.
+  \begin{pmatrix}
+  0&\textcolor{crimson}{-1}&\textcolor{crimson}{-1}\\
+  \textcolor{crimson}{1}&-1&1\\
+  \textcolor{crimson}{1}&1&-1
+  \end{pmatrix}.
 \]
-Sun proved that the inner block is singular for every nonresidue $d$. For the bordered matrix he conjectured that $\frac{|T(d,p)|}{2^{2m}y}$ is a square~\cite{Sun,Q}.
+The lower right block kills $(1,1)$, yet the full matrix has determinant $-4$. The same thing happens in every size. The border couples the constant vector to the new coordinate and leaves the other Fourier modes alone.
+
+Write $\chi$ for the quadratic character modulo $p$, with $\chi(0)=0$. Sun proved that the inner block is singular for a nonresidue $d$ and asked about the square factor after bordering \cite{Sun,Q}. Put
+\[
+ N=(p-1)/2,\qquad
+ T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le N}.
+\]
 
 \principalresult
 \begin{theorem}
-Let $p=4m+1=x^2+4y^2$ be prime, with $x,y$ positive integers. There is a positive integer $t(p)$, divisible by $m$, such that for every quadratic nonresidue $d$ modulo $p$,
+Let $p=4m+1=x^2+4y^2$ be prime, with $x,y$ positive integers. There is a positive integer $t(p)$ divisible by $m$ such that, for every quadratic nonresidue $d$ modulo $p$,
 \[
- |T(d,p)|=2^{2m}y\,t(p)^2.
+                 |T(d,p)|=2^{2m}y\,t(p)^2.
 \]
 \end{theorem}
 
 \begin{proof}
-Fix a primitive root $g$ modulo $p$. Each nonresidue $d$ is $g$ times a square, so the passage from $g$ to $d$ permutes the columns of the matrix and preserves the absolute determinant. Write $N=2m$ and
+Fix a primitive root $g$. Every nonresidue $d$ is $g$ times a square, so the passage from $g$ to $d$ permutes the columns and preserves the absolute determinant. For $N=2m$ set
 \[
- a_k=\chi(g^{2k}+g),\qquad F(z)=\sum_{k=0}^{N-1}a_kz^k,
- \qquad \zeta=e^{\frac{2\pi i}{N}}.
+ a_k=\chi(g^{2k}+g),\qquad F(z)=\sum_{k=0}^{N-1}a_kz^k,\qquad
+ \zeta=e^{2\pi i/N}.
 \]
-Read subscripts of $a$ modulo $N$. The element $-g$ is a nonresidue, so all $a_k$ are $1$ or $-1$. Since
-$g^{2(1-k)}+g=g^{1-2k}(g^{2k}+g)$, we have $a_{1-k}=-a_k$. Consequently
+The coefficients are signs, since $-g$ is a nonresidue. Read the indices modulo $N$. The identity $g^{2(1-k)}+g=g^{1-2k}(g^{2k}+g)$ gives
 \[
- F(1)=0,\qquad F(z^{-1})=-z^{-1}F(z)\quad(z^N=1).
+                       a_{1-k}=-a_k,\qquad F(1)=0.
 \]
+Order the nonzero square indices on both axes as $1,g^2,\ldots,g^{2(N-1)}$. The inner block is now $(a_{i-j})$. The vector with entries $z^{-i}$ has eigenvalue $F(z)$ for $z^N=1$. If $z\ne1$, the entries sum to zero. Extend the vector by zero at the border and it remains an eigenvector.
 
-Order the nonzero square indices of the rows and columns as $1,g^2,\ldots,g^{2(N-1)}$. The inner block now has $(i,j)$ entry $a_{i-j}$. Its Fourier vectors are eigenvectors with eigenvalues $F(\zeta^j)$, up to reversing their order. The nonconstant modes have coordinate sum zero and are unaffected by the border. On the span of the border vector and the vector constant on the inner indices, the action is given by $\left(\begin{smallmatrix}0&-N\\1&0\end{smallmatrix}\right)$. This gives Sawin's reduction~\cite{Sawin}
+On the span of the first coordinate vector and $(0,1,\ldots,1)$, in that order, the matrix is $\left(\begin{smallmatrix}0&-N\\1&0\end{smallmatrix}\right)$. This gives Sawin's reduction \cite{Sawin}
 \begin{equation}
- T(g,p)=N\prod_{j=1}^{N-1}F(\zeta^j).\label{eq:saw}
+              T(g,p)=N\,F(-1)\prod_{j=1}^{m-1}F(\zeta^j)F(\zeta^{-j}).
+              \label{eq:saw}
 \end{equation}
 
-Set $D(z)=\frac{z^N-1}{z+1}$. All coefficients of $D$ are odd and $D(1)=0$. Thus $\frac{F-D}{2}$ is an integer polynomial vanishing at $1$, and
+\section{The trace of an inverse pair}
+In \eqref{eq:saw} the two factors in each pair are conjugate. To get a square we want them to be \emph{equal}. The key is to divide out $z-1$. Indeed, pairing the indices $j+1$ and $-j$ gives, for $z^N=1$,
 \[
- F(z)=D(z)+2(z-1)H(z),\qquad H\in\mathbb Z[z].
+ F(z)=\sum_{j=0}^{m-1}a_{j+1}(z^{j+1}-z^{-j}).
 \]
-At every $N$th root $z\ne\pm1$, the symmetry of $F$ gives $H(z^{-1})=H(z)$. Put $q=\prod_{j=1}^{m-1}H(\zeta^j)$, interpreting an empty product as $1$. The product takes one value from each inverse pair. Every cyclotomic automorphism permutes these pairs, so $q$ is a rational algebraic integer and hence lies in $\mathbb Z$. Moreover,
+We can make every coefficient even at no cost. In the last sum replace $a_{j+1}$ by $(-1)^j$. The result is $-1+z-z^2+\cdots+z^{N-1}$, which vanishes unless $z=-1$. Subtract this sum from $F(z)$. Now
 \[
- \prod_{\substack{z^N=1\\z\ne\pm1}}(z-1)
-   = \left.(1+u^2+\cdots+u^{2m-2})\right|_{u=1}=m.
+  \frac{z^{j+1}-z^{-j}}{z-1}=z^{-j}+\cdots+1+\cdots+z^j
+                       =P_j(\textcolor{crimson}{z+z^{-1}}).
 \]
-It follows that the product of the nonexceptional factors $F(z)$ in~\eqref{eq:saw} is $2^{2m-2}m q^2$.
+Indeed $P_0=1$, $P_1=1+S$ and $P_{j+2}=SP_{j+1}-P_j$. Thus for every $N$th root other than $\pm1$,
+\begin{equation}
+ F(z)=2(z-1)A(z+z^{-1}),\qquad
+ A(S)=\sum_{j=0}^{m-1}\frac{a_{j+1}-(-1)^j}{2}P_j(S)\in\mathbb Z[S].
+ \label{eq:trace}
+\end{equation}
 
-It remains to evaluate the mode at $z=-1$. Pairing the nonzero elements of $\mathbb F_p$ as $\pm g^k$, $0\le k<N$, gives
+Both members of the pair now contribute $A(s_j)$, where $s_j=\zeta^j+\zeta^{-j}$. Why is the product $q=\prod_{j=1}^{m-1}A(s_j)$ an integer? Put $V_0=1$, $V_1=S$ and $V_{r+2}=SV_{r+1}-V_r$. Then
 \[
- 2F(-1)=\sum_{u\in\mathbb F_p}\chi\bigl(u(u^2+g)\bigr)=\pm4y.
+ V_{m-1}(2\cos\theta)=\frac{\sin(m\theta)}{\sin\theta}
+ \qquad(0<\theta<\pi).
 \]
-Here the final equality is Jacobsthal's evaluation, in the nonresidue case recorded by Lehmer~\cite[p.~105, (13)]{Lehmer}. Substitution in~\eqref{eq:saw} yields
-$|T(g,p)|=2^{2m}y(mq)^2$. Sun's formula $\chi(T(g,p))=1$~\cite[(1.17)]{Sun} guarantees $T(g,p)\ne0$, so $t(p)=m|q|$ is positive.
+Thus $V_{m-1}$ is monic with distinct roots $s_1,\ldots,s_{m-1}$. Multiplication by $A$ on $\mathbb Z[S]/(V_{m-1})$ has an integer matrix. Evaluation at the roots diagonalizes it over $\mathbb C$, giving
+\[
+            q=\det(\text{multiplication by } A)=\operatorname{Res}(V_{m-1},A).
+\]
+For $m=1$ both the empty determinant and the empty product are $1$.
+
+The two linear factors for one pair multiply to $(z-1)(z^{-1}-1)=2-s_j$. The recurrence at $S=2$ gives
+\[
+           \prod_{j=1}^{m-1}(2-s_j)=V_{m-1}(2)=m.
+\]
+Substituting in \eqref{eq:saw} we obtain
+\begin{equation}
+          T(g,p)=N\,F(-1)\,2^{2m-2}\,m q^2 .\label{eq:assembled}
+\end{equation}
+Pairing the nonzero elements of $\mathbb F_p$ as $\pm g^k$, $0\le k<N$, gives
+\[
+ 2F(-1)=\sum_{u\in\mathbb F_p}\chi\bigl(u(u^2+g)\bigr)=\pm4y
+\]
+by Jacobsthal's evaluation \cite[p.~105, (13)]{Lehmer}. Finally $T(g,p)\ne0$ by Sun's congruence $\chi(T(g,p))=1$ \cite[(1.17)]{Sun}. Hence $t(p)=m|q|$ works \cite{B}.
 \end{proof}
 
-\section{Why the determinant cannot vanish}
-To see the nonvanishing directly, reduce the bordered matrix modulo $p$ and write $v_i=i^2$, $w_j=dj^2$ in $\mathbb F_p$, with $0\le i,j\le N$. Euler's criterion turns the entry at $(i,j)$ into $(v_i+w_j)^N$, including when its argument is zero. Its binomial expansion factors the matrix into the Vandermonde matrix on the $v_i$, the diagonal with entries $\binom{N}{h}$, and the transposed Vandermonde matrix on the $w_j$ with its rows reversed. Since $d$ is nonzero modulo $p$, both lists have distinct elements. The binomial coefficients are nonzero modulo $p$ because $N<p$. All three factors are invertible, so even the reduction of $T(d,p)$ is nonzero.
-
-\section{The exceptional Fourier mode}
-The absolute value in Jacobsthal's formula can also be recovered from a quartic character. Choose $\rho$ on $\mathbb F_p$ with $\rho(g)=i$ and $\rho(0)=0$. Put $K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g)$. Substitution $t=-gs$ gives $K=\rho(-g)\chi(g)J(\rho,\chi)$, where $J(\rho,\chi)=\sum_s\rho(s)\chi(1-s)$. The characters $\rho$, $\chi$ and $\rho\chi$ are nontrivial. The Jacobi-sum norm identity therefore gives $|K|^2=p$.
-The real part of $K$ picks out the even powers $t=g^{2j}$, each with coefficient $(-1)^j$, so $\Re K=F(-1)$. It is a sum of $2m$ signs and is even. Writing $K=B+iA$, we obtain two representations $A^2+B^2=x^2+(2y)^2=p$ with $B$ and $2y$ even.
-
-Reducing the two representations modulo $p$ gives $p\mid(2Ay-Bx)(2Ay+Bx)$. Both factors are even and have absolute value at most $p$ by Cauchy--Schwarz. Whichever is divisible by the odd prime $p$ must vanish. Thus $(2Ay)^2=(Bx)^2$. Substituting $A^2=p-B^2$ and $x^2=p-4y^2$ gives $B^2=4y^2$, hence $|F(-1)|=2y$.
-
-\newpage
-\section{Computing the square root over the integers}
-The inverse pairs give a smaller determinant for $q$ whose entries are ordinary integers. Define $V_0=1$, $V_1=S$ and $V_{r+1}=SV_r-V_{r-1}$. Each $V_r$ is monic. For $0<\theta<\pi$, the recurrence gives
-\[
- V_{m-1}(2\cos\theta)=\frac{\sin(m\theta)}{\sin\theta}.
-\]
-Its roots are the distinct traces $s_j=\zeta^j+\zeta^{-j}$ for $1\le j<m$.
-
-Reduce $H(Z)$ modulo $Z^2-SZ+1$, treating $S$ as an indeterminate. Write the remainder as $A(S)+ZB(S)$, where $A,B\in\mathbb Z[S]$. At $S=s_j$ the two values $Z=\zeta^j$ and $Z=\zeta^{-j}$ are distinct, yet they give the same value of $H$. Subtraction gives $B(s_j)=0$ and $H(\zeta^j)=A(s_j)$. Consequently
-\[
- q=\operatorname{Res}(V_{m-1},A).
-\]
-Equivalently, $q$ is the determinant of multiplication by $A$ on the free abelian group $\mathbb Z[S]/(V_{m-1})$. Indeed, evaluation at the $m-1$ distinct roots diagonalizes that multiplication after extension to $\mathbb C$. The empty determinant for $m=1$ is $1$. This gives a second proof that $q$ is an integer.
-
-For $p=13$, the four nonexceptional sixth roots form two inverse pairs. Taking the trace $s=z+z^{-1}$ sends each pair to a root of $V_2(S)=S^2-1$.
+\section{Sixth roots and a signed square root}
+Take $p=13$ and $g=2$. We have $(a_1,a_2,a_3)=(-1,-1,1)$. Subtracting $(1,-1,1)$ and halving gives $(-1,0,0)$, so $A=-1$. The two traces are the roots of $V_2=S^2-1$.
 \begin{center}
-\begin{tikzpicture}[x=1pt,y=1pt,line join=round,line cap=round,text=diagramink,
-  font=\fontsize{9.5}{11}\selectfont,
-  title/.style={inner sep=0pt,font=\fontsize{11}{12}\selectfont},
-  tag/.style={inner sep=1pt},
-  tracepoint/.style={circle,draw=diagramink,line width=.8pt,
-                 minimum size=4.8pt,inner sep=0pt,outer sep=0pt}]
-  \path[use as bounding box] (0,0) rectangle (395,113);
-  \node[title] at (91,106) {The inverse pairs};
-  \node[title] at (291,106) {The signed factor $q$};
-  \begin{scope}[shift={(91,58)}]
-    \draw[diagramguide,line width=.45pt] (-38,0)--(38,0);
-    \draw[diagramgray,line width=.55pt] (0,0) circle[radius=30pt];
-    \foreach \x in {-15,15}{
-      \draw[diagramguide,line width=.55pt,dash pattern=on 1pt off 2pt]
-        (\x,25.98)--(\x,-42);
-    }
-    \draw[diagramgray,line width=.50pt] (-36,-42)--(36,-42);
-    \foreach \x/\v/\face in {-15/{-1}/white,15/1/diagramink}{
-      \node[tracepoint,fill=\face] at (\x,25.98) {};
-      \node[tracepoint,fill=\face] at (\x,-25.98) {};
-      \node[tracepoint,fill=\face] at (\x,-42) {};
-      \node[tag,below=3pt] at (\x,-42) {$\v$};
-    }
-    \foreach \x/\v/\side in {-30/{-1}/left,30/1/right}{
-      \draw[diagramgray,line width=.77pt] (\x,-2.3)--(\x,2.3);
-      \node[tag,\side=8pt] at (\x,0) {$\v$};
-    }
-    \node[tag,left=2pt] at (-22,29) {$\zeta^2$};
-    \node[tag,left=2pt] at (-22,-29) {$\zeta^{-2}$};
-    \node[tag,right=2pt] at (22,29) {$\zeta$};
-    \node[tag,right=2pt] at (22,-29) {$\zeta^{-1}$};
-    \node[tag,right=3pt] at (36,-42) {$s=2\Re z$};
-  \end{scope}
-  \begin{scope}[shift={(292,0)}]
-    \foreach \y/\v in {78/p,56/g,34/q}{\node[tag] at (-76,\y) {$\v$};}
-    \draw[diagramgray,line width=.45pt] (-83,67)--(78,67);
-    \foreach \x/\p/\g/\q in {-52/5/2/1,-28/13/2/1,-4/17/3/1,
-                             20/29/2/{-13},44/37/2/{-9},68/41/6/18}{
-      \node[tag] at (\x,78) {$\p$};
-      \node[tag] at (\x,56) {$\g$};
-      \node[tag] at (\x,34) {$\q$};
-    }
-  \end{scope}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,font=\small,>=stealth]
+ \draw[black!32] (-42,0)--(42,0) (0,-48)--(0,48);
+ \draw[black!65,line width=.6pt] (0,0) circle[radius=42pt];
+ \foreach \x/\lab/\side in {-42/{-1}/left,42/1/right}{
+  \draw[fill=white] (\x,0) circle[radius=2pt];
+  \node[\side=2pt] at (\x,0) {$\lab$};}
+ \draw[black!60,->] (-56,-62)--(56,-62) node[right,text=black!80] {$2\operatorname{Re}z$};
+ \foreach \x/\i/\c/\lab/\side in {-21/2/crimson/{-1}/left,21/1/black/1/right}{
+  \draw[\c,line width=.9pt] (\x,36.373)--(\x,-36.373);
+  \draw[\c,densely dashed] (\x,-36.373)--(\x,-62);
+  \foreach \y in {-36.373,36.373,-62}{\fill[\c] (\x,\y) circle[radius=2.3pt];}
+  \node[\c,\side=3pt] at (\x,39) {\ifnum\i=1 $\zeta$\else $\zeta^2$\fi};
+  \node[\c,\side=3pt] at (\x,-39) {$\zeta^{-\i}$};
+  \node[\c,below=2pt] at (\x,-62) {$\lab$};}
+ \begin{scope}[xshift=190pt,yshift=-10pt]
+  \node at (0,44) {The signed resultant};
+  \fill[crimson!7] (-42.5,-41) rectangle (-17.5,29);
+  \draw[black!55] (-87,6)--(87,6);
+  \foreach \y/\v in {18/p,-6/g,-30/q}{\node at (-80,\y) {$\v$};}
+  \foreach \x/\p/\g/\q in {-55/5/2/1,-30/13/2/1,-5/17/3/1,
+                             20/29/2/{-13},45/37/2/{-9},70/41/6/18}{
+     \node at (\x,18) {$\p$}; \node at (\x,-6) {$\g$}; \node at (\x,-30) {$\q$};}
+ \end{scope}
 \end{tikzpicture}
-\end{center}
-At $p=13$ and $g=2$, the remainder $A\bmod V_2$ is $-1$. Thus $q=(-1)^2=1$ and $T(2,13)=-576$. The table gives the signed resultant at six primes. Already at $p=29$ its absolute value is $13$.
 
-For an odd prime $\ell$, the resultant formula gives $\ell\mid q$ precisely when $V_{m-1}$ and $A$ have a common factor of positive degree modulo $\ell$. The sign of the original determinant has a simpler dependence on $d$. For $d=g^{2k+1}$, the nonzero columns are translated by $k$ places in their cyclic order. A one-place translation of $2m$ columns is odd, so $T(d,p)=(-1)^kT(g,p)$.
+{\footnotesize Each vertical chord contributes one factor to $q$. The open points are the two exceptional modes.}
+\end{center}
+Thus $q=A(1)A(-1)=1$. Since $F(-1)=-2$, we get $T(2,13)=-576$. At $29$ the product is $-13$. In general $\ell$ divides $q$ precisely when $V_{m-1}$ and $A$ have a common factor of positive degree modulo the prime $\ell$.
 
 \section{Recovering the sign and the square root modulo the prime}
-The mode at $-1$ controls the sign of the determinant. Its integer value is a sum of $N=\frac{p-1}{2}$ signs, so its residue modulo $p$ determines it uniquely. More generally, reduction gives every nonconstant Fourier mode without a character sum. Write $w=g^2\in\mathbb F_p$ and let $[a]_p$ denote the representative of $a\pmod p$ in $[-N,N]$.
-\newpage
+For the sign of $T(g,p)$ we need only $F(-1)$, by \eqref{eq:assembled}. This sum of $N$ signs lies in $[-N,N]$. Since $2N+1=p$, its residue modulo $p$ determines it exactly. Write $[a]_p$ for the representative in this interval and put $w=g^2$ in $\mathbb F_p$.
+
 \begin{proposition}
-For $1\le j<N$ one has
-\[
- F(w^j)=N\binom{N}{j}g^j \qquad\text{in }\mathbb F_p .
-\]
-For every nonresidue $d$, the sign of $T(d,p)$ is the sign of $[N\binom{N}{m}d^m]_p$. The integer $q$ in the square factorization satisfies
+For any nonresidue $d$ the sign of $T(d,p)$ is the sign of
+$[N\binom Nm d^m]_p$. Moreover
 \[
  q\equiv\prod_{j=1}^{m-1}
          \frac{N\binom{N}{j}g^j}{2(g^{2j}-1)}\pmod p .
 \]
 \end{proposition}
 \begin{proof}
-Euler's criterion replaces $a_k$ by $(w^k+g)^N$ in $\mathbb F_p$. Expanding gives
+Euler's criterion replaces $a_k$ by $(w^k+g)^N$ in $\mathbb F_p$. For $1\le j<N$ the binomial theorem gives
 \[
- F(w^j)=\sum_{h=0}^N\binom{N}{h}g^{N-h}
-             \sum_{k=0}^{N-1}(w^{h+j})^k .
+ F(w^j)=\sum_{h=0}^N\binom Nh g^{N-h}
+             \sum_{k=0}^{N-1}(w^{h+j})^k
+       = N\binom Nj g^j .
 \]
-Since $w$ has order $N$, the inner sum vanishes unless $N\mid h+j$, when it is $N$. For the stated range of $j$, the single surviving index is $h=N-j$. Taking $j=m$ uses $w^m=-1$. The nonexceptional product in~\eqref{eq:saw} is positive by nonvanishing, so $T(g,p)$ has the sign of $F(-1)$. For $d=g^{2k+1}$, the column permutation above multiplies the determinant by $(-1)^k$. Since $g^{2m}=-1$ in the prime field, $d^m=(-1)^kg^m$. This gives the sign formula for every $d$. For the last formula, map $\mathbb Z[\zeta]$ to $\mathbb F_p$ by $\zeta\mapsto w$. The map exists since $p\nmid N$ and $w$ is a primitive $N$th root, hence a zero of $\Phi_N$. Evaluate $F(z)=2(z-1)H(z)$ at the nonexceptional roots and take one value from each inverse pair.
-\end{proof}
-At $p=13$, $g=2$, the central residue is $[6\binom{6}{3}2^3]_{13}=-2$, giving the sign of the determinant $-576$ in the example. At $d=8$ the same test instead gives $+2$, and the determinant is $576$. The binomial congruence uses the classical orthogonality calculation underlying congruences for Jacobi sums~\cite[Ch.~9]{BEW}.
+Only $h=N-j$ survives, since $w$ has order $N$. Put $j=m$ to get the sign for $g$. If $d=g^{2k+1}$, the nonzero columns shift cyclically by $k$ places. Each one-place shift of $2m$ columns changes the sign, just as $d^m=(-1)^kg^m$.
 
-The Vandermonde calculation also explains the sign without computing a column permutation. Scaling the nodes in one Vandermonde by $d$ multiplies its determinant by $d^{\frac{N(N+1)}{2}}$. Thus $T(d,p)\equiv C_p d^{m(2m+1)}\pmod p$ for a fixed nonzero $C_p$. For a nonresidue, $d^{2m}=-1$, so $\frac{T(d,p)}{T(g,p)}\equiv \frac{d^m}{g^m}\pmod p$. Since $|T(d,p)|=|T(g,p)|$, the residue determines their ratio in $\{1,-1\}$.
+For $q$, the same traces work in $\mathbb F_p$. Indeed, for $z\ne0,\pm1$ the recurrence gives
+\[
+       V_{m-1}(z+z^{-1})=\frac{z^m-z^{-m}}{z-z^{-1}} .
+\]
+Thus $w^j+w^{-j}$ for $1\le j<m$ give all $m-1$ roots. They are distinct since the trace determines the pair as the roots of $Z^2-SZ+1$. Reduce the resultant modulo $p$ and apply \eqref{eq:trace} to each factor.
+\end{proof}
+At $13$ this gives $[6\binom632^3]_{13}=-2$. Replacing $2$ by $8$ gives $+2$, and the determinant becomes $576$. All the binomial factors above are nonzero modulo $p$, so this also proves $q\ne0$ directly.
+
+\section{Computing a nontrivial resultant}
+Why does $-13$ appear at $p=29$? For $g=2$ only three terms survive in the formula for $A$, giving
+\[
+  A=-P_2-P_4+P_5=S^5-5S^3-S^2+4S+1.
+\]
+Factor $V_6=(S^3+S^2-2S-1)(S^3-S^2-2S+1)$. Modulo the two cubics, $A$ reduces to $-1-S$ and $3-S-2S^2$, respectively. Reduce $A,SA,S^2A$ modulo each cubic and read off the coefficients in ascending order. These give the columns of the two matrices below. Thus
+\[
+ q=\begin{vmatrix}-1&0&-1\\-1&-1&-2\\0&-1&0\end{vmatrix}
+   \begin{vmatrix}3&2&3\\-1&-1&-4\\-2&-3&-4\end{vmatrix}
+  =1\cdot(\textcolor{crimson}{-13}).
+\]
+
+\section{Two checks on the exceptional modes}
+The two classical inputs to the proof have short explanations in the present notation.
+
+\emph{Nonvanishing.}
+In $\mathbb F_p$ put $v_i=i^2$, $w_j=dj^2$ for $0\le i,j\le N$. Euler's criterion turns the whole bordered matrix into
+\[
+ [(v_i+w_j)^N]_{i,j}
+   =[v_i^h]_{i,h}\,\operatorname{diag}\bigl(\tbinom Nh\bigr)_{h=0}^N
+       [w_j^{N-h}]_{h,j}.
+\]
+The two outer matrices are Vandermonde matrices up to transposition and reversal. Both lists have distinct entries for any $d\ne0$ in the field. Thus all three matrices are invertible, even when $d$ is a square. Scaling the second list by $d$ also shows that $T(d,p)\equiv T(1,p)d^{N(N+1)/2}\pmod p$.
+
+\emph{The factor $2y$.}
+Choose a quartic character $\rho$ with $\rho(g)=i$ and $\rho(0)=0$. Write
+\[
+ K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g)
+   =\rho(-g)\chi(g)\sum_{s\in\mathbb F_p}\rho(s)\chi(1-s).
+\]
+Since $\rho,\chi,\rho\chi$ are nontrivial, the Jacobi sum on the right has squared absolute value $p$ \cite[Ch.~9]{BEW}. The real part picks out exactly the even powers $t=g^{2j}$, with coefficient $(-1)^j$. Thus $K=B+iA'$ with $B=F(-1)$ even and $(A')^2+B^2=x^2+4y^2=p$.
+
+Now $(2A'y-Bx)(2A'y+Bx)=p(4y^2-B^2)$. One factor is divisible by $p$. Each is even and has absolute value at most $p$ by Cauchy--Schwarz, so that factor must be zero. Hence $|F(-1)|=2y$.
 
 \begin{thebibliography}{9}
 \bibitem{B} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/515718}{Answer to Sun's determinant question}, MathOverflow (2026).

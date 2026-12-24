@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,101 +16,130 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{hmargin=.65in,top=.65in,bottom=.70in,footskip=20pt}
+\geometry{paperwidth=7.65in,paperheight=8.58in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.75}{12.0}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
+\clubpenalty=10000 \widowpenalty=10000
 \title{Even counts of rooted trees in checkerboard plane graphs}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-For every even $n\ge4$ we construct a plane multigraph on $n+1$ vertices with $n$ clockwise triangular black faces and exactly $16\cdot3^{\frac{n-4}{2}}$ directed spanning trees oriented away from a specified root. The construction disproves a proposed parity rule for such graphs. The reduced Laplacian has one cyclic factor of order $16$ and a cyclic factor of order $3$ for each additional block.
+A triangular bipyramid with three doubled edges gives sixteen outward
+spanning trees at a fixed root. Each new pair of black triangles triples
+the count, disproving the proposed parity rule for all even $n\ge4$.
 \end{abstract}
 \maketitle
 
-Consider a connected plane multigraph with a checkerboard colouring of its faces, with its outer face white. Orient each edge so that its black face lies on its right. A tree directed away from $r$ contains a unique directed path from $r$ to each vertex. The question in~\cite{Q} asks whether the number of these trees must be odd if there are $n+1$ vertices and the black faces are $n$ nondegenerate triangles, with $n$ even. Parallel edges, which in the original problem can bound white bigons, play a role in the following examples.
+\section{Where a white bigon helps}
+Colour the faces of a connected plane multigraph black and white so that
+neighbouring faces have opposite colours and the outer face is white.
+Direct every edge with black on its right. Fix a root and count the
+outward spanning trees, those in which every vertex can be reached from
+the root along the arrows. Suppose there are $n+1$ vertices and $n$
+black faces, all nondegenerate triangles. If $n$ is even, must the count
+be odd~\cite{Q}?
 
 \principalresult
 \begin{theorem}
-For every integer $k\ge0$ there is such a rooted graph with $4+2k$ black triangles, $5+2k$ vertices and $16\cdot3^k$ directed spanning trees oriented away from its root.
+For every $k\ge0$ there is such a graph with $n=4+2k$ and
+$16\cdot3^k$ outward trees at a specified root.
 \end{theorem}
 
-\section{Five vertices}
-Start with a triangular bipyramid having equator $014$ and apices $2,3$. Double the edges $12,14,34$ in the plane embedding, reserving a bigon between the two copies of each. Colour $012,124,134,034$ black. Colour $024,013$ and all three bigons white. Each formerly shared edge of two black triangles is precisely one of the doubled edges, so the colouring is a checkerboard colouring. Choose $024$ as the outer face and choose the orientation of the plane so that the four black boundary walks are
-\[
- 0\to2\to1\to0,\qquad 1\to2\to4\to1,
- \qquad 1\to4\to3\to1,\qquad 0\to3\to4\to0 .
-\]
+Take a triangular bipyramid with equator $014$ and apices $2,3$.
+Colour $013$ and $024$ white and the other four faces black. The white
+faces meet only at $0$. The trouble is with the black faces, which share
+three edges. Double each shared edge and colour the narrow bigon between
+its copies white~\cite{MO}.
 
 \begin{center}
-\begin{tikzpicture}[graph plate,
-   flow/.style={pos=.53,sloped,allow upside down,inner sep=0pt},
-   tree arc/.style={plate edge,->,>=stealth,
-     shorten <=3pt,shorten >=3.3pt}]
+\begin{tikzpicture}[graph plate,scale=1.09,
+   flow/.style={pos=.53,sloped,allow upside down,inner sep=0pt}]
   \def\arrowmark{\tikz[x=1pt,y=1pt]{\fill[diagramink]
     (2.7,0)--(-2.3,1.95)--(-1.35,0)--(-2.3,-1.95)--cycle;}}
-  \node[plate heading] at (0,132) {The checkerboard};
-  \node[plate heading] at (181,132) {An outward tree};
+  \begin{scope}[shift={(-188,53)}]
+    \coordinate (x0) at (-64,8); \coordinate (x4) at (63,15);
+    \coordinate (x1) at (-12,-15); \coordinate (x2) at (7,70);
+    \coordinate (x3) at (-7,-59);
+    \fill[black!14] (x0)--(x2)--(x1)--cycle;
+    \fill[black!5] (x1)--(x2)--(x4)--cycle;
+    \fill[black!24] (x1)--(x4)--(x3)--cycle;
+    \draw[plate edge] (x0)--(x2)--(x4) (x0)--(x1)--(x3)--(x0);
+    \draw[plate spoke,densely dashed] (x0)--(x4);
+    \draw[crimson,line width=1.35pt] (x2)--(x1)--(x4)--(x3);
+    \foreach \i/\dir in {0/left,1/below left,2/above,3/below,4/right}{
+       \node[plate dot] at (x\i) {};
+       \node[plate tag,\dir=4pt] at (x\i) {$\i$};}
+  \end{scope}
   \coordinate (0) at (-81,0); \coordinate (2) at (-2,105); \coordinate (4) at (82,0);
-  \coordinate (1) at (-9,54); \coordinate (3) at (-9,21);
+  \coordinate (1) at (-9,58); \coordinate (3) at (-9,21);
   \foreach \a/\b/\c in {0/1/2,1/2/4,1/3/4,0/3/4}{
-    \fill[diagramink!23!white] (\a)--(\b)--(\c)--cycle;}
+    \fill[black!13] (\a)--(\b)--(\c)--cycle;}
   \foreach \a/\b in {0/2,1/0,2/4,3/1,0/3,4/0}{
     \draw[plate edge] (\a)--node[flow]{\arrowmark} (\b);}
-  \foreach \a/\b in {1/2,1/4,3/4}{
-    \fill[white] (\a) to[bend right=12] (\b) to[bend right=12] (\a)--cycle;
-    \draw[plate edge] (\a) to[bend right=12] node[flow]{\arrowmark} (\b);
-    \draw[plate edge] (\b) to[bend right=12] node[flow]{\arrowmark} (\a);}
+  \foreach \a/\b/\bend in {1/2/16,1/4/10,3/4/10}{
+    \fill[white] (\a) to[bend right=\bend] (\b) to[bend right=\bend] (\a)--cycle;
+    \draw[plate edge,draw=crimson] (\a) to[bend right=\bend] node[flow]{\arrowmark} (\b);
+    \draw[plate edge,draw=crimson] (\b) to[bend right=\bend] node[flow]{\arrowmark} (\a);}
   \node[plate ring] at (0) {}; \node[plate dot] at (0) {};
   \foreach \w in {1,2,3,4}{\node[plate open] at (\w) {};}
   \node[plate tag,below left=3pt] at (0) {$0$};
-  \node[plate tag,above=3pt] at (2) {$2$};
+  \node[plate tag,above=5pt] at (2) {$2$};
   \node[plate tag,below right=1.5pt] at (4) {$4$};
   \node[plate tag,above left=3pt] at (1) {$1$};
-  \node[plate tag,below=3pt] at (3) {$3$};
-  \begin{scope}[shift={(181,0)}]
-    \coordinate (R) at (0,90); \coordinate (A) at (-33,56); \coordinate (B) at (33,56);
-    \coordinate (C) at (-33,17); \coordinate (D) at (33,17);
-    \foreach \u/\v in {R/A,R/B,A/C,B/D}{\draw[tree arc] (\u)--(\v);}
-    \node[plate ring] at (R) {}; \node[plate dot] at (R) {};
-    \node[plate tag,above=6pt] at (R) {$0$};
-    \foreach \w/\label in {A/2,C/1}{\node[plate open] at (\w) {};
-      \node[plate tag,left=3pt] at (\w) {$\label$};}
-    \foreach \w/\label in {B/3,D/4}{\node[plate open] at (\w) {};
-      \node[plate tag,right=3pt] at (\w) {$\label$};}
-  \end{scope}
+  \node[plate tag,below=4pt] at (3) {$3$};
+
 \end{tikzpicture}
-\par\smallskip
-{\footnotesize Four clockwise black faces with white bigons between them, and one outward tree rooted at $0$.}
+
+{\small The crimson edges open into white bigons. On the right $024$ is the outer face.
+The paths $0\to2\to1$ and $0\to3\to4$ form one outward tree.}
 \end{center}
-\newpage
-\section{Two counts of the base trees}
-For an arc multiplicity $a_{ij}$ from $i$ to $j$, let the diagonal of $Q$ be given by $Q_{ii}=\sum_j a_{ji}$, with $Q_{ij}=-a_{ji}$ off the diagonal. The directed matrix-tree theorem counts outward trees rooted at $0$ by the principal cofactor of $Q$ at $0$. In the order $1,2,3,4$ the cofactor is
+
+The two copies of a doubled edge point in opposite directions. Reading
+the black faces clockwise gives
 \[
- \det\begin{pmatrix}
- 3&-1&-1&-1\\ -1&2&0&0\\ 0&0&2&-1\\ -1&-1&-1&3
- \end{pmatrix}=16.
+ 0\to2\to1\to0,\qquad 1\to2\to4\to1,
+ \qquad 1\to4\to3\to1,\qquad 0\to3\to4\to0.
 \]
-The same count follows by choosing parents. Write $p_i$ for the vertex supplying the unique incoming edge to $i$. The possible parents are
+Take $0$ for the root. It has only two possible children, $2$ and $3$.
+
+\section{Counting by the children of the root}
+For each $i\ne0$ choose the tail $p_i$ of the arrow entering $i$ in
+the tree. We need only avoid cycles, for then every chain of parents
+ends at the root. The four circuits give
 \[
 \begin{array}{c|cccc}
  i&1&2&3&4\\ \hline
  p_i&2,3,4&0,1&0,4&1,2,3
 \end{array}
 \]
-Fixing $p_2,p_3$ leaves nine choices for $(p_1,p_4)$. If $p_2=p_3=0$, only the cycle $1\leftrightarrow4$ is forbidden, giving eight trees. If $p_2=1$ and $p_3=0$, then $p_1=3$ permits any of the three choices for $p_4$, while $p_1=4$ forces $p_4=3$. This gives four. The reflected case $p_2=0$, $p_3=4$ gives four more. With $p_2=1$, $p_3=4$, the root has no child. The sum is $8+4+4+0=16$. One can also see its evenness directly from Petrov's cut observation in~\cite{Q}. For the cut $\{1,4\}\mid\{0,2,3\}$ each vertex has an even number of outgoing arcs across the cut. Accordingly the reduced matrix has a nonzero left null vector modulo two, with entries $(1,0,0,1)$.
+If both $2$ and $3$ are children of the root, eight of the nine pairs
+$(p_1,p_4)$ work. Only $1\leftrightarrow4$ is forbidden.
 
-\section{Adding two faces}
-For an additional block, double all three edges of a triangle on vertices $r,a,b$. Colour the three bigons white and the two triangles black. The two triangle boundaries give opposite directed circuits. A tree out of $r$ chooses a parent for $a$ and one for $b$. There are four pairs of choices, of which just one contains the directed cycle $a\leftrightarrow b$. The block therefore has three rooted trees.
+If $3$ is the only child, then $p_2=1$, ruling out $p_1=2$.
+Taking $p_1=3$ leaves all three choices for $p_4$. Taking $p_1=4$
+forces $p_4=3$, since either other choice closes a cycle. This gives
+four trees. Interchange $1$ with $4$ and $2$ with $3$ to get the four
+trees with only child $2$. The total is $8+4+4=16$.
 
+\section{Three times as many trees}
+Double every edge of a triangle on $r,a,b$. Colour the three bigons
+white and the two triangles black. The triangle boundaries run in
+opposite directions. Of the four possible pairs of parents for $a,b$,
+only the one giving $a\leftrightarrow b$ fails.
 \begin{center}
-\begin{tikzpicture}[graph plate,
-    tree arc/.style={plate edge,->,>=stealth,
+\begin{tikzpicture}[graph plate,scale=1.1,
+    tree arc/.style={plate edge,draw=crimson,line width=1pt,->,>=stealth,
       shorten <=3pt,shorten >=3.4pt}]
   \foreach \xx/\j/\name in {0/0/{Both children of $r$},118/1/{Through $a$},236/2/{Through $b$}}{
     \begin{scope}[shift={(\xx,0)}]
-      \node[plate heading] at (0,66) {\name};
+      \node[plate heading,text height=8pt,text depth=2pt] at (0,69) {\name};
       \coordinate (r) at (0,34); \coordinate (a) at (-24,0); \coordinate (b) at (24,0);
       \ifcase\j\draw[tree arc] (r)--(a);\draw[tree arc] (r)--(b);
         \or\draw[tree arc] (r)--(a);\draw[tree arc] (a)--(b);
@@ -118,40 +147,85 @@ For an additional block, double all three edges of a triangle on vertices $r,a,b
       \node[plate ring] at (r) {}; \node[plate dot] at (r) {};
       \node[plate tag,above=6.7pt] at (r) {$r$};
       \foreach \w in {a,b}{\node[plate open] at (\w) {};
-        \node[plate tag,below=3pt] at (\w) {$\w$};}
+        \node[plate tag,below=4.5pt] at (\w) {$\w$};}
     \end{scope}}
 \end{tikzpicture}
-\par\smallskip
-{\footnotesize The three outward trees of the doubled triangle.}
+
 \end{center}
 
-Take a white bigon at $r$ as the outer face of each new block. Place $k$ blocks in separate sectors of the white outer face of the bipyramid, identifying each $r$ with vertex $0$. At each attachment the outer boundary follows the new white bigon from the root back to the root, then resumes its old walk. The other two white bigons and both black triangles of the block remain faces. Each block thus adds two vertices, six edges and four faces, preserving Euler characteristic two. The blocks meet only at the root, so a rooted tree is precisely a choice of one rooted tree in each block. This gives $16\cdot3^k$ choices, as claimed.\hfill$\square$
 
-\newpage
-\section{The integral obstruction}
-Deleting the common root separates the blocks in the reduced incoming Laplacian $L$. We can therefore compute its cokernel one block at a time. Its $i$th row has diagonal entry the indegree of $i$, and off-diagonal entry $-1$ at each nonroot parent of $i$. Two integer configurations are equivalent if their difference belongs to $L\mathbb Z^{V\setminus\{r\}}$.
+Draw each new block with a white bigon at $r$ on the outside.
+Place $k$ such blocks in separate sectors of the original outer face,
+identifying each $r$ with $0$. The outer boundary follows the two sides
+of each exposed bigon in turn. The other two bigons and both black
+triangles of each block remain faces.
+
+Each attachment adds two vertices, six edges and four faces, including
+two black triangles. Since the pieces meet only at the root, we can
+choose the outward tree on each independently. This gives $16\cdot3^k$ trees.\hfill$\square$
+
+\section{Why the factor sixteen is cyclic}
+Why is the count even? Vertices $1$ and $4$ have almost the same
+list of parents. Both lists contain $2$ and $3$, and each vertex appears
+in the other's list. This shows up in the reduced incoming Laplacian $L$.
+Omit the root. In row $i$ put the indegree of $i$ on the diagonal and
+$-1$ under each possible nonroot parent. In the order $1,2,3,4$ this gives
+\[
+ L=\begin{pmatrix}
+ 3&-1&-1&-1\\ -1&2&0&0\\ 0&0&2&-1\\ -1&-1&-1&3
+ \end{pmatrix}.
+\]
+The first and last rows coincide modulo two. Equivalently, every vertex
+sends an even number of arcs across the cut
+$\{1,4\}\mid\{0,2,3\}$, as in Petrov's observation~\cite{Q}. Thus the
+determinant, which counts outward trees by the directed matrix-tree
+theorem, is even.
+
+Give each nonroot vertex an integer weight. Starting from zero,
+which configurations can we reach by adding or subtracting columns of $L$?
 
 \begin{proposition}
-For the graph with $k$ doubled triangles attached, the group of configurations modulo this equivalence is
+With $k$ attachments the reduced incoming Laplacian has cokernel
 \[
- \mathbb Z/16\mathbb Z\;\oplus\;(\mathbb Z/3\mathbb Z)^k.
+            \mathbb Z/16\mathbb Z\;\oplus\;(\mathbb Z/3\mathbb Z)^k.
 \]
-The class of a single unit at vertex $1$ generates the first summand. A unit at $a$ in each attached triangle generates its own summand.
+A unit at vertex $1$ generates the first summand. A unit at $a$ in
+each attachment generates the corresponding summand.
 \end{proposition}
 
 \begin{proof}
-Write $e_i$ for the unit configuration at $i$. For the bipyramid define
+Let $e_i$ be the class of a unit at $i$. The first and last columns of $L$ give
 \[
- w(x)=x_1+12x_2+4x_3+7x_4\pmod {16}.
+                e_2=3e_1-e_4,\qquad e_3=3e_4-e_1.
 \]
-The parent table gives $(1,12,4,7)L=(-16,16,0,16)$ on the base block. Hence $w$ descends to the quotient. Since $w(e_1)=1$ and the determinant is $16$, the resulting surjection onto $\mathbb Z/16\mathbb Z$ is an isomorphism. The new block has reduced matrix
+Substitute into the middle columns. The relations become
 \[
- B=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+               3e_4=5e_1,\qquad 5e_4=3e_1.
 \]
-Here $(1,2)B=(0,3)$, so $x_a+2x_b\pmod 3$ likewise gives an isomorphism; $e_a$ maps to $1$. Deleting the shared root leaves a block diagonal matrix with the bipyramid block and $k$ copies of $B$. The integer configurations and the column images split across these same blocks.
+Subtract the second relation from twice the first to get $e_4=7e_1$.
+It follows that $e_2=-4e_1$, $e_3=20e_1$ and $16e_1=0$. Thus $e_1$
+generates the group. In terms of this generator the coefficient of a
+configuration $x$ is
+\[
+             x_1+12x_2+4x_3+7x_4\pmod {16}.
+\]
+This residue is well defined since
+$(1,12,4,7)L=(-16,16,0,16)$. It sends $e_1$ to $1$, so $e_1$ has
+order exactly sixteen.
+
+Deleting the common root makes the full matrix block diagonal.
+Each attachment contributes the matrix
+$\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$,
+so $e_b=2e_a$ and $3e_a=0$, with residue $x_a+2x_b\pmod3$.
 \end{proof}
 
-For example, one attachment gives a cyclic group of order $48$. After two attachments the group has order $144$, but every element still has order dividing $48$. More generally, two configurations can be compared using the one residue modulo $16$ and the $k$ independent residues modulo $3$.
+A configuration is reachable exactly when its residue on each block
+is zero. For instance, four units at vertex $1$ cancel one unit at vertex
+$2$ since $4+12=16$. No change on an attached triangle can help cancel
+a lone unit at vertex $1$.
+
+After one attachment the group is cyclic of order $48$. After two it
+has order $144$, but every element still has order dividing $48$.
 
 \begin{thebibliography}{9}
 \bibitem{Q} user174224, \href{https://mathoverflow.net/q/386263}{Parity of oriented rooted trees}, MathOverflow, question 386263 (2021), with the cut criterion in a comment by F. Petrov.

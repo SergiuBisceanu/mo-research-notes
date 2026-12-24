@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,19 +16,50 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
+\geometry{paperwidth=7.65in,paperheight=8.50in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.75}{12.0}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
+\clubpenalty=10000 \widowpenalty=10000
 \title{Two positive oscillatory integrals}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for sine and cosine integrals with prescribed polynomial factors. After rescaling, both signs are controlled by an alternating sum of odd derivatives. Among monic polynomials with distinct negative half-integer roots, the consecutive roots nearest the origin minimize this sum in each degree. For arbitrary nonnegative real displacements of the roots, we determine the minimum at fixed total displacement and characterize equality.
+We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for integrals with a polynomial weight. Translation reduces both problems to the same linear functional on polynomials. Its minimum at fixed total displacement of the roots follows from the first three Newton coefficients.
 \end{abstract}
 \maketitle
 
-Milovanovi\'c, Cvetkovi\'c and Stani\'c encountered the following inequalities in constructing quadrature rules for oscillatory functions \cite[Conjectures~2.1 and~2.2]{mcs}. At the largest degree in the sine case the prescribed factors account for every interior change of sign. At smaller degrees some sign changes remain, and the sign of the integral is less apparent. Stani\'c recorded the problem in the \emph{Lviv Scottish Book} in 2016 \cite{book}. A later MathOverflow question led to the common proof given here \cite{question,answer}.
+\section{An unmatched zero}
+The polynomial $x(x^2-4)$ changes sign with $\sin(\pi x)$ at $2$, but misses the zero at $1$. How do we know that the positive part of their product outweighs the negative part?
+\begin{center}
+\begin{minipage}[c]{.53\linewidth}\centering
+\begin{tikzpicture}[x=2.13cm,y=.30cm,font=\footnotesize,line cap=round,line join=round,
+  axis/.style={draw=diagramgray,line width=.45pt}]
+  \def\sinecurve{(\x*\x-4)*\x*sin(180*\x)}
+  \fill[black!10] (0,0) -- plot[domain=0:2.5,samples=135] (\x,{\sinecurve}) -- (2.5,0) -- cycle;
+  \fill[crimson!38] (2.5,0) -- plot[domain=2.5:2.75,samples=30] (\x,{\sinecurve}) -- (2.75,0) -- cycle;
+  \fill[crimson!18] (0,0) -- plot[domain=0:1,samples=60] (\x,{\sinecurve}) -- cycle;
+  \draw[axis] (-.06,0)--(2.84,0);
+  \draw[crimson,line width=.65pt,dash pattern=on 2pt off 1.6pt] (2.5,0)--(2.5,5.625);
+  \draw[diagramgray,line width=.48pt] (2.75,0)--(2.75,{(2.75*2.75-4)*2.75*sin(180*2.75)});
+  \draw[diagramink,line width=.86pt] plot[domain=0:2.5,samples=150] (\x,{\sinecurve});
+  \draw[crimson,line width=1.04pt] plot[domain=2.5:2.75,samples=30] (\x,{\sinecurve});
+  \foreach \x/\lab in {0/0,1/1,2/2,2.5/{\frac{5}{2}},2.75/X}
+    {\draw[axis] (\x,0)--(\x,-.32); \node[anchor=north,inner sep=2pt] at (\x,-.40) {$\lab$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\footnotesize\raggedright
+The product $x(x^2-4)\sin(\pi x)$ is negative on $(0,1)$. Set aside the dark strip from $\frac52$ to $X=\frac{11}{4}$. The integral up to $\frac52$ is already positive.
+\end{minipage}
+\end{center}
+
+This is the case $N=2$, $n=1$ of the sine conjecture in oscillatory quadrature \cite[Conjectures~2.1 and~2.2]{mcs}. Stani\'c recorded it and its cosine companion in the \emph{Lviv Scottish Book} \cite{book}. The proof below grew out of the discussion on MathOverflow \cite{question,answer}.
 
 \principalresult
 \begin{theorem}
@@ -49,38 +80,51 @@ For $\sin(2\xi)>0$ one has
 \]
 \end{theorem}
 
-\section{An endpoint functional}
-For a real polynomial $p$ set
+Put $X=\xi/\pi$ and set $x=Xt$. Both integrands are even and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Removing the factor $2/X^{d+1}$, where $d$ is the polynomial degree, leaves
 \[
-       L(p)=\sum_{j\ge0}(-1)^j\frac{p^{(2j+1)}(0)}{\pi^{2j+2}}.
+ (-1)^N\!\int_0^X R(x)\sin(\pi x)\,dx,\qquad
+ (-1)^N\!\int_0^X P(x)\cos(\pi x)\,dx ,
 \]
-The sum terminates. Even when every coefficient of $p$ is positive, its odd derivatives enter with alternating signs.
+where the products below run from $k=N-n+1$ to $N$,
+\[
+ R(x)=x\prod_k(x^2-k^2),\qquad
+ P(x)=\prod_k\bigl(x^2-(k-\tfrac12)^2\bigr).
+\]
 
-To recover $L$ from a primitive, let
+\section{Why stop at a crest?}
+In the sine case put $T=N+\frac12$. In the cosine case put $T=N$. The sign condition on $\sin(2\xi)$ says exactly that $T<X<T+\frac12$ in the respective cases. The signed trigonometric factor is $\cos(\pi(x-T))$ in either case. From $T$ to $X$ it is positive, as are all the polynomial factors.
+
+Write $W=R$ or $P$, and translate the crest to zero. The truncated integral is
 \[
- q=p-\frac{p''}{\pi^2}+\frac{p^{(4)}}{\pi^4}-\cdots .
+       \int_{-T}^0 p(y)\cos(\pi y)\,dy,\qquad p(y)=W(T+y).
 \]
-Then $q+\frac{q''}{\pi^2}=p$ and $L(p)=\frac{q'(0)}{\pi^2}$. Direct differentiation gives
+The roots of $p$ are the negatives of the offsets in the appropriate row,
+\[
+ \begin{array}{ll}
+ \text{sine}& T,\ T-k,\ T+k,\\
+ \text{cosine}& T-(k-\tfrac12),\ T+(k-\tfrac12).
+ \end{array}
+\]
+In each row the offsets are distinct positive half-integers.
+
+For any real polynomial $p$ set
+\[
+ q=p-\frac{p''}{\pi^2}+\frac{p^{(4)}}{\pi^4}-\cdots,\qquad
+ L(p)=\frac{q'(0)}{\pi^2}.
+\]
+The series stops and $q+q''/\pi^2=p$. Hence
 \begin{equation}\label{primitive}
- \frac{d}{dx}\left\{\frac{q(x)\sin(\pi x)}{\pi}
-       +\frac{q'(x)\cos(\pi x)}{\pi^2}\right\}=p(x)\cos(\pi x).
+ \frac{d}{dy}\left(\frac{q(y)\sin(\pi y)}{\pi}
+       +\frac{q'(y)\cos(\pi y)}{\pi^2}\right)=p(y)\cos(\pi y).
 \end{equation}
-The $q'\sin(\pi x)$ terms cancel. At $x=0$ the expression in braces is exactly $L(p)$.
+The primitive equals $L(p)$ at $0$ and vanishes at $-T$ for either translated weight. Indeed $q$ has the same parity about $-T$ as $W$ about $0$, since only even derivatives occur. For the sine problem $q(-T)=\cos(\pi T)=0$. For the cosine problem $q'(-T)=\sin(\pi T)=0$. Thus both truncated integrals are values of $L$.
 
-\newpage
-\begin{lemma}
-If $p$ is monic of degree $d\ge1$ with $d$ distinct negative half-integer roots, then
+\section{The consecutive zeros}
+We have $L(B_0)=0$ for $B_0=1$. For $d\ge1$ put
 \[
-        L(p)\ge L(B_d)>0,\qquad
-        B_d(x)=\prod_{j=1}^d(x+j-\frac{1}{2}).
+ B_d(y)=\prod_{j=1}^d(y+j-\tfrac12).
 \]
-\end{lemma}
-\begin{proof}
-The polynomial $B_d$ and $\cos(\pi x)$ are positive at zero and have the same simple zeros in $[-d,0]$. Their product has positive integral there. In \eqref{primitive} take $p=B_d$. The reflection $B_d(-d-x)=(-1)^d B_d(x)$ also holds for the sum $q$ of its even derivatives. Thus $q'(-d)=(-1)^{d+1}q'(0)$. The sine term vanishes at both ends, and $\cos(-\pi d)=(-1)^d$. We obtain
-\[
-                     \int_{-d}^{0} B_d(x)\cos(\pi x)\,dx=2L(B_d).
-\]
-
+The zeros of $B_d$ on $[-d,0]$ are just those of the cosine. Both functions are positive at zero and both change sign at every one of these zeros.
 \begin{center}
 \begin{minipage}[c]{.57\linewidth}\centering
 \begin{tikzpicture}[x=1.90cm,y=.56cm,font=\footnotesize,line cap=round,
@@ -90,118 +134,119 @@ The polynomial $B_d$ and $\cos(\pi x)$ are positive at zero and have the same si
   \draw[diagramgray,line width=.45pt] (-3.05,0)--(.07,0);
   \draw[diagramink,line width=.86pt] plot[domain=-3:0,samples=90]
     (\x,{(\x+.5)*(\x+1.5)*(\x+2.5)});
-  \draw[diagramgray,line width=.77pt,dash pattern=on 3pt off 1.8pt]
+  \draw[crimson,line width=.96pt,dash pattern=on 3pt off 1.8pt]
     plot[domain=-3:0,samples=98] (\x,{cos(180*\x)});
-  \foreach \x in {-2.5,-1.5,-.5}{\fill[diagramink] (\x,0) circle[radius=2.1pt];}
+  \foreach \x in {-2.5,-1.5,-.5}{\fill[crimson] (\x,0) circle[radius=2.1pt];}
   \foreach \x/\lab in {-3/-3,-2.5/{-\frac{5}{2}},-1.5/{-\frac{3}{2}},-.5/{-\frac{1}{2}},0/0}
     {\node[anchor=north,inner sep=2pt] at (\x,-2.04) {$\lab$};}
   \node[right,inner sep=2pt] at (0,1.9) {$B_3$};
-  \node[right,inner sep=2pt] at (0,.92) {$\cos(\pi x)$};
+  \node[right,inner sep=2pt,crimson] at (0,.92) {$\cos(\pi y)$};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.38\linewidth}\footnotesize\raggedright
-The cubic $B_3$ and the cosine vanish at the same three points. Both signs reverse at each marked zero, so their product is positive on each intervening interval.
+At each dot the cubic and the cosine change sign together. Their product is positive on all four intervals between the endpoints and the marked zeros.
 \end{minipage}
 \end{center}
 
-Now write $p(x)=\prod_{j=1}^d(x+\alpha_j)$ with $\alpha_1<\cdots<\alpha_d$. The half-integer spacing gives $\alpha_j\ge j-\frac{1}{2}$. Replace the factors of $B_d$ by those of $p$, starting at $j=d$ and working down. The $j$th replacement adds
-$(\alpha_j-j+\frac{1}{2})q$, where $q$ is the product of the other factors. The roots of $q$ are distinct negative half-integers. The previously moved roots lie strictly to the left of $-\alpha_j$, and the untouched ones strictly to the right of $-(j-\frac{1}{2})$. Induction on degree, starting with $L(1)=0$, now gives $L(q)\ge0$. By linearity no replacement decreases $L$.
-\end{proof}
-
-The comparison also has a Newton expansion. Number the offsets as $a+\frac{1}{2}$ with $a$ a nonnegative integer. If the first $r$ offsets have already been used, and the next offset has index $a$, then $a\ge r$. For each $0\le j\le r$,
+Reflection about $-d/2$ multiplies $B_d$ and its even derivatives by $(-1)^d$. Thus $q'(-d)=(-1)^{d+1}q'(0)$ in \eqref{primitive}. The two endpoint values are opposites, giving
 \[
- (x+a+\frac{1}{2})B_j(x)=B_{j+1}(x)+(a-j)B_j(x).
+       2L(B_d)=\int_{-d}^0 B_d(y)\cos(\pi y)\,dy>0
+                    \qquad(d\ge1).
 \]
-Starting from $B_0=1$, multiplication in increasing order of the offsets therefore expresses $p$ as $B_d+\sum_{j<d}c_j B_j$ with nonnegative integer coefficients $c_j$. This explains why the extremal root configuration works simultaneously for every linear functional which is nonnegative on the lower-degree $B_j$.
 
-\section{The first nontrivial comparison}
-For a quadratic $p(x)=(x+\alpha)(x+\beta)$ one has $L(p)=\frac{\alpha+\beta}{\pi^2}$. In degree three the first negative term enters the formula
-\[
- L\bigl((x+\alpha)(x+\beta)(x+\gamma)\bigr)
- =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}
-   -\frac{6}{\pi^4}.
-\]
-For the sine conjecture with $N=2,n=1$, the truncated integral uses the three roots with offsets $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. Its signed value is $\frac{59}{4\pi^2}-\frac{6}{\pi^4}$. The consecutive offsets $\frac{1}{2},\frac{3}{2},\frac{5}{2}$ give $\frac{23}{4\pi^2}-\frac{6}{\pi^4}$. The two root replacements raise $L$ by $\frac{9}{\pi^2}$.
-
-\newpage
-\section{The sine and cosine endpoints}
-Write $X=\frac{\xi}{\pi}$. In both cases $N<X<N+1$ and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Under $x=Xt$, symmetry about zero and removal of positive constants reduce the two integrals to
-\[
-  (-1)^N\!\int_0^X R(x)\sin(\pi x)\,dx,\qquad
-  (-1)^N\!\int_0^X P(x)\cos(\pi x)\,dx ,
-\]
-where
-\[
- R(x)=x\!\prod_{k=N-n+1}^N(x^2-k^2),\qquad
- P(x)=\!\prod_{k=N-n+1}^N\bigl(x^2-(k-\frac{1}{2})^2\bigr).
-\]
-In the sine case $N+\frac{1}{2}<X<N+1$ and the signed integrand is positive from $N+\frac{1}{2}$ to $X$. In the cosine case $N<X<N+\frac{1}{2}$ and the signed integrand is positive from $N$ to $X$. The point of truncating at these particular endpoints is that exactly one of the sine and cosine terms of the primitive survives.
-
-\begin{center}
-\begin{minipage}[c]{.53\linewidth}\centering
-\begin{tikzpicture}[x=2.13cm,y=.24cm,font=\footnotesize,line cap=round,line join=round,
-  axis/.style={draw=diagramgray,line width=.45pt}]
-  \def\sinecurve{(\x*\x-4)*\x*sin(180*\x)}
-  \fill[diagrampale] (0,0) -- plot[domain=0:2.5,samples=135] (\x,{\sinecurve}) -- (2.5,0) -- cycle;
-  \fill[diagramguide] (2.5,0) -- plot[domain=2.5:2.75,samples=30] (\x,{\sinecurve}) -- (2.75,0) -- cycle;
-  \draw[axis] (-.06,0)--(2.84,0);
-  \draw[diagramgray,line width=.55pt,dash pattern=on 2pt off 1.6pt] (2.5,0)--(2.5,5.625);
-  \draw[diagramgray,line width=.48pt] (2.75,0)--(2.75,{(2.75*2.75-4)*2.75*sin(180*2.75)});
-  \draw[diagramink,line width=.86pt] plot[domain=0:2.75,samples=165] (\x,{\sinecurve});
-  \foreach \x/\lab in {0/0,1/1,2/2,2.5/{\frac{5}{2}},2.75/X}
-    {\draw[axis] (\x,0)--(\x,-.32); \node[anchor=north,inner sep=2pt] at (\x,-.40) {$\lab$};}
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{.42\linewidth}\footnotesize\raggedright
-The sine integrand $x(x^2-4)\sin(\pi x)$ for $N=2$, $n=1$, $X=\frac{11}{4}$. It is negative on $(0,1)$. After truncation at $\frac{5}{2}$, the darker strip of width $\frac{1}{4}$ contributes positive area.
-\end{minipage}
-\end{center}
-
-At the two truncation points we obtain
-\begin{align*}
- (-1)^N\int_0^{N+\frac{1}{2}} R(x)\sin(\pi x)\,dx
-   &=L\bigl(R(N+\frac{1}{2}+\mathord\cdot)\bigr),\\
- (-1)^N\int_0^N P(x)\cos(\pi x)\,dx
-   &=L\bigl(P(N+\mathord\cdot)\bigr).
-\end{align*}
-Indeed, integration by parts at the upper endpoint retains only odd derivatives with alternating signs. At zero the surviving terms contain even derivatives of the odd polynomial $R$, or odd derivatives of the even polynomial $P$, respectively. The shifted cosine polynomial has offsets $N\pm(k-\frac{1}{2})$, with $N-n+1\le k\le N$. The shifted sine polynomial has offsets $N+\frac{1}{2}$ and $N+\frac{1}{2}\pm k$ over the same range. Within each list the entries are distinct positive half-integers. Both shifted polynomials therefore meet the hypotheses of the lemma. The lemma makes each truncated integral positive. Adding back its positive end interval proves the corresponding conjecture.\hfill$\square$
-
-\section{Real displacements and a sharp lower bound}
-The offsets can leave the half-integer grid. Even two coincident roots are allowed. What matters is how far each root lies to the left of its assigned place among the roots of $B_d$.
+\section{The cost of skipping zeros}
+List the offsets in increasing order. The $j$th is at least $j-\frac12$, so it has the form $j-\frac12+u_j$ with $u_j\ge0$. We can now forget that the $u_j$ were integers. They need no longer be ordered, and two roots may even coincide.
 
 \begin{theorem}\label{stability}
-Let $d\ge1$, $u_1,\ldots,u_d\ge0$, and $E=\sum_{j=1}^d u_j$. Put
+Let $d\ge1$, $u_1,\ldots,u_d\ge0$, $S_j=\sum_{i=1}^j u_i$ and $S_0=0$. Put
 \[
- P(x)=\prod_{j=1}^{d}(x+j-\frac{1}{2}+u_j).
+ p(y)=\prod_{j=1}^d(y+j-\tfrac12+u_j),\qquad
+ Q_d=\sum_{j=1}^d (1+u_j) S_{j-1}.
 \]
-Then $L(P)\ge L(B_d)+E L(B_{d-1})$. For every $E\ge0$ this is the exact minimum. If $d\ge3$, equality holds precisely when $u_1=\cdots=u_{d-1}=0$. In degrees one and two every choice gives equality.
+For $d\ge2$,
+\begin{equation}\label{cost}
+ L(p)\ \ge\ L(B_d)+S_d L(B_{d-1})+
+           \textcolor{crimson}{Q_d L(B_{d-2})}.
+\end{equation}
+At fixed $S_d=E$ the minimum is $L(B_d)+E L(B_{d-1})$. For $d\ge3$ the unique minimizer is $(0,\ldots,0,E)$. In degrees one and two every choice attains it.
 \end{theorem}
-\newpage
 \begin{proof}
-Write $F_j=x+j-\frac{1}{2}$. Expanding $\prod_j(F_j+u_j)$ gives $B_d$, the $d$ terms $u_j \frac{B_d}{F_j}$, and terms involving at least two displacements. In each term the remaining polynomial is a product of distinct $F_i$. Its $L$-value is nonnegative by the lemma, including the empty product since $L(1)=0$.
-
-The term belonging to the last root is $u_d B_{d-1}$. For $j<d$ remove the common $d-2$ factors from $\frac{B_d}{F_j}$ and $B_{d-1}$. The two remaining factors differ by $F_d-F_j=d-j$, so
+Multiply in order, writing each partial product in the basis $B_0,B_1,\ldots$. The $j$th factor acts on the levels $0\le i<j$ by
 \[
- \frac{B_d}{F_j}-B_{d-1}=(d-j)\frac{B_{d-1}}{F_j}.
+   (y+j-\tfrac12+u_j)B_i
+      = B_{i+1}+(j-1-i+u_j)B_i.
 \]
-The quotient on the right has $d-2$ consecutive-grid factors with one index omitted from the first $d-1$. When $d\ge3$ its $L$-value is strictly positive. Thus every $u_j$ contributes at least $u_j L(B_{d-1})$ to the increase, and any positive $u_j$ with $j<d$ contributes strictly more.
+Every coefficient stays nonnegative. The leading coefficient remains one. The next coefficient increases by $u_j$, so it is $S_j$. The coefficient two places down increases by $(1+u_j)S_{j-1}$, so it is $Q_j$. Applying $L$ and dropping the lower levels gives \eqref{cost}. The argument works for every linear functional nonnegative on the lower levels.
 
-Putting all the displacement at the last root gives $P=B_d+E B_{d-1}$, proving attainment. When $d=2$ the omitted factor leaves a constant and the term $u_1u_2$ is constant as well. When $d=1$ the whole displacement is constant. Both disappear under $L$.
+If only the last root moves, $p=B_d+E B_{d-1}$. If an earlier root moves then $Q_d\ge(1+u_d)S_{d-1}>0$, and $L(B_{d-2})>0$ for $d\ge3$. For $d=2$ the term $Q_2B_0$ is constant and $L$ kills it. In degree one the entire change is constant.
 \end{proof}
-The Newton expansion gives the same bound. For $0\le i<j$ one has $(F_j+u_j)B_i=B_{i+1}+(j-1-i+u_j)B_i$. At each step the coefficient just below the leading term increases by $u_j$. The product therefore begins with $B_d+E B_{d-1}$, and all lower coefficients are nonnegative.
 
-In degree three we can see exactly what each displacement costs. Using $L(x+a)=\frac{1}{\pi^2}$ in the expansion gives
-\[
- L(P)-L(B_3)-E L(B_2)
- =\frac{2u_1+u_2+u_1u_2+u_1u_3+u_2u_3}{\pi^2}.
-\]
-Moving just the first root adds $\frac{2u_1}{\pi^2}$ to the excess, moving just the second adds $\frac{u_2}{\pi^2}$, and moving just the third gives equality.
+Moving just the first root by $h>0$ gives $S_d=h$ and $Q_d=(d-1)h$. Moving just the last root gives the same $S_d$, but $Q_d=0$. Thus $S_d$ records the total displacement, while $Q_d$ distinguishes its location in this example.
 
-In the rescaled integrals this estimate measures the cost of skipping zeros. Write $d=2n+1$ for the sine polynomial and $d=2n$ for the cosine polynomial. The average of the $d$ shifted offsets is $N+\frac{1}{2}$ and $N$, respectively, by reflection. The average of $\frac{1}{2},\ldots,d-\frac{1}{2}$ is $\frac{d}{2}$. Consequently $E=d(N-n)$ in both cases. Each of the signed integrals at its truncation point is therefore at least
+This proves Theorem~1. Each truncated integral is at least $L(B_d)>0$, and the discarded interval adds positive area. To compute the first correction we need only the mean of the offsets. By symmetry it is $T$, while the mean for $B_d$ is $d/2$. Consequently
 \[
-                 L(B_d)+d(N-n)L(B_{d-1}).
+     S_d=d(T-d/2)=d(N-n)
 \]
-When $N=n$, all grid roots occur and the bound is exact at truncation. Returning to the original variable $t$ multiplies the bound by $\frac{2}{X^{d+1}}$.
+for $d=2n+1$ in the sine case and $d=2n$ in the cosine case. In the original variable each signed integral is strictly greater than
+\[
+    \frac{2}{X^{d+1}}\bigl(L(B_d)+d(N-n)L(B_{d-1})\bigr).
+\]
+
+\section{Three roots}
+The first negative derivative term occurs for a cubic,
+\[
+ L\bigl((y+\alpha)(y+\beta)(y+\gamma)\bigr)
+   =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}-\frac6{\pi^4}.
+\]
+Here \eqref{cost} is an identity, since only $B_0$ was discarded. After subtracting the minimum, the excess in units of $1/\pi^2$ is
+\[
+       Q_3=2u_1+u_2+u_1u_2+u_1u_3+u_2u_3 .
+\]
+\begin{center}
+\begin{minipage}{.59\linewidth}\centering
+\begin{tikzpicture}[x={(-98pt,25pt)},y={(82pt,36pt)},z={(0pt,44pt)},
+  line cap=round,line join=round,font=\footnotesize,
+  declare function={cost(\a,\b)=3*\a+2*\b-\a^2-\b^2-\a*\b;}]
+  % Along the simplex u_3 = 1-u_1-u_2, so the height is cost(u_1,u_2).
+  \fill[black!4] (0,0,0)--(1,0,0)--(0,1,0)--cycle;
+  \foreach \i [evaluate=\i as \t using \i/6] in {1,...,5}{
+    \draw[black!20,thin] (\t,0,0)--(\t,1-\t,0)
+      (0,\t,0)--(1-\t,\t,0) (\t,0,0)--(0,\t,0);
+    \draw[black!34,densely dotted] (\t,1-\t,0)--(\t,1-\t,{cost(\t,1-\t)});}
+  \draw[black!56] (0,0,0)--(1,0,0)--(0,1,0)--cycle
+     (1,0,0)--(1,0,2) (0,1,0)--(0,1,1);
+  \foreach \i [evaluate=\i as \t using \i/12,
+               evaluate=\i as \u using (\i+1)/12] in {0,...,11}{
+    \pgfmathtruncatemacro{\shade}{5+2*\i}
+    \fill[crimson!\shade] plot[domain=0:\u,samples=18] (\x,{\u-\x},{cost(\x,\u-\x)})
+       -- plot[domain=\t:0,samples=18] (\x,{\t-\x},{cost(\x,\t-\x)}) --cycle;}
+  \foreach \i [evaluate=\i as \t using \i/6] in {1,...,5}{
+    \draw[crimson!50,thin] plot[domain=0:1-\t,samples=20] (\x,\t,{cost(\x,\t)})
+     plot[domain=0:1-\t,samples=20] (\t,\x,{cost(\t,\x)})
+     plot[domain=0:\t,samples=20] (\x,{\t-\x},{cost(\x,\t-\x)});}
+  \draw[crimson,line width=.9pt] plot[domain=0:1,samples=36] (\x,0,{cost(\x,0)})
+    plot[domain=0:1,samples=36] (0,\x,{cost(0,\x)})
+    plot[domain=0:1,samples=36] (\x,{1-\x},{cost(\x,1-\x)});
+  \foreach \a/\b/\n/\val in {1/0/1/2,0/1/2/1}{
+    \fill[crimson] (\a,\b,\val) circle[radius=2pt];
+    \node[above=2pt,crimson] at (\a,\b,\val) {$\val$};
+    \node[below=1pt] at (\a,\b,0) {$u_{\n}=1$};}
+  \fill[crimson] (0,0,0) circle[radius=2.6pt];
+  \node[below=2pt] at (0,0,0) {$u_3=1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\footnotesize\raggedright
+Share a unit displacement among the three roots. Height above the triangle $u_1+u_2+u_3=1$ is $Q_3$. The graph touches the triangle only at $u_3=1$. The other corners cost $2$ and $1$.
+\end{minipage}
+\end{center}
+
+In the opening example $T=\frac52$, so the three offsets are $\frac12,\frac52,\frac92$. We have $(u_1,u_2,u_3)=(0,1,2)$, $S_3=3$ and $Q_3=3$. The total gain over consecutive roots is $3L(B_2)+3L(B_1)=9/\pi^2$. Thus
+\[
+ \int_0^{5/2} x(x^2-4)\sin(\pi x)\,dx
+   = \underbrace{\frac{23}{4\pi^2}-\frac6{\pi^4}}_{L(B_3)}
+       + \frac9{\pi^2}.
+\]
+The missing zero at $1$ left a negative lobe. Yet the integral up to the crest is larger than the one for three consecutive roots.
 
 \begin{thebibliography}{9}
 \bibitem{mcs} G. V. Milovanovi\'c, A. S. Cvetkovi\'c and M. P. Stani\'c, \href{https://www.mi.sanu.ac.rs/~gvm/radovi/f22-1-077-090.pdf}{Two conjectures for integrals with oscillatory integrands}, Facta Univ. Ser. Math. Inform. \textbf{22} (2007), 77--90.

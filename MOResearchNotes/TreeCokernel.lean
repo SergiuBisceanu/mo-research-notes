@@ -28,6 +28,34 @@ theorem lap_wedge {A B : Type} [Fintype A] [Fintype B] (G : RootedTreeParity.Dig
   classical
   funext i; cases i <;> simp [lap, Fintype.sum_option, Fintype.sum_sum_type, wedge, Function.comp_def]
 
+/-- Column elimination on the base block. After eliminating vertices 2 and
+3, the relations on 1 and 4 are 5a - 3b and 5b - 3a. Taking these
+with coefficients -2 and -1 reduces the second generator to 7 times the first. -/
+theorem base_relations {A : Type*} [AddCommGroup A] (a b c d : A)
+    (h₁ : 3 • a - b - d = 0) (h₂ : -a + 2 • b - d = 0)
+    (h₃ : -a + 2 • c - d = 0) (h₄ : -a - c + 3 • d = 0) :
+    d = 7 • a ∧ b = -(4 • a) ∧ c = 20 • a ∧ 16 • a = 0 := by
+  have r : 5 • a - 3 • d = 0 := by
+    calc
+      _ = 2 • (3 • a - b - d) + (-a + 2 • b - d) := by abel
+      _ = 0 := by rw [h₁,h₂]; simp
+  have s : 5 • d - 3 • a = 0 := by
+    calc
+      _ = 2 • (-a - c + 3 • d) + (-a + 2 • c - d) := by abel
+      _ = 0 := by rw [h₄,h₃]; simp
+  have hd : d = 7 • a := by
+    apply sub_eq_zero.mp
+    calc
+      _ = -(2 • (5 • a - 3 • d)) - (5 • d - 3 • a) := by abel
+      _ = 0 := by rw [r,s]; simp
+  subst d
+  refine ⟨rfl,?_,?_,?_⟩
+  · apply sub_eq_zero.mp
+    rw [show b - -(4 • a) = -(3 • a - b - 7 • a) by abel, h₁,neg_zero]
+  · apply sub_eq_zero.mp
+    rw [show c - 20 • a = -(-a - c + 3 • (7 • a)) by abel,h₄,neg_zero]
+  · rw [show (16 • a : A) = -(5 • a - 3 • (7 • a)) by abel,r,neg_zero]
+
 def weight (x : Fin 4 → ℤ) := x 0 + 12*x 1 + 4*x 2 + 7*x 3
 def shortWeight (x : Fin 2 → ℤ) := x 0 + 2*x 1
 

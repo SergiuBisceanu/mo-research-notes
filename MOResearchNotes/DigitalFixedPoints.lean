@@ -17,10 +17,14 @@ def HasFour (G : SimpleGraph V) : Prop :=
   ∃ (s : Finset V) (f : V → V), s.card = 4 ∧ ContinuousMap G f ∧
     ∀ x, f x = x ↔ x ∈ s
 
-private lemma of_retraction (G : SimpleGraph V) (s : Finset V) (hs : s.card = 4)
-    (f : V → V) (hf : ContinuousMap G f) (into : ∀ x, f x ∈ s)
-    (fixes : ∀ x ∈ s, f x = x) : HasFour G := by
-  refine ⟨s, f, hs, hf, fun x => ⟨fun h => h ▸ into x, fixes x⟩⟩
+/-- The four fixed vertices can be chosen to be the entire image. -/
+def HasFourRetraction (G : SimpleGraph V) : Prop :=
+  ∃ (s : Finset V) (f : V → V), s.card = 4 ∧ ContinuousMap G f ∧
+    (∀ x, f x ∈ s) ∧ (∀ x ∈ s, f x = x)
+
+theorem HasFourRetraction.hasFour {G : SimpleGraph V} (h : HasFourRetraction G) : HasFour G := by
+  obtain ⟨s,f,hs,hf,into,fixes⟩ := h
+  exact ⟨s, f, hs, hf, fun x => ⟨fun h => h ▸ into x, fixes x⟩⟩
 
 private lemma closed_walk {G : SimpleGraph V} (S : V → Prop)
     (cl : ∀ ⦃x y⦄, S x → G.Adj x y → S y)
@@ -31,7 +35,7 @@ private lemma closed_walk {G : SimpleGraph V} (S : V → Prop)
 
 private lemma star (G : SimpleGraph V) (a b c d : V)
     (hab : G.Adj a b) (hac : G.Adj a c) (had : G.Adj a d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) : HasFour G := by
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) : HasFourRetraction G := by
   classical
   let s : Finset V := {a,b,c,d}
   have ha : a ∈ s := by simp [s]
@@ -39,7 +43,7 @@ private lemma star (G : SimpleGraph V) (a b c d : V)
     simp only [s, Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl|rfl|rfl|rfl <;> first | exact Or.inl rfl | right; assumption
   have hc : s.card = 4 := by simp [s, hab.ne, hac.ne, had.ne, hbc, hbd, hcd]
-  refine of_retraction G s hc (fun x => if x ∈ s then x else a) ?_ ?_ ?_
+  refine ⟨s, (fun x => if x ∈ s then x else a), hc, ?_, ?_, ?_⟩
   · intro x y he
     dsimp only
     split_ifs with hx hy hy
@@ -57,7 +61,7 @@ private lemma star (G : SimpleGraph V) (a b c d : V)
 
 private lemma matching (G : SimpleGraph V)
     (deg : ∀ a b c, G.Adj a b → G.Adj a c → b = c)
-    (s : Finset V) (hs : s.card = 4) : HasFour G := by
+    (s : Finset V) (hs : s.card = 4) : HasFourRetraction G := by
   classical
   obtain ⟨o, ho⟩ := Finset.card_pos.mp (show 0 < s.card by omega)
   let hit (x : V) := ∃ y ∈ s, G.Adj x y
@@ -77,7 +81,7 @@ private lemma matching (G : SimpleGraph V)
       rintro ⟨w, hw, hxw⟩
       exact hy (deg _ _ _ hxw hxy ▸ hw)
     simp [f, hx, hn]
-  refine of_retraction G s hs f ?_ memf (fun x hx => by simp [f,hx])
+  refine ⟨s, f, hs, ?_, memf, fun x hx => by simp [f,hx]⟩
   intro x y he
   by_cases hx : x ∈ s <;> by_cases hy : y ∈ s
   · simpa [f,hx,hy] using Or.inr he
@@ -87,7 +91,7 @@ private lemma matching (G : SimpleGraph V)
 
 private lemma split_component (G : SimpleGraph V) (a b c o : V)
     (hab : G.Adj a b) (hac : G.Adj a c) (hbc : b ≠ c) (ho : ¬G.Reachable a o) :
-    HasFour G := by
+    HasFourRetraction G := by
   classical
   let s : Finset V := {a,b,c,o}
   have ha : G.Reachable a a := .rfl
@@ -102,7 +106,7 @@ private lemma split_component (G : SimpleGraph V) (a b c o : V)
     split_ifs with h
     · rcases h with rfl|rfl <;> simp [*]
     · exact Or.inl rfl
-  refine of_retraction G s (by simp [s, hab.ne,hac.ne,hbc,hao,hbo,hco]) f ?_ ?_ ?_
+  refine ⟨s, f, (by simp [s, hab.ne,hac.ne,hbc,hao,hbo,hco]), ?_, ?_, ?_⟩
   · intro x y h
     by_cases hx : G.Reachable a x
     · have hy := hx.trans h.reachable
@@ -122,14 +126,14 @@ private def TwoStep (G : SimpleGraph V) (x y : V) := ∃ z, G.Adj x z ∧ G.Adj 
 private lemma long_path (G : SimpleGraph V) (a b c d : V)
     (hab : G.Adj a b) (hbc : G.Adj b c) (hcd : G.Adj c d)
     (hac : ¬G.Adj a c) (had : ¬G.Adj a d) (hd : a ≠ d)
-    (h2 : ¬TwoStep G a d) : HasFour G := by
+    (h2 : ¬TwoStep G a d) : HasFourRetraction G := by
   classical
   have nac : a ≠ c := fun h => had (h ▸ hcd)
   have nbd : b ≠ d := fun h => had (h ▸ hab)
   let s : Finset V := {a,b,c,d}
   let f (x : V) := if x = a then a else if G.Adj a x then b else
     if TwoStep G a x then c else d
-  refine of_retraction G s (by simp [s,hab.ne,nac,hd,hbc.ne,nbd,hcd.ne]) f ?_ ?_ ?_
+  refine ⟨s, f, (by simp [s,hab.ne,nac,hd,hbc.ne,nbd,hcd.ne]), ?_, ?_, ?_⟩
   · intro x y he
     have step₁ : G.Adj a x → TwoStep G a y := fun h => ⟨x,h,he⟩
     have step₂ : G.Adj a y → TwoStep G a x := fun h => ⟨y,h,he.symm⟩
@@ -217,7 +221,7 @@ private lemma boundary {G : SimpleGraph V} (conn : G.Preconnected) (large : Fins
 private lemma four_path {G : SimpleGraph V} (conn : G.Preconnected) (thin : Thin G)
     (large : Finset V) (size : 5 ≤ large.card) (a b c d : V)
     (ab : G.Adj a b) (bc : G.Adj b c) (cd : G.Adj c d)
-    (ac : a ≠ c) (ad : a ≠ d) (bd : b ≠ d) : HasFour G ∨ IsPentagon G := by
+    (ac : a ≠ c) (ad : a ≠ d) (bd : b ≠ d) : HasFourRetraction G ∨ IsPentagon G := by
   classical
   have four : ({a,b,c,d} : Finset V).card = 4 := by simp [ab.ne,ac,ad,bc.ne,bd,cd.ne]
   obtain ⟨x,hx,y,hy,xy⟩ := boundary conn large {a,b,c,d} (by omega)
@@ -246,7 +250,7 @@ private lemma four_path {G : SimpleGraph V} (conn : G.Preconnected) (thin : Thin
 
 private lemma connected_case {G : SimpleGraph V} (conn : G.Preconnected) (thin : Thin G)
     (large : Finset V) (size : 5 ≤ large.card) {b a c : V}
-    (ba : G.Adj b a) (bc : G.Adj b c) (ac : a ≠ c) : HasFour G ∨ IsPentagon G := by
+    (ba : G.Adj b a) (bc : G.Adj b c) (ac : a ≠ c) : HasFourRetraction G ∨ IsPentagon G := by
   classical
   have three : ({a,b,c} : Finset V).card = 3 := by simp [ba.ne.symm,bc.ne,ac]
   obtain ⟨x,hx,y,hy,xy⟩ := boundary conn large {a,b,c} (by omega)
@@ -261,8 +265,8 @@ private lemma connected_case {G : SimpleGraph V} (conn : G.Preconnected) (thin :
 /-- The only digital image with more than four vertices that omits four
 from its fixed-point spectrum is the five-cycle. The finite subset in the
 hypothesis is the size condition, so infinite images are included. -/
-theorem four_or_pentagon (G : SimpleGraph V) (large : Finset V) (size : 5 ≤ large.card) :
-    HasFour G ∨ IsPentagon G := by
+theorem four_retraction_or_pentagon (G : SimpleGraph V) (large : Finset V) (size : 5 ≤ large.card) :
+    HasFourRetraction G ∨ IsPentagon G := by
   classical
   by_cases ht : Thin G
   · by_cases pair : ∃ b a c, G.Adj b a ∧ G.Adj b c ∧ a ≠ c
@@ -284,6 +288,10 @@ theorem four_or_pentagon (G : SimpleGraph V) (large : Finset V) (size : 5 ≤ la
     push_neg at ht
     obtain ⟨a,b,c,d,ab,ac,ad,nbc,nbd,ncd⟩ := ht
     exact Or.inl (star G a b c d ab ac ad nbc nbd ncd)
+
+theorem four_or_pentagon (G : SimpleGraph V) (large : Finset V) (size : 5 ≤ large.card) :
+    HasFour G ∨ IsPentagon G :=
+  (four_retraction_or_pentagon G large size).imp_left HasFourRetraction.hasFour
 
 private theorem five_no_four (f : Fin 5 → Fin 5) (hf : ContinuousMap (cycleGraph 5) f) :
     (Finset.univ.filter (fun x => f x = x)).card ≠ 4 := by
@@ -341,4 +349,10 @@ theorem pentagon_omits_four {G : SimpleGraph V} (h : IsPentagon G) : ¬ HasFour 
 theorem classification (G : SimpleGraph V) (large : Finset V) (size : 5 ≤ large.card) :
     ¬HasFour G ↔ IsPentagon G := by
   exact ⟨fun h => (four_or_pentagon G large size).resolve_left h, pentagon_omits_four⟩
+
+theorem retraction_classification (G : SimpleGraph V) (large : Finset V)
+    (size : 5 ≤ large.card) : ¬HasFourRetraction G ↔ IsPentagon G :=
+  ⟨fun h => (four_retraction_or_pentagon G large size).resolve_left h,
+    fun hp hr => pentagon_omits_four hp hr.hasFour⟩
+
 end MOResearchNotes.DigitalFixedPoints

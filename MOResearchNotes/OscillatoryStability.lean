@@ -106,23 +106,60 @@ theorem quadratic_exact (u : ℕ → ℝ) :
   push_cast
   ring
 
+/-- Coefficient two places below the leading Newton coefficient. -/
+def second (d : ℕ) (u : ℕ → ℝ) :=
+  ∑ j ∈ range d, (1 + u j) * ∑ i ∈ range j, u i
+
+private lemma second_nonneg (d : ℕ) (u : ℕ → ℝ) (hu : ∀ i, 0 ≤ u i) :
+    0 ≤ second d u := by
+  exact sum_nonneg fun j _ => mul_nonneg (add_nonneg zero_le_one (hu _))
+    (sum_nonneg fun i _ => hu i)
+
+/-- Keeping the next level gives an explicit cost for moving an earlier root. -/
+theorem second_bound (k : ℕ) (u : ℕ → ℝ) (hu : ∀ i, 0 ≤ u i)
+    (L : ℝ[X] →ₗ[ℝ] ℝ) (hL : ∀ j < k+2, 0 ≤ L (B j)) :
+    L (B (k+2)) + (∑ i ∈ range (k+2), u i) * L (B (k+1)) +
+      second (k+2) u * L (B k) ≤ L (shifted (k+2) u) := by
+  induction k generalizing L with
+  | zero =>
+    have H := functional_bound 0 u hu (timesStep L 1 (u 1)) (times_nonneg L _ (hu _) hL)
+    rw [times_level,times_level] at H
+    change _ ≤ L (step 1 (u 1) * shifted 1 u) at H
+    rw [←update] at H
+    simp [second,sum_range_succ,show 2=1+1 from rfl] at H ⊢
+    linarith
+  | succ k ih =>
+    have H := ih (timesStep L (k+2) (u (k+2))) (times_nonneg L _ (hu _) hL)
+    rw [times_level,times_level,times_level] at H
+    change _ ≤ L (step (k+2) (u (k+2)) * shifted (k+2) u) at H
+    rw [←update] at H
+    have Q : second (k+3) u = second (k+2) u + (1+u (k+2)) * ∑ i ∈ range (k+2), u i :=
+      sum_range_succ _ _
+    rw [Q,sum_range_succ (n := k+2)]
+    push_cast at H
+    have extra := mul_nonneg (second_nonneg (k+2) u hu)
+      (mul_nonneg (show 0 ≤ 2+u (k+2) by linarith [hu (k+2)]) (hL k (by omega)))
+    linarith only [H, extra]
+
 /-- In degrees at least three, equality forces every earlier displacement to vanish. -/
 theorem equality_rigidity (k : ℕ) (u : ℕ → ℝ) (hu : ∀ i, 0 ≤ u i)
     (he : endpoint (shifted (k+3) u) = endpoint (B (k+3)) +
       (∑ i ∈ range (k+3), u i) * endpoint (B (k+2))) :
     ∀ i < k+2, u i = 0 := by
-  have hh := functional_bound (k+1) u hu (timesStep endpoint (k+2) (u (k+2)))
-    (times_nonneg endpoint _ (hu _) (fun j _ => base_nn j))
-  rw [times_level,times_level] at hh
-  change _ ≤ endpoint (step (k+2) (u (k+2)) * shifted (k+2) u) at hh
-  rw [←update,he,sum_range_succ (n := k+2)] at hh
+  have H := second_bound (k+1) u hu endpoint (fun j _ => base_nn j)
+  rw [he] at H
+  have hn := (add_le_iff_nonpos_right _).mp H
   have hp : 0 < endpoint (B (k+1)) := endpoint_positive _ (by simp)
-  have hs : 0 ≤ ∑ i ∈ range (k+2), u i := sum_nonneg fun i _ => hu i
   have hz : (∑ i ∈ range (k+2), u i) = 0 := by
-    by_contra! h
-    have ht := mul_pos (lt_of_le_of_ne hs (Ne.symm h)) (mul_pos (show 0 < 1+u (k+2) by linarith [hu (k+2)]) hp)
-    push_cast at hh
-    nlinarith
+    symm
+    apply (sum_nonneg fun i _ => hu i).eq_or_lt.resolve_right
+    intro ht
+    have : 0 < second (k+3) u := by
+      unfold second
+      rw [sum_range_succ]
+      exact add_pos_of_nonneg_of_pos (second_nonneg (k+2) u hu)
+        (mul_pos (add_pos_of_pos_of_nonneg one_pos (hu _)) ht)
+    exact (mul_pos this hp).not_ge hn
   exact fun i hi => (sum_eq_zero_iff_of_nonneg fun j _ => hu j).mp hz i (mem_range.mpr hi)
 
 end MOResearchNotes.OscillatoryStability

@@ -59,27 +59,59 @@ theorem base_counts (x : V) : Nat.card (Loop E x) = fiveCounts x := by
   rw [Nat.card_eq_fintype_card]
   revert x; decide
 
-private theorem min_counts : (∀ x, 202 ≤ fiveCounts x) ∧ (∀ x, x ≠ 8 → 202 < fiveCounts x) :=
-  by decide
+/-- Coordinate degrees multiply under the categorical product. -/
+def degree : V → ℕ := ![6,4,4,6,4,4,5,5,4]
 
-/-- Count closed walks of length five to distinguish the all-centre vertex. -/
+private lemma degree_card (x : V) : Nat.card {y // E x y} = degree x := by
+  rw [Nat.card_eq_fintype_card]
+  revert x; decide
+
+private lemma power_degree {I : Type} [Fintype I] (x : I → V) :
+    Nat.card {y // powerEdge x y} = ∏ i, degree (x i) := by
+  let e : {y // powerEdge x y} ≃ ((i : I) → {y // E (x i) y}) :=
+    { toFun := fun y i => ⟨y.1 i,y.2 i⟩
+      invFun := fun y => ⟨fun i => (y i).1,fun i => (y i).2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  rw [Nat.card_congr e,Nat.card_pi]
+  simp only [degree_card]
+
+private lemma degree_preserved {I : Type} [Fintype I] (e : Equiv.Perm (I → V))
+    (h : ∀ x y, powerEdge (e x) (e y) ↔ powerEdge x y) (x : I → V) :
+    ∏ i, degree (e x i) = ∏ i, degree (x i) := by
+  rw [← power_degree,← power_degree]
+  exact (Nat.card_congr (e.subtypeEquiv (fun y => (h x y).symm))).symm
+
+/-- The centre is the only vertex whose closed neighbourhood avoids
+all multiples of five among the degrees. The same test works in powers. -/
 theorem center_fixed {I : Type} [Fintype I] (e : Equiv.Perm (I → V))
     (h : ∀ x y, powerEdge (e x) (e y) ↔ powerEdge x y) :
     e (fun _ => 8) = fun _ => 8 := by
   classical
-  let c : I → V := fun _ => 8
-  have H := Nat.card_congr (loopsAut e h c)
-  simp only [loops_product,base_counts] at H
+  have avoid : ∀ v, v = 8 ∨ E 8 v → ¬ 5 ∣ degree v := by decide
+  have witness5 : ∀ v, v ≠ 8 → 5 ∣ degree v ∨ ∃ w, E v w ∧ 5 ∣ degree w := by decide
+  let z : I → V := fun _ => 8
+  have clean (y : I → V) (hy : y = e z ∨ powerEdge (e z) y) (i : I) : ¬ 5 ∣ degree (y i) := by
+    intro hi
+    have H := dvd_trans hi (Finset.dvd_prod_of_mem (fun j => degree (y j)) (Finset.mem_univ i))
+    obtain ⟨x,hx⟩ := e.surjective y
+    rw [← hx, h, e.injective.eq_iff] at hy
+    rw [← hx, degree_preserved e h] at H
+    obtain ⟨j,_,hj⟩ := ((Nat.prime_iff.mp (by decide : Nat.Prime 5)).dvd_finset_prod_iff _) |>.mp H
+    exact avoid _ (hy.imp (fun he => congrFun he j) (fun ha => ha j)) hj
   funext i
   by_contra hn
-  change e c i ≠ 8 at hn
-  have lt : (∏ _j : I, (202 : ℕ)) < ∏ j, fiveCounts (e c j) := by
-    apply Finset.prod_lt_prod
-    · intros; decide
-    · exact fun j _ => min_counts.1 _
-    · exact ⟨i,Finset.mem_univ _,min_counts.2 _ hn⟩
-  exact lt.ne (by simpa [c,fiveCounts] using H)
-
+  rcases witness5 _ hn with h5|⟨w,hw,h5⟩
+  · exact clean _ (Or.inl rfl) i h5
+  have someNeighbor : ∀ v, ∃ t, E v t := by decide
+  choose t ht using someNeighbor
+  let y (j : I) := if j = i then w else t (e z j)
+  have he : powerEdge (e z) y := by
+    intro j
+    by_cases hj : j = i
+    · subst j; simpa [y,E] using hw
+    · simpa [y,hj,E] using ht (e z j)
+  exact clean y (Or.inr he) i (by simpa [y] using h5)
 
 private theorem mirror : (∀ x, swap (swap x) = x) ∧ (∀ x, swap x = x ↔ x = 8) := by decide
 

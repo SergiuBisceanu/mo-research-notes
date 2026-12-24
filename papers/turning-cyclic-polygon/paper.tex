@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,38 +16,43 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{left=.83in,right=.77in,top=.66in}
-\linespread{.985}
+\geometry{paperwidth=7.65in,paperheight=8.51in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{10.1}{12.4}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
+\clubpenalty=10000 \widowpenalty=10000
 \title{The first variation of a turning cyclic polygon}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Rotate a second copy of an inscribed polygon about its circumcentre. The initial area gained by their convex hull per radian is $\frac{1}{4}$ times the sum of the squared side lengths. We give an exact finite formula and a second-order expansion for compact vertex sets. Averaging over a full turn gives an explicit function of the two gap multisets.
+Turn a copy of an inscribed polygon about its circumcentre. The initial area gained by the convex hull per radian is one quarter of the sum of the squared side lengths. For compact vertex sets the next coefficient detects angular measure. For independent uniform rotations we bound the error at every order in the expansion of the mean area.
 \end{abstract}
 \maketitle
 
-\section{Area before the first crossing}
-Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\theta_j$ are the successive angular gaps of a cyclic polygon \cite{Q}. Elkies had given an algebraic proof of the underlying identities in the earlier discussion~\cite{E}. The companion expression $\frac{1}{2}\sum_j\sin(2\theta_j)$ gives the area up to scale. A slight turn of a second copy of the polygon puts both expressions into the same calculation.
+\section{One side at a time}
+The area of a polygon inscribed in the unit circle is $\frac12\sum_j\sin(2\theta_j)$, where $2\theta_j$ are the successive angular gaps. What does $\sum_j\sin^2\theta_j$ measure? Hardy asked this question \cite{Q} after an algebraic argument of Elkies \cite{E}. Keep the first polygon in place and turn a second copy a little \cite{A}.
 \begin{center}
-\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+\begin{tikzpicture}[scale=1.13,x=1pt,y=1pt,line cap=round,line join=round,
   font=\footnotesize,
   edge/.style={draw=diagramink,line width=.83pt},
-  turned/.style={draw=diagramgray,line width=.73pt,dash pattern=on 3pt off 1.8pt},
+  turned/.style={draw=crimson,line width=.8pt,dash pattern=on 3pt off 1.8pt},
   guide/.style={draw=diagramguide,line width=.45pt},
   vertex/.style={circle,draw=diagramink,fill=diagramink,inner sep=0pt,minimum size=4pt},
-  moved/.style={circle,draw=diagramink,fill=white,line width=.75pt,inner sep=0pt,minimum size=4.8pt}]
-  \node at (75,81) {The two triangles};
+  moved/.style={circle,draw=crimson,fill=white,line width=.75pt,inner sep=0pt,minimum size=4.8pt}]
+  \node at (75,81) {A $30^\circ$ turn};
   \node at (227,81) {One angular gap};
   \begin{scope}[shift={(75,35)}]
     \foreach \a/\n in {8/A,106/B,231/C}{
       \coordinate (\n) at (\a:35);
       \coordinate (\n p) at ({\a+30}:35);}
     \draw[guide] (0,0) circle[radius=35pt];
-    \fill[diagrampale] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
+    \fill[crimson!20] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
     \fill[white] (A)--(B)--(C)--cycle;
     \draw[edge] (A)--(Ap)--(B)--(Bp)--(C)--(Cp)--cycle;
     \draw[diagramgray,line width=.67pt] (A)--(B)--(C)--cycle;
@@ -61,11 +66,11 @@ Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\
     \coordinate (A) at (-42:41);
     \coordinate (D) at (-12:41);
     \coordinate (B) at (56:41);
-    \fill[diagrampale] (A)--(D)--(B)--cycle;
+    \fill[crimson!20] (A)--(D)--(B)--cycle;
     \draw[guide] (-42:41) arc (-42:56:41);
     \draw[guide] (A)--(O)--(B) (O)--(D);
     \draw[diagramgray,line width=.67pt] (A)--(B);
-    \draw[edge] (A)--(D)--(B);
+    \draw[crimson,line width=1.03pt] (A)--(D)--(B);
     \draw[diagramgray,line width=.46pt] (-42:15) arc(-42:-12:15)
       (-12:7.7) arc(-12:56:7.7);
     \node[inner sep=0pt] at (-27:21) {$t$};
@@ -79,76 +84,68 @@ Michael Hardy asked for a geometric meaning of $\sum_j\sin^2\theta_j$, where $2\
   \end{scope}
 \end{tikzpicture}
 
-{\small The rotated vertices are open circles. Each shaded triangle is added to the hull.\newline
-On the right, $A_t$ splits the gap from $A$ to $B$ into $t$ and $u-t$.}
+{\small The open circles mark the rotated vertices. The point $A_t$ splits the gap $u$ into $t$ and $u-t$.}
 \end{center}
 
 \principalresult
-\begin{theorem}
-Let $P$ be a convex polygon inscribed in a circle, with successive chord lengths $\ell_j$. Write $A(t)=|\operatorname{conv}(P\cup R_tP)|$, where $R_t$ rotates through $t$ radians about the centre. Set $D=\frac{1}{4}\sum_j\ell_j^2$. If the least angular gap is $u_*$, then
+\begin{theorem}\label{finite}
+Let $P$ be a convex cyclic polygon, $R_t$ rotation by $t$ radians about the circumcentre, and $A(t)=|\operatorname{conv}(P\cup R_tP)|$. If $\ell_j$ are the side lengths and $u_*$ is the smallest angular gap, then
 \[
- A(t)=A(0)\cos t+D\sin t\qquad(0\leq t\leq u_*).
+  A(t)=A(0)\cos t+\textcolor{crimson}{D}\sin t
+  \quad(0\le t\le u_*),\qquad
+  \textcolor{crimson}{D}=\frac14\sum_j\ell_j^2.
 \]
-For a sequence of positive successive gaps $u_j$ summing to $2\pi$, take the closed hull of the vertices at their partial sums, including the starting point. Then the same formula holds with error $o(t^2)$ as $t\downarrow0$. In particular $A'_+(0)=D$ in both cases.
+In particular $A'_+(0)=D$. On the unit circle this is Hardy's sum.
 \end{theorem}
-
 \begin{proof}
-Normalize the circle to diameter one. Area and squared lengths have the same scaling. A gap $u$ cuts off a circular segment of area $\frac{u-\sin u}{8}$, valid also when the gap exceeds a semicircle. The segments have disjoint interiors and fill the part of the disc outside the polygon. Consequently
+Let $u$ be the counterclockwise gap from $A$ to its successor $B$. Before the first crossing the hull visits $A,A_t,B$ in that order. In the signed area formula their two edges contribute
 \[
- 8A(0)=\sum_j\sin u_j,\qquad 8D=\sum_j(1-\cos u_j).
+ \frac{R^2}{2}\bigl(\sin t+\sin(u-t)\bigr)
+   =\frac{R^2}{2}\sin u\,\cos t+\frac{|AB|^2}{4}\sin t,
 \]
-Before the first crossing, the new gaps are $t$ and $u_j-t$ on each original side. Thus $8A(t)=\sum_j(\sin t+\sin(u_j-t))$. The sine subtraction formula gives the asserted equality, and its right derivative at zero is $D$.
-
-
-For the infinite sequence the partial sums have just one possible accumulation point, the starting point on the circle. Their closure has angular measure zero, so Theorem~\ref{general} below gives the stated error.
+since $|AB|^2=2R^2(1-\cos u)$ on a circle of radius $R$. Sum over the sides. A gap larger than $\pi$ causes no difficulty because the areas are signed. At a tie the two coincident vertices contribute a zero edge.
 \end{proof}
+Rotating the whole picture by $-t$ gives $A(-t)=A(t)$. The graph has a corner at zero, with slopes $-D$ and $D$. For a square of side one we get $D=1$ and $A(t)=\cos t+\sin t$ up to the first crossing at $t=\pi/2$.
 
-\newpage
-\section{Arbitrary compact sets of vertices}
-Let $E$ be a nonempty compact subset of $\mathbb R/2\pi\mathbb Z$. Use the same letter for the corresponding points on a circle of radius $R$, let $P$ be their closed convex hull, and write $\lambda(E)$ for angular Lebesgue measure. The open complementary arcs are countable. Write $u_j$ for their lengths and put
+\section{When there is no first crossing}
+Now let $E$ be a nonempty compact set of angles, identified with points on the circle. Write $u_j$ for the lengths of its complementary arcs and $\lambda(E)$ for its angular measure. With $c=R^2/2$, set
 \[
- c=\frac{R^2}{2},\qquad D=c\sum_j(1-\cos u_j),\qquad A_0=|P|.
+ A(t)=|\operatorname{conv}(E\cup R_tE)|,\qquad
+ A_0=A(0),\qquad D=c\sum_j(1-\cos u_j).
 \]
-The series converges, since $1-\cos u\le u$ for $u\ge0$. If $\ell_j=2R\sin\!\left(\frac{u_j}{2}\right)$ is the chord spanning the $j$th gap, then $D=\frac{1}{4}\sum_j\ell_j^2$.
+Thus $D$ is still one quarter of the sum of squared chords across the gaps. The series converges since $1-\cos u\le u$ for $u\ge0$.
 
 \begin{theorem}\label{general}
-Let $A(t)=|\operatorname{conv}(E\cup R_tE)|$. As $t\downarrow0$,
+As $t\downarrow0$,
 \[
  A(t)=A_0\cos t+D\sin t+c\,\lambda(E)(1-\cos t)+o(t^2).
 \]
-In particular $A'_+(0)=D$. The angular measure of $E$ is determined by the next coefficient,
+In particular $A'_+(0)=D$ and
 \[
  \lim_{t\downarrow0}\frac{2(A(t)-A_0-Dt)}{t^2}
                    =c\,\lambda(E)-A_0 .
 \]
 \end{theorem}
 \begin{proof}
-For each angular position $x$, let $\delta_E(x)$ be zero on $E$ and otherwise the angular distance from the left endpoint of the complementary gap containing $x$. Removing from the disc the circular segments cut off by the gaps gives
-\[
- A_0=c\Bigl(\lambda(E)+\sum_j\sin u_j\Bigr)
-    =c\int_0^{2\pi}\cos\delta_E(x)\,dx .
-\]
-Indeed the segment cut off by a gap $u$ has area $c(u-\sin u)$ and $\lambda(E)+\sum u_j=2\pi$. Countable additivity applies to the disjoint open segments, whose union is the complement of the hull inside the disc up to its boundary. To see the covering, separate any exterior point from the hull by a line. The open circular arc on the side containing the point lies in a single gap. The disc cap cut off by the line lies in the circular segment of that gap. The same integral calculation gives
-\[
- D=c\int_0^{2\pi}\sin\delta_E(x)\,dx ,
-\]
-since on a gap the integral of the sine is $1-\cos u_j$.
+From $x$ walk backwards round the circle until you first reach $E$. Call the distance in radians $\delta_E(x)$, so it is zero on $E$ and runs from $0$ to $u$ along a gap of length $u$. Then
+\begin{equation}\label{back}
+  A_0=c\int_0^{2\pi}\cos\delta_E(x)\,dx,\qquad
+  D=c\int_0^{2\pi}\sin\delta_E(x)\,dx .
+\end{equation}
+Indeed, the second integral contributes $1-\cos u$ per gap. The first gives $c(\lambda(E)+\sum_j\sin u_j)$ after multiplication by $c$. This is precisely the area left on removing from the disc the segments of areas $c(u_j-\sin u_j)$. Their interiors are disjoint. They cover the exterior of the hull inside the disc, up to boundary, since a line strictly separating any exterior point from the hull cuts off a cap whose arc lies in a single gap.
 
-Write $\delta_t=\delta_{E\cup(E+t)}$ for the backward distance after rotation. On $E$, $\delta_t=0$, so the difference $\cos\delta_t-\cos(\delta_E-t)$ equals $1-\cos t$. Outside $E$, if $\delta_E(x)\ge t$, the preceding endpoint moves forward by $t$ and no original or moved vertex lies between its new position and $x$. There $\delta_t=\delta_E-t$. On the rest of the complement we have $0\le\delta_t\le\delta_E<t$ and $|\delta_E-t|\le t$. For $t<\pi$ the absolute difference of the two cosines is thus at most $1-\cos t$. The measure of this last set is $\sum_j\min(t,u_j)$. Subtracting the cosine subtraction formula inside the integrals yields
-\begin{align*}
+Write $\delta_t=\delta_{E\cup(E+t)}$. Compare $\cos\delta_t$ with $\cos(\delta_E-t)$. On $E$ their difference is $1-\cos t$. Where $\delta_E(x)\ge t$, the gap from the preceding vertex to $x$ contains no point of $E$. The rotated copy of that vertex is therefore the last point of the union at or before $x$, so $\delta_t(x)=\delta_E(x)-t$. This leaves just the first $t$ radians of each gap, or the whole gap if it is shorter. There $0\le\delta_t\le\delta_E<t$. For $0<t<\pi$ both cosines lie between $\cos t$ and $1$. Thus \eqref{back} gives
+\[
  \big|A(t)-A_0\cos t-D\sin t-c\,\lambda(E)(1-\cos t)\big|
-  &\le c(1-\cos t)\sum_j\min(t,u_j).
-\end{align*}
-The sum tends to zero by domination by the summable gap lengths. This gives the expansion. The two limits follow from the Taylor expansions of sine and cosine.
+ \le c(1-\cos t)\sum_j\min(t,u_j).
+\]
+The sum tends to zero by domination by the summable gap lengths. This proves the expansion and both limits.
 \end{proof}
 
-One may also apply dominated convergence directly to the angular integral. Off $E$ the cosine difference vanishes pointwise for all sufficiently small $t$, and its quotient by $t^2$ is uniformly bounded.
+For a sequence of positive gaps summing to $2\pi$, take the partial sums and the starting point. The resulting set is compact and countable, so $\lambda(E)=0$. Even an uncountable null set gives the finite formula to second order. For the entire circle, $D=0$ and $c\lambda(E)=A_0$, as they must be. More quantitatively, if $\sum_j\min(t,u_j)=O(t^\alpha)$ for $0<\alpha\le1$, the error is $O(t^{2+\alpha})$.
 
-A compact set of angular measure zero has the same second-order formula as the finite polygons, even if its vertices accumulate at uncountably many points. For the whole circle one has $D=0$ and $c\,\lambda(E)=A_0$, in agreement with rotational invariance. If the total length of the gaps truncated at $t$ is $O(t^\alpha)$ for some $0<\alpha\le1$, the error is $O(t^{2+\alpha})$. Determining when crossings attain this bound requires information about the order of the gaps along the circle.
-
-\section{Comparison with the tangent polygon}
-
-Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j\frac{u_j}{2}<\frac{\pi}{2}$, so those tangents bound a convex polygon. The shaded triangle below is the part of $Q\smallsetminus P$ associated with one side.
+\section{The tangents}
+Return to a finite cyclic polygon $P$. Hardy also suggested comparing it with the polygon $Q$ formed by the tangents at the vertices. Suppose $h=\max_j\frac{u_j}{2}<\frac{\pi}{2}$, so those tangents bound a convex polygon. The shaded triangle below is the part of $Q\smallsetminus P$ associated with one side.
 \begin{center}
 \begin{minipage}[c]{.41\linewidth}\centering
 \begin{tikzpicture}[x=1.55cm,y=1.55cm,font=\footnotesize,line cap=round,line join=round,
@@ -158,11 +155,12 @@ Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents a
   \coordinate (O) at (0,0);
   \coordinate (A) at (-44:\r); \coordinate (B) at (44:\r);
   \coordinate (M) at ({\r*cos(44)},0); \coordinate (T) at ({\r/cos(44)},0);
-  \fill[diagrampale] (A)--(T)--(B)--cycle;
+  \fill[crimson!19] (A)--(T)--(B)--cycle;
   \draw[guide] (-65:\r) arc(-65:65:\r);
   \draw[guide] (A)--(O)--(B);
   \draw[diagramgray,line width=.46pt,dash pattern=on 1.3pt off 1.8pt] (O)--(T);
-  \draw[diagramink,line width=.78pt] (A)--(B) (A)--(T)--(B);
+  \draw[diagramink,line width=.78pt] (A)--(B);
+  \draw[crimson,line width=.95pt] (A)--(T)--(B);
   \draw[diagramgray,line width=.46pt] (B)++(224:.12)--++(-46:.12)--++(44:.12)
     (M)++(.1,0)--++(0,.1)--++(-.1,0);
   \draw[diagramgray,line width=.48pt] (.49,0) arc(0:44:.49);
@@ -170,8 +168,8 @@ Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents a
   \node[point] at (A) {}; \node[point] at (B) {};
   \node[point] at (T) {}; \fill[diagramgray] (O) circle[radius=1.35pt];
   \node[left=3pt,inner sep=0pt] at (O) {$O$};
-  \node[below left=1.2pt,inner sep=1pt] at (A) {$A$};
-  \node[above left=1.2pt,inner sep=1pt] at (B) {$B$};
+  \node[below right=2.3pt,inner sep=1pt] at (A) {$A$};
+  \node[above right=2.3pt,inner sep=1pt] at (B) {$B$};
   \node[below left=2.5pt,inner sep=0pt] at (M) {$M$};
   \node[right=3pt,inner sep=0pt] at (T) {$T$};
 \end{tikzpicture}
@@ -180,56 +178,110 @@ Hardy also suggested comparing $P$ with the polygon $Q$ formed by the tangents a
 Let $M$ be the midpoint of the chord $AB$ and $T$ the intersection of the two tangents. For a circle of radius $R$ and half-gap $\theta$, the triangle $ABT$ has half-base $R\sin\theta$ and height $R(\sec\theta-\cos\theta)$. Its area is therefore $R^2\sin^2\theta\tan\theta$.
 \end{minipage}
 \end{center}
-Return to diameter one and put $\theta_j=\frac{u_j}{2}$. Summing these areas, as in the inscribed and circumscribed polygon formulas of Acz\'el and Fuchs~\cite{AF}, yields
+Take diameter one and write $\theta_j=\frac{u_j}{2}$. Summing these areas, as in the inscribed and circumscribed polygon formulas of Acz\'el and Fuchs~\cite{AF}, yields
 \[
  \frac{|Q|-|P|}{\sum_j\sin^2\theta_j}
  =\frac{1}{4}\frac{\sum_j\sin^2\theta_j\tan\theta_j}{\sum_j\sin^2\theta_j}
  \leq \frac{1}{4}\tan h .
 \]
-The ratio goes to zero under mesh refinement. The rotating hull recovers the squared-chord sum at first order for every fixed polygon.
+The middle fraction is a weighted average of the $\tan\theta_j$, with weights $\sin^2\theta_j$. Equality requires all the gaps to agree, so it characterizes the regular polygon. As the mesh shrinks the ratio tends to zero.
 
-There is also a Cartesian calculation of the first variation. Let $v_j$ be the vertex vectors relative to the centre, listed counterclockwise. For small $t>0$, the hull passes from $v_j$ to $R_t v_j$ to $v_{j+1}$. The two corresponding determinants in the shoelace sum have derivatives $R^2$ and $-v_j\cdot v_{j+1}$ at zero. Their sum is $\frac{1}{2}|v_{j+1}-v_j|^2$. The factor $\frac{1}{2}$ in the area formula gives the claimed contribution from each side.
+\section{A full turn}
+Replace the moving copy by any finite vertex set $F$ on the same circle. How much does the cyclic order of its gaps matter on average?
 
-\section{Averaging through a full turn}
-The first variation sees the individual chord lengths. The average over a full turn depends on the lengths of the gaps and is insensitive to their cyclic order. This remains true when the two polygons have different vertex sets.
-\begin{theorem}
-Let $E,F$ be finite nonempty sets on a circle of radius $R$, with angular gaps $u_i,v_j$, respectively. For a uniform rotation $t\in[0,2\pi)$ put $P_t=\operatorname{conv}(E\cup R_tF)$. Then
+\begin{theorem}\label{mean}
+Let $u_i,v_j$ be the angular gaps of two nonempty finite sets $E,F$ on a circle of radius $R$. For uniform $t\in[0,2\pi)$ let $P_t=\operatorname{conv}(E\cup R_tF)$. Then
 \[
  \mathbb E|P_t|=\frac{R^2}{4\pi}\sum_{i,j}
- \left(2-2\cos a_{ij}+(b_{ij}-a_{ij})\sin a_{ij}\right),
- \qquad a_{ij}=\min(u_i,v_j),\quad b_{ij}=\max(u_i,v_j).
+ \bigl(2-2\cos a_{ij}+(b_{ij}-a_{ij})\sin a_{ij}\bigr),
 \]
+where $a_{ij}=\min(u_i,v_j)$ and $b_{ij}=\max(u_i,v_j)$.
 \end{theorem}
-\newpage
 \begin{proof}
-Set $L=2\pi$. At a point $x$ the backward angular distance for the union is $\min(\delta_E(x),\delta_F(x-t))$. As $t$ runs through a turn, $x-t$ runs uniformly through another full turn. Fubini's theorem applied to the area integral therefore gives
+At $x$ we meet whichever of the two sets is nearer going backwards. Its distance is $\min(\delta_E(x),\delta_F(x-t))$. As $t$ runs through a turn, $x-t$ runs uniformly through another. Thus \eqref{back} and Fubini give, for $L=2\pi$,
 \[
  \mathbb E|P_t|=\frac{R^2}{2L}\int_0^L\int_0^L
        \cos\bigl(\min(\delta_E(x),\delta_F(y))\bigr)\,dy\,dx .
 \]
-Each pair of complementary arcs contributes the integral of $\cos(\min(s,t))$ on $[0,u_i]\times[0,v_j]$. If $u_i=a\le b=v_j$, splitting at $t=s$ gives the inner integral $\sin s+(b-s)\cos s$. Its integral from $0$ to $a$ is $2-2\cos a+(b-a)\sin a$. Interchanging the arcs covers the other ordering.
+\begin{center}
+\begin{minipage}{.58\linewidth}\centering
+\begin{tikzpicture}[x={(97pt,-25pt)},y={(-72pt,-22pt)},z={(0pt,55pt)},
+   line cap=round,line join=round,font=\footnotesize]
+  % Horizontal units represent pi/2. The two sheets meet at s=t.
+  \draw[black!38,densely dashed] (1,0,0)--(0,0,0)--(0,1.5,0);
+  \fill[black!7] (0,0,1)--(1,0,1)--plot[domain=0:1,samples=40]
+     (1,\x,{cos(90*\x)})--plot[domain=1:0,samples=40] (\x,\x,{cos(90*\x)})--cycle;
+  \fill[crimson!13] (0,0,1)--(0,1.5,1)--plot[domain=0:1,samples=40]
+     (\x,1.5,{cos(90*\x)})--(1,1,0)--plot[domain=1:0,samples=40] (\x,\x,{cos(90*\x)})--cycle;
+  \foreach \i [evaluate=\i as \t using \i/8] in {0,...,8}{
+    \draw[black!39,thin] (1,\t,{cos(90*\t)})--(\t,\t,{cos(90*\t)})
+      plot[domain=0:\t,samples=25] (\t,\x,{cos(90*\x)});
+    \draw[crimson!51,thin] (\t,\t,{cos(90*\t)})--(\t,1.5,{cos(90*\t)})
+      plot[domain=0:\t,samples=25] (\x,\t,{cos(90*\x)});}
+  \foreach \t in {1.125,1.25,1.375,1.5}
+    \draw[crimson!51,thin] plot[domain=0:1,samples=30] (\x,\t,{cos(90*\x)});
+  \draw[black!65] (0,1.5,1)--(0,1.5,0)--(1,1.5,0)--(1,0,0)--(1,0,1)
+    (0,1.5,1)--(0,0,1)--(1,0,1)
+    plot[domain=0:1,samples=40] (\x,1.5,{cos(90*\x)})
+    plot[domain=0:1,samples=40] (1,\x,{cos(90*\x)});
+  \draw[crimson,line width=1.2pt] plot[domain=0:1,samples=40] (\x,\x,{cos(90*\x)});
+  \draw[black,line width=1pt] plot[domain=0:.5,samples=30] (.5,\x,{cos(90*\x)})
+    --(.5,1.5,{cos(45)});
+  \fill[crimson] (.5,.5,{cos(45)}) circle[radius=2.1pt];
+  \node[above=2pt] at (0,0,1) {$\cos(\min(s,t))$};
+  \node[below=2pt] at (1,0,0) {$(a,0)$};
+  \node[below=2pt] at (0,1.5,0) {$(0,b)$};
+  \node[below=2pt] at (1,1.5,0) {$(a,b)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\raggedright\footnotesize
+One pair of gaps, with $a=\pi/2$ and $b=3\pi/4$. The crease lies over $s=t$. Follow the black section at $s=\pi/4$ from right to left. The height falls until $t=s$ and then stays constant.
+\end{minipage}
+\end{center}
+On a pair of gaps the two backward distances run through a rectangle $[0,a]\times[0,b]$, where $a\le b$. At fixed $s$ the section has integral
+\[
+  \int_0^s\cos t\,dt+\int_s^b\cos s\,dt=\sin s+(b-s)\cos s .
+\]
+Integrating from $0$ to $a$ gives $2-2\cos a+(b-a)\sin a$.
 \end{proof}
+
 For two regular $n$-gons the formula reads $\frac{R^2n^2}{2\pi}\!\left(1-\cos\!\left(\frac{2\pi}{n}\right)\right)$. For example, two independently oriented diameters bound a quadrilateral of mean area $\frac{4R^2}{\pi}$.
 
-For a less symmetric example, let $a=\frac{\pi}{3}$ and $b=\frac{2\pi}{3}$. The cyclic gaps $a,b,a,b$ give a rectangle. The order $a,a,b,b$ gives a quadrilateral with no central symmetry. Either figure paired with itself, or one paired with the other, has the same mean hull area $R^2\!\left(\frac{6}{\pi}+\frac{1}{\sqrt{3}}\right)$.
+For a less symmetric example, let $a=\frac{\pi}{3}$ and $b=\frac{2\pi}{3}$. The cyclic gaps $a,b,a,b$ give a rectangle. The order $a,a,b,b$ gives a quadrilateral with no central symmetry. On the left every vertex has an antipode among the other three. On the right there is just one antipodal pair.
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,line join=round]
+  \foreach \x/\angles/\last in {0/{-30,30,150,210}/210,172/{-60,0,60,180}/180}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[black!30] (0,0) circle[radius=43pt];
+      \draw[black!40,thin] (-3,0)--(3,0) (0,-3)--(0,3);
+      \foreach \a [remember=\a as \prev (initially \last-360)] in \angles {
+        \pgfmathtruncatemacro{\gap}{\a-(\prev)}
+        \ifnum\gap=60
+          \draw[crimson,line width=1.45pt] (\prev:43)--(\a:43);
+          \node[crimson] at ({(\a+\prev)/2}:54) {$a$};
+        \else
+          \draw[black!78,line width=.9pt] (\prev:43)--(\a:43);
+          \node at ({(\a+\prev)/2}:54) {$b$};
+        \fi
+        \fill (\a:43) circle[radius=1.8pt];}
+    \end{scope}}
+\end{tikzpicture}
+\end{center}
+Either figure paired with itself, or the two paired together, gives four gap pairs of type $(a,a)$, four of type $(b,b)$ and eight mixed pairs. All three experiments therefore have the same mean hull area
+\[
+                    R^2\left(\frac{6}{\pi}+\frac{1}{\sqrt3}\right).
+\]
 
-What happens as we add more copies? Fix $n$ distinct points and take $k$ independent uniform rotations of this configuration. Let $A_k$ be the area of their convex hull. Then
+\section{Many independent turns}
+Take $k$ independently and uniformly rotated copies of a fixed set of $n$ points. Let $A_k$ be the area of the hull of their union. From a fixed $x$, how far back is the nearest vertex? For a single random copy, the probability of having to walk more than $s$ radians is
 \[
-                 \lim_{k\to\infty}k^2(\pi R^2-\mathbb E A_k)
-                 =\frac{4\pi^3 R^2}{n^2}.
+    H(s)=\frac{1}{L}\sum_j (u_j-s)_+,\qquad 0\le s\le L.
 \]
-Indeed, for a uniform angular position the probability that its backward distance exceeds $s$ is $H(s)=\frac{1}{L}\sum_j(u_j-s)_+$, where $w_+=\max(w,0)$. For the minimum of $k$ independent distances the corresponding probability is $H(s)^k$. Integrating $1-\cos d=\int_0^d\sin s\,ds$ and interchanging bounded integrals gives
-\[
- \pi R^2-\mathbb E A_k=\pi R^2\int_0^L\sin s\,H(s)^k\,ds .
-\]
-Choose $0<\varepsilon<\min_j u_j$. On $[0,\varepsilon]$ one has $H(s)=1-\frac{ns}{L}$, and the remaining integral is $O(H(\varepsilon)^k)$. With $z=\frac{kns}{L}$ the rescaled integrand converges to $ze^{-z}$ and is bounded in absolute value by $ze^{-z}$ after removal of the constant $\left(\frac{L}{n}\right)^2$. Its integral is $1$. Thus the leading deficit depends only on the number of vertices. For $n=1$ the independent copies are independent uniform points on a circle, for which B\'elisle proved this asymptotic with a sharper remainder~\cite{randomcircle}.
-
-\section{How much of the original shape survives?}
-In fact the whole asymptotic expansion is independent of the spacing of the original points. To see the rate at which the dependence disappears, compare two configurations $E,F$ with the same number $n$ of vertices. Take $a>0$ no greater than the shortest gap in either configuration, and put $\rho=1-\frac{na}{L}$. Their survival functions agree on $[0,a]$ and both are at most $\rho$ afterwards. Thus, for $k\ge1$,
-\[
-  |\mathbb E A_k(E)-\mathbb E A_k(F)|\le \pi R^2(L-a)\rho^k .
-\]
-Taking $a$ equal to the shorter of the two minimum gaps gives the smallest rate $\rho$ in this bound.
+Indeed a gap of length $u$ leaves $(u-s)_+$ radians from which such a walk is possible. For the union all $k$ walks must exceed $s$, so the probability is $H(s)^k$. By $1-\cos d=\int_0^d\sin s\,ds$, \eqref{back} and Fubini,
+\begin{equation}\label{deficit}
+   \frac{\pi R^2-\mathbb E A_k}{\pi R^2}
+         =\int_0^L\sin s\,H(s)^k\,ds .
+\end{equation}
 
 \begin{center}
 \begin{minipage}[c]{.56\linewidth}\centering
@@ -237,7 +289,7 @@ Taking $a$ equal to the shorter of the two minimum gaps gives the smallest rate 
   axis/.style={draw=diagramgray,line width=.45pt},
   register/.style={draw=diagramguide,line width=.46pt,dash pattern=on 1pt off 2pt}]
   % One horizontal unit is pi/6.
-  \fill[diagrampale] (2,{1/3})--(3,0)--(4,0)--cycle;
+  \fill[crimson!19] (2,{1/3})--(3,0)--(4,0)--cycle;
   \draw[register] (0,{1/3})--(2,{1/3})--(2,0);
   \draw[axis] (0,1.055)--(0,0)--(4.43,0);
   \node[above,inner sep=1.8pt] at (0,1.055) {$H(s)$};
@@ -251,45 +303,73 @@ Taking $a$ equal to the shorter of the two minimum gaps gives the smallest rate 
   \draw[diagramink,line width=1.07pt] (0,1)--(2,{1/3});
   \draw[diagramink,line width=.81pt,dash pattern=on 3.1pt off 2pt]
     (2,{1/3})--(3,0)--(4,0);
-  \draw[diagramink,line width=.81pt] (2,{1/3})--(4,0);
-  \draw[diagramink,line width=1.07pt] (4,0)--(4.26,0);
+  \draw[crimson,line width=.95pt] (2,{1/3})--(4,0);
+  \draw[crimson,line width=1.07pt] (4,0)--(4.26,0);
   \fill[diagramink] (2,{1/3}) circle[radius=1.9pt];
   \draw[draw=diagramink,fill=white,line width=.75pt] (3,0) circle[radius=2.2pt];
-  \fill[diagramink] (4,0) circle[radius=2.15pt];
+  \fill[crimson] (4,0) circle[radius=2.15pt];
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.40\linewidth}\footnotesize\raggedright
 \begin{tabular}{@{}ll@{}}
 \tikz{\draw[diagramink,line width=.81pt,dash pattern=on 3.1pt off 2pt] (0,0)--(.68,0);
   \draw[draw=diagramink,fill=white,line width=.75pt] (.34,0) circle[radius=2.2pt];} & Square\\
-\tikz{\draw[diagramink,line width=.81pt] (0,0)--(.68,0);
-  \fill[diagramink] (.34,0) circle[radius=2.15pt];} & Unequal gaps
+\tikz{\draw[crimson,line width=.95pt] (0,0)--(.68,0);
+  \fill[crimson] (.34,0) circle[radius=2.15pt];} & Unequal gaps
 \end{tabular}
 
-\smallskip The square has gaps $\frac{\pi}{2}$. The other quadrilateral has gaps $a,a,2a,2a$, where $a=\frac{\pi}{3}$. Its two longer gaps contribute up to $2a$. The shaded region lies between the two curves.
+\smallskip The square has four gaps of $\pi/2$. In the previous two examples, two gaps of $\pi/3$ drop out first. The two gaps of $2\pi/3$ give the red segment.
 \end{minipage}
 \end{center}
-Both survival functions reach $\frac{1}{3}$ at $s=\frac{\pi}{3}$. They differ only on $(\frac{\pi}{3},\frac{2\pi}{3})$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$, and the difference is at most $\frac{\pi^2R^2}{3}\,3^{-k}$.
+Both survival functions reach $\frac{1}{3}$ at $s=\frac{\pi}{3}$. They differ only on $(\frac{\pi}{3},\frac{2\pi}{3})$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$. Since the interval has length $\pi/3$ and both probabilities there are at most $1/3$, the difference is at most $\frac{\pi^2R^2}{3}\,3^{-k}$.
 
-For the regular $n$-gon, write $K=\frac{L}{n}$. Its survival function is $\left(1-\frac{s}{K}\right)_+$. The normalized mean deficit is therefore
+More generally, compare any two sets $E,F$ with $n$ points each. Let $a$ be the shortest gap in either set and $\rho=1-na/L$. Up to $a$ both functions equal $1-ns/L$. Afterwards both lie in $[0,\rho]$. It follows at once from \eqref{deficit} that
+\begin{equation}\label{tail}
+  |\mathbb E A_k(E)-\mathbb E A_k(F)|\le \pi R^2(L-a)\rho^k .
+\end{equation}
+
+\section{The error after any number of terms}
+Since $\rho<1$, the error in \eqref{tail} is smaller than every inverse power of $k$ as $k\to\infty$. We can therefore compute the entire expansion for the regular polygon. Put $K=L/n$. Then $H(s)=(1-s/K)_+$ and the normalized mean deficit is
 \[
- J_k=\int_0^K \sin s\,\left(1-\frac{s}{K}\right)^k\,ds.
+  J_k=\int_0^K\sin s\,(1-s/K)^k\,ds .
 \]
-Two integrations by parts give a recurrence at every sample size,
+Write $J_k(f)$ for the integral with a smooth $f$ in place of the sine. Integration by parts gives
 \[
- J_k=t_k(1-J_{k+2}),\qquad t_k=\frac{K^2}{(k+1)(k+2)}.
+ J_k(f)=\frac{K}{k+1}\bigl(f(0)+J_{k+1}(f')\bigr).
 \]
-Indeed, the first integration replaces the sine by a cosine and contributes $\frac{K}{k+1}$. The second brings back the sine and contributes $\frac{K}{k+2}$, with the boundary value $\cos 0=1$. Since $|J_k|\le K$, a second substitution in the recurrence gives
+Apply this first to $f=\sin$, then to $f=\cos$. The values at zero are $0$ and $1$, so
 \[
-   |J_k-t_k+t_kt_{k+2}|\le(1+K)t_kt_{k+2}t_{k+4}.
+       J_k=t_k(1-J_{k+2}),\qquad t_k=\frac{K^2}{(k+1)(k+2)}.
 \]
-Combining this with the exponential comparison yields, for every fixed configuration,
+The same number $t_k$ bounds the whole integral. Indeed
+\[
+    |J_k|\le\int_0^K s(1-s/K)^k\,ds=t_k .
+\]
+Thus after $m$ substitutions, for every $k\ge1$,
+\[
+ \left|J_k-\sum_{j=1}^m(-1)^{j-1}\frac{K^{2j}k!}{(k+2j)!}\right|
+       \le \textcolor{crimson}{\frac{K^{2m+2}k!}{(k+2m+2)!}} .
+\]
+To see this directly, the discarded term is $(-1)^m J_{k+2m}$ times $t_k t_{k+2}\cdots t_{k+2m-2}$. Its bound is the magnitude of the first omitted term.
+
+For any fixed configuration, comparison with the regular polygon by \eqref{tail} adds at most $(L-a)\rho^k$ to this error. In particular
 \[
  \frac{\pi R^2-\mathbb E A_k}{\pi R^2}
  =\frac{K^2}{(k+1)(k+2)}
-  -\frac{K^4}{(k+1)(k+2)(k+3)(k+4)}+O_E(k^{-6}).
+  -\frac{K^4}{(k+1)(k+2)(k+3)(k+4)}+O_E(k^{-6}),
 \]
-Each further substitution gives two more orders of accuracy. Thus the dependence on the particular configuration lies beyond every term of this expansion.
+and hence
+\[
+ \lim_{k\to\infty} k^2(\pi R^2-\mathbb E A_k)=\frac{4\pi^3R^2}{n^2}.
+\]
+For the square and the two quadrilaterals of \S4, $K=\pi/2$. After fifteen turns the first omitted term of the two-term expansion for the square is
+\[
+           \frac{(\pi/2)^6}{16\cdot17\cdot18\cdot19\cdot20\cdot21}
+           \simeq 3.84\cdot10^{-7}.
+\]
+Changing the square to either quadrilateral changes the normalized mean deficit by at most $\pi/3^{16}$, less than a fifth of this term.
+
+For $n=1$ we recover the limit for independent uniform points on a circle, a case treated more precisely by B\'elisle~\cite{randomcircle}. For fixed $n$, unequal spacing can change the mean at finite $k$, yet it disappears from every coefficient of the expansion.
 
 \begin{thebibliography}{9}
 \bibitem{Q} M. Hardy, \href{https://mathoverflow.net/q/409028}{Trigonometry and plane geometry}, MathOverflow (2021).

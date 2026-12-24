@@ -198,16 +198,30 @@ theorem six_hurwitz_eq (n : ℕ) (hn : 0 < n) :
     sixHurwitz n = 2 * positiveCount n 3 n + 3*n.divisors.card := by
   rw [mordell hn, cube_positive, cube_face hn, two_count n hn]
 
+/-- The boundary is determined by the ternary problem alone. No
+four-variable mass formula is needed for this identity. -/
+theorem boundary_count (n : ℕ) (hn : 0 < n) :
+    closedCount n = positiveCount n 4 n + 2 * sixHurwitz n := by
+  rw [closed_accounting n hn, six_hurwitz_eq n hn]
+  ring
+
+/-- In the average of the two counts every face already has the right
+weight. Each of the six edges contributes an excess of 1/3 per point. -/
+theorem chamber_midpoint (n : ℕ) (hn : 0 < n) :
+    3 * (closedCount n + positiveCount n 4 n) = chamberSix n + 12 * n.divisors.card := by
+  rw [closed_accounting n hn, chamber_accounting n hn]
+  ring
+
 /-- At every n>0, evaluating the Eisenstein Hermitian mass suffices for both
 formulas. The Hurwitz number here is computed from reduced forms. -/
 theorem formulas_of_hermitian_mass (n : ℕ) (hn : 0 < n)
     (hermitian : (chamberSix n : ℚ) = 6 * mainTerm n) :
     (positiveCount n 4 n : ℚ) = mainTerm n - sixHurwitz n + 2*n.divisors.card ∧
     (closedCount n : ℚ) = mainTerm n + sixHurwitz n + 2*n.divisors.card := by
-  have ht := congrArg (Nat.cast : ℕ → ℚ) (six_hurwitz_eq n hn)
-  push_cast at ht
-  have h := formulas_of_masses n hn ((sixHurwitz n : ℚ)/6) hermitian (by linarith)
-  constructor <;> linarith [h.1,h.2]
+  have gap := congrArg (Nat.cast : ℕ → ℚ) (boundary_count n hn)
+  have mid := congrArg (Nat.cast : ℕ → ℚ) (chamber_midpoint n hn)
+  push_cast at gap mid
+  constructor <;> linarith
 
 /-- The arithmetic formula for the open and closed chambers from the projective
 index comparison and the common residue, with their normalizations exposed. -/

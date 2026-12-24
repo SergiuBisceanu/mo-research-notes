@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,127 +16,205 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{left=.66in,right=.66in,bottom=.65in}
+\geometry{paperwidth=7.65in,paperheight=8.58in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.75}{12.0}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
+\clubpenalty=10000 \widowpenalty=10000
 \title{A Hamming obstruction to a permutation equation}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-For every $n$ divisible by three we construct conjugate involutions $\sigma,\tau\in S_n$ such that $x^2\sigma$ and $\tau x$ disagree on at least $\frac{n}{9}$ points for every $x\in S_n$. This disproves Thom's conjecture on approximate solutions. The obstruction comes from the action of an involution on the three cycles obtained by cubing a nine-cycle. We also characterize exact solvability for every pair of involutions in terms of the cycles of their product.
+For each $k\ge 2$ we give conjugate involutions $\sigma,\tau$ on $3k$
+letters for which $x^2\sigma$ and $\tau x$ must disagree on at least $k$
+letters. This bound is attained. We also characterize the pairs of
+involutions that admit an exact solution.
 \end{abstract}
 \maketitle
 
-When $\sigma,\tau\in S_n$ commute, putting $x=\tau\sigma^{-1}$ gives $x^2\sigma=\tau x$, as R\"uping observed in the discussion of Thom's question \cite{thom}. Thom asked whether arbitrary $\sigma$ and $\tau$ at least admit a solution away from $o(n)$ points, uniformly over the two permutations as $n\to\infty$. Write $d(g,h)=|\{i:g(i)\ne h(i)\}|$, and compose from right to left.
+\section{Three letters}
+On three letters $a,b,c$, take $\sigma=(b\,c)$ and $\tau=(a\,b)$.
+Can we solve $x^2\sigma=\tau x$? A solution would make
+$x\sigma=x^{-1}\tau x$ an involution. Hence
+\[
+        \sigma x\sigma=x^{-1},\qquad
+        \tau\sigma=x^2\sigma x^{-1}\sigma=x^3.
+\]
+But $\tau\sigma=(a\,b\,c)$, and no permutation of three letters cubes
+to a three-cycle. So $x^2\sigma$ and $\tau x$ must disagree on at
+least two letters, as any distinct permutations do. For $x=\tau$ we
+are comparing $\sigma$ with the identity, so two errors suffice.
+
+Now take $k$ disjoint copies of this example~\cite{answer}. Keeping the
+triples separate costs $2k$ errors. Can we save any by mixing triples?
+For $k=3$ we can at
+least solve the cube equation. Cubing a nine-cycle gives three disjoint
+three-cycles.
+
+Write $d(g,h)$ for the number of letters on which $g$ and $h$ disagree.
+We compose from right to left.
 
 \principalresult
 \begin{theorem}
-For each $k\ge1$ there are conjugate involutions $\sigma,\tau\in S_{3k}$ such that
+On $k\ge 2$ disjoint triples $(a_i,b_i,c_i)$ put
+$\sigma=\prod_i(b_i\,c_i)$ and $\tau=\prod_i(a_i\,b_i)$. Then
 \[
-                  d(x^2\sigma,\tau x)\ \ge\ \frac{3k}{9}
-                  \qquad\text{for all }x\in S_{3k}.
+                 \min_{x\in S_{3k}} d(x^2\sigma,\tau x)=k.
 \]
 \end{theorem}
 
-On each of $k$ disjoint triples $(a_i,b_i,c_i)$ let $\sigma$ exchange $b_i,c_i$ and let $\tau$ exchange $a_i,b_i$. Swapping $a_i,c_i$ on every triple conjugates $\sigma$ to $\tau$. The product $p=\tau\sigma$ acts as $(a_i\,b_i\,c_i)$. Every one of these triples is preserved setwise by $\sigma$. We shall count how many of these triples an approximate solution can keep intact \cite{answer}.
+Mixing saves exactly half the errors. This answers Thom's question
+\cite{thom} about achieving $o(n)$ errors uniformly for $\sigma,\tau\in S_n$.
+Here the minimum is $n/3$ even though the involutions are conjugate.
+Exchanging $a_i$ with $c_i$ on every triple conjugates $\sigma$ to $\tau$.
+For commuting permutations R\"uping's choice
+$x=\tau\sigma^{-1}$ solves the equation exactly~\cite{thom}.
 
-\section{What happens on three letters}
-Already on one triple, the equation has no exact solution. Indeed $x^2\sigma=\tau x$ would give $x\sigma=x^{-1}\tau x$, hence $\sigma x\sigma=x^{-1}$. Substituting $\tau=x^2\sigma x^{-1}$ gives $\tau\sigma=x^3$. But the cube of an element of $S_3$ is either the identity or a transposition, whereas $\tau\sigma$ is a three-cycle. In fact the minimum on three letters is two. Distinct permutations disagree at two or more points, and $x=\tau$ gives $d(\sigma,1)=2$.
-
-For $k$ disjoint triples the same choice has distance $2k$. A better choice of $x$ could mix triples. Indeed the cube of a nine-cycle consists of three disjoint three-cycles, so the three-letter argument alone cannot exclude an exact solution on nine letters. The relation with $\sigma$ imposes a second constraint.
-
-\section{Replacing an approximate involution}
-Let $x\in S_n$, where $n=3k$, and put $\delta=d(x^2\sigma,\tau x)$. For an exact solution, $x\sigma$ would equal the involution $x^{-1}\tau x$. Define
+\section{One mark per triple on average}
+An exact solution would satisfy $x=x^{-1}\tau x\sigma$. For arbitrary
+$x$, put $w=x^{-1}\tau x$ and $u=w\sigma$. Since $u\sigma=w$ is an
+involution, we still have $\sigma u\sigma=u^{-1}$. Compare the conjugates
 \[
-                     u=x^{-1}\tau x\sigma.
+            \tau=xwx^{-1},\qquad
+            \tau'=uwu^{-1}=u^3\sigma.
 \]
-Now $u\sigma=x^{-1}\tau x$ is an involution, so $\sigma u\sigma=u^{-1}$. The replacement changes exactly $\delta$ images of $x$, since invariance of Hamming distance gives $d(x,u)=d(x^2\sigma,\tau x)$. Putting $w=u\sigma$, we have
+Mark a letter $y$ when $x^{-1}y\ne u^{-1}y$. The number of marks is
 \[
-                   p=xwx^{-1}\sigma,\qquad u^3=uwu^{-1}\sigma .
+    d(x^{-1},u^{-1})=d(x,u)=d(x^2\sigma,\tau x)
 \]
-The first identity follows from $w=x^{-1}\tau x$. The second uses $\sigma u^{-1}\sigma=u$.
+by invariance under inversion and multiplication on either side.
+On each $\tau$-orbit free of marks, $\tau'$ agrees with $\tau$. Indeed,
+$u^{-1}\tau y=x^{-1}\tau y=wx^{-1}y=wu^{-1}y$ if neither $y$ nor $\tau y$
+is marked.
 
-\newpage
-Inserting $uwx^{-1}$ between the two conjugates gives
-\begin{align*}
- d(xwx^{-1},uwu^{-1})
- &\le d(xwx^{-1},uwx^{-1})+d(uwx^{-1},uwu^{-1})\\
- &=d(x,u)+d(x^{-1},u^{-1})=2\delta.
-\end{align*}
-Multiplying both conjugates by $\sigma$ on the right gives
-\begin{equation}\label{comparison}
-                              d(p,u^3)\le2\delta.
-\end{equation}
-
-\section{Counting the triples that survive}
-If a three-cycle of $u^3$ lies on a cycle of $u$ of length $m$, its length is $\frac{m}{\gcd(m,3)}$. Thus $m=9$, and this nine-cycle splits into three triples under $u^3$. Suppose $\sigma$ preserves one of the triples. The relation $\sigma u\sigma=u^{-1}$ implies that $\sigma$ also preserves its entire $u$-orbit. Number this orbit by $\mathbb Z/9$ so that $u$ adds one. For some $b$ the restriction of $\sigma$ is then $j\mapsto b-j$. It has exactly one fixed point, since $2j=b$ has one solution modulo nine. An involution preserving a set of three points has a fixed point there, so at most one of the three triples can be preserved by $\sigma$.
+\section{Where the missing marks go}
+Suppose a triple $(a,b,c)$ has no marks. On this triple
+$u^3=\tau'\sigma$ acts as $(a\,b\,c)$. The $u$-cycle through $a$ has
+length nine, since its length divides nine but does not divide three.
+Write $z_j=u^ja$ with indices modulo nine. As $\sigma a=a$,
+\[
+      \sigma z_j=z_{-j},\qquad \tau'z_j=z_{3-j}.
+\]
+In particular $z_1,z_{-1}$ are interchanged by $\sigma$. They are the
+letters $b',c'$ of another triple, in some order.
 
 \begin{center}
-\begin{minipage}[c]{.44\linewidth}\centering
-\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round,>=stealth]
- \foreach \j in {0,...,8}{\coordinate (p\j) at ({90-40*\j}:1.99);}
- \draw[diagramgray,line width=.52pt] (0,0) circle (1.99);
- \filldraw[fill=diagrampale,draw=diagramink,line width=.8pt] (p0)--(p3)--(p6)--cycle;
- \draw[diagramgray,line width=.5pt,dash pattern=on 2.2pt off 2pt] (0,-2.18)--(0,2.03);
- \draw[->,diagramink,line width=.8pt] (77:1.99) arc[start angle=77,end angle=61,radius=1.99];
- \node[inner sep=0pt] at (69:2.28) {$u$};
- \foreach \j in {0,3,6}{\fill[diagramink] (p\j) circle (2.35pt);}
- \foreach \j in {1,4,7}{\filldraw[draw=diagramink,fill=white,line width=.75pt] (p\j) circle (2.1pt);}
- \foreach \j in {2,5,8}{\fill[diagramgray] (p\j) circle (2.05pt);}
- \foreach \j in {0,...,8}{\node[inner sep=0pt] at ({90-40*\j}:2.27) {$\j$};}
+\begin{tikzpicture}[graph plate,>=stealth]
+ \foreach \i in {0,...,8}{\coordinate (p\i) at ({90-40*\i}:60pt);}
+ \filldraw[fill=black!4,draw=black!40,line width=.55pt] (p0)--(p3)--(p6)--cycle;
+ \draw[black!55,line width=.6pt] (0,0) circle (60pt);
+ \draw[->,black!75,line width=.9pt] (80:60pt) arc[start angle=80,end angle=59,radius=60pt];
+ \node[plate tag] at (69:67pt) {$u$};
+ \draw[densely dashed,black!42] (0,55)--(0,-62);
+ \draw[crimson,line width=1.2pt] (p8)--(p1) node[midway,below=2pt,inner sep=.65pt,fill=black!4] {$\sigma$};
+ \draw[crimson,->,line width=1pt,shorten <=4pt,shorten >=5pt] (p1) to[bend right=18] (p2);
+ \draw[crimson,->,line width=1pt,shorten <=4pt,shorten >=5pt] (p8) to[bend right=11] (p4);
+ \foreach \j/\lab in {0/{a=z_0},1/1,2/2,3/{},4/4,5/5,6/{},7/7,8/{-1}}{
+   \node[plate open] at (p\j) {};
+   \node at ({90-40*\j}:72pt) {$\lab$};}
+ \node[plate tag,below right=4pt] at (p3) {$b=z_3$};
+ \node[plate tag,below left=4pt] at (p6) {$c=z_6$};
+ \foreach \j in {0,3,6}{\node[plate dot] at (p\j) {};}
+ \foreach \j in {1,8}{\node[plate dot,fill=crimson,draw=crimson] at (p\j) {};}
+ \begin{scope}[shift={(135,0)}]
+   \node[anchor=west] at (-21,56) {The two letters $b',c'$};
+   \node[anchor=west] at (-21,40) {occupy the crimson pair.};
+   \node[crimson] at (25,9) {$\tau' z_1=z_2$};
+   \node[crimson] at (25,-9) {$\tau' z_{-1}=z_4$};
+   \node[anchor=west] at (-21,-40) {Neither image is fixed by $\sigma$.};
+   \node[anchor=west] at (-21,-56) {Both letters move under $\tau'$.};
+ \end{scope}
 \end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{.51\linewidth}\small
-Choose the origin at the fixed point. Then $u(j)=j+1$ and $\sigma(j)=-j$. The three cycles of $u^3$ have the following images.
-\[
- \begin{array}{c@{\quad}c@{\quad}c}
-   u^3\text{-orbit} && \sigma\text{-image}\\[4pt]
-   \{0,3,6\} &\longmapsto& \{0,3,6\}\\
-   \{1,4,7\} &\longmapsto& \{2,5,8\}\\
-   \{2,5,8\} &\longmapsto& \{1,4,7\}.
- \end{array}
-\]
-Reflection in the dashed axis preserves the grey triangle and exchanges the open circles with the grey dots.
-\end{minipage}
 \end{center}
 
+Now $\tau$ fixes $c'$, whereas $\tau'$ moves it. So $c'$ is marked.
+Also $\tau$ sends $b'$ to the $\sigma$-fixed letter $a'$, whereas
+$\tau'$ sends it to $z_2$ or $z_4$, neither fixed by $\sigma$.
+Thus at least one of $a',b'$ is marked too.
 
-Call an original triple good if $p$ and $u^3$ agree at each of its three points. A good triple is a three-cycle of $u^3$ preserved by $\sigma$. Distinct good triples therefore occupy distinct nine-cycles of $u$. If there are $g$ good triples, these cycles use $9g$ points, so $g\le \frac{n}{9}$. Each of the other $\frac{n}{3}-g$ triples contains a disagreement. Hence
+Pair the unmarked triple with $(a',b',c')$. Distinct unmarked triples
+use disjoint nine-cycles, since $z_0$ is the only $\sigma$-fixed letter
+in its cycle. Hence their partners are distinct too, for the pair
+$\{b',c'\}$ lies in that same cycle. Each pair contributes at least two
+marks and each unpaired triple at least one, giving $k$ or more in all.
+
+\section{Attaining the bound}
+Number the letters $a_1,b_1,c_1,a_2,\ldots$ from zero. The rows below
+give the images $x(0),x(1),\ldots$ and the inputs where $x^2\sigma\ne\tau x$.
 \[
-                 d(p,u^3)\ge\frac{n}{3}-\frac{n}{9}=\frac{2n}{9}.
+ \begin{array}{c|c|c}
+ k& x & \text{errors}\\ \hline
+ 2 & 1,5,3,0,2,4 &0,1\\
+ 3 & 1,2,5,7,8,4,0,6,3 &0,1,8
+ \end{array}
 \]
-Together with \eqref{comparison} this gives $\delta\ge \frac{n}{9}$. Choosing any $\varepsilon<\frac{1}{9}$ contradicts the proposed bound $d(x^2\sigma,\tau x)\le\varepsilon n$ on arbitrarily large symmetric groups.\hfill$\square$
+Every $k\ge2$ is a sum of twos and threes. Use the rows on disjoint blocks
+and add the errors.\hfill$\square$
 
-\section{When two involutions admit an exact solution}
-In the example above, $\sigma$ preserves every three-cycle of $\tau\sigma$. What changes if it exchanges some of them?
+\section{Reversing a cube root}
+For any two involutions put $p=\tau\sigma$. The calculation on three
+letters works in every degree and gives
+\[
+   x^2\sigma=\tau x
+   \quad\Longleftrightarrow\quad
+   x^3=p\quad\text{and}\quad \sigma x\sigma=x^{-1}.
+\]
+Indeed, in the reverse direction $\tau x=x^3\sigma x=x^2\sigma$.
 
-Put $p=\tau\sigma$. The relation $\sigma p\sigma=p^{-1}$ makes $\sigma$ act on the $d$-cycles of $p$. Let $f_d$ count those it preserves setwise, including even cycles with no fixed letter, and let $b_d$ count exchanged pairs. Ordinary permutation roots also group cycles by length~\cite{roots}. Here the question is whether the given dihedral action extends when its rotation $p$ is replaced by a cube root. Wuu describes the general extension problem in terms of restrictions of transitive actions~\cite[Theorem~4.10]{wuu}.
+Since $\sigma p\sigma=p^{-1}$, the involution $\sigma$ permutes the
+$d$-cycles of $p$. Let $f_d$ count the cycles it preserves as sets
+and $b_d$ the pairs it exchanges. On a preserved cycle of even length
+$\sigma$ may move every letter.
 
 \begin{theorem}\label{exact}
-Let $\sigma,\tau$ be involutions of a finite set. The equation $x^2\sigma=\tau x$ has an exact solution if and only if, for every $d$ divisible by three,
+An exact solution exists if and only if, for every $d$ divisible by three,
 \[
-                    b_d=f_d+3k_d\qquad\text{for some } k_d\ge0.
+                  b_d=f_d+3k_d\qquad(k_d\in\mathbb Z_{\ge0}).
 \]
-There is no restriction on the cycles of any other length.
 \end{theorem}
+
 \begin{proof}
-An exact solution makes $x\sigma=x^{-1}\tau x$ an involution, so $\sigma x\sigma=x^{-1}$. It follows that $p=x^2\sigma x^{-1}\sigma=x^3$. Conversely, if $x^3=p$ and $\sigma x\sigma=x^{-1}$, then $\tau x=x^3\sigma x=x^2\sigma$. We therefore seek a cube root of $p$ which the given $\sigma$ reverses.
+A cube root commutes with $p$, so we may work one length at a time.
+If $3\nmid d$, take $x=p^a$ on the $d$-cycles, where $3a\equiv1\pmod d$.
+This root is automatically reversed by $\sigma$.
 
-Such a root commutes with $p$ and preserves the union of its $d$-cycles for each $d$. When $3\nmid d$, choose $a$ with $3a\equiv1\pmod d$ and use $x=p^a$ on this union (including the identity on the fixed letters). This choice is automatically reversed by $\sigma$.
+Suppose $3\mid d$. Cubing a cycle of length $m$ gives cycles of
+length $m/\gcd(m,3)$. To get length $d$ we therefore need $m=3d$.
+Number the positions modulo $3d$. The three $p$-cycles are the
+residue classes modulo three. If $\sigma$ preserves the long cycle it acts by $j\mapsto h-j$,
+fixing one class and exchanging the other two. If it exchanges two long
+cycles it gives three exchanged pairs of classes. Thus each preserved
+$d$-cycle needs a pair of its own. The pairs left over come in threes.
 
-Suppose $3\mid d$. Every $d$-cycle of $p=x^3$ must now belong to a $3d$-cycle of $x$. Label one such long cycle by $j$ modulo $3d$, with $x$ adding one. Its three $p$-cycles are the residue classes modulo three. If $\sigma$ preserves the long cycle, then it sends $j$ to $h-j$ for some $h$. On the three classes this fixes one and exchanges the other two. Thus it accounts for one individually preserved $p$-cycle and one exchanged pair. If $\sigma$ interchanges two long cycles, together they account for three exchanged pairs. Counting these contributions gives the condition. For odd $d$, the first splitting also occurs in the restriction of a dihedral orbit in~\cite[proof of Prop.~6.23]{dihedral}.
-
-For the converse, match each preserved $d$-cycle $A$ with a distinct exchanged pair $B,C$. Index $A$ by $A_i=p^iA_0$, with $i$ modulo $d$, and write $\sigma A_i=A_{h-i}$. Choose any $B_0$, put $B_i=p^iB_0$, and index the third cycle by $C_i=\sigma B_{h-i-1}$. Then $pC_i=C_{i+1}$. Interlace the three cycles in the order
+Conversely, match each preserved $d$-cycle $A$ with a distinct exchanged
+pair $B,C$. Index $A_i=p^iA_0$, $B_i=p^iB_0$ modulo $d$ and write
+$\sigma A_i=A_{h-i}$. Set $C_i=\sigma B_{h-i-1}$. Then $pC_i=C_{i+1}$.
+Interlace the cycles in the order
 \[
- A_0,B_0,C_0,\ A_1,B_1,C_1,\ \ldots,\ A_{d-1},B_{d-1},C_{d-1}.
+       A_0,B_0,C_0,\ A_1,B_1,C_1,\ \ldots,\ A_{d-1},B_{d-1},C_{d-1}.
 \]
-The resulting $3d$-cycle cubes to $p$. On its positions, starting at zero, $\sigma$ acts by $j\mapsto3h-j$, so it reverses the cycle. The remaining exchanged pairs come in groups of three. Interlace one member of each of the three pairs to make a cycle $u$. On their partners use $\sigma u^{-1}\sigma$. Its cube is $p$ there, and $\sigma$ reverses the union of the two cycles. Taking the disjoint product over all lengths gives $x$.
+Cubing advances the subscript by one. With $A_0$ in position zero,
+$\sigma$ acts by \mbox{$j\mapsto3h-j$} and reverses the long cycle. Group the
+remaining pairs in threes. In each group interlace one cycle from
+each pair to form $v$ and use
+$\sigma v^{-1}\sigma$ on their partners. Its cube there is
+$\sigma p^{-1}\sigma=p$. Together these cycles give $x$.
 \end{proof}
 
-Return to three disjoint three-cycles. They can always be interlaced into a nine-cycle. If $\sigma$ preserves all three, then $(f_3,b_3)=(3,0)$ and the equation has no solution. If $\sigma$ preserves one and exchanges the other two, then $(f_3,b_3)=(1,1)$. In this case the nine-cycle in the diagram is the cube root we need.
+Return to three disjoint three-cycles. If $\sigma$ preserves all three,
+then $(f_3,b_3)=(3,0)$ and no solution exists. If it preserves one and
+exchanges the other two, then $(f_3,b_3)=(1,1)$. Now the nine-cycle in
+the drawing gives exactly the root we need.
 
+For the ordinary root problem see~\cite{roots}. The preserved long cycle
+for odd $d$ also occurs in~\cite[proof of Prop.~6.23]{dihedral}.
+For extension of actions in general see~\cite[Theorem~4.10]{wuu}.
 \begin{thebibliography}{9}
 \bibitem{thom} A. Thom, \href{https://mathoverflow.net/q/497686}{\emph{Equations in the permutation group}}, MathOverflow, 14 July 2025, with a comment by H. R\"uping.
 \bibitem{answer} S. A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/514994}{answer to \emph{Equations in the permutation group}}, MathOverflow, 7 September 2026.

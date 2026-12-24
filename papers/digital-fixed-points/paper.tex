@@ -5,8 +5,8 @@
 \urlstyle{same}
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
-\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
-\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,32 +16,41 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{hmargin=.65in,top=.65in,bottom=.70in,footskip=20pt}
-\linespread{1.055}
+\geometry{paperwidth=7.65in,paperheight=8.58in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.75}{12.0}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
+\clubpenalty=10000 \widowpenalty=10000
 \title{Four fixed points in a digital image}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Every digital image on more than four vertices, except the five-cycle, has a digitally continuous self-map with exactly four fixed points. At a vertex with at least three neighbours, fix the vertex and three of its neighbours and send everything else to the vertex. On a path or a cycle of length at least six, choose a shortest path of three edges. Distance from its first vertex, capped at three, gives a retraction onto that path. This answers Question~9.7 of Boxer and Staecker and includes disconnected and infinite images. For labelled cycles we also determine the complete distribution of fixed-point counts.
+Among digital images with more than four vertices, the five-cycle alone
+has no continuous self-map with exactly four fixed points. All the others retract onto four vertices.
+We count continuous self-maps of a labelled cycle by the size of their fixed set.
 \end{abstract}
 \maketitle
 
-\section{Five vertices}
-Fix four consecutive vertices of the cycle $C_5$. Its fifth vertex $u$ lies between two fixed neighbours. Digital continuity requires the image of $u$ to lie in both of their closed neighbourhoods. These neighbourhoods meet only at $u$ itself. Thus fixing four vertices forces all five to be fixed. On $C_6$, by contrast, the three edges around the other side of the cycle can fold back along the three edges we want to fix.
-
+\section{One vertex short}
+Fix four consecutive vertices of a pentagon. Where can we send the fifth?
+Its image must be within one step of both its neighbours. Only the
+fifth vertex itself will do. Insert a sixth vertex and we can fold
+one half of the hexagon onto the other.
 \begin{center}
 \begin{tikzpicture}[graph plate,
-   map arrow/.style={draw=diagramgray,line width=.7pt,dash pattern=on 2.4pt off 2pt,
+   map arrow/.style={draw=crimson,line width=.7pt,dash pattern=on 2.4pt off 2pt,
      ->,>=stealth,shorten <=4pt,shorten >=4.3pt}]
   \foreach \centerx/\order in {0/5,184/6}{
     \begin{scope}[shift={(\centerx,0)}]
       \node[plate heading] at (0,75) {$C_{\order}$};
       \foreach \j in {0,...,3}{\coordinate (v\j) at ({32*\j-48},0);}
-      \draw[plate edge,line width=1.05pt] (v0)--(v1)--(v2)--(v3);
+      \draw[crimson,line width=1.2pt] (v0)--(v1)--(v2)--(v3);
       \ifnum\order=5
         \coordinate (u) at (0,43);
         \draw[plate edge] (v0)--(u)--(v3);
@@ -53,36 +62,46 @@ Fix four consecutive vertices of the cycle $C_5$. Its fifth vertex $u$ lies betw
           \draw[map arrow] (\w)--(v\j);
           \node[plate open] at (\w) {}; \node[plate tag,above=4pt] at (\w) {$\w$};}
       \fi
-      \foreach \j in {0,...,3}{\node[plate dot] at (v\j) {};
+      \foreach \j in {0,...,3}{\node[plate dot,fill=crimson,draw=crimson] at (v\j) {};
         \node[plate tag,below=4pt] at (v\j) {$\j$};}
     \end{scope}}
 \end{tikzpicture}
 \par\smallskip
-{\footnotesize Solid dots mark the four prescribed fixed vertices. They force $u$ to be fixed in $C_5$. In $C_6$, the dashed arrows give the images of $x$ and $y$.}
+{\footnotesize In $C_6$ both routes from $0$ to $3$ have length three. The arrows show the fold $x\mapsto1$, $y\mapsto2$.}
 \end{center}
-A digital image is a set $X$ equipped with a symmetric adjacency relation between distinct vertices. A map $f:X\to X$ is \emph{digitally continuous} if adjacent vertices have equal or adjacent images. Its fixed point spectrum is
-\[
- F(X)=\bigl\{|\{x\in X:f(x)=x\}|: f\colon X\longrightarrow X
-                  \text{ digitally continuous}\bigr\}.
-\]
-Boxer and Staecker showed that $0,1,2,3,|X|$ belong to $F(X)$ when $|X|\ge4$. For $C_5$ this list is exhaustive. Their Question~9.7 asks whether another image on more than four vertices realizes exactly this list~\cite{BS,Q}. The following classification was given in~\cite{MO}.
+
+A digital image is a set $X$ with a symmetric adjacency relation between
+distinct vertices. A map $f\colon X\to X$ is \emph{digitally continuous} if adjacent
+vertices have equal or adjacent images. Write $F(X)$ for the set of
+possible numbers of fixed vertices. Boxer and Staecker showed that
+$0,1,2,3,|X|$ belong to $F(X)$ for $|X|\ge4$. Do these five numbers exhaust $F(X)$ for any image on more than four
+vertices besides $C_5$? This is their Question~9.7~\cite{BS,Q}.
 
 \principalresult
 \begin{theorem}\label{main}
-If $|X|>4$, then $4\notin F(X)$ if and only if $X$ is isomorphic to $C_5$.
+Let $|X|>4$. Unless $X$ is a five-cycle, $X$ admits a continuous
+retraction onto four vertices. In particular
+\[
+                 4\notin F(X)\quad\Longleftrightarrow\quad X\cong C_5.
+\]
 \end{theorem}
 
-\section{Two retractions}
-A retraction onto four vertices fixes exactly those four. In a connected graph it suffices to find either three neighbours of one vertex or a shortest path of length three.
-If a vertex $v$ has three distinct neighbours $a,b,c$, fix $v,a,b,c$ and send the rest of the graph to $v$. An edge with two fixed ends stays an edge. If just one end is moved, its new image $v$ equals or is adjacent to the fixed end. This is the construction of Boxer and Staecker~\cite[Lemma~4.5]{BS}. Extra edges among $a,b,c$ do not affect it.
+A retraction fixes precisely the vertices in its image. The argument
+of~\cite{MO} applies equally to disconnected and infinite images.
 
-\newpage
-The second retraction uses graph distance. Suppose $v_0,v_1,v_2,v_3$ form a shortest path from $v_0$ to $v_3$. The formula
+\section{Three neighbours or three steps}
+If a vertex $v$ has three distinct neighbours, fix $v$ and those three
+and send every other vertex to $v$~\cite[Lemma~4.5]{BS}. Any edge that
+changes now has one end at $v$ and its other end equal or adjacent to $v$.
+
+Now suppose $v_0,v_1,v_2,v_3$ is a shortest path from $v_0$ to $v_3$.
+On its component put
 \[
-                  f(x)=v_{\min\{3,\operatorname{dist}(v_0,x)\}}
+           f(x)=v_{\min\{3,\operatorname{dist}(v_0,x)\}}.
 \]
-defines a retraction onto this path. Indeed, distances from $v_0$ at the two ends of an edge differ by at most one. Truncation at three preserves that bound. The four vertices $v_i$ have distances $i$, so they are fixed.
-
+Across an edge the distance from $v_0$ changes by at most one. Truncating
+at three preserves this bound, so $f$ is continuous. It fixes $v_i$ since
+$\operatorname{dist}(v_0,v_i)=i$.
 \begin{center}
 \begin{tikzpicture}[graph plate,
     guide/.style={draw=diagramguide,line width=.44pt,dash pattern=on 1.1pt off 2.1pt}]
@@ -93,8 +112,8 @@ defines a retraction onto this path. Indeed, distances from $v_0$ at the two end
   \draw[guide] (222,-30)--(222,20);
   \draw[diagramguide,line width=.5pt] (174,-33)--(222,-33);
   \draw[plate spoke] (p0)--(a)--(b)--(c)--(d)--(p3) (a)--(p2) (b)--(p3);
-  \draw[plate edge,line width=1.1pt] (p0)--(p1)--(p2)--(p3);
-  \foreach \j in {0,...,3}{\node[plate dot] at (p\j) {};
+  \draw[crimson,line width=1.2pt] (p0)--(p1)--(p2)--(p3);
+  \foreach \j in {0,...,3}{\node[plate dot,fill=crimson,draw=crimson] at (p\j) {};
     \node[plate tag,below=4.3pt] at (p\j) {$v_{\j}$};}
   \foreach \w in {a,b,c,d}{\node[plate open] at (\w) {};}
   \node[plate tag,anchor=east] at (-17,-45) {Distance};
@@ -102,75 +121,112 @@ defines a retraction onto this path. Indeed, distances from $v_0$ at the two end
     \node[plate tag] at (\xx,-45) {$\txt$};}
 \end{tikzpicture}
 \par\smallskip
-{\footnotesize Distance from $v_0$ determines the image. Every vertex at distance at least three maps to $v_3$.}
+{\footnotesize The two rightmost open circles are at distances three and four from $v_0$. Both go to $v_3$.}
 \end{center}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-When $X$ is connected, the neighbourhood construction handles every graph with a vertex of degree at least three. A connected graph of maximum degree two is a path or a cycle. The path may be finite, one-sided infinite or two-sided infinite. Any four consecutive vertices on a path form a shortest path between its endpoints. This also holds on every cycle of length at least six. The distance construction therefore leaves only the five-cycle. On the five-cycle the fifth vertex is forced, as we saw above. The identity and a rotation realize five and zero. Fixing a vertex and any chosen subset of its two neighbours, and sending the rest to that vertex, realizes one, two and three.
+By the first construction we may assume that all degrees are at most
+two. If the components are single vertices and single edges, choose any
+four vertices. Fix these four and send each unchosen neighbour to the
+vertex it adjoins. Map all remaining components to one chosen vertex.
 
-Now suppose $X$ is disconnected. A component $C$ contributes zero fixed points if it is mapped constantly to a vertex outside $C$. It can contribute one by an internal constant map, two by fixing the ends of an edge and collapsing everything else to one of them, and three by the closed-neighbourhood construction whenever $|C|\ge3$. If a component has at least three vertices, take three there and one on another component. Send each remaining component to a vertex of the first. If every component has at most two vertices, choose four vertices. In each component, a prescription to fix zero, one or both vertices can be realized by the maps just described. Independent choices on components always give a continuous map, since no edge joins different components.
+Otherwise choose a vertex $v$ with two neighbours. If its component
+$C$ is not the whole graph, fix these three vertices and send the rest of
+$C$ to $v$. Map $X\setminus C$ constantly to one of its own vertices.
+
+If $X$ is connected, some edge leaves the three vertices. It must leave
+at an endpoint of the path through $v$. This gives a path of length three.
+Unless it is shortest, a shorter route between its ends gives a cycle of
+length at most five. Each vertex of this cycle already has two neighbours
+on it, so the cycle is all of $X$. Since $|X|>4$, this leaves precisely
+the pentagon we began with. In every other case use the distance map.
 \end{proof}
 
-\section{How many maps fix four vertices?}
-On a labelled cycle one can count the maps exhibiting each fixed set. These are the weak endomorphisms of the cycle in the terminology of Dimitrova, Fernandes, Koppitz and Quinteiro, who give the total size of the monoid in~\cite{DFKQ}. Write $M_{n,k}$ for the number with exactly $k$ fixed vertices, and read a coefficient with negative index as zero.
+\section{Counting maps of a cycle}
+Label $C_n$ by $\mathbb Z/n$ with $n\ge5$. Its continuous self-maps are
+the weak endomorphisms counted in~\cite{DFKQ}. Lift such a map to a walk
+$F(0),\ldots,F(n)$ in $\mathbb Z$ with steps $-1,0,1$. Its displacement
+is a multiple of $n$, hence $0$ or $\pm n$. The two extreme cases give
+rotations and reflections. We count the closed walks first.
 
-\newpage
 \begin{proposition}
-For $3\le k<n$ and $n\ge5$,
+Let $U_{n,k}$ count maps of displacement zero fixing $k$ vertices.
+Put $B(z)=1+z+z^2$ and read a negative coefficient index as zero. Then
 \[
- M_{n,k}=n[x^{n-2k+2}](1+x)^2(1+x+x^2)^{n-k-1}.
+\begin{aligned}
+ U_{n,0}&=n[z^{n-2}]B(z)^{n-1},\\
+ U_{n,k}&=n[z^{n-2k+2}](1+z)^2 B(z)^{n-k-1} && (1\le k<n),\\
+ U_{n,n}&=0.
+\end{aligned}
 \]
 \end{proposition}
 
 \begin{proof}
-Lift a map to an integer walk $F(0),\ldots,F(n)$ whose steps belong to $\{-1,0,1\}$. Its net displacement is $0$ or $\pm n$. Displacement $n$ forces a rotation, and displacement $-n$ forces a reflection. A rotation with a fixed vertex is the identity, and a reflection fixes at most two vertices. For the maps under consideration, start the lift at a fixed vertex and take $F(0)=F(n)=0$. The loss $i-F(i)$ increases weakly from $0$ to $n$. The fixed vertices are exactly the two end intervals where the loss equals $0$ or $n$. These intervals meet across the cyclic seam, so the fixed vertices form a single arc.
+Compare $F$ with a walk that always steps forward. At step $i$
+the walk $F$ loses $d_i=1+F(i)-F(i+1)$. These digits lie in $\{0,1,2\}$
+and sum to $n$. Conversely the digits and $c=F(0)\pmod n$ determine the
+map. Since $F(i)=F(0)+i-S_i$, vertex $i$ is fixed precisely when
+\[
+                     S_i=d_0+\cdots+d_{i-1}\equiv c\pmod n.
+\]
 
-Rotate this arc to $0,\ldots,k-1$. The remaining $m=n-k+1$ steps must carry $k-1$ back to $0$. The first and last of these steps must belong to $\{-1,0\}$, since a step $+1$ would extend the fixed arc. Conversely these two restrictions force the loss strictly between $0$ and $n$ at every interior vertex of the return path. Adding one to each step leaves two digits in $\{0,1\}$ and $m-2$ in $\{0,1,2\}$, with sum $m-(k-1)$. Their generating polynomial gives the displayed coefficient. There are $n$ possible beginnings for the fixed arc.
+For a fixed-point-free map the sums skip $c$. Each digit $2$ skips
+exactly one level, and the sums never go back. Marking one such digit
+therefore specifies $c$. There are $n$ possible positions for the mark,
+leaving $n-1$ digits of sum $n-2$.
+
+If there is a fixed vertex, move it to the origin by relabelling.
+Now $c=0$. Since $S_i$ increases weakly from $0$ to $n$, the fixed
+vertices form a single cyclic arc where $S_i$ is $0$ or $n$.
+Only the identity fixes the entire cycle, and it has displacement $n$.
+
+Choose the first of the $k$ fixed vertices in $n$ ways. The $k-1$
+internal digits vanish. On the return arc the first and last digits must
+be positive, and this suffices to prevent any further fixed vertex.
+Replacing each of the $n-k+1$ return digits $d$ by $2-d$ gives sum
+$n-2k+2$ and restricts the two end digits to $0,1$. These give the factor $(1+z)^2$.
 \end{proof}
 
-\section{Which of the maps are retractions?}
-A map with $k$ fixed vertices is idempotent precisely when every image lies in its fixed arc. With $k=4$, the return path must therefore stay in $\{0,1,2,3\}$. Let $A$ be the $4\times4$ matrix with $A_{ij}=1$ for $|i-j|\le1$ and zero otherwise. The number of retractions is $n t_{n-3}$, where $t_m=(A^m)_{3,0}$. Its first terms are $0,0,0,1$. Expanding the tridiagonal determinant gives
+\section{Putting the rotations and reflections back}
+Let $M_{n,k}$ count all maps fixing $k$ vertices. To $U_{n,k}$ add
+the identity at $k=n$ and $n-1$ other rotations at $k=0$.
+A reflection $i\mapsto c-i$ fixes the solutions of $2i=c\pmod n$.
+For odd $n$ add $n$ at $k=1$. For even $n$ add $n/2$ at each of
+$k=0$ and $k=2$. For the pentagon the counts in order are
+$84,115,50,15,\textcolor{crimson}{0},1$, totalling $265$.
+In general, counting words directly gives $n[z^n]B(z)^n+2n$ maps.
+
+\section{The first return that strays}
+How many of the $M_{n,4}$ maps are retractions? All have displacement
+zero. Rotate the fixed arc to $0,1,2,3$. A retraction must walk back from $3$ to $0$ in $n-3$
+steps, staying in the arc. Conversely every such walk works. The count is
+$nt_{n-3}$ where $t_m=(A^m)_{3,0}$ and $A$ is the $4\times 4$ matrix
+with entry $1$ for $|i-j|\le1$ and $0$ elsewhere.
+Since $\det(xI-A)=(x-1)^4-3(x-1)^2+1$, the sequence starting
+with $0,0,0,1$ satisfies
 \[
- \det(xI-A)=(x-1)^4-3(x-1)^2+1
-             =x^4-4x^3+3x^2+2x-1.
+  t_{m+4}=4t_{m+3}-3t_{m+2}-2t_{m+1}+t_m.
 \]
-Thus $t_{m+4}=4t_{m+3}-3t_{m+2}-2t_{m+1}+t_m$. The counts first separate on the nine-cycle, where a return walk may leave the fixed arc and still reach its endpoint in time.
 \[
 \begin{array}{c|rrrrrr}
  n&6&7&8&9&10&11\\ \hline
- M_{n,4}&6&28&104&360&1200&3916\\
- n t_{n-3}&6&28&104&342&1060&3168
+ M_{n,4}&6&28&104&\textcolor{crimson}{360}&1200&3916\\
+ n t_{n-3}&6&28&104&\textcolor{crimson}{342}&1060&3168
 \end{array}
 \]
-For the fixed arc $0,1,2,3$ on $C_9$, the two return walks which leave it are
+
+Why do the counts first differ at nine? To visit $-1$ from $3$ takes
+at least four steps.
+Returning to $0$ takes a fifth, and we cannot end with this upward
+step since that would extend the fixed arc. So we need at least six
+return steps, hence $n\ge9$. At equality the two possibilities, related
+by reversing the walk and interchanging the ends, are
 \[
-  (3,2,1,0,-1,0,0)\qquad\text{and}\qquad(3,3,4,3,2,1,0).
+  (3,2,1,0,\textcolor{crimson}{-1},0,0)
+  \qquad\text{and}\qquad
+  (3,3,\textcolor{crimson}{4},3,2,1,0).
 \]
-Reaching $-1$ requires four downward steps. The return to $0$ must precede the final step, which cannot be $+1$. The upper excursion is obtained by reflection. These two walks for each of the nine arcs account for all $360-342=18$ additional maps.
-
-\newpage
-\section{Maps with fewer than three fixed vertices}
-The remaining counts distinguish the winding numbers of the maps. Put $B(z)=1+z+z^2$ and let $U_{n,k}$ count maps of winding number zero with $k$ fixed vertices. For $n\ge5$ their full distribution is
-\[
-\begin{aligned}
- U_{n,0}&=n[z^{n-2}]B(z)^{n-1},\\
- U_{n,k}&=n[z^{n-2k+2}](1+z)^2 B(z)^{n-k-1}
-             &&(1\le k<n),\\
- U_{n,n}&=0 .
-\end{aligned}
-\]
-To get $M_{n,k}$, add the identity at $k=n$ and the $n-1$ other rotations at $k=0$. For odd $n$ add all $n$ reflections at $k=1$. For even $n$ add $\frac{n}{2}$ reflections at $k=0$ and $\frac{n}{2}$ at $k=2$. Indeed, a reflection $i\mapsto c-i$ fixes exactly the solutions of $2i=c\pmod n$.
-
-\begin{proof}[Proof of the zero-winding counts]
-Choose $F(0)=c\pmod n$, and record the loss on edge $i$ by $d_i=1-(F(i+1)-F(i))$. The digits lie in $\{0,1,2\}$ and sum to $n$. Conversely every such word and choice of $c$ give one map. Write $S_0=0$ and $S_i=d_0+\cdots+d_{i-1}$, so that vertex $i$ is fixed exactly when $S_i\equiv c\pmod n$.
-
-If there is a fixed vertex, move it to the origin. Now $c=0$ and the fixed vertices again form a single cyclic arc, since the nondecreasing $S_i$ run from $0$ to $n$. The two boundary steps of its return path are distinct even for $k=1$. The argument of Proposition~2 therefore gives $U_{n,k}$ for all $1\le k<n$.
-
-A map has no fixed vertex precisely when its residue $c$ is skipped by the partial sums. Each digit $2$ skips its intervening level $S_i+1$, and every skipped residue occurs this way exactly once. Mark that digit. There are $n$ choices of its position, and the other $n-1$ digits must have sum $n-2$. This gives the first coefficient. Finally only the identity fixes every vertex, and it has winding number one.
-\end{proof}
-
-For the five-cycle these formulas give $84,115,50,15,0,1$ maps with $0,1,2,3,4,5$ fixed vertices, respectively. Their sum is $265$. More generally, summing over the words before sorting by fixed set gives $n[z^n]B(z)^n+2n$ continuous maps.
-
+Two walks for each of the nine arcs account for all $18$ maps.
 \begin{thebibliography}{9}
 \bibitem{BS} L. Boxer and P. C. Staecker, \href{https://doi.org/10.4995/agt.2020.12091}{Fixed point sets in digital topology, 1}, \emph{Appl. Gen. Topol.} \textbf{21} (2020), 87--110, Lemma 4.5, Corollaries 4.7 and 9.6, and Question 9.7.
 \bibitem{DFKQ} I. Dimitrova, V. H. Fernandes, J. Koppitz and T. M. Quinteiro, \href{https://arxiv.org/abs/2310.04149}{On monoids of endomorphisms of a cycle graph}, \emph{Math. Slovaca} \textbf{74} (2024).

@@ -266,4 +266,60 @@ theorem ridge_capacity (n r : ℕ) :
   · rintro ⟨v,hv⟩; exact ⟨_,geometric_lower v hv⟩
   · rintro ⟨S,hS⟩; exact ⟨_,geometric_upper S hS⟩
 
+/-- One step of length 1/2 in the sup norm sends the whole closed cube
+into the half cube. Only the signs of the starting point matter. -/
+theorem half_step {n : ℕ} (x : Fin n → ℝ) (hx : ∀ j, |x j| ≤ 1) :
+    ∀ j, |x j - vertex (fun k => decide (0 ≤ x k)) j / 2| ≤ 1/2 := by
+  intro j
+  have ⟨hl,hu⟩ := abs_le.mp (hx j)
+  by_cases h : 0 ≤ x j <;> apply abs_le.mpr <;> constructor <;> simp only [vertex, decide_eq_true_eq, h, if_true, if_false] <;> linarith
+
+/-- The X-ray number of the (n+1)-cube. Even the whole closed cube can
+be covered by 2^n directions, one per antipodal pair. -/
+theorem cube_capacity (n r : ℕ) :
+    (∃ v : Fin r → Fin (n+1) → ℝ,
+      ∀ x : Fin (n+1) → ℝ, (∀ j, |x j| ≤ 1) → ∃ i, Enters x (v i)) ↔ 2^n ≤ r := by
+  classical
+  constructor
+  · rintro ⟨v,h⟩
+    have hc := witness_count v
+    have no : (univ.filter fun s : Fin (n+1) → Bool =>
+        ∀ i, ¬ Enters (vertex s) (v i)) = ∅ := by
+      apply eq_empty_iff_forall_notMem.mpr
+      intro s hs
+      obtain ⟨i,hi⟩ := h (vertex s) (fun j => (abs_vertex s j).le)
+      exact (mem_filter.mp hs).2 i hi
+    rw [no, card_empty, pow_succ] at hc
+    omega
+  · intro h
+    obtain ⟨e⟩ : Nonempty ((Fin n → Bool) ↪ Fin r) :=
+      Function.Embedding.nonempty_iff_card_le.mpr (by simpa using h)
+    let v : Fin r → Fin (n+1) → ℝ :=
+      Function.extend e (fun s => vertex (Fin.cons true s)) (fun _ _ => 1)
+    have rep (s : Fin (n+1) → Bool) (hs : s 0 = true) : ∃ i, v i = vertex s := by
+      refine ⟨e (fun j => s j.succ), ?_⟩
+      unfold v
+      rw [e.injective.extend_apply]
+      congr 1
+      funext j
+      refine Fin.cases (by simp [hs]) (fun i => ?_) j
+      simp
+    refine ⟨v, fun x hx => ?_⟩
+    let s (j : Fin (n+1)) := decide (0 ≤ x j)
+    have he : Enters x (vertex s) := by
+      refine ⟨-(1/2), fun j => ?_⟩
+      rw [show x j + -(1/2) * vertex s j = x j - vertex s j / 2 by ring]
+      exact lt_of_le_of_lt (half_step x hx j) (by norm_num)
+    cases h₀ : s 0 with
+    | true =>
+      obtain ⟨i,hi⟩ := rep s h₀
+      exact ⟨i,hi.symm ▸ he⟩
+    | false =>
+      obtain ⟨i,hi⟩ := rep (opposite s) (by simp [opposite,h₀])
+      refine ⟨i,?_⟩
+      rw [hi]
+      apply neg_direction
+      rw [show opposite (opposite s) = s by funext j; simp [opposite]]
+      exact he
+
 end MOResearchNotes.CubeDirectionPatterns

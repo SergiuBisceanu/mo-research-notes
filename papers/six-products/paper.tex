@@ -30,7 +30,7 @@
 \DeclareMathOperator{\Stab}{Stab}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\geometry{paperwidth=7.65in,paperheight=9.50in,top=.63in,bottom=.69in,footskip=22pt,left=.81in,right=.77in}
+\geometry{paperwidth=7.65in,paperheight=9.66in,top=.63in,bottom=.69in,footskip=22pt,left=.81in,right=.77in}
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
 \title{Pairwise products of four integers and an ideal tetrahedron}
@@ -100,9 +100,9 @@ Manyama tabulated the sequence, and Wu gave a divisor-based algorithm \cite{OEIS
 \]
 to count the remaining two entries \cite{LTS}. The class-number formula evaluates the count from the divisors of $n$ and the forms of discriminant $-4n$.
 
-Why take the average? Picture the quadruples in a tetrahedron, with one coordinate vanishing on each face. The average counts every boundary point with weight $\frac12$. This is just right in the interior of a face, where two tetrahedra meet. On an edge six meet. Each tetrahedron should take only $\frac16$ of the point. There are six edges with $\tau(n)$ points apiece, so the average overcounts by
+Why take the average? Picture the quadruples in a tetrahedron, with one coordinate vanishing on each face. The average counts every boundary point with weight $\frac{1}{2}$. This is just right in the interior of a face, where two tetrahedra meet. On an edge six meet. Each tetrahedron should take only $\frac{1}{6}$ of the point. There are six edges with $\tau(n)$ points apiece, so the average overcounts by
 \[
-             \bigl(\tfrac12-\tfrac16\bigr)6\tau(n)=2\tau(n).
+             \bigl(\frac{1}{2}-\frac{1}{6}\bigr)6\tau(n)=2\tau(n).
 \]
 The count with these shares is called the \emph{mass}. We shall show that it equals $M(n)$.
 
@@ -231,13 +231,13 @@ In the interior of a face the remaining coordinates give a positive triple. On a
 \begin{array}{l|ccc|r}
  \text{position}&\text{zeros}&\text{points}&\text{share}&\text{mass at }13\\ \hline
  \text{interior}&0&r(n)&1&6\\
- \text{face}&1&4t(n)&1/2&6\\
- \text{edge}&2&6\tau(n)&1/6&2
+ \text{face}&1&4t(n)&\frac{1}{2}&6\\
+ \text{edge}&2&6\tau(n)&\frac{1}{6}&2
 \end{array}
 \]
 Thus the $W$-mass of forms of determinant $n$ is
 \[
- r(n)+2t(n)+\tau(n)=\frac{r(n)+r_0(n)}2-2\tau(n),                    \tag{2}
+ r(n)+2t(n)+\tau(n)=\frac{r(n)+r_0(n)}{2}-2\tau(n),                    \tag{2}
 \]
 which is $6+6+2=14$ at $13$. Hurwitz wrote masses as sums of rational weights over all forms. Duke, Imamo\u{g}lu and T\'oth revived his method and built the weights from simplicial cones \cite{DIT}, and Sztrany\'ak applied it to Hermitian forms over $\OO$ \cite{Sz}. In (2) the weights have a geometric meaning even on the edges.
 
@@ -269,7 +269,7 @@ These three transpositions generate $S_4$, and the conjugates of $R_b$ by permut
 
 Only scalar matrices act trivially, so $\GL_2(\OO)$ acts through $\PGL_2(\OO)$, where $\PSL_2(\OO)$ has index $[\OO^\times:(\OO^\times)^2]=2$. Conjugation is a reflection and reverses orientation, while substitutions preserve it. This doubles the index.
 \end{proof}
-Passing to a subgroup of finite index multiplies the mass by the index. To see this, take a point with stabilizer $K$ and let $K$ act on the cosets of the subgroup. Each orbit of size $s$ gives one new class, of weight $s/|K|$ by orbit--stabilizer. The sizes sum to the index. Let $\mu(n)=\sum_F\frac{2}{\lvert\Aut F\rvert}$ be the mass of the positive definite forms of determinant $n$ under $\PSL_2(\OO)$. Here $F$ runs over the classes under $\SL_2(\OO)$, and $\Aut F$ is the stabilizer of $F$ there. The factor $2$ accounts for $-1$, which acts trivially. Going up from $\PSL_2(\OO)$ to $\Gamma$ divides the mass by $4$, and coming down to $W$ multiplies it by $24$. Thus (2) becomes
+Passing to a subgroup of finite index multiplies the mass by the index. To see this, take a point with stabilizer $K$ and let $K$ act on the cosets of the subgroup. Each orbit of size $s$ gives one new class, of weight $\frac{s}{|K|}$ by orbit--stabilizer. The sizes sum to the index. Let $\mu(n)=\sum_F\frac{2}{\lvert\Aut F\rvert}$ be the mass of the positive definite forms of determinant $n$ under $\PSL_2(\OO)$. Here $F$ runs over the classes under $\SL_2(\OO)$, and $\Aut F$ is the stabilizer of $F$ there. The factor $2$ accounts for $-1$, which acts trivially. Going up from $\PSL_2(\OO)$ to $\Gamma$ divides the mass by $4$, and coming down to $W$ multiplies it by $24$. Thus (2) becomes
 \[
  r(n)+2t(n)+\tau(n)=6\mu(n).                                          \tag{3}
 \]
@@ -286,11 +286,11 @@ Humbert's 1919 formula specializes to primitive Eisenstein classes with $3\nmid 
 $6\mu(n)=M(n)$.
 \end{lemma}
 \begin{proof}
-At determinant one the only integral points in the chamber are the six orders of $(1,1,0,0)$. Each lies on an edge and has weight $\frac16$, so (3) gives $6\mu(1)=1$. We compare the vectors represented at determinant $n$ with those at determinant one. For $\Re s>2$ put
+At determinant one the only integral points in the chamber are the six orders of $(1,1,0,0)$. Each lies on an edge and has weight $\frac{1}{6}$, so (3) gives $6\mu(1)=1$. We compare the vectors represented at determinant $n$ with those at determinant one. For $\Re s>2$ put
 \[
  Z_n(s)=\sum_F\frac{1}{\lvert\Aut F\rvert}\sum_{0\ne w\in\OO^2}F(w)^{-s},
 \]
-where $F$ runs over the classes in the definition of $\mu(n)$. The complex linear map $w\mapsto F^{1/2}w$ has real Jacobian $\det F=n$. Thus the ellipsoid $F(w)\le X$ has volume $\pi^2X^2/(2n)$. Since $\OO^2$ has covolume $\frac34$, the number of its nonzero lattice points in this ellipsoid is asymptotic to $2\pi^2X^2/(3n)$. By partial summation, $(s-2)\sum_{w\ne0}F(w)^{-s}$ tends to $4\pi^2/(3n)$ as $s$ decreases to $2$. The weights on the forms sum to $\mu(n)/2$, so
+where $F$ runs over the classes in the definition of $\mu(n)$. The complex linear map $w\mapsto F^{\frac{1}{2}}w$ has real Jacobian $\det F=n$. Thus the ellipsoid $F(w)\le X$ has volume $\frac{\pi^2X^2}{2n}$. Since $\OO^2$ has covolume $\frac{3}{4}$, the number of its nonzero lattice points in this ellipsoid is asymptotic to $\frac{2\pi^2X^2}{3n}$. By partial summation, $(s-2)\sum_{w\ne0}F(w)^{-s}$ tends to $\frac{4\pi^2}{3n}$ as $s$ decreases to $2$. The weights on the forms sum to $\frac{\mu(n)}{2}$, so
 \[
  \lim_{s\downarrow2}\frac{Z_n(s)}{Z_1(s)}
    =\frac{\mu(n)}{n\mu(1)}=\frac{6\mu(n)}{n}.
@@ -300,7 +300,7 @@ Now mark a primitive vector $w$ on the form $F$. Since $\OO$ is a principal idea
 \[
  \rho_n(k)=\#\{z\in\OO/k\OO:|z|^2\equiv-n\pmod k\}.
 \]
-This is the bijection of Elstrodt, Grunewald and Mennicke \cite{EGM}. The free action on primitive vectors explains the weight $1/|\Aut F|$ in $Z_n$. Choose a generator $\delta$ for each nonzero ideal. Every nonzero vector is uniquely $\delta w$ with $w$ primitive. Since $F(\delta w)=|\delta|^2 F(w)$, the factor $\sum_{(\delta)}|\delta|^{-2s}$ cancels from $Z_n/Z_1$.
+This is the bijection of Elstrodt, Grunewald and Mennicke \cite{EGM}. The free action on primitive vectors explains the weight $\frac{1}{|\Aut F|}$ in $Z_n$. Choose a generator $\delta$ for each nonzero ideal. Every nonzero vector is uniquely $\delta w$ with $w$ primitive. Since $F(\delta w)=|\delta|^2 F(w)$, the factor $\sum_{(\delta)}|\delta|^{-2s}$ cancels from $\frac{Z_n}{Z_1}$.
 
 The function $\rho_n$ is multiplicative, so we only need it at prime powers. For a prime $p$, an exponent $\ell\ge1$ and $e=v_p(n)$, the value of $\rho_n(p^\ell)$ is
 \[
@@ -331,8 +331,8 @@ The sum over $(\delta)$ is $\zeta_{\mathbb Q(\omega)}(s)=\zeta(s)L(s,\chi)$, so 
 
 Letting $s$ decrease to $2$ in the quotient gives
 \[
- 6\mu(n)=\frac{n}{1-1/3}\Bigl(1-\frac{\chi(m)}q\Bigr)\sum_{d\mid m}\frac{\chi(d)}d
-         =\frac{q-\chi(m)}2\sum_{d\mid m}\chi(d)\,\frac{m}{d}.                              \tag{6}
+ 6\mu(n)=\frac{n}{1-\frac{1}{3}}\Bigl(1-\frac{\chi(m)}{q}\Bigr)\sum_{d\mid m}\frac{\chi(d)}{d}
+         =\frac{q-\chi(m)}{2}\sum_{d\mid m}\chi(d)\,\frac{m}{d}.                              \tag{6}
 \]
 The right side of (6) is $M(n)$. In $\sum_{d\mid n}d\,\chi(\frac{n}{d})$ only $d=3^\nu d'$ with $d'\mid m$ survive, and in $\sum_{d\mid n}d\,\chi(d)$ only $d\mid m$, where $\chi(d)=\chi(m)\chi(\frac{m}{d})$. At $13$ it is $\frac{3-1}{2}(13+1)=14$, as in (2).
 \end{proof}
@@ -340,10 +340,10 @@ The right side of (6) is $M(n)$. In $\sum_{d\mid n}d\,\chi(\frac{n}{d})$ only $d
 \begin{proof}[Proof of the theorem]
 Equations (2) and (3) and the lemma give the average $M(n)+2\tau(n)$. We found the difference $12H(4n)$ in \S1. This proves both formulas.
 
-For the error term, take $a\le b\le c$ with $ab+ac+bc=n$. Then $3a^2\le n$ and $(a+b)(a+c)=n+a^2$, so $t(n)\le6\sum_{a\le\sqrt{\frac{n}{3}}}\tau(n+a^2)\ll n^{\frac{1}{2}+\varepsilon}$. For the mean value separate the divisor sums. The first is $\sum_{n\le X}\sum_{d\mid n}d\,\chi(\frac{n}{d})=\sum_{k\le X}\chi(k)\sum_{d\le\frac{X}{k}}d=\frac{1}{2}L(2,\chi)X^2+O(X\log X)$. The other divisor sum is $\sum_{k\le X}\sum_{d\le\frac{X}{k}}d\,\chi(d)=O(X\log X)$, since $\sum_{d\le Y}d\,\chi(d)=O(Y)$. The only possible term of order $X^{3/2}$ therefore comes from the faces.
+For the error term, take $a\le b\le c$ with $ab+ac+bc=n$. Then $3a^2\le n$ and $(a+b)(a+c)=n+a^2$, so $t(n)\le6\sum_{a\le\sqrt{\frac{n}{3}}}\tau(n+a^2)\ll n^{\frac{1}{2}+\varepsilon}$. For the mean value separate the divisor sums. The first is $\sum_{n\le X}\sum_{d\mid n}d\,\chi(\frac{n}{d})=\sum_{k\le X}\chi(k)\sum_{d\le\frac{X}{k}}d=\frac{1}{2}L(2,\chi)X^2+O(X\log X)$. The other divisor sum is $\sum_{k\le X}\sum_{d\le\frac{X}{k}}d\,\chi(d)=O(X\log X)$, since $\sum_{d\le Y}d\,\chi(d)=O(Y)$. The only possible term of order $X^{\frac{3}{2}}$ therefore comes from the faces.
 
 It suffices to measure one face.
-Let $D_X$ consist of the real $u,v,w>0$ with $uv+uw+vw\le X$. Put $h=u+v$ and $z=u/h$. The possible values of $w$ form an interval of length $(X-h^2z(1-z))_+/h$, and $du\,dv=h\,dh\,dz$. Thus
+Let $D_X$ consist of the real $u,v,w>0$ with $uv+uw+vw\le X$. Put $h=u+v$ and $z=\frac{u}{h}$. The possible values of $w$ form an interval of length $\frac{(X-h^2z(1-z))_+}{h}$, and $du\,dv=h\,dh\,dz$. Thus
 \[
  \vol(D_X)=\frac{2}{3}X^{\frac{3}{2}}\int_0^1\frac{dz}{\sqrt{z(1-z)}}
           =\frac{2\pi}{3}X^{\frac{3}{2}}.
@@ -352,7 +352,7 @@ Decreasing any coordinate keeps us in $D_X$. Put a unit cube below each positive
 \[
  \vol(D_X\cap[1,\infty)^3)\ \le\ \sum_{n\le X}t(n)\ \le\ \vol(D_X).
 \]
-For $0<u<1$, the section in $v,w$ satisfies $(v+u)(w+u)\le X+u^2$. Its area is $(X+u^2)\log(1+X/u^2)-X$. Integrating from $0$ to $1$ gives $O(X\log X)$, and the other two coordinate slabs have the same bound. Passing from the mass to the positive count subtracts twice this face count, while $\sum_{n\le X}\tau(n)=O(X\log X)$. This gives the stated second term.
+For $0<u<1$, the section in $v,w$ satisfies $(v+u)(w+u)\le X+u^2$. Its area is $(X+u^2)\log(1+\frac{X}{u^2})-X$. Integrating from $0$ to $1$ gives $O(X\log X)$, and the other two coordinate slabs have the same bound. Passing from the mass to the positive count subtracts twice this face count, while $\sum_{n\le X}\tau(n)=O(X\log X)$. This gives the stated second term.
 \end{proof}
 
 
@@ -367,7 +367,7 @@ Which integers are not represented at all? In (6) a prime power $p^e$ exactly di
  e&39&40&54&55&56&44&32&46&47&48&23&50&51
 \end{array}
 \]
-For $n\ge57$ choose its column. Then $d=(n-e)/13$ is a positive integer and the six products sum to $n$. At $56$ use $(1,2,4,6)$. To check the remaining integers, order $a\le b\le c\le d$. The three successive tests are \mbox{$6a^2\le55$}, \mbox{$3ab+3b^2\le55$} and \mbox{$ab+2(a+b)c+c^2\le55$}. After that, solve for $d$. The eighteen exceptions are $1$, $2$, $3$, $4$, $5$, $7$, $8$, $10$, $11$, $14$, $16$, $19$, $20$, $26$, $31$, $34$, $40$ and $55$.
+For $n\ge57$ choose its column. Then $d=\frac{n-e}{13}$ is a positive integer and the six products sum to $n$. At $56$ use $(1,2,4,6)$. To check the remaining integers, order $a\le b\le c\le d$. The three successive tests are \mbox{$6a^2\le55$}, \mbox{$3ab+3b^2\le55$} and \mbox{$ab+2(a+b)c+c^2\le55$}. After that, solve for $d$. The eighteen exceptions are $1$, $2$, $3$, $4$, $5$, $7$, $8$, $10$, $11$, $14$, $16$, $19$, $20$, $26$, $31$, $34$, $40$ and $55$.
 
 The leading constant in the mean value is a volume. The sum $\sum_{n\le X}r(n)$ counts the lattice points of determinant at most $X$ in the cone over $T$. Choose real coordinates in which the determinant is \mbox{$y_0^2-y_1^2-y_2^2-y_3^2$}. Then this region has volume $\frac{1}{4}\vol(T)X^2$ and $\Z^4$ has covolume $\frac{\sqrt3}{4}$. This gives the volume term $\frac{1}{\sqrt3}\vol(T)X^2$. The theorem agrees, since the regular ideal tetrahedron has volume \mbox{$\frac{3\sqrt3}{4}L(2,\chi)=1.01494\ldots$}.
 
@@ -387,7 +387,7 @@ Put $y_0=\sum_i x_i+x_5$ and $y_i=x_i+x_5$ for $1\le i\le4$. Then
 The inverse has $2x_5=\sum_{i=1}^4 y_i-y_0$, so the image of $\Z^5$
 consists of the vectors with even coordinate sum. Every integer vector
 of Lorentzian norm $2n$ satisfies this condition. In the Klein ball,
-$u_i=y_i/y_0$, our inequalities become $u_i\ge0$ and $u_i+u_j\le1$
+$u_i=\frac{y_i}{y_0}$, our inequalities become $u_i\ge0$ and $u_i+u_j\le1$
 for $i<j\le4$. They cut out the part of the regular ideal $24$-cell
 in the positive coordinate orthant. This is the right-angled polytope
 $P^4$ of Ratcliffe and Tschantz \cite[\S4, Thm.~7]{RTchamber}. See also Potyagailo and Vinberg \cite[\S3]{PV}. Its five cusps

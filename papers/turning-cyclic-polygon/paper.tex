@@ -36,7 +36,7 @@ Turn a copy of an inscribed polygon about its circumcentre. The initial area gai
 \maketitle
 
 \section{One side at a time}
-The area of a polygon inscribed in the unit circle is $\frac12\sum_j\sin(2\theta_j)$, where $2\theta_j$ are the successive angular gaps. What does $\sum_j\sin^2\theta_j$ measure? Hardy asked this question \cite{Q} after an algebraic argument of Elkies \cite{E}. Keep the first polygon in place and turn a second copy a little \cite{A}.
+The area of a polygon inscribed in the unit circle is $\frac{1}{2}\sum_j\sin(2\theta_j)$, where $2\theta_j$ are the successive angular gaps. What does $\sum_j\sin^2\theta_j$ measure? Hardy asked this question \cite{Q} after an algebraic argument of Elkies \cite{E}. Keep the first polygon in place and turn a second copy a little \cite{A}.
 \begin{center}
 \begin{tikzpicture}[scale=1.13,x=1pt,y=1pt,line cap=round,line join=round,
   font=\footnotesize,
@@ -93,7 +93,7 @@ Let $P$ be a convex cyclic polygon, $R_t$ rotation by $t$ radians about the circ
 \[
   A(t)=A(0)\cos t+\textcolor{crimson}{D}\sin t
   \quad(0\le t\le u_*),\qquad
-  \textcolor{crimson}{D}=\frac14\sum_j\ell_j^2.
+  \textcolor{crimson}{D}=\frac{1}{4}\sum_j\ell_j^2.
 \]
 In particular $A'_+(0)=D$. On the unit circle this is Hardy's sum.
 \end{theorem}
@@ -105,10 +105,10 @@ Let $u$ be the counterclockwise gap from $A$ to its successor $B$. Before the fi
 \]
 since $|AB|^2=2R^2(1-\cos u)$ on a circle of radius $R$. Sum over the sides. A gap larger than $\pi$ causes no difficulty because the areas are signed. At a tie the two coincident vertices contribute a zero edge.
 \end{proof}
-Rotating the whole picture by $-t$ gives $A(-t)=A(t)$. The graph has a corner at zero, with slopes $-D$ and $D$. For a square of side one we get $D=1$ and $A(t)=\cos t+\sin t$ up to the first crossing at $t=\pi/2$.
+Rotating the whole picture by $-t$ gives $A(-t)=A(t)$. The graph has a corner at zero, with slopes $-D$ and $D$. For a square of side one we get $D=1$ and $A(t)=\cos t+\sin t$ up to the first crossing at $t=\frac{\pi}{2}$.
 
 \section{When there is no first crossing}
-Now let $E$ be a nonempty compact set of angles, identified with points on the circle. Write $u_j$ for the lengths of its complementary arcs and $\lambda(E)$ for its angular measure. With $c=R^2/2$, set
+Now let $E$ be a nonempty compact set of angles, identified with points on the circle. Write $u_j$ for the lengths of its complementary arcs and $\lambda(E)$ for its angular measure. With $c=\frac{R^2}{2}$, set
 \[
  A(t)=|\operatorname{conv}(E\cup R_tE)|,\qquad
  A_0=A(0),\qquad D=c\sum_j(1-\cos u_j).
@@ -235,7 +235,7 @@ At $x$ we meet whichever of the two sets is nearer going backwards. Its distance
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}{.39\linewidth}\raggedright\footnotesize
-One pair of gaps, with $a=\pi/2$ and $b=3\pi/4$. The crease lies over $s=t$. Follow the black section at $s=\pi/4$ from right to left. The height falls until $t=s$ and then stays constant.
+One pair of gaps, with $a=\frac{\pi}{2}$ and $b=\frac{3\pi}{4}$. The crease lies over $s=t$. Follow the black section at $s=\frac{\pi}{4}$ from right to left. The height falls until $t=s$ and then stays constant.
 \end{minipage}
 \end{center}
 On a pair of gaps the two backward distances run through a rectangle $[0,a]\times[0,b]$, where $a\le b$. At fixed $s$ the section has integral
@@ -318,20 +318,20 @@ Indeed a gap of length $u$ leaves $(u-s)_+$ radians from which such a walk is po
   \fill[crimson] (.34,0) circle[radius=2.15pt];} & Unequal gaps
 \end{tabular}
 
-\smallskip The square has four gaps of $\pi/2$. In the previous two examples, two gaps of $\pi/3$ drop out first. The two gaps of $2\pi/3$ give the red segment.
+\smallskip The square has four gaps of $\frac{\pi}{2}$. In the previous two examples, two gaps of $\frac{\pi}{3}$ drop out first. The two gaps of $\frac{2\pi}{3}$ give the red segment.
 \end{minipage}
 \end{center}
-Both survival functions reach $\frac{1}{3}$ at $s=\frac{\pi}{3}$. They differ only on $(\frac{\pi}{3},\frac{2\pi}{3})$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$. Since the interval has length $\pi/3$ and both probabilities there are at most $1/3$, the difference is at most $\frac{\pi^2R^2}{3}\,3^{-k}$.
+Both survival functions reach $\frac{1}{3}$ at $s=\frac{\pi}{3}$. They differ only on $(\frac{\pi}{3},\frac{2\pi}{3})$, where the sine is positive. The square therefore has the larger expected hull area for every $k\ge1$. Since the interval has length $\frac{\pi}{3}$ and both probabilities there are at most $\frac{1}{3}$, the difference is at most $\frac{\pi^2R^2}{3}\,3^{-k}$.
 
-More generally, compare any two sets $E,F$ with $n$ points each. Let $a$ be the shortest gap in either set and $\rho=1-na/L$. Up to $a$ both functions equal $1-ns/L$. Afterwards both lie in $[0,\rho]$. It follows at once from \eqref{deficit} that
+More generally, compare any two sets $E,F$ with $n$ points each. Let $a$ be the shortest gap in either set and $\rho=1-\frac{na}{L}$. Up to $a$ both functions equal $1-\frac{ns}{L}$. Afterwards both lie in $[0,\rho]$. It follows at once from \eqref{deficit} that
 \begin{equation}\label{tail}
   |\mathbb E A_k(E)-\mathbb E A_k(F)|\le \pi R^2(L-a)\rho^k .
 \end{equation}
 
 \section{The error after any number of terms}
-Since $\rho<1$, the error in \eqref{tail} is smaller than every inverse power of $k$ as $k\to\infty$. We can therefore compute the entire expansion for the regular polygon. Put $K=L/n$. Then $H(s)=(1-s/K)_+$ and the normalized mean deficit is
+Since $\rho<1$, the error in \eqref{tail} is smaller than every inverse power of $k$ as $k\to\infty$. We can therefore compute the entire expansion for the regular polygon. Put $K=\frac{L}{n}$. Then $H(s)=(1-\frac{s}{K})_+$ and the normalized mean deficit is
 \[
-  J_k=\int_0^K\sin s\,(1-s/K)^k\,ds .
+  J_k=\int_0^K\sin s\,(1-\frac{s}{K})^k\,ds .
 \]
 Write $J_k(f)$ for the integral with a smooth $f$ in place of the sine. Integration by parts gives
 \[
@@ -343,7 +343,7 @@ Apply this first to $f=\sin$, then to $f=\cos$. The values at zero are $0$ and $
 \]
 The same number $t_k$ bounds the whole integral. Indeed
 \[
-    |J_k|\le\int_0^K s(1-s/K)^k\,ds=t_k .
+    |J_k|\le\int_0^K s(1-\frac{s}{K})^k\,ds=t_k .
 \]
 Thus after $m$ substitutions, for every $k\ge1$,
 \[
@@ -362,12 +362,12 @@ and hence
 \[
  \lim_{k\to\infty} k^2(\pi R^2-\mathbb E A_k)=\frac{4\pi^3R^2}{n^2}.
 \]
-For the square and the two quadrilaterals of \S4, $K=\pi/2$. After fifteen turns the first omitted term of the two-term expansion for the square is
+For the square and the two quadrilaterals of \S4, $K=\frac{\pi}{2}$. After fifteen turns the first omitted term of the two-term expansion for the square is
 \[
-           \frac{(\pi/2)^6}{16\cdot17\cdot18\cdot19\cdot20\cdot21}
+           \frac{(\frac{\pi}{2})^6}{16\cdot17\cdot18\cdot19\cdot20\cdot21}
            \simeq 3.84\cdot10^{-7}.
 \]
-Changing the square to either quadrilateral changes the normalized mean deficit by at most $\pi/3^{16}$, less than a fifth of this term.
+Changing the square to either quadrilateral changes the normalized mean deficit by at most $\frac{\pi}{3^{16}}$, less than a fifth of this term.
 
 For $n=1$ we recover the limit for independent uniform points on a circle, a case treated more precisely by B\'elisle~\cite{randomcircle}. For fixed $n$, unequal spacing can change the mean at finite $k$, yet it disappears from every coefficient of the expansion.
 

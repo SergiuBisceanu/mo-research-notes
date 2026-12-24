@@ -16,7 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{paperwidth=7.65in,paperheight=8.97in,top=.63in,bottom=.69in,footskip=22pt,left=.81in,right=.77in}
+\geometry{paperwidth=7.65in,paperheight=9.16in,top=.63in,bottom=.69in,footskip=22pt,left=.81in,right=.77in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.75}{12.0}\selectfont}
@@ -31,7 +31,7 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Let $I(n)$ count distinct interior diagonal intersections of the polygon with vertices $(i,i^2)$, $0\le i<n$. We bound $\binom{n}{4}-I(n)$ between constant multiples of $n^3(\log n)^2$ and $n^3(\log n)^5$. The upper bound uses de la Bret\`eche's count on the Segre cubic. An elementary argument already gives $I(n)\sim n^4/24$.
+Let $I(n)$ count distinct interior diagonal intersections of the polygon with vertices $(i,i^2)$, $0\le i<n$. We bound $\binom{n}{4}-I(n)$ between constant multiples of $n^3(\log n)^2$ and $n^3(\log n)^5$. The upper bound uses de la Bret\`eche's count on the Segre cubic. An elementary argument already gives $I(n)\sim \frac{n^4}{24}$.
 \end{abstract}
 \maketitle
 
@@ -148,9 +148,9 @@ To show that almost every quadruple gives a crossing all its own, we can dispens
 \begin{proposition}
 For each $\varepsilon>0$,
 \[
-       D(n)\ll_\varepsilon n^{23/6+\varepsilon}.
+       D(n)\ll_\varepsilon n^{\frac{23}{6}+\varepsilon}.
 \]
-In particular $I(n)\sim n^4/24$.
+In particular $I(n)\sim \frac{n^4}{24}$.
 \end{proposition}
 \begin{proof}
 Take four vertices whose crossing lies on another diagonal. Translate their parameters to $0,a,a+b,a+b+c$ in increasing order. The two chords are $(0,a+b)$ and $(a,a+b+c)$. Write $(u,v)$ for the third, allowing negative translated parameters. Set
@@ -168,24 +168,24 @@ Use $(v-u)^2=(u+v)^2-4uv$ and complete the square in $b$,
 \end{equation}
 The right side is independent of $b$. Once we know $a,c,\lambda$, a single divisor will determine that middle gap.
 
-Write $\lambda=A/B$ in lowest terms with $B>0$. Integrality gives $B\mid H$ and $B\mid a(H+b)$, so $B\mid\gcd(H,ab)$. Choose $L=\lfloor n^{1/6}\rfloor$. Set aside the triples for which
+Write $\lambda=\frac{A}{B}$ in lowest terms with $B>0$. Integrality gives $B\mid H$ and $B\mid a(H+b)$, so $B\mid\gcd(H,ab)$. Choose $L=\lfloor n^{\frac{1}{6}}\rfloor$. Set aside the triples for which
 \[
-        H<n/L,\qquad \gcd(a,c)>L,\qquad\text{or}\qquad \gcd(H,b)>L .
+        H<\frac{n}{L},\qquad \gcd(a,c)>L,\qquad\text{or}\qquad \gcd(H,b)>L .
 \]
-They number $O(n^3/L)$. The first condition leaves fewer than $n/L$ choices of $a$. For each of the other two, a common divisor $d>L$ leaves $O(n^2/d^2)$ choices of the pair and at most $n$ of the remaining parameter. Sum over $d>L$.
+They number $O(\frac{n^3}{L})$. The first condition leaves fewer than $\frac{n}{L}$ choices of $a$. For each of the other two, a common divisor $d>L$ leaves $O(\frac{n^2}{d^2})$ choices of the pair and at most $n$ of the remaining parameter. Sum over $d>L$.
 
-Otherwise $B\le\gcd(H,a)\gcd(H,b)\le L^2$, since $\gcd(H,a)=\gcd(c,a)$. The difference of any two slopes is at most $2n$ in absolute value, so $|A|\le2nB/H\le2L^3$. Thus there are $O(L^5)$ possible fractions.
+Otherwise $B\le\gcd(H,a)\gcd(H,b)\le L^2$, since $\gcd(H,a)=\gcd(c,a)$. The difference of any two slopes is at most $2n$ in absolute value, so $|A|\le\frac{2nB}{H}\le2L^3$. Thus there are $O(L^5)$ possible fractions.
 Set $U=Bb+(B-A)a+Ac$ and $V=B(v-u)$. Multiplying \eqref{dif} by $B^2$ gives
 \[
               (U-V)(U+V)=4A(B-A)ac=:m .
 \]
 This product is nonzero and $|m|\le24L^6n^2\le24n^3$. Knowing the signed divisor $U-V$ gives $U+V$, then $U$ by addition, and hence $b$.
 
-For each fixed positive integer $k$, the divisor function satisfies $\tau(|m|)^k\ll_k |m|$. Indeed $(e+1)^k\le2^{ke}\le p^e$ for primes $p\ge2^k$, while for each smaller prime $(e+1)^k/p^e$ is bounded independently of $e$. Multiply over prime powers in $|m|$. Taking $k>3/\varepsilon$ leaves $O_\varepsilon(n^\varepsilon)$ signed divisors.
+For each fixed positive integer $k$, the divisor function satisfies $\tau(|m|)^k\ll_k |m|$. Indeed $(e+1)^k\le2^{ke}\le p^e$ for primes $p\ge2^k$, while for each smaller prime $\frac{(e+1)^k}{p^e}$ is bounded independently of $e$. Multiply over prime powers in $|m|$. Taking $k>\frac{3}{\varepsilon}$ leaves $O_\varepsilon(n^\varepsilon)$ signed divisors.
 
 The loss is at most the number of quadruples sharing a crossing. There are at most $n^2$ choices of $a,c$ and $n$ translations. Including the discarded triples gives
 \[
-  D(n)\ll_\varepsilon n^4/L+n^3 L^5 n^\varepsilon\ll_\varepsilon n^{23/6+\varepsilon}.\qedhere
+  D(n)\ll_\varepsilon \frac{n^4}{L}+n^3 L^5 n^\varepsilon\ll_\varepsilon n^{\frac{23}{6}+\varepsilon}.\qedhere
 \]
 \end{proof}
 
@@ -204,19 +204,19 @@ Indeed, divide the two first coordinates by their gcd $k$ and put the smaller fi
                    \left\lfloor\frac{a}{v}\right\rfloor
                    \left\lfloor\frac{b}{v}\right\rfloor .
 \]
-To obtain the loss on this line, subtract the number of heights attained at least twice, which is at most $ab$. Removing the floors costs $O((a+b)K)=O(ab)$ since $\varphi(v)\le v$. The logarithm comes from the sum $\sum_{v\le K}\varphi(v)/v^2$. To see why, divide $\sum_{v\mid h}\varphi(v)=h$ by $h^2$, sum over $h\le K$ and write $h=vj$. This gives
+To obtain the loss on this line, subtract the number of heights attained at least twice, which is at most $ab$. Removing the floors costs $O((a+b)K)=O(ab)$ since $\varphi(v)\le v$. The logarithm comes from the sum $\sum_{v\le K}\frac{\varphi(v)}{v^2}$. To see why, divide $\sum_{v\mid h}\varphi(v)=h$ by $h^2$, sum over $h\le K$ and write $h=vj$. This gives
 \[
- \sum_{h\le K}\frac1h
-   = \sum_{v\le K}\frac{\varphi(v)}{v^2}\sum_{j\le K/v}\frac1{j^2}.
+ \sum_{h\le K}\frac{1}{h}
+   = \sum_{v\le K}\frac{\varphi(v)}{v^2}\sum_{j\le \frac{K}{v}}\frac{1}{j^2}.
 \]
-Completing the inner sum to $\pi^2/6$ costs at most $2v/K$. After multiplication by $\varphi(v)/v^2$ this is at most $2/K$ per summand, hence at most $2$ in all. It follows that
+Completing the inner sum to $\frac{\pi^2}{6}$ costs at most $\frac{2v}{K}$. After multiplication by $\frac{\varphi(v)}{v^2}$ this is at most $\frac{2}{K}$ per summand, hence at most $2$ in all. It follows that
 \[
   \sum_{v\le K}\frac{\varphi(v)}{v^2}
                    =\frac{6}{\pi^2}\log K+O(1).
 \]
 Dropping $v=1$ costs one. The loss is therefore $\frac{6}{\pi^2}ab\log K+O(ab)$. For square boxes compare the finer estimate of Ayyad, Cochrane and Zheng~\cite{ACZ} for ordered equal products.
 
-Replacing $\log K$ by $\log n$ costs at most $O(n^2)$ per line, since $ab\le nK$ and $\log(n/K)\le n/K$. Now $\sum_m m(n-1-m)=\binom{n}{3}$, by counting triples according to their middle vertex. Summation gives
+Replacing $\log K$ by $\log n$ costs at most $O(n^2)$ per line, since $ab\le nK$ and $\log(\frac{n}{K})\le \frac{n}{K}$. Now $\sum_m m(n-1-m)=\binom{n}{3}$, by counting triples according to their middle vertex. Summation gives
 \[
      D_{\mathbb Z}(n)=\frac{n^3\log n}{\pi^2}+O(n^3).
 \]
@@ -224,52 +224,52 @@ Replacing $\log K$ by $\log n$ costs at most $O(n^2)$ per line, since $ab\le nK$
 \section{A second logarithm}
 The integer verticals give us one logarithm. We shall recover as much again for each of about $\log n$ different denominators.
 
-Write $x=m+r/q$ with $1\le r<q$ and $(r,q)=1$. For a chord from $s$ to $t$ with $s<x<t$ put $A=q(x-s)$ and $B=q(t-x)$. By \eqref{height},
+Write $x=m+\frac{r}{q}$ with $1\le r<q$ and $(r,q)=1$. For a chord from $s$ to $t$ with $s<x<t$ put $A=q(x-s)$ and $B=q(t-x)$. By \eqref{height},
 \[
       q^2(y-x^2)=AB,\qquad A\equiv r,\quad B\equiv-r\pmod q .
 \]
-For example, at $x=10/3$ the chords $(0,4),(2,5),(3,10)$ give $10\cdot2=4\cdot5=1\cdot20$. All three meet at $(10/3,40/3)$ and contribute two to the loss.
+For example, at $x=\frac{10}{3}$ the chords $(0,4),(2,5),(3,10)$ give $10\cdot2=4\cdot5=1\cdot20$. All three meet at $(\frac{10}{3},\frac{40}{3})$ and contribute two to the loss.
 
-Put $N=\lfloor n/4\rfloor$ and take $N\le m<2N$. Each class contains $N$ integers in $[1,qN]$. All $N^2$ pairs give chords, since the parameters $s=x-A/q$ and $t=x+B/q$ are integers between $0$ and $3N$. Any side among them contributes no crossing pair. For related work on distinct products in a progression see Xu and Zhou~\cite{XZ}.
+Put $N=\lfloor \frac{n}{4}\rfloor$ and take $N\le m<2N$. Each class contains $N$ integers in $[1,qN]$. All $N^2$ pairs give chords, since the parameters $s=x-\frac{A}{q}$ and $t=x+\frac{B}{q}$ are integers between $0$ and $3N$. Any side among them contributes no crossing pair. For related work on distinct products in a progression see Xu and Zhou~\cite{XZ}.
 
 Use the same parametrization \eqref{ratio} for $A,B$. To ensure that both pairs lie in the prescribed classes, choose $u,v$ with
 \[
-       1\le u<v\le N/2,\qquad (u,v)=1,\qquad
+       1\le u<v\le \frac{N}{2},\qquad (u,v)=1,\qquad
        u\equiv v\pmod q,\qquad (u,q)=1 .
 \]
-Then choose $k,l\le qN/v$ with $ku\equiv r$ and $lu\equiv-r\bmod q$. Each progression gives at least $\lfloor N/v\rfloor\ge N/(2v)$ choices. Indeed, a block of $q$ successive integers contains one solution to each congruence, and $\lfloor N/v\rfloor$ such blocks fit below $qN/v$. The two pairs have the same height, and uniqueness in \eqref{ratio} prevents double counting. Hence the number of crossing pairs on this line is at least
+Then choose $k,l\le \frac{qN}{v}$ with $ku\equiv r$ and $lu\equiv-r\bmod q$. Each progression gives at least $\lfloor \frac{N}{v}\rfloor\ge \frac{N}{2v}$ choices. Indeed, a block of $q$ successive integers contains one solution to each congruence, and $\lfloor \frac{N}{v}\rfloor$ such blocks fit below $\frac{qN}{v}$. The two pairs have the same height, and uniqueness in \eqref{ratio} prevents double counting. Hence the number of crossing pairs on this line is at least
 \[
       \frac{N^2}{4}\sum_{u,v}\frac{1}{v^2}.
 \]
 At most $N^2$ heights must be subtracted. Once the sum exceeds $8$, at least half the displayed bound remains.
 
 \section{Counting the primitive ratios}
-Call $q$ good if $\varphi(q)\ge q/2$. For good $q\le\log N$ we claim, uniformly in $q$, that
+Call $q$ good if $\varphi(q)\ge \frac{q}{2}$. For good $q\le\log N$ we claim, uniformly in $q$, that
 \begin{equation}\label{weighted}
   \sum_{u,v}\frac{1}{v^2}\gg\frac{\log N}{q}.
 \end{equation}
 The same estimate will count the primitive ratios in \eqref{weighted} and then the good denominators. Bounding the odd primes by all odd integers greater than one gives
 \[
   \sum_{p\ \mathrm{prime}}\frac{1}{p^2}
-         \le \frac{\pi^2}{8}-\frac34<\frac{49}{100}.
+         \le \frac{\pi^2}{8}-\frac{3}{4}<\frac{49}{100}.
 \]
 
-Take a dyadic block $V<v\le2V$ with $\sqrt N\le V\le N/4$. Set $H=\lfloor V/(2q)\rfloor$ and $u=v-qa$ for $1\le a\le H$. Then $0<u<v$. Full blocks modulo $q$ give at least $(V/2-q)H$ choices of $(v,a)$ with $(v,q)=1$. For such pairs $\gcd(u,v)=\gcd(a,v)$. The number of pairs excluded by a common prime is at most
+Take a dyadic block $V<v\le2V$ with $\sqrt N\le V\le \frac{N}{4}$. Set $H=\lfloor \frac{V}{2q}\rfloor$ and $u=v-qa$ for $1\le a\le H$. Then $0<u<v$. Full blocks modulo $q$ give at least $(\frac{V}{2}-q)H$ choices of $(v,a)$ with $(v,q)=1$. For such pairs $\gcd(u,v)=\gcd(a,v)$. The number of pairs excluded by a common prime is at most
 \[
- \sum_{p\le H}\left(\frac Vp+1\right)\frac Hp
+ \sum_{p\le H}\left(\frac{V}{p}+1\right)\frac{H}{p}
     \le \frac{49}{100} VH+H(1+\log V).
 \]
-Here $p$ runs over primes. Since $q\le\log N$ and $V\ge\sqrt N$, at least $VH/200$ pairs remain for large $N$. Each contributes at least $1/(4V^2)$. Since $H\asymp V/q$, each block contributes $\gg 1/q$. Summing over the $\gg\log N$ disjoint blocks gives \eqref{weighted}.
+Here $p$ runs over primes. Since $q\le\log N$ and $V\ge\sqrt N$, at least $\frac{VH}{200}$ pairs remain for large $N$. Each contributes at least $\frac{1}{4V^2}$. Since $H\asymp \frac{V}{q}$, each block contributes $\gg \frac{1}{q}$. Summing over the $\gg\log N$ disjoint blocks gives \eqref{weighted}.
 
-It remains to count good denominators. Since $1-\varphi(q)/q$ is the proportion of residues divisible by at least one prime factor of $q$, we have
+It remains to count good denominators. Since $1-\frac{\varphi(q)}{q}$ is the proportion of residues divisible by at least one prime factor of $q$, we have
 \[
  \sum_{q\le Q}\left(1-\frac{\varphi(q)}{q}\right)
- \le\sum_{q\le Q}\sum_{p\mid q}\frac1p
- \le Q\sum_p\frac1{p^2}<\frac{49Q}{100} .
+ \le\sum_{q\le Q}\sum_{p\mid q}\frac{1}{p}
+ \le Q\sum_p\frac{1}{p^2}<\frac{49Q}{100} .
 \]
-Each bad denominator costs more than $1/2$, so at least $Q/50$ are good for integral $Q$.
+Each bad denominator costs more than $\frac{1}{2}$, so at least $\frac{Q}{50}$ are good for integral $Q$.
 
-Now choose $0<c\le1$ so small that the sum in \eqref{weighted} exceeds $8$ whenever $q$ is good and $2\le q\le c\log N$. The loss per line is then $\gg N^2\log N/q$. Each good $q$ supplies $N\varphi(q)\ge Nq/2$ distinct lines. Reduced fractions from different denominators cannot coincide. For a fixed good denominator the gain is therefore at least a constant times
+Now choose $0<c\le1$ so small that the sum in \eqref{weighted} exceeds $8$ whenever $q$ is good and $2\le q\le c\log N$. The loss per line is then $\gg N^2\log \frac{N}{q}$. Each good $q$ supplies $N\varphi(q)\ge \frac{Nq}{2}$ distinct lines. Reduced fractions from different denominators cannot coincide. For a fixed good denominator the gain is therefore at least a constant times
 \[
           \underbrace{Nq}_{\text{lines}}\,
           \underbrace{\frac{N^2\log N}{q}}_{\text{loss per line}}
@@ -279,7 +279,7 @@ The two factors of $q$ have cancelled. Summing over the $\gg\log N$ good denomin
 \[
                D(n)\gg N^3(\log N)^2\gg n^3(\log n)^2 .
 \]
-This completes Theorem~\ref{main}. In particular $D_{\mathbb Z}(n)/D(n)\ll1/\log n$. Almost all of the loss occurs away from the integer verticals.
+This completes Theorem~\ref{main}. In particular $\frac{D_{\mathbb Z}(n)}{D(n)}\ll\frac{1}{\log n}$. Almost all of the loss occurs away from the integer verticals.
 
 The bounds still differ by three powers of $\log n$. The upper bound counts triples at a point of multiplicity $r$, whereas the actual loss grows only quadratically in $r$. Kim's minimum over all convex polygons remains a separate question.
 

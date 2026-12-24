@@ -22,7 +22,7 @@
 \renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \renewcommand{\bibliofont}{\normalfont\fontsize{10.15}{12.7}\selectfont}
 
-\geometry{paperwidth=7.65in,paperheight=8.31in,top=.63in,bottom=.69in,footskip=22pt,left=0.83in,right=0.79in}
+\geometry{paperwidth=7.65in,paperheight=8.39in,top=.63in,bottom=.69in,footskip=22pt,left=0.83in,right=0.79in}
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
@@ -55,9 +55,9 @@ A small $t$ works in every coordinate precisely when the products $s_jv_j$ have 
 
 Conversely, take all the diagonals. Given $x$, take $s_j=\operatorname{sgn}x_j$, choosing either sign at zero. Then
 \[
-          \bigl\|x-\tfrac12s\bigr\|_\infty\le\tfrac12 .
+          \bigl\|x-\frac{1}{2}s\bigr\|_\infty\le\frac{1}{2} .
 \]
-Indeed each coordinate has absolute value $\bigl||x_j|-\frac12\bigr|$ after the step. The diagonals form a basis for $n=1,2$. From $n=3$ on, there are more diagonals than basis vectors.
+Indeed each coordinate has absolute value $\bigl||x_j|-\frac{1}{2}\bigr|$ after the step. The diagonals form a basis for $n=1,2$. From $n=3$ on, there are more diagonals than basis vectors.
 \end{proof}
 
 \newcommand{\cubeedges}{%
@@ -85,7 +85,7 @@ Indeed each coordinate has absolute value $\bigl||x_j|-\frac12\bigr|$ after the 
   \fill[crimson] (2,1.48,1.76) circle[radius=2.2pt] (1.5,.98,1.26) circle[radius=1.7pt];
   \node[right=9pt,crimson] at (2,1.48,1.76) {$x$};
   \draw[crimson,line width=.42pt] (1.5,.98,1.26)--(1.63,.98,.89)--(2.75,.98,.89);
-  \node[crimson,right,inner sep=2pt] at (2.75,.98,.89) {$x-\frac12s$};
+  \node[crimson,right,inner sep=2pt] at (2.75,.98,.89) {$x-\frac{1}{2}s$};
  \end{scope}
 \end{tikzpicture}\par\nobreak\smallskip
 {\footnotesize The three diagonals miss the open corners. A step along the fourth puts $x$ in the smaller cube.}
@@ -106,7 +106,7 @@ For $n\ge2$ the corners X-rayed by a basis are precisely the unions of at most $
 \begin{proof}
 Assign the desired pairs to distinct axes. For the pair assigned to axis $i$, take the representative $s^{(i)}$ with $s^{(i)}_i=1$. Tilt $e_i$ towards that corner by setting
 \[
-             v_i=(1-\eta)e_i+\eta s^{(i)},\qquad 0<\eta<1/n .
+             v_i=(1-\eta)e_i+\eta s^{(i)},\qquad 0<\eta<\frac{1}{n} .
 \]
 Keep the remaining coordinate vectors. They reach no corners, and each tilted vector has precisely the prescribed signs. The matrix tends to the identity as $\eta\to0$. In fact its diagonal entries are $1$ and the other entries in each row have total absolute value at most $(n-1)\eta<1$, so it is invertible throughout the stated range.
 \end{proof}

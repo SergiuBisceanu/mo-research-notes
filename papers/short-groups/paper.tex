@@ -29,7 +29,7 @@
 \newcommand{\idle}{\mathord{\circ}}
 \newcommand{\stopcell}{\mathord{\diamond}}
 \newcommand{\ddelim}{\mathord{\sharp}}
-\newcommand{\legendline}[1]{\par\smallskip{\small #1\par}}
+\newcommand{\legendline}[1]{\par\nobreak\smallskip{\small #1\par}}
 \newtheorem*{result}{Construction}
 \newtheorem{claim}{Lemma}[section]
 \tikzset{ink/.style={line cap=round,line join=round,x=1pt,y=1pt,
@@ -55,11 +55,11 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-The largest order of a finite group presented in \(n\) letters grows
-like the running time of an \(n\)-state busy beaver, up to a constant
-factor in the state budget. So does the largest order of one generator
-of a finite perfect group. Finiteness is undecidable even for residually
-finite \(2\)-groups supplied with a solution to the word problem.
+With \(n\) letters in the relators, the largest order of a finite group
+grows like the running time of an \(n\)-state busy beaver, up to a constant
+factor in the state count. So does the largest order of a generator of a
+finite perfect group. Finiteness is undecidable even for residually finite
+\(2\)-groups with a solution to the word problem.
 \end{abstract}
 \maketitle
 
@@ -75,8 +75,9 @@ Given a presentation of a finite group we can compute its order
 (\S\ref{finish}). Given just the length of the presentation we cannot
 even give a computable upper bound for the order.
 
-Count letters in the relators, writing out powers. An inverse costs one
-letter. Let \(f(n)\) be the largest order of a finite group presentable in
+Count letters in the relators, writing out powers. Thus \(a^4\) costs
+four letters and \(b^{-1}\) costs one. Let \(f(n)\) be the largest order
+of a finite group presentable in
 at most \(n\) letters, and \(f_{\mathrm{perf}}(n)\) the same maximum for
 perfect groups. Sipo\textcommabelow{s}~\cite{S} asks whether \(f\) is
 computable and how fast it grows.
@@ -101,10 +102,10 @@ For some \(c,C>0\) and all sufficiently large \(n\),
 Both \(f\) and \(f_{\mathrm{perf}}\) have Turing degree \(\mathbf 0'\).
 \end{theorem}
 
-With a solution to the word problem we can draw successive balls
-in the Cayley graph. Two equal consecutive balls settle finiteness.
-\commentlink{1252632}{Rauzy} conjectured that even with a finite
-presentation we cannot in general decide whether this will happen.
+A solution to the word problem lets us draw successive balls
+in the Cayley graph. The group is finite exactly when two consecutive
+balls coincide. \commentlink{1252632}{Rauzy} conjectured that even
+with the presentation in hand we cannot decide whether this will happen.
 
 \principalresult
 \begin{second}
@@ -121,7 +122,6 @@ Here \(2\)-group means that every element has order a power of two.
 The presentations are of ordinary discrete groups. The proof of
 Theorem B starts in \S\ref{rauzy}.
 
-\newpage
 \section{Word length and running time}\label{wordclock}
 \commentlink{1251342}{Hamkins} suggested making the order of the
 group bound a \emph{running time}. Given \(p\), present a group
@@ -136,19 +136,19 @@ The difficulty, as \commentlink{1251488}{HJRW} and
 \commentlink{1251505}{Hamkins} noted, is to choose \(N\) large
 enough \emph{before} we know how long \(p\) runs.
 
-Let the computation itself choose the order. In \(\F[x]\) impose
+Let the computation itself choose the order. Over the field \(\F\)
+of two elements, impose on \(\F[x]\) the relations
 \[
             x^{r+1}=0\qquad\text{if \(p\) halts within \(r\) steps.}
 \]
-A first halt at \(t\) leaves the basis \(1,x,\ldots,x^t\) and gives order
-\(2^{t+1}\). Each power can decide its own fate. For \(x^{r+1}\) just run
-\(p\) for \(r\) steps. We want to say this with finitely many relations.
+A first halt at \(t\) leaves the basis \(1,x,\ldots,x^t\), hence \(2^{t+1}\)
+elements. We can decide the fate of any one power \(x^{r+1}\) by
+running \(p\) for \(r\) steps. Can we say all this in finitely many relations?
 
-Use several letters and give the computation the word itself to work
-in. Words form a basis of the free associative algebra over \(\F\).
-Multiplication is concatenation. Impose \(u=v\) with \(|u|=|v|\),
-and \(u=0\). The first lets us substitute in either direction anywhere,
-since \(aub=avb\). The second kills every word containing \(u\).
+Give the computation the word itself to work in. Words form a
+basis of the free associative algebra, with concatenation as product.
+An equality \(u=v\) with \(|u|=|v|\) lets us substitute either way
+since \(aub=avb\). A relation \(u=0\) kills every word containing \(u\).
 For instance, take \(ab=ba,\ aa=0\).
 
 \begin{center}
@@ -177,14 +177,14 @@ For instance, take \(ab=ba,\ aa=0\).
  \node[anchor=west] at (304,10){one nonzero class};
 \end{tikzpicture}
 \end{center}
-Join words related by one substitution. The ideal is spanned by
-differences along edges and by words with an underlined factor. Each
-component contributes one basis vector unless it contains an underline.
-Thus \(bab\ne0\). This graph is finite in each degree. Again the
-difficulty is to bound the last nonzero degree.
+Join words related by one substitution and underline forbidden
+factors. The ideal is spanned by differences along edges and by words
+with an underline. So a whole component vanishes if one word in it
+has an underline. Otherwise it gives one basis vector, since summing
+coefficients on that component kills the ideal. Thus \(bab\ne0\).
 
-Every factor of a nonzero word is nonzero. Its prefixes are even
-linearly independent, one in each degree.
+In each degree the graph is finite. How large can the last nonzero degree be?
+One surviving word of length \(t\) gives \(t+1\) independent prefixes.
 
 \begin{result}
 There is a fixed finite alphabet with a fixed set of relations on
@@ -212,29 +212,28 @@ generator. Varying a word in a fixed group leads to Novikov--Boone
 and Adian--Rabin (\S\S\ref{order}--\ref{ar}). The passage from rings to
 groups also gives Higman's embedding theorem (\S\S\ref{hig}--\ref{units}).
 
-\newpage
 \section{A computation in a block}\label{space}
-There is a nuisance about using a word for a tape. Put \(p\) at the
-left and leave a long blank stretch for the computation. That stretch
-is a word in its own right. If the original word is nonzero, so is
-the blank stretch. Yet it has no idea which program we are running.
+Where on the tape should we put \(p\)? Try the left end, with
+a long blank stretch for the computation. Every factor of a nonzero
+word is nonzero, so the blank stretch must survive on its own. Yet
+it carries no trace of the program whose running time it should measure.
 
 Repeat the input. A \(k\)-bit counter advances once per letter. Its
 \(P=2^k\) readings index a table containing \(p\), padding and one
 delimiter \(\ddelim\). Start anywhere. In \(P\) steps we find a delimiter,
 and in another \(P\) we find the next one. The counter belongs to the
 algebra (\S\ref{ring}), so the alphabet stays fixed as \(p\) grows.
-We put the bits in a slightly curious order, since grouping the letters
-into blocks will make us read the table in long strides (\S\ref{sample}).
+We shall read the table in long strides, so we have to choose the
+order of its bits with care (\S\ref{sample}).
 
-We want a long word to see farther and to run the program longer.
-Give each letter a window of \(h\) input symbols. Let a whole block of
-such letters play the part of one letter at width \(2h\). We get its
-window simply by taking one symbol from each of the first \(2h\) cells.
+A longer word should reveal more of \(p\) and let us run it longer.
+Give each letter a window of \(h\) input symbols. A block of these
+letters will act as one letter of width \(2h\). For its new window
+take the first symbol from each of the first \(2h\) cells.
 
-Now use \emph{all} the cells to check \(2h\) steps. With \(h\) bits we
-can number \(2^h\) cells. Even if we write out the tape afresh after
-each step, the entire computation takes only \(O(h^2)\) squares.
+How much space does that leave for checking \(2h\) steps? With
+\(h\) bits we can number \(2^h\) cells. Even writing out the tape afresh
+after each step takes only \(O(h^2)\) squares.
 
 \begin{center}
 % MO-FIGURE tape
@@ -284,31 +283,32 @@ diagram is that of a one-dimensional cellular automaton~\cite[\S1]{W}.
 Since the head moves at most one square, the three entries above
 any square determine its contents. This is the local idea in Cook's
 construction~\cite{C}. In the first wrong row a wrong square has
-three \emph{correct} squares above it.
+three \emph{correct} squares above it. For instance, in the drawing
+the head enters position \(i\) from \(i-1\). A \(1\) at position \(i\)
+in the next row would betray an error, since that square has yet
+to be written on.
 
-If the window contains a complete program halting within \(2h\)
-steps, declare the new letter zero. We have room for a good deal more.
-One algorithm \(\mathcal A(2h,r)\) decides whether \(r\) is a rule at
-width \(2h\). The halting test is part of this decision. The whole
-algorithm takes polynomial time in \(h\), so its diagram too fits.
+Declare the new letter zero if its window contains a complete
+program that halts within \(2h\) steps. We can check much more in
+the same space. A single algorithm \(\mathcal A(2h,r)\) decides whether
+\(r\) is a rule at width \(2h\). Even with the halting test included,
+it takes polynomial time in \(h\), so its diagram too fits.
 
 Only the rules at the initial width \(H\) are written down. To use
 a rule at \(2H\), exhibit an accepting computation of \(\mathcal A\)
 in a block. The rules at \(H\) check it square by square.
 
-Now suppose we want to use a rule at \(4H\). Its check is a long
-sequence of moves at \(2H\). We have just seen how to carry out
-\emph{each one} of these moves at \(H\). For instance, to approve a
-step of a checking head, \(\mathcal A\) need only inspect two adjacent
-cells. It need never finish the check in which that head is engaged.
-This is why the construction can be iterated (\S\S\ref{table}--\ref{fixed}).
+Now try a rule at \(4H\). Its check is a long sequence of moves
+at \(2H\), but we can already carry out \emph{each one} at \(H\).
+To approve a step of a checking head, \(\mathcal A\) need only inspect
+two adjacent cells. It need never finish that head's check. This
+is why we can iterate (\S\S\ref{table}--\ref{fixed}).
 
 There is an asymmetry here. To prove a word zero we need
 \emph{one} path to an underlined word in the graph of \S\ref{wordclock}.
 To prove it nonzero we must account for \emph{every} path, including
 those that run our computations backwards.
 
-\newpage
 \section{All sufficiently long words and one long word}\label{last}
 Take widths \(H,2H,4H,\ldots\), with \(H\) a large power of two.
 At \(H\) only the first input symbol is prescribed, so we omit the
@@ -375,19 +375,18 @@ we read \(r\) letters, the original length was at most \(L_h(r+4)\).
 % END-FIGURE blocks
 \legendline{Each letter expands to one block. Only cell \(1\) can start a check at the next width.}
 \end{center}
-Suppose \(p\) halts at time \(t\). To kill \emph{all} long words we
-can afford to go as high as we please. At any width
+Suppose \(p\) halts at time \(t\). To bound \emph{all} lengths, go high
+enough to see both the program and the halt. At any width
 \(h>H\) with \(h\ge\max(2P,t)\), every window contains the program
 and every test has time to finish. Thus \(M_h=0\). The right inequality
 gives a finite bound all the way down to \(H\).
 
 To save \emph{one} long word, stop just short of the halt. Take the
-last width \(h<t\), or \(H\) if \(t\le H\). Start with an idle admissible
-block and cut off cell \(1\) and the end marker. The test at \(h\) runs
-out of time (at \(H\) we omit it). The test at \(2h\) would have time,
-but only cell \(1\) can start it. The interior survives. Expand it down
-to \(H\) by the left inequality, obtaining
-
+last width \(h<t\), or \(H\) if \(t\le H\). Cut cell \(1\) and the end
+marker off an idle admissible block. No cell left inside can detect
+the halt at width \(h\), and only the missing cell \(1\) could start
+a check at width \(2h\). The interior survives. Expanding it down to
+\(H\) gives
 \[
                   M_H\ \ge\ M_h\ \ge\ 2^h-1\ \ge\ 2h\ \ge\ t .
 \]
@@ -399,7 +398,6 @@ gives our long word. At \(4H\) there is enough time, but a window
 contains only one delimiter. At \(8H\) every window contains two
 and every admissible letter is zero.
 
-\newpage
 \section{What a letter can see}\label{sample}
 Durand, Romashchenko and Shen~\cite[\S2.3]{D} make a square of
 tiles act as one larger tile. We follow the one-dimensional version
@@ -510,23 +508,22 @@ Cell \(1\) is at counter position \(0\).
 \legendline{For \(h=3\) the six red symbols form the new window. Grey dots mark symbols we skip.}
 \end{center}
 
-The window reads \(\ddelim\,01010\). The very first bit of \(110\)
-has come out wrong! But no test is made. We have seen only one
-delimiter. We need the bits in order only when the window is wide
-enough to see two.
+The window reads \(\ddelim\,01010\). Even the first bit of \(110\)
+is wrong! This does no harm. We run no test until we see
+two delimiters. Only then do we need the bits in order.
 
 A jump of nine is one step followed by a half turn. Two jumps
 cancel the half turns. So the prescription above leaves the even
 symbols of \(W\) in place and moves each odd one halfway round the
-circle. Reading every ninth symbol now gives \(W\) in order.
+circle. For example \(W_1\) moves to place \(9\), whereas
+\(W_2\) stays at place \(2\). Reading every ninth symbol now gives
+\(W\) in order.
 
-\newpage
 \section{One permutation suffices}\label{permutation}
-We want one arrangement that works however often we group.
-In our example we can take the half turn \emph{backwards}.
-At place \(s\) we stored \(W_s\) for even \(s\), and \(W_{s-8}\) for odd
-\(s\), subscripts modulo \(16\). Both are \(W_{(1-8)s}\). A jump of nine
-places therefore advances the index in \(W\) by
+Can one arrangement work through every grouping? Write the
+half turn \emph{backwards}. At place \(s\) we stored \(W_s\) for even \(s\)
+and \(W_{s-8}\) for odd \(s\). With subscripts modulo \(16\), both are
+\(W_{(1-8)s}\). A jump of nine advances the index by
 \[
                     (1-8)(1+8)=1-64\equiv1\pmod{16}.
 \]
@@ -560,9 +557,9 @@ places therefore advances the index in \(W\) by
 block starts. Read along them to get \(\ddelim\,1101\ldots\).}
 \end{center}
 
-On a larger circle the \(64\) might still matter. Keep it. The width
-has doubled to \(6\), so the next block has \(1+2^6=1+64\) letters.
-The factor \(1-64\) is just what we need next.
+On a larger circle \(64\) need not vanish. But the new width is \(6\),
+so the next block has \(1+2^6=1+64\) letters. Writing the half turn
+backwards gave us just the factor we need.
 
 In general let \(d_h\) be the step in \(W\) from the first symbol of one
 letter to the first of the next. A block has \(1+2^h\) letters, so the step between blocks is
@@ -574,9 +571,10 @@ Thus we need only set \(w(s)=W_{(1-2^H)s\bmod P}\) at the outset.
 Changing the origin of a block changes the starting point in \(W\)
 but leaves the step alone.
 
-Now look \emph{inside} a single window of width \(2h\). Its \(2h\) symbols
-are still \(d_h\) apart. This step is odd, so it visits all \(P\) places
-before returning. Two delimiters therefore imply
+The step \emph{between} windows is now \(d_{2h}\). The \(2h\) symbols
+\emph{inside} each new window are still \(d_h\) apart. Since \(d_h\) is
+odd it visits all \(P\) places before returning. If we see two delimiters,
+their separation is at least \(P\), so
 \[
              P<2h\le 2^h,\qquad P\mid 2^h,\qquad d_h\equiv1\pmod P.
 \]
@@ -589,39 +587,37 @@ program. A halt within \(h\) steps makes the letter zero.
 
 \section{Admissible windows}\label{target}
 At \(H\) the counter prescribes only the first symbol of each window.
-Take any doubly infinite sequence of such windows. Group at any
+Take a doubly infinite sequence of such windows. Group at any
 origin and repeat. A word is \emph{admissible} if its windows occur
-in a sequence so obtained.
+consecutively in a sequence so obtained.
 
-For an admissible word \(u\) at width \(2h\), choose any finer windows
-that give its windows on grouping. Write \(E(u)\) for the corresponding
-word of \emph{idle} blocks at width \(h\), with no check in progress.
+Given an admissible word \(u\) at width \(2h\), choose any admissible
+sequence of windows at width \(h\) that gives those of \(u\) on grouping.
+Let \(E(u)\) be the resulting word of \emph{idle} blocks, with no check in progress.
 \begin{claim}\label{transfer}
 \(E(u)=0\) if and only if \(u=0\). Every admissible nonzero word
 at width \(h\), after losing at most \(2L_h\) cells at each end,
 can be changed by substitutions into such an \(E(u)\).
 \end{claim}
 
-\newpage
 \section{How to change a letter}\label{block}
-Stop the computation \emph{at any instant}. We want to be able to
-read a word, even halfway through changing two letters.
+Halfway through changing two letters, which word do we read?
+The answer matters even if we finish the change a moment later.
 
 Take \(ab=ba,\ aa=0\) as in \S\ref{wordclock}. We have \(bab\ne0\).
-Try swapping the last two letters by changing the last \(b\) first,
+Try to swap the last pair one letter at a time, starting on the right.
 \[
                  bab\longrightarrow b\textcolor{crimson}{aa}
                      \longrightarrow bba .
 \]
-An instant at \(baa\) would suffice to prove \(bab=0\).
+The intermediate word \(baa\) would already prove \(bab=0\).
 
-Keep \(ab\) and \(ba\) on two tracks, with the input windows fixed. A single bit \(\epsilon\) on the
-checking head selects which track we read across \emph{both} blocks.
-We can now spend as long as we like preparing and checking the
-other track. The change itself takes one move.
+Keep \(ab\) and \(ba\) on two tracks. One bit \(\epsilon\) on the checking
+head selects which track we read across \emph{both} blocks. We can spend
+as long as we like preparing and checking the other track. The
+change itself takes one move.
 
 \begin{center}
-\vspace*{5pt}
 \begin{tikzpicture}[ink]
  % Both states contain the same four layers. The selected track comes forward.
  \foreach \y/\lbl in {79/track \(0\),52/track \(1\),27/input,5/run}{
@@ -660,8 +656,8 @@ other track. The change itself takes one move.
 \legendline{Each column is a block. Only \(\epsilon\) changes. The two windows and the computation \(\tau\) stay fixed.}
 \end{center}
 
-At width \(h\) call the letters \emph{cells}. Each has a fixed input
-window and a position in the cycle
+Call the letters at width \(h\) \emph{cells}. Each has a window and a
+position in the cycle
 \[
            1,\ 2,\ \ldots,\ q,\ \stopcell,\qquad q=2^h .
 \]
@@ -694,7 +690,6 @@ We may even guess a long computation purporting to justify
 \(ab=aa\). We can never switch to it. Every word we read has just
 one \(a\), even in the middle of a check.
 
-\newpage
 \section{The boundaries of a check}\label{ownership}
 To read two blocks with one bit we must know which cells belong
 to the same check. Point each occupied cell towards the cursor \(B\)
@@ -730,9 +725,10 @@ and during the check itself the arrows look like this.
 
 An arrow joins two cells. Across a join the kind and \(\ell\) agree,
 and \(b\) increases by one at \(\stopcell,1\) and stays fixed elsewhere.
-Follow the arrows in an occupied region with both ends free. They lead to
-\(B\) or \(F\). Two such marks would require a cell with two arrows
-pointing out, which the table forbids.
+Consider \(n\) occupied cells joined by arrows, with both outer
+edges free. There are \(n-1\) arrows. Each \(L\) or \(R\) has one outgoing
+arrow, each \(B\) or \(F\) none. Hence exactly one cell carries
+\(B\) or \(F\), and all arrows lead towards it.
 
 There are four ways to change the marks.
 \[
@@ -779,22 +775,21 @@ a head out of place for its phase) and forbidden pairs are zero.
  \node[above] at (284,40) {free to advance};
 \end{tikzpicture}
 \end{center}
-The left cursor can retreat or wait for the second block. From
-an idle start a check occupies a prefix of every block it has entered.
-It takes only idle cells. Moves leave the two outside edges unchanged.
-Thus two checks never share a block.
+The first cursor wants a second block, but its neighbour is
+occupied. It can retreat or wait. Starting from idle blocks, a check
+takes only idle cells and always occupies a prefix of each block it
+enters. Each move preserves the two outside edges. Thus two checks
+can never occupy even part of the same block.
 
-\newpage
 \section{A failed check}\label{verifier}
 A wrong guess must be harmless. If even one guess could take us
 from an idle word to zero, that word would be zero. So when a test
 fails we simply omit a move. The head can always go back.
 
-There is a catch. In proving the upper bound we are handed a word
-with a check already in progress. The head may be on the far side
-of a test it could never have passed. We want this word to be zero.
-The two requirements are compatible precisely because the missing
-move separates the two sides.
+For the upper bound we face the reverse problem. A word handed
+to us may already have its head on the far side of a test it could
+never have passed. We want \emph{this} word to be zero. The missing
+move lets us treat the two sides differently.
 
 Let the test be \(\phi(a)\), where \(a\) consists of three bits scattered
 about the blocks. Starting at the final marker, the head makes a
@@ -870,16 +865,16 @@ adding a bit twice undoes the addition. From the first entry with
 blank registers one can only walk back and forth along one computation.
 It reaches success exactly when all tests pass.
 
-From an arbitrary point run backwards. Any obstruction exposes a
-zero. Thus in a nonzero word we can always recover the cursor and
-release the cells.
+Now start anywhere and retrace the check. Only a failed gate
+or a nonblank register at a junction can block us. In either case
+we are standing on a zero. Thus in a nonzero word we can always
+recover the cursor and release the cells.
 
-\newpage
 \section{A finite rule table}\label{table}
-There is no need to list the rules at width \(2h\). We need only
-verify the computation offered in support of a \emph{single} rule \(r\).
-For the moment let \(a\) be any program text. We want \(\tau\) to record
-an accepting run of \(a\) on \(2h,r\).
+The head never needs the list of rules at width \(2h\). It has
+only to check the proposed computation for \emph{one} rule \(r\). For
+now let \(a\) be any program text. We want \(\tau\) to record an
+accepting run of \(a\) on \(2h,r\).
 
 Use a fixed one-tape interpreter. On acceptance it returns to the
 origin and freezes in a specified state and symbol. For fixed \(a\),
@@ -940,7 +935,6 @@ position and test index grow, each using at most \(h+1\) bits. We can
 fix \(\kappa=100\) before choosing \(a\). For fixed \(a\) the decision
 takes polynomial time in \(h\).
 
-\newpage
 \section{A fixed point for the verifier}\label{fixed}
 To recognize its own text in row zero the verifier uses Kleene's
 fixed-point trick, as in \cite[\S2.5]{O}. Write \(u[v]\) for the text of program \(u\) with \(v\) attached
@@ -957,17 +951,17 @@ The second, in red, supplies the value of \(x\). Thus
      =D(\mathcal B[\textcolor{crimson}{\mathcal B}],h,r)
      =D(\mathcal A,h,r).
 \]
-When \(\mathcal A\) checks a move that reads a bit of the program
-in row zero, it has the right text to compare it with. It copies \(x\)
-once verbatim and once in quotes. This takes constant time since
-\(x\) is fixed. It never runs the copy.
+Thus \(\mathcal A\) can check a bit of its own text in row zero.
+It copies \(x\) once verbatim and once in quotes. This takes constant
+time since \(x\) is fixed. It never runs the copy.
 
 Choose a power of two \(H\ge16\) so large that for every \(h\ge H\)
 all fields fit, the input uses fewer than \(\frac{T}{4}\) cells and
 the interpreter finishes \(\mathcal A(2h,r)\), including the return
 on acceptance, in fewer than \(T\) steps. This is possible by the
-polynomial bound. Write down only the table at \(H\). In
-\(D(\mathcal A,H,r)\) omit just the test for a halt in the window.
+polynomial bound. Write down only the table at \(H\). At
+this initial width omit the halting test on the window. The copies
+of \(\mathcal A\) tested inside the blocks still include it.
 
 \section{Proof of the block lemma}\label{read}
 \begin{proof}[Proof of Lemma~\ref{transfer}]
@@ -978,10 +972,10 @@ finish, or in what order.
 After each move read the idle bits and, on each occupied region,
 the track selected by its cursor or head. Taking or releasing a cell
 preserves the bit we read. During a check both tracks stay fixed.
-Cross out repetitions in the list of words so obtained. Only the
-switches remain. Each is a legal substitution. Thus however far we
-walk in the graph of \S\ref{wordclock} starting from \(E(u)\), the word
-we read stays in the component of \(u\).
+Cross out consecutive repetitions in the list of words we read.
+Only switches remain. Each switch requires a successful check, so
+each is a legal substitution at width \(2h\). The whole path therefore
+projects to a path in the component of \(u\).
 
 The markings stay legal by \S\ref{ownership}. A check begun on
 idle blocks cannot reach a forbidden register state (\S\ref{verifier}).
@@ -999,7 +993,8 @@ check the zero relation at the underlined factor. Thus \(E(u)=0\).
 Now take any admissible nonzero word. Cut before each cell \(1\)
 with a free left edge. Skipping a cut requires a join into block
 two. We cannot skip two successive cuts, so we lose at most
-\(2L_h\) cells at each end. With fewer than two cuts take the empty word.
+\(2L_h\) cells at each end. If there is only one cut, keep the empty
+word there. With none, the word has length at most \(2L_h\).
 
 By \S\ref{ownership} consecutive cuts enclose an idle block, a cursor
 \(L^*B\) followed by the idle remainder of its last block, or a check
@@ -1013,18 +1008,18 @@ Since \(E(u)\) is nonzero, so is \(u\).
 
 Together with \S\ref{last} this proves the construction of \S\ref{wordclock}.
 
-\newpage
 \section{The counter in the algebra}\label{ring}
-So far we have agreed to count only words that fit the input.
-We must make the others zero. Put the counter \emph{between}
-letters. Then \(abc\) starting at \(s\) gives four readings modulo
-\(P\), namely \(s,s+1,s+2,s+3\).
+So far we have counted only words that fit the input. We want
+the algebra itself to kill every other word. Put the counter
+\emph{between} letters. A word of length three, say \(abc\), now gives
+four readings \(s,s+1,s+2,s+3\) modulo \(P\).
 
 Let \(A\) be the initial alphabet, \(B_0\) its word algebra,
 \(\sigma(a)\) the first symbol of \(a\in A\), and \(w(s)\) the table
 entry at \(s\). Think of \(e_s\) as selecting the starting place \(s\).
 Then \(e_s a\) should vanish if \(\sigma(a)\ne w(s)\). Reading \(a\)
-advances us one place. We can specify this step by either endpoint,
+advances us one place. Selecting the starting place
+before this step is the same as selecting the endpoint afterwards,
 \[
                         e_s a = a e_{s+1}.
 \]
@@ -1073,6 +1068,10 @@ is graded, with the letters in degree one and the \(z_i\) in degree zero.
       arc[start angle={\ang+22.5},delta angle=-45,x radius=49pt,y radius=29pt]--cycle;
    \node[\fg,font=\normalsize] at ({64*cos(\ang)},{38.5*sin(\ang)}) {\(\m\)};
    \node[font=\footnotesize] at ({38*cos(\ang)},{17*sin(\ang)-1}) {\(\i\)};}
+ % Carry the matching tint over the front edge of the two active sectors.
+ \filldraw[draw=crimson!74!black,fill=crimson!72!black,line width=.54pt]
+    (79,0) arc[start angle=0,delta angle=-67.5,x radius=79pt,y radius=48pt]
+    --++(0,-6) arc[start angle=-67.5,delta angle=67.5,x radius=79pt,y radius=48pt]--cycle;
  \foreach \a in {-22.5,-67.5,-112.5,-157.5}
     \draw[black!55,line width=.47pt] ({79*cos(\a)},{48*sin(\a)})--++(0,-6);
  \foreach \a/\m in {45/a,0/b,-45/c}{
@@ -1089,7 +1088,7 @@ is graded, with the letters in degree one and the \(z_i\) in degree zero.
    \ifnum\i=1\def\rowink{crimson}\fi
    \ifnum\i=4\def\colink{crimson}\fi
    \node[left,font=\footnotesize,\rowink] at (-3,90-12*\i) {\i};
-   \node[above,font=\footnotesize,\colink] at (6+12*\i,98) {\i};
+   \node[above,font=\footnotesize,\colink] at (6+12*\i,100) {\i};
    \pgfmathtruncatemacro{\j}{mod(\i+3,8)}
    \fill[black!20] (12*\j,84-12*\i) rectangle ++(12,12);}
  \foreach \i in {0,...,8}\draw[black!32,line width=.46pt]
@@ -1105,16 +1104,16 @@ reads \(0,1,1\). The other shifts by three, in grey, have the wrong symbols.}
 \end{center}
 
 Move the bits left by \eqref{carry} and expand. The terms \(e_s u\)
-span \(R\). Each is zero unless \(u\) is nonzero in \(B_0\) and its
-input agrees with the table starting at \(s\). Thus \(M_H<\infty\)
+span \(R\). To survive, \(u\) must be nonzero in \(B_0\) and its input
+must agree with the table starting at \(s\). Thus \(M_H<\infty\)
 implies that \(R\) is finite-dimensional over \(\F\).
 
 In the picture \(a,b,c\) carry \(0,1,1\), so \(e_1abc=ae_2bc=abe_3c=abc\,e_4\).
 Starting instead at \(4\) gives \(0,1,0\). The first two steps are legal,
 but \(e_6 c=0\). Thus \(e_4abc=0\).
 
-\newpage
 \section{A basis for the algebra}\label{witness}
+Could the counter have killed a word we meant to keep?
 In matrices over \(B_0\), let rows be starting places and columns
 finishing places. The path for \(abc\) gives \(E_{12}E_{23}E_{34}=E_{14}\).
 Send \(z_i\) to the diagonal of the \(i\)-th bits and put
@@ -1144,9 +1143,10 @@ nonzero elements in degrees \(0,\ldots,t\). Hence
 \]
 
 \section{Multiplication as a commutator}\label{group}
-If \(p\) halts, \((R,+)\) is already a finite group of the right size. The
-prefixes alone force us to use at least \(t+1\) generators. To get by
-with \(1\), the alphabet and the counter bits we must be able to multiply.
+On halting we already have a finite group of the right size,
+namely \((R,+)\). But its dimension over \(\F\) is at least \(t+1\),
+so even a generating set would be too expensive. How can we
+recover all the products from just \(1\), the letters and the counter bits?
 Put \(X=I+uE_{12}\) and \(Y=I+vE_{23}\).
 
 \smallskip
@@ -1214,7 +1214,6 @@ Over any unital ring \(T\) put \(t_{ij}(u)=I+uE_{ij}\) for \(i\ne j\). The calcu
 \end{align*}
 The path for \(abc\) now gives \([[t_{12}(a),t_{23}(b)],t_{34}(c)]=t_{14}(abc)\).
 
-\newpage
 \section{A short presentation for the Steinberg group}\label{presentation}
 Take these three identities as defining relations on symbols
 \(x_{ij}(u)\), with \(1\le i\ne j\le5\) and \(u\in T\). This gives
@@ -1224,9 +1223,9 @@ from which we can read off \(u\). Thus \(u\mapsto x_{12}(u)\)
 embeds \((T,+)\). Taking \(v=1\) in the second relation writes
 every generator as a commutator, so the group is perfect.
 
-When \(T\) is finite the matrix image is finite. We need the
-same for the abstract group, kernel and all. This is
-\cite[Lemma~17]{KS}. We give an elementary proof in \S\ref{finite}.
+For finite \(T\) the matrix image is finite. We also need the kernel
+to be finite \cite[Lemma~17]{KS}. We give an elementary proof
+in \S\ref{finite}.
 
 The definition uses twenty generators for each element of \(R\).
 For a shorter presentation, follow the calculation of the relations
@@ -1260,7 +1259,10 @@ and word of length at most two, including \(1\). Set each square
 equal to \(1\), impose commutation for roots \(ij,kl\) with \(j\ne k\),
 \(i\ne l\), and impose the product relation when the two lengths sum
 to at most two. This costs \(O((1+r)^4)\) letters. We prove that
-these relations suffice in \S\ref{cuts}.
+these relations suffice in \S\ref{cuts}. Why stop at length two?
+A two-letter word has just one interior cut. From length three
+onwards a second cut lets us compare all the possible choices of
+intermediate index.
 
 Now give each gate a name in each of the \(5\cdot4=20\) roots,
 at most \(100\) letters per gate. The product relation lets us
@@ -1281,11 +1283,10 @@ outputs. Even \(r^4=O(\frac{2^k}{k})\). It remains to compute the
 three sums \(D_\lambda=\sum_{w(s)=\lambda}e_s\) of \S\ref{ring}.
 There are \(2^k\) summands in all. We need to save a factor of \(k\).
 
-\newpage
 \section{The cost of the input table}\label{cost}
-A single letter can specify a whole row of bits once we have named
-it. Lupanov's idea~\cite{L} is to choose rows so short that we can afford
-to name them all.
+A letter can specify a whole row of bits once we have named the row.
+Lupanov's idea~\cite{L} is to make the rows short enough to name
+every possible pattern.
 Arrange \(256\) bits of \([w(s)=\lambda]\) in \(64\) rows of four.
 There are only \(16\) possible rows. Compute each just once.
 
@@ -1332,15 +1333,14 @@ the indicated bits. Thus \(e_{4i+j}=\rho_i\gamma_j\).
    \draw[run] (311,-26.25)..controls (330,-26.25) and (337,\y)..(352,\y);
    \node[anchor=west,font=\normalsize] at (358,\y) {\(\rho_\i\,\textcolor{crimson}{B}\)};}
 \end{tikzpicture}
-\legendline{The first eight rows of a sample table. The pattern \(1010\) selects columns \(0\) and \(2\).}
+\legendline{The first eight rows. In rows \(0,3,6\) the pattern \(1010\) selects columns \(0\) and \(2\).}
 \end{center}
 
-For the pattern \(1010\) form \(B=\gamma_0+\gamma_2\). The contribution
-of row \(3\) to \(D_\lambda\) is
+Write \(B=\gamma_0+\gamma_2\). Row \(3\) contributes
 \[
-             \rho_3 B=\rho_3\gamma_0+\rho_3\gamma_2=e_{12}+e_{14}.
+             \rho_3 B=\rho_3\gamma_0+\rho_3\gamma_2=e_{12}+e_{14}
 \]
-The same \(B\) works in rows \(0\) and \(6\). Name \(x_{23}(B)\)
+to \(D_\lambda\). The same \(B\) works in rows \(0\) and \(6\). Name \(x_{23}(B)\)
 by adding the relator \(x_{23}(\gamma_0)x_{23}(\gamma_2)y^{-1}\).
 The three rows now contribute
 \[
@@ -1379,14 +1379,14 @@ Since \(P=\Theta(m+1)\), Lemma~\ref{gates} gives a presentation of
 It is finite precisely when \(U(p)\) halts, and then
 \(|G_p|\ge |R|\ge 2^{t+1}\).
 
-\newpage
 \section{Finiteness over a finite ring}\label{finite}
 Suppose \(T\) is finite. In \(G=\St_5(T)\) write \(X_{ij}\) for the
 finite subgroup of all \(x_{ij}(a)\), \(a\in T\). Let \(U,V\) be the
 subgroups generated by the \(X_{ij}\) above and below the diagonal.
 
-Both are finite. In \(U\), commuting two factors past each other
-introduces a correction farther from the diagonal than either.
+Both are finite. In \(U\), interchanging two factors at distances
+\(a,b\) above the diagonal introduces at most one correction, at
+distance \(a+b\).
 Thus the subgroup generated at distances at least \(d+1\) is normal
 in the one for \(d\), with quotient generated by finitely many
 commuting finite subgroups. Descend from \(d=5\).
@@ -1409,8 +1409,8 @@ joining indices \(2,3\) to the other three.
      \draw[white,line width=.65pt]
         (15.5*\i,0)--++(0,77.5) (0,15.5*\i)--++(77.5,0);
     }
-    \draw[black!78,line width=.78pt] (1,77.5)--(-3,77.5)--(-3,0)--(1,0)
-         (76.5,77.5)--(80.5,77.5)--(80.5,0)--(76.5,0);
+    \draw[black!78,line width=.78pt] (.5,79.7)--(-4,79.7)--(-4,-2.2)--(.5,-2.2)
+         (77,79.7)--(81.5,79.7)--(81.5,-2.2)--(77,-2.2);
     \foreach \i/\a/\b in {0/2/1,1/3/2,2/1/3,3/4/4,4/5/5}{
       \node at (7.75+15.5*\i,69.75-15.5*\i){\ifnum\x=0 \a\else \b\fi};
     }
@@ -1423,9 +1423,9 @@ joining indices \(2,3\) to the other three.
       \fill[crimson!74!black] (13,13.9)--(15.5,15.5)--(15.5,0)--(13,-1.6)--cycle;
       \fill[crimson] (-2.5,-1.6) rectangle (13,13.9);
    \end{scope}}
- \node at (38.75,-12){Indices \(2,3\mid 1,4,5\)};
- \node at (172.75,-12){\(U=\textcolor{crimson}{X_{23}}U_0\)};
- \node at (306.75,-12){\(V=\textcolor{crimson}{X_{32}}V_0\)};
+ \node at (38.75,-14){Indices \(2,3\mid 1,4,5\)};
+ \node at (172.75,-14){\(U=\textcolor{crimson}{X_{23}}U_0\)};
+ \node at (306.75,-14){\(V=\textcolor{crimson}{X_{32}}V_0\)};
 \end{tikzpicture}
 \legendline{Listing \(2,3\) first puts the two rectangles in opposite corners. The red
 positions in the upper and lower triangles are the roots \(23\) and \(32\).}
@@ -1452,8 +1452,10 @@ of length at most \(\sum_{x\in A}(\operatorname{ord}(x)-1)\).
 This proves that \(K\) is finite.
 
 To pass from \(K\) to \(G\) use Tavgen's argument \cite[\S7]{V}.
-The sets \((X_{23}X_{32})^m\) increase to \(K\), so choose \(m\) large
-enough for equality, simultaneously for all four adjacent pairs. Omit the indicated root in each triangle to get \(U_0,V_0\).
+The sets \((X_{23}X_{32})^m\) increase to the finite group \(K\), so
+eventually they equal it. Choose one \(m\) that works for all four
+adjacent pairs. In the case \(2,3\) omit the highlighted roots
+from the generating sets of \(U,V\) to get \(U_0,V_0\).
 Conjugating any remaining upper root subgroup by \(X_{23}\) or
 \(X_{32}\) introduces at most one more root subgroup in \(U_0\),
 since no index lies between \(2\) and \(3\). Likewise below.
@@ -1461,12 +1463,10 @@ Thus \(K\) normalizes both \(U_0,V_0\) and, as sets,
 \[
               (UV)^m=(X_{23}X_{32})^m(U_0V_0)^m=K(U_0V_0)^m.
 \]
-The same finite set \((UV)^m\) is therefore stable under left
-multiplication by every adjacent root subgroup. These generate
-\(G\) by successive commutators. As \(1\in(UV)^m\), we have
-\(G=(UV)^m\). \hfill\(\square\)
+Thus left multiplication by any adjacent root subgroup preserves
+the same finite set \((UV)^m\). These subgroups generate \(G\) by
+successive commutators. As \(1\in(UV)^m\), we conclude \(G=(UV)^m\). \hfill\(\square\)
 
-\newpage
 \section{Moving a cut in a word}\label{cuts}
 To finish the proof of Lemma~\ref{gates}, we follow \cite[Theorem~4.1]{O}. Denote
 the root element for \(w\) by \(X_{ij}(w)\). For longer words \(w=uv\) set
@@ -1513,8 +1513,9 @@ both \(c\) and \(d=[a,b]\), by induction. Consequently
 \[
               [a,[b,c]]=[[a,b],c].
 \]
-Indeed \(aea^{-1}=[db,c]=e[d,c]\), and \(e\) commutes with
-\([d,c]\). To change just the index, go by way of another cut.
+Indeed \(aea^{-1}=[db,c]=ded^{-1}[d,c]=e[d,c]\).
+Multiplying on the right by \(e^{-1}\) leaves \([d,c]\) since \(e\)
+commutes with both its factors. To change just the index, go by way of another cut.
 Here we need a fifth index, distinct from both choices at the first cut.
 For example,
 \[
@@ -1527,8 +1528,7 @@ index at either cut.
 
 To prove a prescribed commutation, split a word of length \(m+1\)
 through an index outside the four in question. If the other word
-has length at most \(m\), its root element commutes with both factors
-by induction. For two words of length \(m+1\), split one and apply
+has length at most \(m\), induction gives commutation with both factors. For two words of length \(m+1\), split one and apply
 the result just proved. This completes the induction.
 
 For an end cut use the same three-piece identity with the first or
@@ -1544,7 +1544,6 @@ commutators commute with all the factors on both sides, so the rule
 extends by distributivity. We obtain all Steinberg relations and
 hence the inverse map. \hfill\(\square\)
 
-\newpage
 \section{Counting programs and presentations}\label{finish}
 Put \(m=\lfloor cn\log n\rfloor\). Since \(\frac{m}{\log m}\sim cn\), for small
 \(c>0\) and large \(n\) every program of at most \(m\) bits fits in
@@ -1556,13 +1555,14 @@ Conversely, an unused generator gives a map onto \(\Z\). Number at
 most \(n\) generators and drop empty relators. An index, sign and
 separator per letter and a header cost \(O(n\log n)\) bits. Search for
 \begin{itemize}
-\item a finite quotient \(Q\), given by a table and a generating tuple
-satisfying the relators, and
-\item a finite list \(W\) of words including \(1\), provably closed in \(G\)
-under appending generators and their inverses.
+\item a finite group table \(Q\) with a generating tuple satisfying the relators, and
+\item a finite list \(W\) of words containing \(1\), provably closed in \(G\)
+under right multiplication by generators and their inverses.
 \end{itemize}
-Enumerate proofs as products of conjugates of relators and their
-inverses. Reading one letter at a time we never leave the list. Hence
+For each \(w\in W\) and generator or inverse \(a\), certify \(wa=w'\)
+for some \(w'\in W\) by writing \(wa(w')^{-1}\) as a product of conjugates
+of relators and their inverses. Reading one letter at a time we
+never leave the list. Hence
 \(|Q|\le |G|\le |W|\). For finite \(G\) take \(Q=G\) and one word per element.
 When the bounds meet at \(N\), wait \(N\) steps and halt. Thus
 \(N\le\BB(\lceil Cn\log n\rceil)\).
@@ -1589,9 +1589,9 @@ shared tree of depth \(b\).
    \draw[point] (8,\y) circle(2.35pt);
  }
  \draw[run,black!75] (79,11)--(96,11);
- % Leave a little more room for the first fork on the selected path.
+ % Read from the leaf to the root. Give the first fork enough room.
  \def\branch#1#2#3#4#5{%
-   \draw[black!44,line width=.57pt] (#1,#3)--(#2,#5)--(#1,#4);
+   \draw[black!49,line width=.57pt] (#1,#3)--(#2,#5)--(#1,#4);
    \fill[black!70] (#1,#3) circle(1.05pt) (#1,#4) circle(1.05pt);}
  \foreach \a/\b/\c in {35/31/33,27/23/25,19/11/15,7/3/5,-3/-7/-5,-11/-19/-15,-23/-27/-25,-31/-35/-33}
    {\branch{100}{140}{\a}{\b}{\c}}
@@ -1601,17 +1601,18 @@ shared tree of depth \(b\).
  \branch{192}{256}{-10}{-29}{-19.5}
  \branch{256}{332}{19.5}{-19.5}{0}
  \foreach \x/\xx/\y/\yy/\bit in {100/140/11/15/1,140/192/15/10/0,192/256/10/19.5/1,256/332/19.5/0/0}{
-   \draw[black!55,densely dotted,line width=.52pt]
-     ({(\x+\xx)/2},37.5)--({(\x+\xx)/2},{(\y+\yy)/2+2});
    \node[crimson,font=\normalsize] at ({(\x+\xx)/2},44){\(\bit\)};
+   \draw[black!60,densely dotted,line width=.52pt]
+     ({(\x+\xx)/2},37.5)--({(\x+\xx)/2},{(\y+\yy)/2+3});
    \draw[crimson,line width=1.32pt] (\x,\y)--(\xx,\yy);
+   \draw[sweep] (\x,\y)--({.42*\x+.58*\xx},{.42*\y+.58*\yy});
    \fill[crimson] (\x,\y) circle(2.15pt);
  }
  \fill[crimson] (332,0) circle(2.15pt);
  \node[right] at (337,0){root};
  \node[anchor=east] at (88,44){bits printed};
 \end{tikzpicture}
-\legendline{One jump specifies all four bits. Rows \(0,3,6\) of \S\ref{cost} all choose the leaf for \(1010\).}
+\legendline{Rows \(0,3,6\) of \S\ref{cost} choose the same leaf. Its path to the root prints \(1010\).}
 \end{center}
 Walk to the root, printing \(0\) from an upper child and \(1\) from
 a lower one. A fixed routine saves the bits and increments \(i\) on tape.
@@ -1620,28 +1621,27 @@ the search. The tree has \(2^{b+1}-1<2n\) states, the chain one per row.
 Binary coding costs a constant factor, so \(N\le\steps(\lceil Cn\rceil)\).
 
 \section{One query}\label{degree}
-Run all the searches of budget \(n\) together, writing down each new
-record. The last number written is \(f(n)\). The difficulty is knowing
-it was the last. A halting oracle picks out the searches that finish.
+There are finitely many presentations to try at budget \(n\).
+Run their searches in parallel, writing down each new record.
+The last is \(f(n)\). How do we know it was the last? A halting
+oracle tells us which searches finish. For \(f_{\mathrm{perf}}\) use the
+multiplication table to check that the commutators generate the group.
 
 Conversely, compute a budget \(n\) for \(G_p\). For any \(F\ge f_{\mathrm{perf}}\),
 \[
        U(p)\text{ halts}\quad\Longleftrightarrow\quad
        U(p)\text{ halts within } F(n)\text{ steps}.
 \]
-One value suffices. In the search for \(f_{\mathrm{perf}}\) we also require proofs
-that the generators die in the abelianization. \hfill\(\square\)
+Thus one value of either function suffices to decide halting. \hfill\(\square\)
 
-\newpage
 \section{Finiteness with a solution to the word problem}\label{rauzy}
-An upper bound on \(|G|\) in the finite case tells us how far to look
-for finite quotients. It need not tell us when we have found \(G\).
-As \commentlink{1251331}{Nyberg Brodda} observed, even recognizing
-the trivial group is undecidable.
+Suppose we know that \(G\), if finite, has order at most \(b\).
+We can list all its quotients of order at most \(b\). How do we
+recognize \(G\) itself on this list? As \commentlink{1251331}{Nyberg Brodda}
+observed, even recognizing the trivial group is undecidable.
 
-Give us a solution to the word problem and the situation changes.
-With an upper bound \(b\) for the finite case, draw the balls
-\(B_r\) about \(1\) in the Cayley graph until
+With a solution to the word problem we can dispense with the
+list. Draw balls \(B_r\) about \(1\) in the Cayley graph until
 \[
              B_{r+1}=B_r\qquad\text{or}\qquad |B_r|>b .
 \]
@@ -1656,20 +1656,22 @@ in which \(w\) moves a point. Both searches use only the finite
 presentation. A nonidentity element has nonidentity image in some
 finite group, so one of the searches succeeds.
 
-The position counter in Theorem A made the program cheap to
-write down. It gave us no such separation theorem. Here we pay
-more for the presentation and put \(p\) in the program which checks
-the next table of relations. This lets us keep the colours and the
-odd block lengths of OpenAI's periodic-group construction \cite{O},
-on which the residual-finiteness proof \cite{RF} depends.
+For Theorem~B we must therefore arrange that finite quotients
+separate points. The counter in Theorem~A made \(p\) cheap to write
+down, but it gave us no such separation theorem. Instead we put
+\(p\) in the program that checks the next table of relations. This
+costs more letters. It lets us use two features of OpenAI's
+construction \cite{O,RF}. Colours give cancellation in high powers of a matrix
+(\S\ref{colours}). Odd block lengths help separate elements
+invisible to matrices (\S\ref{detect}).
 
 Each level again has its own alphabet and finite table. A letter of
 level \(j+1\) expands to a block at level \(j\). There is no longer an
 input window. The same program is available to every block. We
-add one instruction.
+add one instruction, writing \(h_j\) for the width at level \(j\).
 \begin{quote}
 At level \(j\), if \(U(p)\) halts within \(h_j\) steps, declare every
-letter zero. Keep all substitutions.
+letter zero. Leave all the substitution rules in place.
 \end{quote}
 \begin{center}
 \begin{tikzpicture}[ink]
@@ -1692,10 +1694,10 @@ letter zero. Keep all substitutions.
  \draw[run] (287,3)--(254,3);
  \node at (350,3){\(\cdots\)};
 \end{tikzpicture}
-\end{center}
 \legendline{A halt at time \(h_2<t\le h_3\) leaves only scalars at level \(3\).
 A bound on nonzero word length passes from right to left along the
 arrows. Only level \(0\) is printed.}
+\end{center}
 \section{The initial width}\label{uniform}
 We give the details needed to vary the program in \cite[\S2.5]{O}.
 Keep \(c=10000,\ k=10,\ D>10(c+1)(k+1)\) fixed, as in
@@ -1713,7 +1715,6 @@ rule may require reading a bit of \(a\). It never requires running
                    \text{ halts within }h\text{ steps}\,\bigr].
 \]
 
-\newpage
 The program for the old predicate would fail to recognize the
 new zeros. We must put the new test into the program whose text
 the rules inspect.
@@ -1745,7 +1746,7 @@ letter. We can start at
 \[
                  h_0=H+\lceil A\log(m+2)\rceil .
 \]
-Choose \(A>10d\) with \(d\ge1\). For all \(h\ge h_0\) we have
+Choose an integer \(A>10d\) with \(d\ge1\). For all \(h\ge h_0\) we have
 \(m+2\le2^{\frac{h}{A}}\). Hence for large enough fixed \(H\) the input
 length and running time are both less than \(\frac{1}{4}T_h\), where
 \(T_h=2^{\lfloor\frac{h}{5}\rfloor}\) is the time allowed in \cite{O}.
@@ -1755,8 +1756,8 @@ block accepts exactly the rules of the next table.
 \section{The first level at which all letters vanish}\label{vanish}
 Let \(A_j\) be the unital \(\F\)-algebra of level \(j\). Put \(R=A_0\)
 and let \(I\) be its positive-degree ideal. Suppose \(U(p)\) halts
-at time \(t\), and take the least \(J\) with \(h_J\ge t\). Then \(A_J=\F\).
-If \(J=0\) we are done.
+at time \(t\), and take the least \(J\) with \(h_J\ge t\). Every
+letter at that level vanishes, so \(A_J=\F\). If \(J=0\) we are done.
 
 For \(j<J\) the substitution \(E_j\) expands each letter into
 \(L_j=2\cdot2^{h_j}+1\) letters and gives a homomorphism
@@ -1781,7 +1782,6 @@ Necessarily \(u\ne0\). A length bound \(M\) at level \(j+1\)
 therefore gives \(\max\{N_j,2B_j+L_jM\}\) at level \(j\). Starting
 with zero at \(J\) gives a finite \(R\) and a nilpotent \(I\).
 
-\newpage
 \section{When the computation runs for ever}\label{colours}
 If \(U(p)\) runs for ever, the extra test is always false. The text
 in row zero has changed, but \cite[(2.7)]{O} asks only that this
@@ -1789,8 +1789,9 @@ text recognize the table defined with that very text as data.
 Thus \cite[Proposition~2.2]{O} applies. Nonzero letters at arbitrarily
 high levels expand to nonzero words of unbounded length in \(R\).
 
-We recall the proof that every square matrix over \(I\) is
-nilpotent \cite[Theorem~3.7]{O}. Write
+Why should every square matrix over \(I\) be nilpotent while
+\(I\) itself has arbitrarily long nonzero products? We recall the
+cancellation argument of \cite[Theorem~3.7]{O}. Write
 \[
              T=\sum_i A_i[v_i],\qquad A_i\in M_d(\F),\quad |v_i|>0 .
 \]
@@ -1809,8 +1810,8 @@ and interchanging them pairs off equal terms in characteristic two.
 Choose the first long stretch in the word with colours erased.
 Every permutation selects the same stretch \cite[Lemmas~3.2--3.3]{O}.
 
-A fixed alphabet runs out of colours. Cut as in \S\ref{vanish} and sum
-one level higher. An interval gives at most \(k\) letters there, but its
+What if \(d^2\) exceeds the number of colours? Cut as in
+\S\ref{vanish} and sum one level higher. An interval gives at most \(k\) letters there, but its
 weight belongs to the whole interval. Remember the prefix read so
 far and multiply by the weight just once, at the end. Over \(\Sigma_j\)
 this increases the dimension by a factor at
@@ -1846,17 +1847,16 @@ or suffix untouched. That common piece fixes the position of the
 whole word. Hence for long \(u,v\) with \(uv\ne0\), the end
 \(\tau(u)=\sigma(u)+|u|\) equals \(\sigma(v)\) modulo \(b\).
 
-\newpage
 \section{Detecting the Steinberg kernel}\label{detect}
-In the infinite case the finite rings \(R/R_{\ge d}\) detect every
-nonidentity matrix. To separate elements of \(\Gamma_p=\St_{12}(R)\)
-with the \emph{same} matrix, the proof of \cite[Theorem~6.4]{RF}
-uses the odd periods just found.
+The finite rings \(R/R_{\ge d}\) detect every nonidentity matrix.
+What if \(z\in\Gamma_p=\St_{12}(R)\) dies in every truncation?
+We follow \cite[Theorem~6.4]{RF} and show its order divides both a
+power of two and an odd period from \S\ref{odd}.
 
 Allow arbitrarily many spare indices, that is, work in the stable
 Steinberg group. Its matrix kernel is central \cite[Lemma~3.2]{RF}.
-Suppose \(z\) dies in every truncation. It belongs to this kernel
-and reduces to \(1\) in degree zero. Replace each homogeneous
+Take such a \(z\). It belongs to this kernel and reduces to \(1\)
+in degree zero. Replace each homogeneous
 entry \(u\) of degree \(d\) by \(uC_b^d\), where \(C_b\) is the cyclic
 shift on \(b\) places. Expand blocks into roots to get \(W_z(C_b)\).
 This is a graded transfer in the sense of Weibel \cite[\S1]{We}.
@@ -1910,10 +1910,11 @@ for some \(a\). Now \(z=g^{2^a}\) has trivial matrix and trivial reduction
 in degree zero. For large \(b=2^j\), cutting the cycle and triangularizing
 as in \S\ref{detect} give \(1=W_z(C_b)=z^b\), in the finite case too.
 
-Finally \(K_p\) inherits residual finiteness from \(\Gamma_p\), and by
-finite index also its property \(\mathrm{(T)}\) \cite[Theorem~6.2]{EJ}.\hfill\(\square\)
+By \S\ref{detect} the finite Steinberg groups of the truncations
+separate points of \(K_p\). Thus \S\ref{rauzy} solves its word problem
+uniformly. By finite index \(K_p\) inherits property
+\(\mathrm{(T)}\) from \(\Gamma_p\) \cite[Theorem~6.2]{EJ}.\hfill\(\square\)
 
-\newpage
 \section{How large a finite two-group can be}\label{two}
 Write \(f_2(n)\) for the largest order of a finite \(2\)-group
 presentable in at most \(n\) letters. At the cost \(n\) of presenting \(K_p\),
@@ -1951,8 +1952,8 @@ indicators of F{\o}lner sets give almost invariant unit vectors in the
 regular representation. Property \(\mathrm{(T)}\) gives a nonzero invariant
 vector, necessarily constant and square summable.
 
-The same holds for bounded exponent by Zel'manov \cite{Z}.
-Here one can see the orders grow directly. In the infinite case
+Bounded exponent, too, is equivalent to finiteness by Zel'manov
+\cite{Z}. Here we can exhibit elements of unbounded order directly. In the infinite case
 choose a period \(b>n\) from \S\ref{odd}. Split a long nonzero word into
 \(u,v_1,\ldots,v_n\) of equal length \(L\equiv1\bmod b\), long enough
 to have positions. Put \(a=v_1+\cdots+v_n\). Then
@@ -1990,9 +1991,9 @@ the next piece fits.
  }
 \end{tikzpicture}
 % END-FIGURE consecutive
-\end{center}
 \legendline{For \(b=5\), take the initial position as \(0\). After \(uv_1\) the next
 piece must start at \(2\). Of the four summands only \(v_2\) can follow.}
+\end{center}
 Let \(G\) be the matrix of \(x_{12}(a)x_{21}(a)\in K_p\).
 Then \(G+G^{-1}=\diag(a^2,a^2,0,\ldots)\). If \(G\) has order \(q\),
 a power of two, then \((G+G^{-1})^q=G^q+G^{-q}=0\). Thus \(2q>n\).
@@ -2002,16 +2003,14 @@ All finite quotients are \(2\)-groups by Cauchy's theorem. Thus
 the completion in the pro-\(2\) category, so finiteness there is
 undecidable even for ordinary word relators.
 
-\newpage
 \section{The order of one generator}\label{single}
-Return to the short presentations of Theorem A. A large perfect group
-need not contain an element of large order. Take as many copies of
-\(A_5\) in direct product as you like and no order exceeds \(30\).
+Can we put the running time into the order of one element?
+The size of the group alone tells us little. In a direct product of
+arbitrarily many copies of \(A_5\), every element has order dividing \(30\).
 
 Let \(a(n)\) be the largest order of a generator in a presentation of
 a finite perfect group of total length at most \(n\). Both estimates
 in Theorem A hold with \(a(n)\) in place of \(f_{\mathrm{perf}}(n)\).
-The point is to make \emph{one} element remember the running time.
 
 We would like \(y^d\ne0\) exactly when \(R_d\ne0\). Adding the
 letters almost works. But if \(ab=ba\ne0\), the two cross terms
@@ -2051,6 +2050,8 @@ the word underneath and rewrite only the top row.
 Use all choices of bottom letters in each rule, including the zero
 rules. The counter reads the top row as before. In degree \(d\) this gives one copy
 of the old basis for each possible bottom row of length \(d\).
+In the drawing the last two terms both have \(ba\) on top. Their
+bottom rows \(ab\) and \(ba\) put them in different copies.
 
 In the resulting algebra \(R'\) put
 \[
@@ -2067,10 +2068,11 @@ has upper left block
    \begin{pmatrix}1&0\\1&1\end{pmatrix}
   =\begin{pmatrix}1+y&y\\1&1\end{pmatrix}.
 \]
-The term of degree \(d\) in the upper left entry of \(M^d\) is
-\(y^d\). To get \(d\) factors of \(y\) and finish in the first
-column we have to stay in the first row all the way. Thus if
-\(R_t\ne0\), no power \(g^d\) with \(1\le d\le t\) is the identity.
+We need only inspect the highest degree in \(M^t\). The degree-one
+part of \(M\) is \(yJ\), where \(J=\left(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\right)\)
+satisfies \(J^2=J\). Thus for \(t>0\) the degree-\(t\) part of \(M^t\)
+is \(y^tJ\), nonzero if \(R_t\ne0\). No earlier power can equal \(M^t\),
+so in this case \(g\) has order greater than \(t\).
 
 A halt makes \(R'\) finite. The bottom row enlarges the fixed
 alphabet by a constant factor and leaves the input table alone.
@@ -2089,11 +2091,11 @@ Keep the second row in a free algebra. Put
  X_\lambda=\sum_{\sigma(a)=\lambda}a\otimes b_a .
 \]
 
-\newpage
 Write \(X_w=X_{\lambda_1}\cdots X_{\lambda_n}\) for \(w=\lambda_1\cdots\lambda_n\).
-For \(w\) take the entries of the table in \S\ref{ring} in order from
-position zero until the counter returns to zero. Then \(X_w^j\ne0\) precisely when some nonzero word reads
-\(w^j\). Again the bottom row prevents cancellation.
+For the program \(p\), take \(w\) to be one turn of the table
+of \S\ref{ring}, starting at zero. Then \(X_w^j\ne0\) precisely when
+some nonzero word reads \(w^j\). Again the bottom row prevents
+cancellation.
 An admissible word of length \((j+1)n\) contains \(j\) complete
 turns, whatever its starting place. Conversely \(w^j\) fits at position
 zero. Taking factors therefore gives
@@ -2128,7 +2130,8 @@ symbol, and two more letters \(P,Q\) to \(C\). Make \(L\) and each
    P s_\lambda=X_\lambda s_\lambda P,\qquad
    Q s_\lambda=s_\lambda Q .
 \]
-Call this fixed algebra \(D\). Put \(s_w=s_{\lambda_1}\cdots s_{\lambda_n}\).
+Call this fixed algebra \(D\). Put \(s_w=s_{\lambda_1}\cdots s_{\lambda_n}\)
+and \(u_w=LQ s_w R\). At the left end change \(Q\) to \(P\).
 Passing \(P\) to the right writes out \(X_w\). Passing \(Q\) back
 leaves the input ready to be read again.
 \begin{center}
@@ -2165,8 +2168,9 @@ leaves the input ready to be read again.
 Thus \(u_w=X_wu_w=X_w^2u_w=\cdots\). As soon as one power of
 \(X_w\) vanishes, \(u_w=0\).
 
-Conversely suppose no power vanishes. We first construct a fixed
-vector for \(X_w\). In the left \(C\)-module
+For the converse we need a representation in which \(u_w\)
+acts nontrivially. Its image must consist of fixed vectors of \(X_w\).
+Suppose no power of \(X_w\) vanishes. In the left \(C\)-module
 \(V=C/C(1-X_w)\), take \(\xi=[1]\). If \(a(1-X_w)=1\), then for every \(j\)
 \[
              a=1+X_w+\cdots+X_w^{j-1}+aX_w^j .
@@ -2174,8 +2178,7 @@ vector for \(X_w\). In the left \(C\)-module
 In degree \(2n(j-1)\) this says that \(a\) has component \(X_w^{j-1}\ne0\),
 impossible for large \(j\). Hence \(\xi\ne0\) and \(X_w\xi=\xi\).
 
-\newpage
-The rightmost operator acts first. Put a copy of \(V\) at each
+Now give \(u_w\) this line as its image. Put a copy of \(V\) at each
 suffix \(v\) of \(w\), including the empty word \(\epsilon\). Let \(C\) act
 diagonally. The operator \(s_\lambda\) takes the
 copy at \(v\) to the one at \(\lambda v\) by the identity, or to zero if
@@ -2184,7 +2187,8 @@ copy at \(v\) to the one at \(\lambda v\) by the identity, or to zero if
   w\xleftarrow{\lambda_1}\lambda_2\cdots\lambda_n
        \xleftarrow{\lambda_2}\cdots\xleftarrow{\lambda_n}\epsilon .
 \]
-Let \(L,R\) project onto the ends. Take a linear projection \(q\)
+Let \(L,R\) project onto the copies at \(w,\epsilon\), respectively.
+Take a linear projection \(q\)
 onto \(\F\xi\) and let \(Q,P\) act at \(v\) by \(q,X_vq\), respectively.
 On each edge the reading rule says \(X_{\lambda v}q=X_\lambda X_vq\).
 At the ends \(X_wq=q=X_\epsilon q\), as required. The block of
@@ -2216,11 +2220,16 @@ to get \(E\). All these algebras are finitely presented. Set
 \[
          \Gamma=\mathcal S(E),\qquad r_p=x_{12}(1+bu_wc).
 \]
-The root is additive, and setting \(b=0\) shows \(r_p\ne1\).
-If \(u_w=0\), imposing \(x_{12}(1)=1\) gives \(x_{1j}(z)=1\)
-by commuting with \(x_{2j}(z)\), \(j\ne1,2\). Further commutations
-through spare indices give every root. If \(u_w\ne0\), impose
-\(b u_w c=1\) in \(E\). The resulting algebra \(E'\) still contains \(B\).
+All the \(r_p\) commute and square to \(1\) by additivity in
+the root \(12\). Setting \(b=0\) sends each to \(x_{12}(1)\ne1\).
+If \(u_w=0\), imposing \(x_{12}(1)=1\) kills \(x_{1j}(z)\)
+by commuting with \(x_{2j}(z)\), \(j\ne1,2\). Commuting through
+a spare index now kills all of row \(1\). This gives every other
+row as well, since \(x_{ij}(z)=[x_{i1}(1),x_{1j}(z)]\) for distinct \(i,j\ne1\),
+and a further commutator gives column \(1\).
+
+If \(u_w\ne0\), impose \(b u_w c=1\) in \(E\). The resulting
+algebra \(E'\) still contains \(B\).
 
 Indeed, number a basis \(e_1,e_2,\ldots\) of countably many copies
 of the left regular module of \(B\). Let \(c\) send \(e_i\) to \(1\) in
@@ -2242,7 +2251,6 @@ Form all words up to length \(\lfloor\frac{1}{2}\log_3 m\rfloor\)
 by extending prefixes, in \(O(\sqrt m)\) products. Assembling \(s_w\)
 takes \(O(\frac{m}{\log m})\) more. Now use \S\ref{presentation}.
 
-\newpage
 \section{Higman's embedding theorem}\label{hig}
 The two embeddings used in \S\ref{ar} give Higman's theorem
 \cite{H}. Up to isomorphism the finitely generated subgroups of
@@ -2251,10 +2259,10 @@ recursively presented groups. One direction follows by enumerating
 proofs of relations. For the other we first embed \(E^\times\) in
 \(\mathcal S(E)\).
 
-The matrix \(\diag(g,1,1)\) need not be elementary. Put \(g^{-1}\)
-in the last position and it is elementary, but we have lost
-multiplicativity since \((gh)^{-1}=h^{-1}g^{-1}\). We can make the
-extra entry disappear.
+The obvious map \(g\mapsto\diag(g,1,1)\) is multiplicative but
+its values need not be elementary. Putting \(g^{-1}\) in the last
+position makes the matrix elementary and spoils multiplicativity,
+since \((gh)^{-1}=h^{-1}g^{-1}\). A shift will remove the extra entry.
 
 Let \(s,t\) shift a row of copies of \(E\) right and left. They commute
 with \(E\), \(ts=1\), and \(e=1-st\) projects onto the first copy.
@@ -2341,7 +2349,6 @@ the naturality needed in \S\ref{ar}.
 The coefficient map in \cite[Theorem~4.1]{BH} uses two pairs of
 operators to kill the matrix kernel. Here one shift suffices.
 
-\newpage
 \section{A single ambient group}\label{units}
 Take the free product \(P\) of the groups given by all finite
 generator lists and all programs enumerating relators on them.
@@ -2373,8 +2380,9 @@ tops, retaining any bottom marker. Make the history letters \(\tau_i\)
 commute with the right stack symbols, including \(B\), and nothing
 else. Declare the halting state zero.
 
-Slide the history past \(B\) to take a forward step. To go back,
-bring the newest letter up to the state. It alone can reach it,
+After a step slide \(\tau_i\) to the right past \(B\), leaving the newest
+instruction at the front of the history. To go back, bring this
+letter up to the state. It alone can reach it,
 since the history letters never pass one another. Thus only the
 last instruction can be undone. Up to the first zero we stay on
 the computation, possibly retracing steps. Thus \(LwB=0\) exactly
@@ -2395,7 +2403,8 @@ For \(w=x_1\cdots x_n\) put \(g_w=g_{x_1}\cdots g_{x_n}\). Then
 \]
 Thus \(x\mapsto g_x\) defines a homomorphism from \(H\).
 
-For faithfulness take \(V\) with countably many copies of \(\F[H]\)
+To prove injectivity we extend the regular action of \(H\).
+Take a direct sum \(V\) with countably many copies of \(\F[H]\)
 at each nonzero monoid element. The monoid acts on indices by
 left multiplication, killing zero products. Let \(g_x\) act by left
 translation in every copy. Map \(V\) isomorphically by \(b\) onto the
@@ -2409,7 +2418,6 @@ and \(m=w'B\), giving the relations for \(c,d\). If \(Lm=LwB\ne0\),
 uniqueness forces \(m=wB\). Thus \(aL=c-d\), even when \(LwB=0\)
 since then \(g_w=1\). So \(H\) acts faithfully.\hfill\(\square\)
 
-\newpage
 \section{Two spare rows}\label{stability}
 We finish with a direct proof of the stability assertion in
 \S\ref{ker}. Every \(a\in I\) is nilpotent, so \(1+a\) is a unit.
@@ -2494,9 +2502,9 @@ the pivot operation. We get \(v\) with \(v_s\) discarded and
  \sparevector{-52}{\pi(\sigma_t(v))e_t}{230}{3}
 \end{tikzpicture}
 % END-FIGURE spares
-\end{center}
 \legendline{Six coordinates shown. Read each column vector across the page.
 Either spare can hold the new coordinate. The pivot stays in place.}
+\end{center}
 
 For a move \(v\xrightarrow{x}w\) by one root element, a spare
 index avoids the two indices of \(x\) and the pivots of \(v,w\).
@@ -2504,14 +2512,14 @@ Write \(x^s\) for \(x\) with \(*\) renamed \(s\). Set
 \[
  h_s=\sigma_s(w)^{-1}x^s\sigma_s(v).
 \]
-Its matrix fixes \(e_s\). We claim that \(h_s\) normalizes \(U_s\)
+Its matrix fixes \(e_s\). The ambiguity in row \(s\) amounts to left
+multiplication by \(U_s\). We claim that \(h_s\) normalizes \(U_s\)
 and that there is a unique \(k\in G\) with
 \[
                          k\in U_s h_s
                   \qquad\text{for every spare }s.
 \]
 
-\newpage
 Take two spares \(s,t\). In the formula for \(h_s\) omit the
 \(i=t\) factor from both products, keeping the pivots. Call the
 result \(A\). Thus \(A\in G_t\), and its matrix still fixes \(e_s\).
@@ -2539,7 +2547,8 @@ Consequently
                    r_t=Wr_sW^{-1}\in U_t .
 \]
 Since \(C\) normalizes \(U_t\), it also normalizes \(U_s\).
-Thus \(h_s=D_t r_s^{-1}C\) normalizes \(U_s\), as claimed. Moreover
+Thus \(h_s=D_t r_s^{-1}C\) normalizes \(U_s\) as claimed.
+The common representative for these two spares is
 \[
                     k_{st}=D_sD_t C\in U_s h_s\cap U_t h_t .
 \]
@@ -2552,15 +2561,20 @@ commuting-root relation. Thus for instance
 \]
 
 The intersection is a singleton, as \(U_s\cap U_t=1\).
-For a third spare \(l\), the quotient
-\(k_{st}k_{sl}^{-1}\in U_s\) is also in \(U_tU_l\), by inserting
-\(k_{tl}^{-1}k_{tl}\). Its matrix therefore has standard row \(s\),
-so it is trivial. All pairs give the same \(k\).
+For a third spare \(l\), compare the two answers involving \(s\).
+Their quotient lies in \(U_s\), yet
+\[
+ k_{st}k_{sl}^{-1}
+   =\underbrace{(k_{st}k_{tl}^{-1})}_{\in U_t}
+    \underbrace{(k_{tl}k_{sl}^{-1})}_{\in U_l}.
+\]
+The right side has standard row \(s\). Faithfulness on \(U_s\)
+forces the quotient to be trivial. All pairs give the same \(k\).
 
-It remains to check the relations. Send \((v,z)\) to \((w,kz)\). Along either side of a
-Steinberg relation choose two spares common to every move.
-There are at most four indices in the relation and at most six
-vertices on its two paths, counting the common endpoints only once.
+Send \((v,z)\) to \((w,kz)\). To check a Steinberg relation, choose
+two spares valid along both paths. This is where \(n\ge12\) enters.
+At most four indices occur in the relation and at most six pivots
+at the vertices of the two paths, counting common endpoints once.
 For either spare \(s\), the product of the \(k\)'s belongs to
 \(U_s\) times the product of the \(h_s\)'s, by normalization.
 In fact, for a path from \(v\) to \(w\) with successive moves
@@ -2576,12 +2590,9 @@ Doing this for both spares forces equality of the two products of
 the \(k\)'s. The zero move acts trivially, so
 additivity supplies inverses. Over \(e_*\) each old root gives
 \(h_s=x\) for every spare and hence \(k=x\). Thus the image of
-\(g\in G\) takes \((e_*,1)\) to \((e_*,g)\). If that image is trivial then
-\(g=1\). Iterating, we may use as many spare indices as we like
-without losing any element of the original group.\hfill\(\square\)
+\(g\in G\) takes \((e_*,1)\) to \((e_*,g)\). This action detects every \(g\ne1\). Iterating gives the required
+injection into the stable group.\hfill\(\square\)
 
-
-\newpage
 \section{Conventions and sources}
 Counting generators too costs at most a factor of two. In bits,
 use \S\ref{finish} with self-delimiting counts. The bounds become
@@ -2601,7 +2612,7 @@ quotient maps. We use the length proposed by \commentlink{1252613}{YCor}
 and accepted by \commentlink{1252617}{Sipo\textcommabelow{s}}.
 
 \smallskip
-\noindent{\small\emph{Acknowledgment.} GPT 6.3 was of some use in developing some non-trivial amounts of this paper.\par}
+\noindent{\small\emph{Acknowledgment.} I used GPT 6.3 in developing substantial parts of this paper.\par}
 
 \begin{thebibliography}{DRS}
 \bibitem[A]{A} S. Aaronson, \href{https://doi.org/10.1145/3427361.3427369}{The busy beaver frontier}, SIGACT News \textbf{51} (2020), no.~3.

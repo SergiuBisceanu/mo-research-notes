@@ -50,7 +50,7 @@ The lower right block kills $(1,1)$, yet the full matrix has determinant $-4$. T
 
 Write $\chi$ for the quadratic character modulo $p$, with $\chi(0)=0$. Sun proved that the inner block is singular for a nonresidue $d$ and asked about the square factor after bordering \cite{Sun,Q}. Put
 \[
- N=(p-1)/2,\qquad
+ N=\frac{p-1}{2},\qquad
  T(d,p)=\det\bigl[\chi(i^2+dj^2)\bigr]_{0\le i,j\le N}.
 \]
 
@@ -66,7 +66,7 @@ Let $p=4m+1=x^2+4y^2$ be prime, with $x,y$ positive integers. There is a positiv
 Fix a primitive root $g$. Every nonresidue $d$ is $g$ times a square, so the passage from $g$ to $d$ permutes the columns and preserves the absolute determinant. For $N=2m$ set
 \[
  a_k=\chi(g^{2k}+g),\qquad F(z)=\sum_{k=0}^{N-1}a_kz^k,\qquad
- \zeta=e^{2\pi i/N}.
+ \zeta=e^{\frac{2\pi i}{N}}.
 \]
 The coefficients are signs, since $-g$ is a nonresidue. Read the indices modulo $N$. The identity $g^{2(1-k)}+g=g^{1-2k}(g^{2k}+g)$ gives
 \[
@@ -205,7 +205,7 @@ In $\mathbb F_p$ put $v_i=i^2$, $w_j=dj^2$ for $0\le i,j\le N$. Euler's criterio
    =[v_i^h]_{i,h}\,\operatorname{diag}\bigl(\tbinom Nh\bigr)_{h=0}^N
        [w_j^{N-h}]_{h,j}.
 \]
-The two outer matrices are Vandermonde matrices up to transposition and reversal. Both lists have distinct entries for any $d\ne0$ in the field. Thus all three matrices are invertible, even when $d$ is a square. Scaling the second list by $d$ also shows that $T(d,p)\equiv T(1,p)d^{N(N+1)/2}\pmod p$.
+The two outer matrices are Vandermonde matrices up to transposition and reversal. Both lists have distinct entries for any $d\ne0$ in the field. Thus all three matrices are invertible, even when $d$ is a square. Scaling the second list by $d$ also shows that $T(d,p)\equiv T(1,p)d^{\frac{N(N+1)}{2}}\pmod p$.
 
 \emph{The factor $2y$.}
 Choose a quartic character $\rho$ with $\rho(g)=i$ and $\rho(0)=0$. Write

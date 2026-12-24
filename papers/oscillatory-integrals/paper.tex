@@ -16,7 +16,7 @@
 \newtheorem*{remark}{Remark}
 \newtheorem*{example}{Example}
 \input{../folio-style.tex}
-\geometry{paperwidth=7.65in,paperheight=8.50in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
+\geometry{paperwidth=7.65in,paperheight=8.61in,top=.58in,bottom=.67in,footskip=22pt,left=.81in,right=.77in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.75}{12.0}\selectfont}
@@ -55,7 +55,7 @@ The polynomial $x(x^2-4)$ changes sign with $\sin(\pi x)$ at $2$, but misses the
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[c]{.42\linewidth}\footnotesize\raggedright
-The product $x(x^2-4)\sin(\pi x)$ is negative on $(0,1)$. Set aside the dark strip from $\frac52$ to $X=\frac{11}{4}$. The integral up to $\frac52$ is already positive.
+The product $x(x^2-4)\sin(\pi x)$ is negative on $(0,1)$. Set aside the dark strip from $\frac{5}{2}$ to $X=\frac{11}{4}$. The integral up to $\frac{5}{2}$ is already positive.
 \end{minipage}
 \end{center}
 
@@ -80,7 +80,7 @@ For $\sin(2\xi)>0$ one has
 \]
 \end{theorem}
 
-Put $X=\xi/\pi$ and set $x=Xt$. Both integrands are even and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Removing the factor $2/X^{d+1}$, where $d$ is the polynomial degree, leaves
+Put $X=\frac{\xi}{\pi}$ and set $x=Xt$. Both integrands are even and $\operatorname{sgn}(\sin\xi)=(-1)^N$. Removing the factor $\frac{2}{X^{d+1}}$, where $d$ is the polynomial degree, leaves
 \[
  (-1)^N\!\int_0^X R(x)\sin(\pi x)\,dx,\qquad
  (-1)^N\!\int_0^X P(x)\cos(\pi x)\,dx ,
@@ -88,11 +88,11 @@ Put $X=\xi/\pi$ and set $x=Xt$. Both integrands are even and $\operatorname{sgn}
 where the products below run from $k=N-n+1$ to $N$,
 \[
  R(x)=x\prod_k(x^2-k^2),\qquad
- P(x)=\prod_k\bigl(x^2-(k-\tfrac12)^2\bigr).
+ P(x)=\prod_k\bigl(x^2-(k-\frac{1}{2})^2\bigr).
 \]
 
 \section{Why stop at a crest?}
-In the sine case put $T=N+\frac12$. In the cosine case put $T=N$. The sign condition on $\sin(2\xi)$ says exactly that $T<X<T+\frac12$ in the respective cases. The signed trigonometric factor is $\cos(\pi(x-T))$ in either case. From $T$ to $X$ it is positive, as are all the polynomial factors.
+In the sine case put $T=N+\frac{1}{2}$. In the cosine case put $T=N$. The sign condition on $\sin(2\xi)$ says exactly that $T<X<T+\frac{1}{2}$ in the respective cases. The signed trigonometric factor is $\cos(\pi(x-T))$ in either case. From $T$ to $X$ it is positive, as are all the polynomial factors.
 
 Write $W=R$ or $P$, and translate the crest to zero. The truncated integral is
 \[
@@ -102,7 +102,7 @@ The roots of $p$ are the negatives of the offsets in the appropriate row,
 \[
  \begin{array}{ll}
  \text{sine}& T,\ T-k,\ T+k,\\
- \text{cosine}& T-(k-\tfrac12),\ T+(k-\tfrac12).
+ \text{cosine}& T-(k-\frac{1}{2}),\ T+(k-\frac{1}{2}).
  \end{array}
 \]
 In each row the offsets are distinct positive half-integers.
@@ -112,7 +112,7 @@ For any real polynomial $p$ set
  q=p-\frac{p''}{\pi^2}+\frac{p^{(4)}}{\pi^4}-\cdots,\qquad
  L(p)=\frac{q'(0)}{\pi^2}.
 \]
-The series stops and $q+q''/\pi^2=p$. Hence
+The series stops and $q+\frac{q''}{\pi^2}=p$. Hence
 \begin{equation}\label{primitive}
  \frac{d}{dy}\left(\frac{q(y)\sin(\pi y)}{\pi}
        +\frac{q'(y)\cos(\pi y)}{\pi^2}\right)=p(y)\cos(\pi y).
@@ -122,7 +122,7 @@ The primitive equals $L(p)$ at $0$ and vanishes at $-T$ for either translated we
 \section{The consecutive zeros}
 We have $L(B_0)=0$ for $B_0=1$. For $d\ge1$ put
 \[
- B_d(y)=\prod_{j=1}^d(y+j-\tfrac12).
+ B_d(y)=\prod_{j=1}^d(y+j-\frac{1}{2}).
 \]
 The zeros of $B_d$ on $[-d,0]$ are just those of the cosine. Both functions are positive at zero and both change sign at every one of these zeros.
 \begin{center}
@@ -148,19 +148,19 @@ At each dot the cubic and the cosine change sign together. Their product is posi
 \end{minipage}
 \end{center}
 
-Reflection about $-d/2$ multiplies $B_d$ and its even derivatives by $(-1)^d$. Thus $q'(-d)=(-1)^{d+1}q'(0)$ in \eqref{primitive}. The two endpoint values are opposites, giving
+Reflection about $-\frac{d}{2}$ multiplies $B_d$ and its even derivatives by $(-1)^d$. Thus $q'(-d)=(-1)^{d+1}q'(0)$ in \eqref{primitive}. The two endpoint values are opposites, giving
 \[
        2L(B_d)=\int_{-d}^0 B_d(y)\cos(\pi y)\,dy>0
                     \qquad(d\ge1).
 \]
 
 \section{The cost of skipping zeros}
-List the offsets in increasing order. The $j$th is at least $j-\frac12$, so it has the form $j-\frac12+u_j$ with $u_j\ge0$. We can now forget that the $u_j$ were integers. They need no longer be ordered, and two roots may even coincide.
+List the offsets in increasing order. The $j$th is at least $j-\frac{1}{2}$, so it has the form $j-\frac{1}{2}+u_j$ with $u_j\ge0$. We can now forget that the $u_j$ were integers. They need no longer be ordered, and two roots may even coincide.
 
 \begin{theorem}\label{stability}
 Let $d\ge1$, $u_1,\ldots,u_d\ge0$, $S_j=\sum_{i=1}^j u_i$ and $S_0=0$. Put
 \[
- p(y)=\prod_{j=1}^d(y+j-\tfrac12+u_j),\qquad
+ p(y)=\prod_{j=1}^d(y+j-\frac{1}{2}+u_j),\qquad
  Q_d=\sum_{j=1}^d (1+u_j) S_{j-1}.
 \]
 For $d\ge2$,
@@ -173,7 +173,7 @@ At fixed $S_d=E$ the minimum is $L(B_d)+E L(B_{d-1})$. For $d\ge3$ the unique mi
 \begin{proof}
 Multiply in order, writing each partial product in the basis $B_0,B_1,\ldots$. The $j$th factor acts on the levels $0\le i<j$ by
 \[
-   (y+j-\tfrac12+u_j)B_i
+   (y+j-\frac{1}{2}+u_j)B_i
       = B_{i+1}+(j-1-i+u_j)B_i.
 \]
 Every coefficient stays nonnegative. The leading coefficient remains one. The next coefficient increases by $u_j$, so it is $S_j$. The coefficient two places down increases by $(1+u_j)S_{j-1}$, so it is $Q_j$. Applying $L$ and dropping the lower levels gives \eqref{cost}. The argument works for every linear functional nonnegative on the lower levels.
@@ -183,9 +183,9 @@ If only the last root moves, $p=B_d+E B_{d-1}$. If an earlier root moves then $Q
 
 Moving just the first root by $h>0$ gives $S_d=h$ and $Q_d=(d-1)h$. Moving just the last root gives the same $S_d$, but $Q_d=0$. Thus $S_d$ records the total displacement, while $Q_d$ distinguishes its location in this example.
 
-This proves Theorem~1. Each truncated integral is at least $L(B_d)>0$, and the discarded interval adds positive area. To compute the first correction we need only the mean of the offsets. By symmetry it is $T$, while the mean for $B_d$ is $d/2$. Consequently
+This proves Theorem~1. Each truncated integral is at least $L(B_d)>0$, and the discarded interval adds positive area. To compute the first correction we need only the mean of the offsets. By symmetry it is $T$, while the mean for $B_d$ is $\frac{d}{2}$. Consequently
 \[
-     S_d=d(T-d/2)=d(N-n)
+     S_d=d(T-\frac{d}{2})=d(N-n)
 \]
 for $d=2n+1$ in the sine case and $d=2n$ in the cosine case. In the original variable each signed integral is strictly greater than
 \[
@@ -196,9 +196,9 @@ for $d=2n+1$ in the sine case and $d=2n$ in the cosine case. In the original var
 The first negative derivative term occurs for a cubic,
 \[
  L\bigl((y+\alpha)(y+\beta)(y+\gamma)\bigr)
-   =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}-\frac6{\pi^4}.
+   =\frac{\alpha\beta+\alpha\gamma+\beta\gamma}{\pi^2}-\frac{6}{\pi^4}.
 \]
-Here \eqref{cost} is an identity, since only $B_0$ was discarded. After subtracting the minimum, the excess in units of $1/\pi^2$ is
+Here \eqref{cost} is an identity, since only $B_0$ was discarded. After subtracting the minimum, the excess in units of $\frac{1}{\pi^2}$ is
 \[
        Q_3=2u_1+u_2+u_1u_2+u_1u_3+u_2u_3 .
 \]
@@ -240,11 +240,11 @@ Share a unit displacement among the three roots. Height above the triangle $u_1+
 \end{minipage}
 \end{center}
 
-In the opening example $T=\frac52$, so the three offsets are $\frac12,\frac52,\frac92$. We have $(u_1,u_2,u_3)=(0,1,2)$, $S_3=3$ and $Q_3=3$. The total gain over consecutive roots is $3L(B_2)+3L(B_1)=9/\pi^2$. Thus
+In the opening example $T=\frac{5}{2}$, so the three offsets are $\frac{1}{2},\frac{5}{2},\frac{9}{2}$. We have $(u_1,u_2,u_3)=(0,1,2)$, $S_3=3$ and $Q_3=3$. The total gain over consecutive roots is $3L(B_2)+3L(B_1)=\frac{9}{\pi^2}$. Thus
 \[
- \int_0^{5/2} x(x^2-4)\sin(\pi x)\,dx
-   = \underbrace{\frac{23}{4\pi^2}-\frac6{\pi^4}}_{L(B_3)}
-       + \frac9{\pi^2}.
+ \int_0^{\frac{5}{2}} x(x^2-4)\sin(\pi x)\,dx
+   = \underbrace{\frac{23}{4\pi^2}-\frac{6}{\pi^4}}_{L(B_3)}
+       + \frac{9}{\pi^2}.
 \]
 The missing zero at $1$ left a negative lobe. Yet the integral up to the crest is larger than the one for three consecutive roots.
 

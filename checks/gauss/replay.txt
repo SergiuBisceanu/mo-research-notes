@@ -1,5 +1,6 @@
 lake build Gauss
-Build completed successfully (7392 jobs).
+✔ [7409/7414] Built Gauss.CubicField (4.2s)
+Build completed successfully (7414 jobs).
 lake env lean -DwarningAsError=true checks/gauss/Audit.lean
 Gauss.Products    76 theorem declarations
 Gauss.Jacobi    56 theorem declarations
@@ -21,6 +22,28 @@ Gauss.Bridge    50 theorem declarations
 Gauss.Brouillons    4 theorem declarations
 Gauss.Optimal    20 theorem declarations
 Gauss.Centered    3 theorem declarations
+Gauss.FormSplit    75 theorem declarations
+Gauss.ThetaSplit    38 theorem declarations
+Gauss.Residue    21 theorem declarations
+Gauss.EllipseCount    38 theorem declarations
+Gauss.Value    14 theorem declarations
+Gauss.LatticeWeight    0 theorem declarations
+Gauss.PrimeLattice    25 theorem declarations
+Gauss.EisensteinIdeal    48 theorem declarations
+Gauss.CubicCriterion    22 theorem declarations
+Gauss.FullCriterion    5 theorem declarations
+Gauss.WeightLaws    22 theorem declarations
+Gauss.EisensteinFactors    7 theorem declarations
+Gauss.CubicClass    16 theorem declarations
+Gauss.EulerFactors    1 theorem declarations
+Gauss.CubicLocal    29 theorem declarations
+Gauss.IdealCharacter    33 theorem declarations
+Gauss.EisensteinSeries    30 theorem declarations
+Gauss.CharacterFactor    9 theorem declarations
+Gauss.CubicField    44 theorem declarations
+Gauss.Units    26 theorem declarations
+Gauss.CubicRegulator    23 theorem declarations
+Gauss.ClassFormula    7 theorem declarations
 Gauss.Comparisons    10 theorem declarations
 Gauss.Gap    24 theorem declarations
 Gauss.Ending    38 theorem declarations
@@ -29,20 +52,21 @@ Gauss.Recognition    15 theorem declarations
 Gauss.Readings    41 theorem declarations
 Gauss.Transcription    31 theorem declarations
 Gauss.Contraction    57 theorem declarations
+Gauss.EulerSieve    9 theorem declarations
 Gauss.FiniteRows    18 theorem declarations
-Gauss.FormSplit    75 theorem declarations
 Gauss.Harmonic    8 theorem declarations
+Gauss.IdealEuler    14 theorem declarations
 Gauss.PowerTable    5 theorem declarations
 Gauss.Printed    18 theorem declarations
-Gauss.Residue    22 theorem declarations
+Gauss.RationalZeta    5 theorem declarations
 Gauss.Reversal    3 theorem declarations
+Gauss.ZetaIdentity    5 theorem declarations
+Gauss.SectionSeven    6 theorem declarations
 Gauss.SmallRows    5 theorem declarations
-Gauss.ThetaSplit    37 theorem declarations
-Gauss.Units    26 theorem declarations
-Gauss.Value    14 theorem declarations
 Gauss.WeightLimit    27 theorem declarations
-Checked 1401 declarations including 1091 theorem declarations.
-Imported 40 component modules and the Gauss umbrella.
+The §7 proof uses the ideal character and class number formula independently of the unit classification.
+Checked 1854 declarations including 1489 theorem declarations.
+Imported 62 component modules and the Gauss umbrella.
 Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.Descent.adjoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Descent.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -139,5 +163,37 @@ Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.Bridge.unit_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Bridge.positive_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Bridge.error_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.adjoin_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.basis_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.torsion_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.above_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.above_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.class_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.split_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.cubic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.idealEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.idealEquiv_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.χ_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.χ_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.χ_toIdeal_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.χ_at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.ideal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.inert_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.split_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.Eisenstein.local_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.localK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.ideal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.equation_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.equation_six_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Ellipse.ellipse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Ellipse.residue_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.class_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.quotient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.regulator_from_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.regulator_by_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.fundamental_by_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.regulator_by_units' depends on axioms: [propext, Classical.choice, Quot.sound]
 lake env lean -DwarningAsError=true --run checks/gauss/Replay.lean
-Kernel replay succeeded for 1401 declarations.
+Kernel replay succeeded for 1854 declarations.

@@ -1,7 +1,8 @@
 import Gauss.ThetaSplit
 import Gauss.Residue
-/-! Remove the pole from the two corrections. The elementary residue
-is proved in Gauss.Residue, with no class field theory hypothesis. -/
+import Gauss.EllipseCount
+/-! Remove the pole from the two corrections. We use the ellipse
+count in §7. Gauss.Residue gives a second proof by integral comparison. -/
 namespace Gauss.Forms
 open Real Filter Topology Products
 noncomputable section
@@ -12,7 +13,7 @@ theorem swap_scalar :
   let f : ℝ → ℝ := fun s => exp (log 3 * (1-s))
   have hd : HasDerivAt f (-log 3) 1 := by
     simpa [f] using (((hasDerivAt_id' (1:ℝ)).const_sub 1).const_mul (log 3)).exp
-  have ht := ((hasDerivAt_iff_tendsto_slope_left_right.mp hd).2.div_const 2).mul unweighted_residue
+  have ht := ((hasDerivAt_iff_tendsto_slope_left_right.mp hd).2.div_const 2).mul Ellipse.residue_from_count
   rw [show -log 3 / 2 * (π/√3) = -π/(2*√3)*log 3 by ring] at ht
   apply ht.congr'
   filter_upwards [self_mem_nhdsWithin] with s hs

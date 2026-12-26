@@ -19,7 +19,27 @@ $$
 
 **§§5–6, Theorem 1.** [`Products.symmetric_limit`](Gauss/Lattice.lean) evaluates the complex sum for either primitive cube root of unity. The summand at the origin is zero in Lean. The product calculation uses [Jacobi’s identity](Gauss/Jacobi.lean), [reciprocity](Gauss/Reciprocal.lean) and [the dissection](Gauss/Products.lean). [`Products.square_limit` and `disc_limit`](Gauss/Cutoff.lean) give the two geometric cutoffs. [`Products.complex_right_value`](Gauss/Absolute.lean) gives the same value as $s\downarrow1$.
 
-**§7.** [`Products.unweighted_residue`](Gauss/Residue.lean) gives the residue of $Z$. [`Products.divisible_value` and `swapped_value`](Gauss/Absolute.lean) treat the columns with $3\mid m$ and the weight $\zeta^m$. [`Forms.multiplicative`, `rotate` and `swap_limit`](Gauss/Value.lean) check the character identities and the latter limit. The passage to ideals, the identification of the Euler product in (6) and the class number argument are written proofs. Independently, [`Units.classification`](Gauss/Units.lean) proves that each norm-one element of $\mathbb Z[\sqrt[3]{2}]$ is a unique integral power of $1+\sqrt[3]{2}+\sqrt[3]{4}$.
+**§7.** Put $\alpha=\sqrt[3]{2}$ and $K=\mathbb Q(\alpha)$. For either primitive cube root of unity and every real $s>1$, [`Cubic.equation_six_fields`](Gauss/SectionSeven.lean) gives
+
+$$
+S(s)=2\frac{\zeta_K(s)}{\zeta_{\mathbb Q}(s)}
+     +\frac{3^{1-2s}-3^{-s}}{2}Z(s).
+$$
+
+Both zeta functions in this statement count ideals by norm. [`Cubic.rational_zeta`](Gauss/RationalZeta.lean) identifies the denominator with the Riemann zeta function. Write $\omega=(-1+\sqrt{-3})/2$.
+
+- The columns $3\mid m$ contribute the multiple of $Z(s)$ by [`Products.divisible_value`](Gauss/Absolute.lean). On the remaining columns, [reflection and rotation](Gauss/IdealCharacter.lean) leave the pairs $m,r$ of opposite parity. Each ideal of $\mathbb Z[\omega]$ prime to six has [exactly two generators of the form $m+r\sqrt{-3}$](Gauss/EisensteinIdeal.lean), differing by sign. Summation over these pairs gives twice the [ideal character series](Gauss/EisensteinSeries.lean).
+- [`Cubic.ideal_quotient`](Gauss/ZetaIdentity.lean) identifies this last series with $\zeta_K/\zeta_{\mathbb Q}$. The [character factors](Gauss/CharacterFactor.lean) and the [Kummer–Dedekind calculation](Gauss/CubicLocal.lean) agree prime by prime after removing the rational factor. For primes $p\equiv1\bmod 3$, [`Cubic.cubic_iff`](Gauss/FullCriterion.lean) proves Gauss’s criterion $2\in(\mathbb F_p^\times)^3\iff p=x^2+27y^2$ by a [Jacobi sum](Gauss/CubicCriterion.lean). The [finite products](Gauss/EulerSieve.lean) pass to the limit by [absolute convergence](Gauss/IdealEuler.lean).
+
+Applying Eisenstein’s criterion at 2 to the equation for $\alpha$ and at 3 to that for $\alpha+1$ gives the [integral basis $1,\alpha,\alpha^2$ and discriminant $-108$](Gauss/CubicField.lean). The [Minkowski bound](Gauss/CubicClass.lean) is less than 3 and the unique prime over 2 is $(\alpha)$. Thus $h_K=1$. With signature $(1,1)$ and torsion order two, the [class number formula](Gauss/ClassFormula.lean) gives $\lim_{s\downarrow1}(s-1)\zeta_K(s)=\pi R_K/(3\sqrt3)$.
+
+Both the [ellipse count](Gauss/EllipseCount.lean) and [integral comparison](Gauss/Residue.lean) give $\lim_{s\downarrow1}(s-1)Z(s)=\pi/\sqrt3$. The [column term](Gauss/Value.lean) therefore tends to $-\pi\log 3/(6\sqrt3)$. Comparing (6) with Theorem 1 gives
+
+$$
+R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log 3=\log(1+\alpha+\alpha^2).
+$$
+
+[`Cubic.fundamental_by_series`](Gauss/SectionSeven.lean) deduces that $1+\alpha+\alpha^2$ generates the units modulo torsion. The [audit](checks/gauss/Audit.lean) checks that this proof uses (6) and the class number formula and is independent of [`Units.classification`](Gauss/Units.lean). The latter gives a [second computation of the regulator](Gauss/CubicRegulator.lean). For the weight $\zeta^m$, [`Products.swapped_value`](Gauss/Absolute.lean) gives the series and [`Forms.swap_limit`](Gauss/Value.lean) gives its limit.
 
 **§8, Proposition 2.** For an integral triple of norm one representing $\eta>1$, [`Bridge.positive_row`](Gauss/PowerTable.lean) proves all three coefficients of $\eta^j$ nonzero for every $j>0$, assuming $\nu\ge1$. With the normalization $\eta^{9j/2}/\nu$, [`Bridge.error_curve`](Gauss/PowerTable.lean) gives the simultaneous limit set on each progression $j=mk+N$, $m>0$. Lean calls the paper’s $J$ and $h$ `g` and `h`. [`Bridge.integer_limits`](Gauss/Bridge.lean) gives the coordinate intervals.
 

@@ -1,0 +1,14 @@
+\par\medskip\noindent\makebox[\linewidth]{%
+\begin{tikzpicture}[x=7.6pt,y=7.6pt,line cap=round,font=\footnotesize]
+\foreach \x in {-10,...,10}
+ \draw[diagrampale,line width=.32pt] (\x,-5.45)--(\x,5.45);
+\foreach \r/\z/\col in {-3/1/crimson,-2/\zeta/diagramink,-1/\zeta^2/diagramink,0/1/crimson,1/\zeta/diagramink,2/\zeta^2/diagramink,3/1/crimson}{
+\begin{scope}[yshift={13.164pt*\r}]
+\draw[\col!42,line width=.45pt] (-10.5,0)--(10.5,0);
+\foreach \x in {-10,...,10}{\fill[\col] (\x,0) circle[radius=1.35pt];}
+\node[anchor=east,text=\col] at (-10.9,0){$\z$};
+\node[anchor=west,text=\col] at (10.9,0){$\ifnum\r=0 1\else\ifnum\r=3 1\else\ifnum\r=-3 1\else-\frac{1}{2}\fi\fi\fi$};
+\end{scope}}
+\filldraw[draw=crimson,fill=white,line width=.85pt] (0,0) circle[radius=2.2pt];
+\node[anchor=west,align=left,text width=160pt] at (15.5,0){The row at height $\sqrt3\,r$ carries $\zeta^r$ on the left and $w_r$ on the right. Keep the \textcolor{crimson}{red rows} with multiplicity three and subtract the whole lattice. This gives twice the weight on the right.};
+\end{tikzpicture}}\par\medskip

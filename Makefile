@@ -8,6 +8,9 @@ papers: $(PDFS)
 papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
 	cd $(@D) && tectonic paper.tex
 
+papers/gauss-cubic-units/paper.pdf: $(wildcard papers/gauss-cubic-units/figures/*.jpg) \
+    papers/gauss-cubic-units/rows.tex papers/gauss-cubic-units/curve.tex
+
 proofs:
 	lake build
 
@@ -15,9 +18,16 @@ audit: proofs
 	lake env lean Audit.lean
 	lake env lean FurtherAudit.lean
 	lake env lean -DwarningAsError=true checks/short-groups/Audit.lean
+	lake env lean -DwarningAsError=true checks/gauss/Audit.lean
 
 .PHONY: replay-short-groups
 replay-short-groups:
 	lake build ShortGroups
 	lake env lean -DwarningAsError=true checks/short-groups/Audit.lean
 	lake env lean -DwarningAsError=true --run checks/short-groups/Replay.lean
+
+.PHONY: replay-gauss
+replay-gauss:
+	lake build Gauss
+	lake env lean -DwarningAsError=true checks/gauss/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/gauss/Replay.lean

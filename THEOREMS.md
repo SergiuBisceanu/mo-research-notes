@@ -1,6 +1,37 @@
 # The formal statements
 
-The links below lead to the Lean statements behind each paper. The [original audit](Audit.lean) and [companion audit](FurtherAudit.lean) list the fully qualified declarations and check the axioms they use.
+The links below lead to the Lean statements behind each paper. The [original audit](Audit.lean) and [companion audit](FurtherAudit.lean) list the selected declarations and check their axioms. The [Gauss](checks/gauss/Audit.lean) and [short presentations](checks/short-groups/Audit.lean) audits check every declaration in their respective libraries.
+
+### Gauss’s cubic units and a lattice sum
+
+[Paper](papers/gauss-cubic-units/paper.pdf) · [Manuscripts and readings](papers/gauss-cubic-units/SOURCES.md) · [Lean imports](Gauss.lean) · [Audit](checks/gauss/Audit.lean) · [Kernel replay](checks/gauss/Replay.lean) · [Transcript](checks/gauss/replay.txt)
+
+All names below have prefix `Gauss`. A triple lists the coefficients of $1,\nu,\nu^2$ in that order. For the general cubic the arithmetic proofs take $\nu^3=n$ and, where needed, the irrationality of $\nu$ as hypotheses.
+
+**§§1–2.** In [Descent](Gauss/Descent.lean), `adjoint_pair`, `representative`, `quotient_norm` and `descent` give the signed divisor $\ell=D/g^2$ and a choice of multiplier for which $|t'|<|t|/2$. [`Ledger.entire_run`](Gauss/Ledger.lean) checks the arithmetic of thirty proposed steps at 41 with the indicated multipliers. The [test of the centered interval](Gauss/Bearings.lean) puts multipliers 4, 15 and 25 outside it. Termination in general remains open here.
+
+**§§3–4.** [`Checks.nine_powers`](Gauss/Checks.lean) and [`Bearings.twelve_fractions`](Gauss/Bearings.lean) check the nine pairs of powers and the decimal digits of the twelve quotients. [`Brouillons.expansions`](Gauss/Brouillons.lean) and [`Correction.gauss`](Gauss/Correction.lean) give the factorizations through (2). For $0<|t|\le 1/4$, [`SmallRows.integer_estimates`](Gauss/SmallRows.lean) proves $ABC\ne0$ and gives explicit versions of (3),
+
+$$
+\left|\frac{G-\nu}{t^2/B}-1\right|\le13\rho,\qquad
+\left|\frac{G-\delta-\nu}{\nu}\right|\le60\rho^3.
+$$
+
+**§§5–6, Theorem 1.** [`Products.symmetric_limit`](Gauss/Lattice.lean) evaluates the complex sum for either primitive cube root of unity. The summand at the origin is zero in Lean. The product calculation uses [Jacobi’s identity](Gauss/Jacobi.lean), [reciprocity](Gauss/Reciprocal.lean) and [the dissection](Gauss/Products.lean). [`Products.square_limit` and `disc_limit`](Gauss/Cutoff.lean) give the two geometric cutoffs. [`Products.complex_right_value`](Gauss/Absolute.lean) gives the same value as $s\downarrow1$.
+
+**§7.** [`Products.unweighted_residue`](Gauss/Residue.lean) gives the residue of $Z$. [`Products.divisible_value` and `swapped_value`](Gauss/Absolute.lean) treat the columns with $3\mid m$ and the weight $\zeta^m$. [`Forms.multiplicative`, `rotate` and `swap_limit`](Gauss/Value.lean) check the character identities and the latter limit. The passage to ideals, the identification of the Euler product in (6) and the class number argument are written proofs. Independently, [`Units.classification`](Gauss/Units.lean) proves that each norm-one element of $\mathbb Z[\sqrt[3]{2}]$ is a unique integral power of $1+\sqrt[3]{2}+\sqrt[3]{4}$.
+
+**§8, Proposition 2.** For an integral triple of norm one representing $\eta>1$, [`Bridge.positive_row`](Gauss/PowerTable.lean) proves all three coefficients of $\eta^j$ nonzero for every $j>0$, assuming $\nu\ge1$. With the normalization $\eta^{9j/2}/\nu$, [`Bridge.error_curve`](Gauss/PowerTable.lean) gives the simultaneous limit set on each progression $j=mk+N$, $m>0$. Lean calls the paper’s $J$ and $h$ `g` and `h`. [`Bridge.integer_limits`](Gauss/Bridge.lean) gives the coordinate intervals.
+
+For fixed real weights $u+v+w=1$, let $M$ be the limsup of the squares of the normalized errors. Write $d=(u-v)^2+(v-w)^2+(w-u)^2$. The proof in the paper uses $d=2|u+v\zeta+w\zeta^2|^2$. The certificate gives two bounds,
+
+$$
+M\ge 12+27d,\qquad M\ge\left(2\sqrt{3}+\sqrt{\frac{27d}{2}}\right)^2.
+$$
+
+[`WeightLimit.optimal_weights`](Gauss/WeightLimit.lean) gives $M=12$ exactly for equal weights. [`WeightLimit.stronger_weights`](Gauss/WeightLimit.lean) gives both inequalities on every progression.
+
+[`Comparisons.comparison` and `wins_iff`](Gauss/Comparisons.lean) check that the average wins at powers 1 through 13 of $1+\sqrt[3]{2}+\sqrt[3]{4}$ and loses at 14. [`Bridge.reversals`](Gauss/Reversal.lean) proves arbitrarily large relative gains in both directions on every progression.
 
 ### Two positive oscillatory integrals
 

@@ -2,12 +2,13 @@
 
 Every so often I come across a problem on MathOverflow that I keep thinking about after I’ve posted an answer. These papers grew out of those questions. Sometimes what drew me back was a graph small enough to draw by hand, or a character sum that explained the square factor in a determinant. Each paper links back to the original discussion and credits the people whose ideas helped settle the question.
 
-A few of the answers left me with a second question. Which pairs of involutions admit an exact solution to Thom’s equation? How much of a polygon’s shape can one recover from the mean area of many rotated copies? The later sections of the papers follow these questions from the original examples to their answers.
+In the paper on Thom’s equation, a pair of involutions led to a criterion for exact solvability. For many independent rotations of a cyclic polygon, the leading term of the mean area deficit depends only on the radius and the number of vertices. In Gauss’s table it pays to leave a fraction unreduced. The numerator 58 reappears as the next denominator.
 
 Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBisceanu) · [MathOverflow profile](https://mathoverflow.net/users/470548/sergiu-alexandru-b%c3%aesceanu)
 
 | Paper | Result | Discussion and proof |
 |---|---|---|
+| [Gauss’s cubic units and a lattice sum](papers/gauss-cubic-units/paper.pdf) | Two product identities recover $\sqrt[3]{2}-1$ from the lattice sum. Cyclic averaging reduces the sharp limiting error constant from $12$ to $2\sqrt{3}$. | [MO answer](https://mathoverflow.net/a/506658) · [Lean](THEOREMS.md#gausss-cubic-units-and-a-lattice-sum) · [Manuscripts](papers/gauss-cubic-units/SOURCES.md) |
 | [Two positive oscillatory integrals](papers/oscillatory-integrals/paper.pdf) | A comparison of polynomials with half-integer roots settles both sign conjectures. Moving the roots by a fixed total distance gives a sharp lower bound. | [MO answer](https://mathoverflow.net/a/515313) · [Lean](MOResearchNotes/OscillatoryIntegrals.lean) |
 | [The square factor in a bordered Legendre determinant](papers/bordered-legendre-determinant/paper.pdf) | A single square factor works for every quadratic nonresidue. A binomial residue determines the sign of the determinant. | [MO answer](https://mathoverflow.net/a/515718) · [Lean](MOResearchNotes/SunConjecture.lean) |
 | [A Hamming obstruction to a permutation equation](papers/permutation-equation/paper.pdf) | On $3k$ letters, our conjugate involutions force exactly $k$ errors at the optimum for every $k\ge2$. The cycles of the product decide exact solvability for any two involutions. | [MO answer](https://mathoverflow.net/a/514994) · [Lean](MOResearchNotes/PermutationEquation.lean) |
@@ -26,16 +27,14 @@ The project pins Lean and mathlib to 4.24.0. With [Elan](https://lean-lang.org/i
 
 ~~~sh
 lake exe cache get
-lake build
-lake env lean Audit.lean
-lake env lean FurtherAudit.lean
+make audit
 ~~~
 
-The first command downloads mathlib’s compiled library. The second builds the proofs. The two audits print the axioms used by the original results and their extensions. Both fail if a proof uses an axiom outside Lean’s three standard ones. The exact statements and their supporting files are in the [theorem guide](THEOREMS.md).
+The first command downloads mathlib’s compiled library. The second builds the proofs and checks their axiom dependencies. The [theorem guide](THEOREMS.md) gives the statements, their hypotheses and the parts of each proof covered by Lean.
 
-For the paper on short group presentations, run `make replay-short-groups`. This checks the axioms of every declaration in the new library and replays its proofs in the Lean kernel starting from mathlib.
+For Gauss’s cubic units and for short group presentations, `make replay-gauss` and `make replay-short-groups` also replay the respective declarations in the Lean kernel starting from mathlib.
 
-Each paper has its LaTeX source beside its PDF. With Tectonic installed, `make papers` typesets any papers whose sources have changed.
+Each paper has its LaTeX source beside its PDF. With Tectonic installed, `make papers` typesets papers whose sources have changed. The [prose guide](PROSE.md) gives examples from the Gauss note.
 
 For the bordered determinant, `python3 checks/sun_trace.py` compares the signed resultants with direct determinants through $p=401$. For the six-products paper, `python3 checks/six_products.py 3000` reproduces the numerical checks using the Python standard library.
 

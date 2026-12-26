@@ -1,6 +1,6 @@
 name = "moResearchNotes"
 version = "0.1.0"
-defaultTargets = ["MOResearchNotes", "FurtherResults", "ShortGroups"]
+defaultTargets = ["MOResearchNotes", "FurtherResults", "ShortGroups", "Gauss"]
 
 [[require]]
 name = "mathlib"
@@ -16,4 +16,8 @@ roots = ["FurtherResults", "Audit", "FurtherAudit"]
 
 [[lean_lib]]
 name = "ShortGroups"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Gauss"
 leanOptions = { warningAsError = true }

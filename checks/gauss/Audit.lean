@@ -27,7 +27,7 @@ run_cmd do
           if let .thmInfo _ := c then count := count + 1
       nTheorems := nTheorems + count
       if moduleName != `Gauss then logInfo m!"{moduleName}    {count} theorem declarations"
-  if nModules != 77 then throwError "Expected the Gauss umbrella and 76 components, got {nModules} modules"
+  if nModules != 90 then throwError "Expected the Gauss umbrella and 89 components, got {nModules} modules"
   if nTheorems == 0 then throwError "No theorems found"
   -- Every declaration linked in the paper's guide must be defined in
   -- the named module. The mathematical comparison is made by the reader.
@@ -57,6 +57,20 @@ run_cmd do
       `Gauss.Units.classification] do
     if route.visited.contains n then throwError "Unexpected use of the unit classification: {n}"
   logInfo "The §7 proof uses the ideal character and class number formula independently of the unit classification."
+  let (_, theta) := ((CollectAxioms.collect `Gauss.Products.Theta.specialization).run env).run {}
+  for n in [`Gauss.Products.Theta.finite_b, `Gauss.Products.Theta.finite_sum_limit,
+      `Gauss.Products.Theta.b_product, `Gauss.Products.Theta.a_product,
+      `Gauss.Products.Theta.c_product] do
+    unless theta.visited.contains n do throwError "Missing theta-series dependency: {n}"
+  let (_, pole) := ((CollectAxioms.collect `Gauss.Continuation.dedekind_residue).run env).run {}
+  for n in [`Gauss.Continuation.continued_analytic, `Gauss.Continuation.Kext_eq,
+      `Gauss.Continuation.residue_circle, `Gauss.Cubic.regulator_by_series,
+      `Gauss.Cubic.equation_six, `Gauss.Cubic.ideal_quotient] do
+    unless pole.visited.contains n do throwError "Missing complex residue dependency: {n}"
+  for n in [`Gauss.Cubic.regulator_by_units, `Gauss.Cubic.units_eq_power_or_neg_power,
+      `Gauss.Units.classification] do
+    if pole.visited.contains n then throwError "Unexpected use of the unit classification: {n}"
+  logInfo "Verified the theta-series specialization and the analytic route to the logarithmic residue."
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run route
   for ax in state.axioms do
     unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
@@ -74,6 +88,25 @@ run_cmd do
 #print axioms Gauss.Products.equation_four_value
 #print axioms Gauss.Products.equation_five
 #print axioms Gauss.Products.CubicProducts.cubic_identity
+#print axioms Gauss.Products.Theta.b_product
+#print axioms Gauss.Products.Theta.b_difference
+#print axioms Gauss.Products.Theta.a_product
+#print axioms Gauss.Products.Theta.c_product
+#print axioms Gauss.Products.Theta.cubic_series
+#print axioms Gauss.Products.Theta.specialization
+#print axioms Gauss.Continuation.difference_bound
+#print axioms Gauss.Continuation.difference_sum
+#print axioms Gauss.Continuation.continued_analytic
+#print axioms Gauss.Continuation.equation_six
+#print axioms Gauss.Continuation.weighted_one
+#print axioms Gauss.Continuation.other_index
+#print axioms Gauss.Continuation.other_one
+#print axioms Gauss.Continuation.Kext_eq
+#print axioms Gauss.Continuation.Kext_pole
+#print axioms Gauss.Continuation.dedekind_residue
+#print axioms Gauss.Continuation.Zext_eq
+#print axioms Gauss.Continuation.Zext_meromorphic
+#print axioms Gauss.Continuation.Zext_pole
 #print axioms Gauss.Cubic.equation_six_punctured
 #print axioms Gauss.Cubic.fundamental_by_series
 #print axioms Gauss.Cubic.other_index_limit

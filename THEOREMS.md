@@ -17,29 +17,47 @@ $$
 \left|\frac{G-\nu}{\delta}-1\right|\le11\rho.
 $$
 
-**§§5–6, Theorem 1.** [`Products.theorem_one`](Gauss/PaperSeries.lean) gives the logarithmic value for either primitive cube root, omitting the origin. It covers symmetric rows and square and disc cutoffs in both the integer and the drawn coordinates. The proof uses [Euler’s row formula and the two series](Gauss/PaperSeries.lean), [Jacobi’s identity](Gauss/Jacobi.lean) and the [dissection and reciprocity](Gauss/PaperProducts.lean) in (4) and (5). The [cubic identity in product form](Gauss/PaperCubic.lean) holds for every real nome between zero and one.
+**§§5–6, Theorem 1.** [`Products.theorem_one`](Gauss/PaperSeries.lean) gives the logarithmic value for either primitive cube root, omitting the origin. It covers symmetric rows and square and disc cutoffs in both the integer and the drawn coordinates. The proof uses [Euler’s row formula and the two series](Gauss/PaperSeries.lean), [Jacobi’s identity](Gauss/Jacobi.lean) and the [dissection and reciprocity](Gauss/PaperProducts.lean) in (4) and (5).
 
-**§7.** Put $\alpha=\sqrt[3]{2}$ and $K=\mathbb Q(\alpha)$. For either primitive cube root of unity and every real $s>1$, [`Cubic.equation_six_punctured`](Gauss/PaperClass.lean) gives
+For $Q(m,n)=m^2+mn+n^2$, put
+
+$$
+a(u)=\sum_{\mathbb Z^2}u^{Q(m,n)},\qquad
+b(u)=\sum_{\mathbb Z^2}\zeta^{m-n}u^{Q(m,n)},\qquad
+c(u)=\sum_{\mathbb Z^2}u^{Q(m+1/3,n+1/3)}.
+$$
+
+The [finite coefficient identity](Gauss/ThetaFinite.lean) and [dominated convergence](Gauss/ThetaLimit.lean) give $b(u)=P(u)^3/P(u^3)$ by [`Products.Theta.b_product`](Gauss/ThetaB.lean) for $\lvert u\rvert<1$. For $0<u<1$, [`Products.Theta.cubic_series`](Gauss/ThetaAC.lean) proves absolute convergence and $a^3=b^3+c^3$. At $q=e^{-2\pi/\sqrt3}$, [`Products.Theta.specialization`](Gauss/ThetaAC.lean) gives $b(q)=c(q)$ and $a(q)/b(q)=1+x=\sqrt[3]{2}$.
+
+**§7.** Put $\alpha=\sqrt[3]{2}$ and $K=\mathbb Q(\alpha)$. For either primitive cube root of unity and every complex $s$ with $\Re s>1$, [`Continuation.equation_six`](Gauss/PaperContinuation.lean) gives
 
 $$
 S(s)=2\frac{\zeta_K(s)}{\zeta_{\mathbb Q}(s)}
      +\frac{3^{1-2s}-3^{-s}}{2}Z(s).
 $$
 
-Both zeta functions in this statement count ideals by norm. [`Cubic.rational_zeta`](Gauss/RationalZeta.lean) identifies the denominator with the Riemann zeta function. Write $\omega=(-1+\sqrt{-3})/2$.
+Both zeta functions in this statement count ideals by norm. [`Continuation.rational_eq`](Gauss/PaperContinuation.lean) identifies the denominator with the Riemann zeta function. Write $\omega=(-1+\sqrt{-3})/2$.
 
 - The columns $3\mid m$ contribute the multiple of $Z(s)$ by [`Products.divisible_value`](Gauss/Absolute.lean). On the remaining columns, [reflection and rotation](Gauss/IdealCharacter.lean) leave the pairs $m,r$ of opposite parity. Each ideal of $\mathbb Z[\omega]$ prime to six has [exactly two generators of the form $m+r\sqrt{-3}$](Gauss/EisensteinIdeal.lean), differing by sign. Summation over these pairs gives twice the [ideal character series](Gauss/EisensteinSeries.lean).
 - [`Cubic.ideal_quotient`](Gauss/ZetaIdentity.lean) identifies this last series with $\zeta_K/\zeta_{\mathbb Q}$. The [character factors](Gauss/CharacterFactor.lean) and the [Kummer–Dedekind calculation](Gauss/CubicLocal.lean) agree prime by prime after removing the rational factor. For primes $p\equiv1\bmod 3$, [`Cubic.cubic_iff`](Gauss/FullCriterion.lean) proves Gauss’s criterion $2\in(\mathbb F_p^\times)^3\iff p=x^2+27y^2$ by a [Jacobi sum](Gauss/CubicCriterion.lean). The [finite products](Gauss/EulerSieve.lean) pass to the limit by [absolute convergence](Gauss/IdealEuler.lean).
 
-Applying Eisenstein’s criterion at 2 to the equation for $\alpha$ and at 3 to that for $\alpha+1$ gives the [integral basis $1,\alpha,\alpha^2$ and discriminant $-108$](Gauss/CubicField.lean). The [Minkowski bound](Gauss/CubicClass.lean) is less than 3 and the unique prime over 2 is $(\alpha)$. Thus $h_K=1$. With signature $(1,1)$ and torsion order two, the [class number formula](Gauss/ClassFormula.lean) gives $\lim_{s\downarrow1}(s-1)\zeta_K(s)=\pi R_K/(3\sqrt3)$.
+Applying Eisenstein’s criterion at 2 to the equation for $\alpha$ and at 3 to that for $\alpha+1$ gives the [integral basis $1,\alpha,\alpha^2$ and discriminant $-108$](Gauss/CubicField.lean). The [Minkowski bound](Gauss/CubicClass.lean) is less than 3 and the unique prime over 2 is $(\alpha)$. Thus $h_K=1$. With signature $(1,1)$ and torsion order two, the [class number formula](Gauss/ClassFormula.lean) determines the limit of $(s-1)\zeta_K(s)$ along the real axis.
 
-Both the [ellipse count](Gauss/EllipseCount.lean) and [integral comparison](Gauss/Residue.lean) give $\lim_{s\downarrow1}(s-1)Z(s)=\pi/\sqrt3$. The [column term](Gauss/Value.lean) therefore tends to $-\pi\log 3/(6\sqrt3)$. Comparing (6) with Theorem 1 gives
+Write $W$ for the sum weighted by $\zeta^m$. A [finite difference](Gauss/LatticeContinuation.lean) in the weighted direction continues both $S$ and $W$ holomorphically to $\Re s>1/2$. The identities
+
+$$
+2W=(3^{1-s}-1)Z,\qquad 2\zeta_K=\zeta_{\mathbb Q}(S-3^{-s}W)
+$$
+
+give the meromorphic continuations there. The functions [agree with the original lattice sum](Gauss/EllipsePole.lean) and [ideal series](Gauss/CubicContinuation.lean) throughout $\Re s>1$. At one, [`Continuation.Zext_pole`](Gauss/EllipsePole.lean) and [`Continuation.Kext_pole`](Gauss/CubicContinuation.lean) give simple poles with residues $\pi/\sqrt3$ and $\pi R_K/(3\sqrt3)$. Each [pole certificate](Gauss/SimplePole.lean) includes the order, leading Laurent coefficient, holomorphic remainder and normalized contour integral.
+
+The [ellipse count](Gauss/EllipseCount.lean) fixes the first residue by a real limit, also obtained by [integral comparison](Gauss/Residue.lean). The [column term](Gauss/Value.lean) therefore tends to $-\pi\log 3/(6\sqrt3)$. Comparing (6) with Theorem 1 gives
 
 $$
 R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log 3=\log(1+\alpha+\alpha^2).
 $$
 
-[`Cubic.fundamental_by_series`](Gauss/SectionSeven.lean) deduces that $1+\alpha+\alpha^2$ generates the units modulo torsion. The [audit](checks/gauss/Audit.lean) checks that this proof uses (6) and the class number formula and is independent of [`Units.classification`](Gauss/Units.lean). The latter gives a [second computation of the regulator](Gauss/CubicRegulator.lean). For the weight $\zeta^m$, [`Products.swapped_value`](Gauss/Absolute.lean) gives the series and [`Forms.swap_limit`](Gauss/Value.lean) gives its limit.
+[`Cubic.fundamental_by_series`](Gauss/SectionSeven.lean) deduces that $1+\alpha+\alpha^2$ generates the units modulo torsion. The [audit](checks/gauss/Audit.lean) checks that this proof uses (6) and the class number formula and is independent of [`Units.classification`](Gauss/Units.lean). The latter gives a [second computation of the regulator](Gauss/CubicRegulator.lean). [`Continuation.dedekind_residue`](Gauss/CubicContinuation.lean) gives the logarithmic residue. The [two continued values](Gauss/PaperContinuation.lean) are $S(1)=S$ and $W(1)=-\pi\log 3/(2\sqrt3)$.
 
 **§8, Proposition 2.** [`PaperMean.first_reversal`](Gauss/PaperMean.lean) compares the actual corrected means on the first fourteen powers of $\varepsilon$. The averaged correction is closer for $1\le j\le13$. The marginal correction is closer at $14$.
 

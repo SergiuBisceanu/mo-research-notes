@@ -41,7 +41,16 @@ c(u)=3u^{1/3}\frac{P(u^3)^3}{P(u)},\qquad
 a(u)=b(u)+3c(u^3).
 $$
 
-The [Lean proof](../../Gauss/PaperCubic.lean) deduces the cubic identity for these products from the three twists, before imposing (5).
+To obtain $b$, compare coefficients of $X^{3k}$ in
+
+$$
+\prod_{j=0}^{2k-1}\prod_{i=0}^2(1+\zeta^i X u^j)
+=\prod_{j=0}^{2k-1}(1+X^3u^{3j}).
+$$
+
+For $0<\lvert u\rvert<1$, cancel $u^{3\binom{k}{2}}$ on both sides. After centring the three indices at $k$, the offsets are $-m-n,m,n$. Their quadratic contribution is $m^2+mn+n^2$ and their weight is $\zeta^{m-n}$. Each centred Gaussian coefficient tends to $1/P(u)$. The [finite calculation](../../Gauss/ThetaFinite.lean) and the [limit](../../Gauss/ThetaLimit.lean) give $b(u)/P(u)^3=1/P(u^3)$.
+
+For $Q(m,n)=m^2+mn+n^2$, the map $(p,k)\mapsto(2p+k+1,k-p)$ parametrizes $m-n\equiv1\bmod 3$. The quadratic form pulls back to $3Q(p+1/3,k+1/3)$. Negation gives the other nonzero coset. Thus $b(u)-b(\zeta u)=(\zeta-1)c(u^3)$. Substitution of the dissection in §6 gives the product for $c$. The [series proof](../../Gauss/ThetaAC.lean) now identifies the three sums with the [products](../../Gauss/PaperCubic.lean) before imposing (5).
 
 For the forms of discriminant $-108$ in the background of §7, see [Rouse’s discussion](https://mathoverflow.net/q/238646) and [Huber, Liu, McLaughlin, Ye, Yuan and Zhang, (2.19)](https://www.wcupa.edu/sciences-mathematics/mathematics/jMcLaughlin/documents/Huber_Liu_McLaughlin_Ye_Yuan_Zhang_CM_eta_quotients_r2.pdf#page=6).
 

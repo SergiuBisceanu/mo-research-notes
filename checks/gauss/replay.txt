@@ -1,8 +1,5 @@
 lake build Gauss
-✔ [7425/7428] Built Gauss.PaperSharp (7.6s)
-✔ [7426/7428] Built Gauss.PaperOpening (8.6s)
-✔ [7427/7428] Built Gauss (3.1s)
-Build completed successfully (7428 jobs).
+Build completed successfully (7441 jobs).
 lake env lean -DwarningAsError=true checks/gauss/Audit.lean
 Gauss.Products    76 theorem declarations
 Gauss.Jacobi    56 theorem declarations
@@ -54,17 +51,23 @@ Gauss.Recognition    15 theorem declarations
 Gauss.Readings    41 theorem declarations
 Gauss.Transcription    31 theorem declarations
 Gauss.Contraction    57 theorem declarations
+Gauss.LatticeContinuation    40 theorem declarations
 Gauss.EulerSieve    9 theorem declarations
-Gauss.FiniteRows    18 theorem declarations
-Gauss.Harmonic    8 theorem declarations
-Gauss.IdealEuler    14 theorem declarations
-Gauss.OrderBasis    25 theorem declarations
+Gauss.IdealEuler    15 theorem declarations
 Gauss.ZetaIdentity    5 theorem declarations
 Gauss.RationalZeta    5 theorem declarations
 Gauss.SectionSeven    6 theorem declarations
+Gauss.SimplePole    19 theorem declarations
+Gauss.ZetaRegular    6 theorem declarations
+Gauss.CubicContinuation    28 theorem declarations
+Gauss.EllipsePole    12 theorem declarations
+Gauss.FiniteRows    18 theorem declarations
+Gauss.Harmonic    8 theorem declarations
+Gauss.OrderBasis    25 theorem declarations
 Gauss.PaperProducts    43 theorem declarations
 Gauss.PaperSeries    53 theorem declarations
 Gauss.PaperClass    50 theorem declarations
+Gauss.PaperContinuation    10 theorem declarations
 Gauss.PaperCubic    8 theorem declarations
 Gauss.WeightLimit    27 theorem declarations
 Gauss.Reversal    3 theorem declarations
@@ -80,10 +83,18 @@ Gauss.PaperPolar    32 theorem declarations
 Gauss.PaperPowers    8 theorem declarations
 Gauss.PaperSharp    11 theorem declarations
 Gauss.Printed    18 theorem declarations
-Verified 183 links to declarations in their defining modules.
+Gauss.ThetaDefs    0 theorem declarations
+Gauss.ThetaSummable    6 theorem declarations
+Gauss.ThetaLimit    8 theorem declarations
+Gauss.ThetaExponent    13 theorem declarations
+Gauss.ThetaFinite    38 theorem declarations
+Gauss.ThetaB    6 theorem declarations
+Gauss.ThetaAC    69 theorem declarations
+Verified 230 links to declarations in their defining modules.
 The §7 proof uses the ideal character and class number formula independently of the unit classification.
-Checked 2333 declarations including 1910 theorem declarations.
-Imported 76 component modules and the Gauss umbrella.
+Verified the theta-series specialization and the analytic route to the logarithmic residue.
+Checked 2630 declarations including 2166 theorem declarations.
+Imported 89 component modules and the Gauss umbrella.
 Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.PaperOpening.half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperOpening.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,6 +105,25 @@ Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.Products.equation_four_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Products.equation_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Products.CubicProducts.cubic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.Theta.b_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.Theta.b_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.Theta.a_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.Theta.c_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.Theta.cubic_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.Theta.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.difference_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.continued_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.equation_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.weighted_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.other_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.other_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.Kext_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.Kext_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.dedekind_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.Zext_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.Zext_meromorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Continuation.Zext_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Cubic.equation_six_punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Cubic.fundamental_by_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Cubic.other_index_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -102,4 +132,4 @@ Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.PaperPowers.proposition_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperPowers.relative_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
 lake env lean -DwarningAsError=true --run checks/gauss/Replay.lean
-Kernel replay succeeded for 2333 declarations.
+Kernel replay succeeded for 2630 declarations.

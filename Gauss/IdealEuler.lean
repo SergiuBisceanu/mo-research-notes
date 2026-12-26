@@ -17,9 +17,8 @@ private def counts (n : ℕ) : ℝ :=
 -- The summation by norms below adapts the count in Xavier Roblot's
 -- Mathlib/NumberTheory/NumberField/DedekindZeta.lean (2025, Apache 2.0).
 -- We need absolute convergence for each s > 1, before taking the residue.
-private theorem coefficients {s : ℝ} (hs : 1 < s) :
-    Summable (fun n => counts K n * (n:ℝ)^(-s)) ∧
-    (↑(∑' n, counts K n * (n:ℝ)^(-s)) : ℂ) = dedekindZeta K s := by
+theorem dedekind_summable {s : ℝ} (hs : 1 < s) :
+    LSeriesSummable (fun n => Nat.card {I : Ideal (𝓞 K) // absNorm I = n}) s := by
   have ht : Tendsto (fun n : ℕ => (∑ k ∈ Finset.Icc 1 n, counts K k) / (n:ℝ))
       atTop (𝓝 (dedekindZeta_residue K)) := by
     refine ((NumberField.Ideal.tendsto_norm_le_div_atTop₀ K).comp tendsto_natCast_atTop_atTop).congr fun n => ?_
@@ -31,10 +30,14 @@ private theorem coefficients {s : ℝ} (hs : 1 < s) :
       Finset.sum_Ioc_add_eq_sum_Icc (n.zero_le),
       ← Finset.card_preimage_eq_sum_card_image_eq (fun k _ => finite_setOf_absNorm_eq k)]
     simp [Set.coe_eq_subtype]
-  have h : LSeriesSummable (fun n => (counts K n : ℂ)) s := by
-    refine LSeriesSummable_of_sum_norm_bigO_and_nonneg ?_
-      (fun n => Nat.cast_nonneg _) zero_le_one hs
-    exact isBigO_atTop_natCast_rpow_of_tendsto_div_rpow (by simpa using ht)
+  refine LSeriesSummable_of_sum_norm_bigO_and_nonneg ?_
+    (fun n => Nat.cast_nonneg _) zero_le_one hs
+  exact isBigO_atTop_natCast_rpow_of_tendsto_div_rpow (by simpa [counts] using ht)
+
+private theorem coefficients {s : ℝ} (hs : 1 < s) :
+    Summable (fun n => counts K n * (n:ℝ)^(-s)) ∧
+    (↑(∑' n, counts K n * (n:ℝ)^(-s)) : ℂ) = dedekindZeta K s := by
+  have h : LSeriesSummable (fun n => (counts K n : ℂ)) s := dedekind_summable K hs
   have he (n : ℕ) : LSeries.term (fun n => (counts K n : ℂ)) s n =
       ↑(counts K n * (n:ℝ)^(-s)) := by
     rw [LSeries.term_def]

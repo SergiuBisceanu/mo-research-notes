@@ -10,6 +10,7 @@ import Gauss.Comparisons
 import Gauss.Contraction
 import Gauss.Correction
 import Gauss.CubicClass
+import Gauss.CubicContinuation
 import Gauss.CubicCriterion
 import Gauss.CubicField
 import Gauss.CubicLocal
@@ -20,6 +21,7 @@ import Gauss.EisensteinFactors
 import Gauss.EisensteinIdeal
 import Gauss.EisensteinSeries
 import Gauss.EllipseCount
+import Gauss.EllipsePole
 import Gauss.Ending
 import Gauss.Envelope
 import Gauss.EulerFactors
@@ -34,6 +36,7 @@ import Gauss.IdealCharacter
 import Gauss.IdealEuler
 import Gauss.Jacobi
 import Gauss.Lattice
+import Gauss.LatticeContinuation
 import Gauss.LatticeWeight
 import Gauss.Ledger
 import Gauss.Limit
@@ -41,6 +44,7 @@ import Gauss.Normalized
 import Gauss.Optimal
 import Gauss.OrderBasis
 import Gauss.PaperClass
+import Gauss.PaperContinuation
 import Gauss.PaperCubic
 import Gauss.PaperFigure
 import Gauss.PaperHarmonics
@@ -66,11 +70,20 @@ import Gauss.Reconstruction
 import Gauss.Residue
 import Gauss.Reversal
 import Gauss.SectionSeven
+import Gauss.SimplePole
 import Gauss.SmallRows
+import Gauss.ThetaAC
+import Gauss.ThetaB
+import Gauss.ThetaDefs
+import Gauss.ThetaExponent
+import Gauss.ThetaFinite
+import Gauss.ThetaLimit
 import Gauss.ThetaSplit
+import Gauss.ThetaSummable
 import Gauss.Transcription
 import Gauss.Units
 import Gauss.Value
 import Gauss.WeightLaws
 import Gauss.WeightLimit
 import Gauss.ZetaIdentity
+import Gauss.ZetaRegular

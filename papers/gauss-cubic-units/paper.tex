@@ -277,65 +277,67 @@ gives $3^{\frac{1}{4}}x$.
 
 Schering tentatively dates the two entries to 1808 \cite[p.~494]{III}.
 Gauss's diary for 23 December [1808] mentions the norm equation
-\cite[no.~137]{D}. The dissection is my reconstruction. In the product
-notation of Borwein, Borwein and Garvan \cite[(2.1), Prop.~2.2, Thm.~2.3]{BBG},
-$1+x=\frac{a(q)}{b(q)}$ and \eqref{rec} gives $b(q)=c(q)$. The last cubic is the
-specialization of $a^3=b^3+c^3$.
+\cite[no.~137]{D}. The dissection is my reconstruction.
+In the notation of Borwein, Borwein and Garvan \cite[(2.1), Prop.~2.2, Thm.~2.3]{BBG},
+$a$ sums $q^{m^2+mn+n^2}$ over $\Z^2$, $b$ inserts the weight $\zeta^{m-n}$
+and $c$ shifts both indices by $\frac13$. Their products give
+$\frac{a(q)}{b(q)}=1+x$ and, by \eqref{rec}, $b(q)=c(q)$. The last cubic is $a^3=b^3+c^3$ at this nome.
 
 \section{The fourth root of three}
 The fourth root of three in Theorem~\ref{eval} comes from the columns $3\mid m$.
 Write $K=\Q(\alpha)$, $Z(s)=\sum'_{m,r}(m^2+3r^2)^{-s}$ and let $S(s)$
-be the same sum with weight $\zeta^r$. For real $s>1$,
+be the same sum with weight $\zeta^r$. For $\Re s>1$,
 \begin{equation}\label{class}
  S(s)=2\frac{\zeta_K(s)}{\zeta_\Q(s)}
        +\frac{3^{1-2s}-3^{-s}}{2}Z(s).
 \end{equation}
-Indeed the unweighted sum over $3\mid m$ is $3^{-s}Z(s)$ by
-interchange of variables, and over $3\mid m,r$ it is $3^{-2s}Z(s)$.
-Weighting by $w_r$ gives the last term.
+Interchanging the variables gives $3^{-s}Z(s)$ on $3\mid m$ and scaling
+gives $3^{-2s}Z(s)$ on $3\mid m,r$. Weighting by $w_r$ gives the last term.
 
-In the other columns replace $\zeta^r$ by
-$\chi(m+rT)=\zeta^{r/m}$, where $T=\sqrt{-3}$ and the exponent is
-taken modulo three. For $m\equiv-1$ this exchanges conjugate terms. Multiplicativity follows from $T^2\equiv0\pmod3$.
+For $3\nmid m$ put $\chi(m+rT)=\zeta^{r/m}$, with $T=\sqrt{-3}$ and $r/m$
+taken modulo three. For $m\equiv-1$ this swaps conjugate weights.
+Since $T^2\equiv0\pmod3$, $\chi$ is multiplicative.
 
 Put $\omega=\frac{T-1}{2}$ and $\mathcal O=\Z[\omega]$. The pairs
 of like parity constitute $2\mathcal O$. Multiplication by $\omega$
 sends $(m,r)$ to $\bigl(-\frac{m+3r}{2},\frac{m-r}{2}\bigr)$,
 decreasing $\frac{r}{m}$ by one modulo three. These orbits cancel.
 The remaining elements are $1\bmod 2\mathcal O$. Each ideal prime to
-$6$ has two such generators. Indeed, every ideal of $\mathcal O$ is principal. For a generator
-$a+b\omega$ the coefficients of $\omega$ in its three rotations are
-$b,a-b,-a$. Exactly one is even. The six units thus leave two choices
-differing by sign. Since $N(m+rT)\equiv m^2\pmod3$, this accounts for the factor two.
+$6$ has two such generators. Indeed $\mathcal O$ is principal, and among the
+three coefficients $b,a-b,-a$ of $\omega$ in the rotations of a generator
+$a+b\omega$ exactly one is even. Both signs remain.
+Also $N(m+rT)\equiv m^2\bmod3$.
 
-For primes $p>3$ put $z=p^{-s}$. If $p\equiv2\pmod3$ it is inert in
-$\Q(T)$ and cubing is bijective modulo $p$. The Euler factor is
-$(1-z^2)^{-1}$. At a split prime the two character values are inverse.
-Both equal $1$ precisely when $3\mid r$ in a generator $m+rT$, i.e.\
-when $p=m^2+27b^2$. The factor is then $(1-z)^{-2}$ and otherwise
-$(1+z+z^2)^{-1}$. By Gauss's criterion \cite[Thm.~4.15]{C} these
-two cases give three and no roots of $X^3-2$ respectively. All
-three factors agree with those of $\zeta_K/\zeta_\Q$.
+Put $z=p^{-s}$ for $p>3$. At an inert prime $p\equiv2\pmod3$ the factor is
+$(1-z^2)^{-1}$ and cubing is bijective modulo $p$. At a split prime the
+two character values are inverse. Both are $1$ precisely when $3\mid r$,
+i.e.\ $p=m^2+27b^2$. The factors are $(1-z)^{-2}$ in this case and
+$(1+z+z^2)^{-1}$ otherwise. Gauss's criterion \cite[Thm.~4.15]{C} gives
+three roots of $X^3-2$ in the first case and none in the second.
+Thus all three factors agree with those of $\zeta_K/\zeta_\Q$.
 
 The power basis has discriminant $-108$. The equations of $\alpha,\alpha+1$
 are Eisenstein at $2,3$ respectively. Hence $\mathcal O_K=\Z[\alpha]$, both primes
 are totally ramified and the missing factors are $1$, proving \eqref{class}.
 The Minkowski bound $\frac{16\sqrt3}{3\pi}<3$ and the equality $(2)=(\alpha)^3$ give $h_K=1$.
 
-The count $\frac{\pi X}{\sqrt3}+O(\sqrt X)$ in $m^2+3r^2\le X$ gives
-$\lim_{s\downarrow1}(s-1)Z(s)=\frac{\pi}{\sqrt3}$. The coefficient of $Z(s)$ in
-\eqref{class} vanishes at $1$ with derivative $-\frac{1}{6}\log3$.
-The class number formula \cite[VI, Cor.~2.12]{M} and Theorem~\ref{eval} give
+Write $W$ for the sum with weight $\zeta^m$. Then $2W(s)=(3^{1-s}-1)Z(s)$.
+Give the kernel the value $1$ at the origin for the moment. Subtracting its translate
+by one in the weighted index multiplies each enlarged sum by $1-\zeta^{-1}$.
+The differences
+are $O((m^2+3r^2)^{-\Re s-1/2})$ locally uniformly. Thus $S,W$ are holomorphic
+for $\Re s>\frac12$. Division gives $Z$ and $2\zeta_K=\zeta_\Q(S-3^{-s}W)$
+continues $\zeta_K$ meromorphically there.
+
+Counting points in $m^2+3r^2\le X$ gives $\frac{\pi X}{\sqrt3}+O(\sqrt X)$,
+so $\operatorname{Res}_{s=1}Z(s)=\frac{\pi}{\sqrt3}$.
+The coefficient of $Z$ in \eqref{class} vanishes at $1$ with derivative
+$-\frac16\log3$. The class number formula \cite[VI, Cor.~2.12]{M} and Theorem~\ref{eval} give
 \[
- \lim_{s\downarrow1}(s-1)\zeta_K(s)=\frac{\pi R_K}{3\sqrt3},\qquad
+ \operatorname{Res}_{s=1}\zeta_K(s)=\frac{\pi R_K}{3\sqrt3},\qquad
  R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log3=\log\eps .
 \]
-Thus $\eps$ is fundamental. Weighting the other index removes the regulator,
-\[
- \sum_{m,r}'\frac{\zeta^m}{(m^2+3r^2)^s}
-       =\frac{3^{1-s}-1}{2}Z(s)\ \longrightarrow\
-       -\frac{\pi}{2\sqrt3}\log3 .
-\]
+Thus $\eps$ is fundamental. The other weight gives $W(1)=-\frac{\pi}{2\sqrt3}\log3$.
 
 \section{Cyclic averaging and the joint error curve}
 Averaging $\delta$ over the cyclic permutations of $C,\nu B,\nu^2A$ gives
@@ -384,25 +386,27 @@ Now $P=1+O(\rho^2)$ and $1-\frac{Z}{X}=3p-\sqrt3 q+O(\rho^2)$.
 The normalized errors are therefore $h+3(3\cos\phi-\sqrt3\sin\phi)
 +O(\rho)=J+O(\rho)$ and $h+O(\rho)$, uniformly in $\phi$.
 
-If $\sigma(\eta^k)$ were real for some $k>0$, writing
-$\eta^k=a+b\nu+c\nu^2$ would give $b=c\nu$, hence $b=c=0$,
-impossible for a unit $>1$. Thus $\phi=j\arg(\sigma\eta)-\frac{\pi}{3}$
-is dense modulo $2\pi$ on every progression \cite[Lemma~2.1.27]{H}.
-Also $|J|\le12=J(0)$ and $h=2\sqrt3\cos(3\phi-\frac{\pi}{6})$.
+A real $\sigma(\eta^k)$, $k>0$, would force $b=c\nu$ in
+$\eta^k=a+b\nu+c\nu^2$, hence $b=c=0$, impossible for a unit $>1$.
+Thus $\phi=j\arg(\sigma\eta)-\frac{\pi}{3}$ is dense modulo $2\pi$ on every progression
+\cite[Lemma~2.1.27]{H}. Also $|J|\le12=J(0)$ and $h=2\sqrt3\cos(3\phi-\frac{\pi}{6})$.
 
-Cycling $X,Y,Z$ shifts $\phi$ by a third of a turn. The weights give
-$h$ plus a first harmonic with cosine and sine coefficients $9(u-w)$ and
-$3\sqrt3(2v-u-w)$, of amplitude $6\sqrt3\,r$. Some maximum of $h$ lies within $\frac{\pi}{3}$ of a maximum of the harmonic.
-There the harmonic contributes at least half its amplitude. Equality in the bound would
-make this a stationary point of the harmonic, impossible unless $r=0$.
+Cycling $X,Y,Z$ shifts $\phi$ by a third of a turn. The weights add to $h$ a
+first harmonic with coefficients $9(u-w),3\sqrt3(2v-u-w)$ and amplitude
+$6\sqrt3\,r$. Some maximum of $h$ lies within $\frac{\pi}{3}$ of a maximum of the harmonic,
+which thus contributes at least half its amplitude. For $r>0$ equality
+would require the harmonic to be stationary at half its maximum.
 
-Choose weights giving the harmonic $-6\sqrt3\,r\cos(\phi-\frac{\pi}{18})$.
-Writing $x=\cos(\phi-\frac{\pi}{18})$ gives, after division by $2\sqrt3$,
-$4x^3-3x-3rx\le1+\frac{3}{2}r+\frac{3}{8}r^2$.
-Indeed $1-4x^3+3x=(1-x)(2x+1)^2$. For $x<-\frac{1}{2}$ use $1-x\ge\frac{3}{2}$
-and complete the square. Oddness gives the other bound. Letting $r\downarrow0$ proves sharpness.
+Choose the harmonic $-6\sqrt3\,r\cos(\phi-\frac{\pi}{18})$.
+With $x=\cos(\phi-\frac{\pi}{18})$ the sum divided by $2\sqrt3$ is
+$4x^3-3x-3rx\le1+\frac32r+\frac38r^2$.
+Use $1-4x^3+3x=(1-x)(2x+1)^2$ and for $x<-\frac12$ replace $1-x$ by
+$\frac32$ and complete the square. Oddness and $r\downarrow0$ give sharpness.
 \end{proof}
 \input{curve.tex}
+\smallskip
+
+{\footnotesize\noindent\textit{AI acknowledgment.} 6.3 helped with the illustrations of this short note.\par}
 
 \begin{thebibliography}{99}
 \bibitem{B} S.~A. B\^{\i}sceanu, \href{https://mathoverflow.net/a/506658}{Answer to the question on Gauss's cubic units}, MathOverflow (2026).

@@ -4,22 +4,22 @@ The links below lead to the Lean statements behind each paper. The [original aud
 
 ### Gauss’s cubic units and a lattice sum
 
-[Paper](papers/gauss-cubic-units/paper.pdf) · [Manuscripts and readings](papers/gauss-cubic-units/SOURCES.md) · [Lean imports](Gauss.lean) · [Audit](checks/gauss/Audit.lean) · [Kernel replay](checks/gauss/Replay.lean) · [Transcript](checks/gauss/replay.txt)
+[Paper](papers/gauss-cubic-units/paper.pdf) · [Statement-by-statement audit](papers/gauss-cubic-units/PROOFS.md) · [Manuscripts and readings](papers/gauss-cubic-units/SOURCES.md) · [Lean imports](Gauss.lean) · [Audit](checks/gauss/Audit.lean) · [Kernel replay](checks/gauss/Replay.lean) · [Transcript](checks/gauss/replay.txt)
 
-All names below have prefix `Gauss`. A triple lists the coefficients of $1,\nu,\nu^2$ in that order. For the general cubic the arithmetic proofs take $\nu^3=n$ and, where needed, the irrationality of $\nu$ as hypotheses.
+The [proof map](papers/gauss-cubic-units/PROOFS.md) follows the text, displays and figures in page order. The audit checks each declaration against its defining module. The transcription, attribution and historical interpretation are discussed in the [source notes](papers/gauss-cubic-units/SOURCES.md). All Lean names here omit `Gauss.`.
 
-**§§1–2.** In [Descent](Gauss/Descent.lean), `adjoint_pair`, `representative`, `quotient_norm` and `descent` give the signed divisor $\ell=D/g^2$ and a choice of multiplier for which $|t'|<|t|/2$. [`Ledger.entire_run`](Gauss/Ledger.lean) checks the arithmetic of thirty proposed steps at 41 with the indicated multipliers. The [test of the centered interval](Gauss/Bearings.lean) puts multipliers 4, 15 and 25 outside it. Termination in general remains open here.
+**§§1–2.** A triple lists coefficients of $1,\nu,\nu^2$. The [power basis and norm](Gauss/OrderBasis.lean) identify this model with $\mathbb Z[\nu]$ for $\nu^3=n$ a positive noncube. [`PaperOpening.half_step`](Gauss/PaperOpening.lean) proves (1) with the signed divisor. The real absolute value can decrease indefinitely without producing a unit. At $n=3$, [`PaperOpening.counterexample`](Gauss/PaperOpening.lean) gives the primitive rows $\nu^2(\nu^2-2)^j$ of norm nine. The same file checks the steps at 41 and 2, the signs and the inverse powers.
 
-**§§3–4.** [`Checks.nine_powers`](Gauss/Checks.lean) and [`Bearings.twelve_fractions`](Gauss/Bearings.lean) check the nine pairs of powers and the decimal digits of the twelve quotients. [`Brouillons.expansions`](Gauss/Brouillons.lean) and [`Correction.gauss`](Gauss/Correction.lean) give the factorizations through (2). For $0<|t|\le 1/4$, [`SmallRows.integer_estimates`](Gauss/SmallRows.lean) proves $ABC\ne0$ and gives explicit versions of (3),
+**§§3–4.** [`PaperOpening.decimal_columns`](Gauss/PaperOpening.lean) verifies the twelve proposed truncations. The [three expansions](Gauss/Brouillons.lean) and [`PaperMean.equation_two`](Gauss/PaperMean.lean) give the factorizations. For any family of integral triples with $0\ne t\to0$, [`PaperMean.equation_three`](Gauss/PaperMean.lean) proves $\rho\to0$, eventual nonvanishing of $ABC$ and both relative estimates in (3). For $0<|t|\le1/4$ the bounds are
 
 $$
 \left|\frac{G-\nu}{t^2/B}-1\right|\le13\rho,\qquad
-\left|\frac{G-\delta-\nu}{\nu}\right|\le60\rho^3.
+\left|\frac{G-\nu}{\delta}-1\right|\le11\rho.
 $$
 
-**§§5–6, Theorem 1.** [`Products.symmetric_limit`](Gauss/Lattice.lean) evaluates the complex sum for either primitive cube root of unity. The summand at the origin is zero in Lean. The product calculation uses [Jacobi’s identity](Gauss/Jacobi.lean), [reciprocity](Gauss/Reciprocal.lean) and [the dissection](Gauss/Products.lean). [`Products.square_limit` and `disc_limit`](Gauss/Cutoff.lean) give the two geometric cutoffs. [`Products.complex_right_value`](Gauss/Absolute.lean) gives the same value as $s\downarrow1$.
+**§§5–6, Theorem 1.** [`Products.theorem_one`](Gauss/PaperSeries.lean) gives the logarithmic value for either primitive cube root, omitting the origin. It covers symmetric rows and square and disc cutoffs in both the integer and the drawn coordinates. The proof uses [Euler’s row formula and the two series](Gauss/PaperSeries.lean), [Jacobi’s identity](Gauss/Jacobi.lean) and the [dissection and reciprocity](Gauss/PaperProducts.lean) in (4) and (5). The [cubic identity in product form](Gauss/PaperCubic.lean) holds for every real nome between zero and one.
 
-**§7.** Put $\alpha=\sqrt[3]{2}$ and $K=\mathbb Q(\alpha)$. For either primitive cube root of unity and every real $s>1$, [`Cubic.equation_six_fields`](Gauss/SectionSeven.lean) gives
+**§7.** Put $\alpha=\sqrt[3]{2}$ and $K=\mathbb Q(\alpha)$. For either primitive cube root of unity and every real $s>1$, [`Cubic.equation_six_punctured`](Gauss/PaperClass.lean) gives
 
 $$
 S(s)=2\frac{\zeta_K(s)}{\zeta_{\mathbb Q}(s)}
@@ -41,17 +41,17 @@ $$
 
 [`Cubic.fundamental_by_series`](Gauss/SectionSeven.lean) deduces that $1+\alpha+\alpha^2$ generates the units modulo torsion. The [audit](checks/gauss/Audit.lean) checks that this proof uses (6) and the class number formula and is independent of [`Units.classification`](Gauss/Units.lean). The latter gives a [second computation of the regulator](Gauss/CubicRegulator.lean). For the weight $\zeta^m$, [`Products.swapped_value`](Gauss/Absolute.lean) gives the series and [`Forms.swap_limit`](Gauss/Value.lean) gives its limit.
 
-**§8, Proposition 2.** For an integral triple of norm one representing $\eta>1$, [`Bridge.positive_row`](Gauss/PowerTable.lean) proves all three coefficients of $\eta^j$ nonzero for every $j>0$, assuming $\nu\ge1$. With the normalization $\eta^{9j/2}/\nu$, [`Bridge.error_curve`](Gauss/PowerTable.lean) gives the simultaneous limit set on each progression $j=mk+N$, $m>0$. Lean calls the paper’s $J$ and $h$ `g` and `h`. [`Bridge.integer_limits`](Gauss/Bridge.lean) gives the coordinate intervals.
+**§8, Proposition 2.** [`PaperMean.first_reversal`](Gauss/PaperMean.lean) compares the actual corrected means on the first fourteen powers of $\varepsilon$. The averaged correction is closer for $1\le j\le13$. The marginal correction is closer at $14$.
 
-For fixed real weights $u+v+w=1$, let $M$ be the limsup of the squares of the normalized errors. Write $d=(u-v)^2+(v-w)^2+(w-u)^2$. The proof in the paper uses $d=2|u+v\zeta+w\zeta^2|^2$. The certificate gives two bounds,
+For a unit $\eta>1$ of $\mathbb Z[\nu]$, [`PaperPowers.canonical_table`](Gauss/PaperPowers.lean) supplies the unique table of inverse powers. [`PaperPowers.proposition_two_sharp`](Gauss/PaperSharp.lean) gives the joint limit curve and the absolute limsups $12$ and $2\sqrt3$ on each progression $j=mk+N$, $m>0$, with normalization $\eta^{9j/2}/\nu$. The [polar identities](Gauss/PaperPolar.lean) hold on every positive row and the [remainder estimates](Gauss/PaperUniform.lean) are uniform in the angle.
+
+Let $L$ be the limsup of the absolute normalized error for fixed real weights $u+v+w=1$. Then
 
 $$
-M\ge 12+27d,\qquad M\ge\left(2\sqrt{3}+\sqrt{\frac{27d}{2}}\right)^2.
+L\ge 2\sqrt3+3\sqrt3\,|u+v\zeta+w\zeta^2|.
 $$
 
-[`WeightLimit.optimal_weights`](Gauss/WeightLimit.lean) gives $M=12$ exactly for equal weights. [`WeightLimit.stronger_weights`](Gauss/WeightLimit.lean) gives both inequalities on every progression.
-
-[`Comparisons.comparison` and `wins_iff`](Gauss/Comparisons.lean) check that the average wins at powers 1 through 13 of $1+\sqrt[3]{2}+\sqrt[3]{4}$ and loses at 14. [`Bridge.reversals`](Gauss/Reversal.lean) proves arbitrarily large relative gains in both directions on every progression.
+Equality holds exactly at equal weights. [`PaperPowers.local_sharp`](Gauss/PaperSharp.lean) shows that the coefficient $3\sqrt3$ cannot be increased even locally. The [axis crossings](Gauss/PaperFigure.lean) yield [arbitrarily large relative gains](Gauss/PaperPowers.lean) in both directions along every progression.
 
 ### Two positive oscillatory integrals
 

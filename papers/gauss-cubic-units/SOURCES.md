@@ -1,6 +1,6 @@
 # Gauss’s cubic units and a lattice sum
 
-[Paper](paper.pdf) · [MathOverflow question](https://mathoverflow.net/q/322954) · [Answer](https://mathoverflow.net/a/506658) · [Theorem guide](../../THEOREMS.md#gausss-cubic-units-and-a-lattice-sum)
+[Paper](paper.pdf) · [Lean by statement](PROOFS.md) · [MathOverflow question](https://mathoverflow.net/q/322954) · [Answer](https://mathoverflow.net/a/506658) · [Theorem guide](../../THEOREMS.md#gausss-cubic-units-and-a-lattice-sum)
 
 ## The manuscript details
 
@@ -23,7 +23,7 @@ The five details come from the Niedersächsische Staats- und Universitätsbiblio
 
 ## Readings
 
-**The step at 41.** Compare [p. 155](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:DE-611-HS-3351872:00000161/full/full/0/default.jpg) with the prescription on [p. 156](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:DE-611-HS-3351872:00000162/full/full/0/default.jpg). [Fricke, *Werke* VIII, p. 25](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN236010751:00000031/full/full/0/default.jpg), says that Gauss left the purpose of the successive quotients unstated. The centered representative in (1) is a convenient choice for the proof. The fourth multiplier at 41 already falls outside this interval. The computation starting at $\sqrt[3]{2}$ is the example in my answer.
+**The step at 41.** Compare [p. 155](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:DE-611-HS-3351872:00000161/full/full/0/default.jpg) with the prescription on [p. 156](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:DE-611-HS-3351872:00000162/full/full/0/default.jpg). [Fricke, *Werke* VIII, p. 25](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN236010751:00000031/full/full/0/default.jpg), says that Gauss left the purpose of the successive quotients unstated. The centered representative in (1) is a convenient choice for the proof. The fourth multiplier at 41 already falls outside this interval. The example of a nonterminating iteration at 3 is mine. The computation starting at $\sqrt[3]{2}$ is the example in my answer.
 
 **The denominator 58.** Fricke identifies the nine pairs of powers on [p. 154](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:DE-611-HS-3351872:00000160/full/full/0/default.jpg). [Lemmermeyer, pp. 4–5 and Fig. 2](https://arxiv.org/pdf/2510.11559v2#page=4), gives the twelve fractions and their arithmetic means. Keeping $58/46$ unreduced links his reading to Fricke’s. The three expansions on [p. 153](https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:DE-611-HS-3351872:00000159/full/full/0/default.jpg) use the same three letters in cyclically permuted order. The marginal note names $\nu$ and gives a quantity to subtract. Its application to the mean is my reading, supported by (2) and (3).
 
@@ -33,6 +33,16 @@ The two product formulas occupy consecutive entries in *Werke* III, [p. 440](htt
 
 ## Related results
 
-[Borwein, Borwein and Garvan](https://qseries.org/fgarvan/papers/cubic.pdf), (2.1), Proposition 2.2 and Theorem 2.3, give the product specialization by way of the cubic theta functions. For the forms of discriminant $-108$ in the background of §7, see [Rouse’s discussion](https://mathoverflow.net/q/238646) and [Huber, Liu, McLaughlin, Ye, Yuan and Zhang, (2.19)](https://www.wcupa.edu/sciences-mathematics/mathematics/jMcLaughlin/documents/Huber_Liu_McLaughlin_Ye_Yuan_Zhang_CM_eta_quotients_r2.pdf#page=6).
+[Borwein, Borwein and Garvan](https://qseries.org/fgarvan/papers/cubic.pdf), (2.1), Proposition 2.2 and Theorem 2.3, give the product specialization by way of the cubic theta functions. For the comparison in §6 use their product formulas
+
+$$
+b(u)=\frac{P(u)^3}{P(u^3)},\qquad
+c(u)=3u^{1/3}\frac{P(u^3)^3}{P(u)},\qquad
+a(u)=b(u)+3c(u^3).
+$$
+
+The [Lean proof](../../Gauss/PaperCubic.lean) deduces the cubic identity for these products from the three twists, before imposing (5).
+
+For the forms of discriminant $-108$ in the background of §7, see [Rouse’s discussion](https://mathoverflow.net/q/238646) and [Huber, Liu, McLaughlin, Ye, Yuan and Zhang, (2.19)](https://www.wcupa.edu/sciences-mathematics/mathematics/jMcLaughlin/documents/Huber_Liu_McLaughlin_Ye_Yuan_Zhang_CM_eta_quotients_r2.pdf#page=6).
 
 For the recurrence and the ratios of coefficients, compare [McLaughlin and Sury, §2](https://www.wcupa.edu/sciences-mathematics/mathematics/jMcLaughlin/documents/3x3appapril01a.pdf) and [Barbero, Cerruti and Murru, Theorems 1–2](https://arxiv.org/abs/2003.03965). [Hinkel, Lemma 2.1.27](https://arxiv.org/pdf/1412.3936#page=29), gives the density argument. Proposition 2 concerns the joint error curve and the choice of fixed weights on the three corrections along the same powers of a unit. The paper makes no claim of priority.

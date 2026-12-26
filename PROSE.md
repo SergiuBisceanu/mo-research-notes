@@ -8,7 +8,7 @@ Avoid rhetorical questions, especially questions the author answers in the next 
 
 In the first two lines of the table for 41, the absolute norm increases and the real absolute value decreases. Put the two movements in one sentence.
 
-> In Gauss’s first step at 41 the absolute norm rises from 14 to 15 while the real absolute value falls from about 0.4482 to 0.1036.
+> In Gauss’s first step at 41 the absolute norm rises from 14 to 15 while the absolute value in the real embedding falls by more than half.
 
 A genuine open problem belongs in the paper. State the unresolved assertion and the limit of the argument. Preserve a question in the exact title of a cited work.
 
@@ -35,5 +35,6 @@ Credit the person who supplied the example, interpretation or reduction at the p
 - Read the first sentence of each paragraph on its own. Replace any staged question and answer with the relation, calculation or obstruction that joins them.
 - Check every “this” and “it” after a display. Name the object if two antecedents are possible.
 - Keep the quantifiers and normalization beside a sharp constant. Say where equality occurs. A comparison on nine rows and a bound on a limsup are different claims.
+- Keep figures from a historical table when they explain a choice. Prefer an identity or inequality to a second table of decimal errors.
 - Give each illustration a mathematical job. Describe what a marked point or a color means, and make the distinction legible in grayscale.
 - Match the abstract, README and theorem guide to the final statements. Name any input a formal proof assumes and any part of the argument that remains on paper.

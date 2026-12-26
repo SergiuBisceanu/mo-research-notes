@@ -37,17 +37,17 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-We use two product identities of Gauss to recover the unit
-$\sqrt[3]2-1$ from a series in his notes on cubic residues. The powers in the
-\emph{Brouillons} explain a denominator in Gauss's table and suggest
-a reading of his marginal correction. Along powers of a unit, cyclic averaging
-reduces the sharp limiting error constant from $12$ to $2\sqrt3$.
+Two product identities of Gauss recover $\sqrt[3]2-1$ from a lattice
+sum in his notes on cubic residues. Powers of this unit explain a denominator
+in the \emph{Brouillons}. We interpret a marginal subtraction as a correction to
+the mean of three quotients. Along powers of a unit, cyclic averaging reduces the
+sharp limiting error constant from $12$ to $2\sqrt3$.
 \end{abstract}
 \maketitle
 
 \section{The real embedding at 41}
 In Gauss's first step at $41$ the absolute norm rises from $14$ to $15$
-while the real absolute value falls from $0.4482\ldots$ to $0.1035\ldots$.
+while the absolute value in the real embedding falls by more than half.
 
 \par\medskip\noindent
 \begin{minipage}{.395\linewidth}
@@ -85,20 +85,21 @@ Then $g^2F(u)=Dt$, so
 Write $u=u_0+u_1\nu+u_2\nu^2$. A prime dividing both $\ell$ and $u_2$ divides
 $u_1^2-u_0u_2$ and $u_0^2-nu_1u_2$, hence all three $u_i$.
 Choose $s$ with $su_2\equiv1\pmod\ell$ and take $v=\nu^2+y\nu+x\equiv su\pmod{\ell R}$.
-Vary $x$ by multiples of $\ell$. Since $v$ is irrational we can arrange
+Vary $x$ by multiples of $\ell$. Irrationality of $v$ excludes a tie, so
 \begin{equation}\label{step}
  |v|<\frac{|\ell|}{2},\qquad t'=\frac{tv}{\ell}\in R,\qquad
  |t'|<\frac{|t|}{2},\qquad N(t')=\frac{g^2N(v)}{\ell^2}.
 \end{equation}
-The fourth multiplier at $41$ lies outside this interval, $\nu^2+13\nu-27>\frac{49}{2}$.
-One can iterate \eqref{step} on the primitive part of $t'$ without
-any guarantee of reaching a unit. Fricke records that Gauss left the purpose of the iteration
-unstated \cite[p.~25]{VIII}.
+At $41$ Gauss's fourth multiplier already exceeds the bound, $\nu^2+13\nu-27>\frac{49}{2}$. Fricke says that Gauss left the object of
+the iteration unstated \cite[p.~25]{VIII}.
+
+Iterating \eqref{step} on primitive parts can miss the units altogether.
+Take $n=3$, $t=\nu^2$. Then $g=3$, $\ell=1$ and $v=\nu^2-2$ is a unit
+in $(0,\frac{1}{2})$. Here $N(v)=1$ and $F(tv)=F(t)v^{-1}$. Both contents are preserved. Thus $\nu^2v^j$ stays primitive with norm $9$ and the same $g,\ell$.
 
 \section{The first unit for the cube root of two}
-Gauss begins the scheme on \leaf{162}{p.~[156]} at $1$. For the example
-in my MathOverflow answer \cite{B} I start at $t=\alpha=\sqrt[3]2$.
-Here $u=\alpha^2$, $\ell=2$, and
+Gauss starts at $1$ on \leaf{162}{p.~[156]}. In my MathOverflow answer \cite{B} I take
+$t=\alpha=\sqrt[3]2$. Then $u=\alpha^2$, $\ell=2$ and
 \[
  \frac{\alpha(\alpha^2-2)}{2}=1-\alpha,\qquad
  (\alpha-1)^{-1}=1+\alpha+\alpha^2=:\eps .
@@ -107,28 +108,29 @@ Up to sign this recovers the first row $(-1,1,0)$, $(1,1,1)$
 on \leaf{160}{p.~[154]}.
 
 \par\medskip\noindent
-\begin{minipage}{.445\linewidth}
+\begin{minipage}{.437\linewidth}
 \includegraphics[width=\linewidth,trim=0 64 0 0,clip]{figures/powers.jpg}
 \end{minipage}\hfill
-\begin{minipage}{.531\linewidth}
+\begin{minipage}{.527\linewidth}
 \includegraphics[width=\linewidth]{figures/mean.jpg}
 \end{minipage}
 \captionline{\leaf{160}{Handb.\ 5, p.~[154]}. The first four pairs $(\alpha-1)^j,\eps^j$ \cite[p.~25]{VIII} give the four columns at right.}
 
 \section{The denominator 58}
-Lemmermeyer \cite[pp.~4--5]{L} recovered the fractions and their means
-and drew attention to the choice of $\frac{73}{58}$ after $\frac{29}{23}$.
-Leave the first fraction unreduced and the middle coefficient of $\eps^4$
-appears twice,
+\begingroup
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+Lemmermeyer \cite[pp.~4--5]{L} recovered the fractions and their means.
+He singled out $\frac{73}{58}$ after $\frac{29}{23}$. Reducing the first fraction hides a common coefficient,
 \[
  \eps^4=46\alpha^2+58\alpha+73,\qquad
  \frac{\textcolor{crimson}{58}}{46},\quad
  \frac{73}{\textcolor{crimson}{58}},\quad\frac{2\cdot46}{73}.
 \]
-The same rule gives all twelve decimal quotients, omitted in the printed extract.
+Truncation gives the twelve decimal quotients, omitted in the printed extract.
 
 \par\smallskip\noindent\makebox[\linewidth]{%
-\includegraphics[width=.75\linewidth]{figures/ratios.jpg}}\par
+\includegraphics[width=.705\linewidth]{figures/ratios.jpg}}\par
 \captionline{Immediately above the powers on \leaf{160}{p.~[154]}.
 Gauss writes $\Delta$ for $t$. At the right, \emph{Correction von $\nu$ à peu près}.}
 
@@ -139,9 +141,7 @@ For $ABC\ne0$ put
  G=\frac{1}{3}\left(\frac{B}{A}+\frac{C}{B}+\frac{nA}{C}\right),
  \qquad \delta=\frac{D^2}{9BC^2}.
 \]
-I read the marginal $-\delta$ as a correction to $G$. In the fourth column
-$G-\alpha=3.5926\ldots\cdot10^{-7}$ and
-$G-\delta-\alpha=-2.239\ldots\cdot10^{-10}$.
+I read the marginal $-\delta$ as a correction to $G$.
 
 \section{The cancellation in the mean}
 With the letters of \leaf{159}{p.~153} cyclically relabeled, the three errors have a factor $t$,
@@ -154,21 +154,24 @@ Gauss finds a second factor of $t$ in the sum,
  3(G-\nu)=\frac{t^2}{ABC}
  \{a(aA-bB)+\nu b(bB-cC)+\nu^2c(cC-aA)\}.
 \end{equation}
-Writing $K$ for the expression in braces and $(x,y,z)=(a,\nu b,\nu^2c)$,
+Put $L=F(t)>0$ and $(X,Y,Z)=\frac{3}{L}(C,\nu B,\nu^2A)$. Write $U=X-1$, $V=Y-1$, $W=Z-1$.
+Then $U+V+W=0$. From $tL=D$ and $N(F(t))=D^2$ we get, with $\rho>0$,
 \[
- \nu^2K=(\nu^2A)x(x-z)+(\nu B)y(y-x)+Cz(z-y).
+ U^2+V^2+W^2=6\rho^2,\qquad
+ \rho^2=\frac{t^2}{L}=\frac{|t|^3}{|D|}\longrightarrow0\quad(0\ne t\to0).
 \]
-The three quadratic factors sum to $L=F(t)=|\sigma t|^2$, where
-$\sigma\nu=e^{\frac{2\pi i}{3}}\nu$.
-As $0\ne t\to0$, $\rho=\frac{|t|}{\sqrt L}=\sqrt{\frac{|t|^3}{|D|}}\to0$.
-Fourier inversion gives $x,y,z=O(\sqrt L)$ and $C,\nu B,\nu^2A=\frac{L}{3}+O(\rho L)$
-since $|\sigma F(t)|=\rho L$. Thus $\nu^2K=\frac{L^2}{3}+O(\rho L^2)$.
-By \eqref{gauss} and $tL=D$,
+Clearing denominators in $3\frac{G}{\nu}=\frac{Y}{Z}+\frac{X}{Y}+\frac{Z}{X}$ gives
+\[
+ XYZ\left(\frac{G}{\nu}-1\right)=3\rho^2+H,\qquad
+ 3H=UV^2+VW^2+WU^2-3UVW.
+\]
+Since $H=O(\rho^3)$ and $\frac{t^2}{B}=\frac{3\nu\rho^2}{Y}=X^2\delta$,
 \begin{equation}\label{asym}
  G-\nu=\frac{t^2}{B}(1+O(\rho))=
         \frac{D^2}{9BC^2}(1+O(\rho)).
 \end{equation}
 
+\endgroup
 \section{The sentence on folio 15r}
 On an undated leaf cited by user2554 \cite{Q}, Gauss writes
 
@@ -216,7 +219,7 @@ Each column converges uniformly there by comparison with $\sum r^{-2}$.
 Dominated convergence in $m$ gives both the cutoff assertion and the
 limit as $s\downarrow1$.
 
-Write $q=e^{-\frac{2\pi}{\sqrt3}}$, $P(u)=\prod_{k\ge1}(1-u^k)$.
+Write $q=e^{-\frac{2\pi}{\sqrt3}}$, $P(u)=\prod_{k\ge1}(1-u^k)$ for $|u|<1$.
 Euler \cite[\S183]{E} gives for $r>0$
 \[
  \sum_{m\in\Z}\frac{1}{m^2+3r^2}
@@ -272,12 +275,12 @@ Thus $x=\alpha-1$. Cubing the argument of the logarithm in \eqref{prod}
 gives $3^{\frac{1}{4}}x$.
 \end{proof}
 
-Schering tentatively assigns this group of notes to 1808 \cite[p.~494]{III}.
-On 23 December [1808] Gauss records in his diary that he has taken up
-the norm equation \cite[no.~137]{D}. The dissection is my reconstruction. In the notation
-of Borwein, Borwein and Garvan \cite[(2.1), Prop.~2.2, Thm.~2.3]{BBG},
-$1+x=\frac{a(q)}{b(q)}$ at $b(q)=c(q)$. The cubic follows at once
-from $a^3=b^3+c^3$.
+Schering tentatively dates the two entries to 1808 \cite[p.~494]{III}.
+Gauss's diary for 23 December [1808] mentions the norm equation
+\cite[no.~137]{D}. The dissection is my reconstruction. In the product
+notation of Borwein, Borwein and Garvan \cite[(2.1), Prop.~2.2, Thm.~2.3]{BBG},
+$1+x=\frac{a(q)}{b(q)}$ and \eqref{rec} gives $b(q)=c(q)$. The last cubic is the
+specialization of $a^3=b^3+c^3$.
 
 \section{The fourth root of three}
 The fourth root of three in Theorem~\ref{eval} comes from the columns $3\mid m$.
@@ -291,21 +294,21 @@ Indeed the unweighted sum over $3\mid m$ is $3^{-s}Z(s)$ by
 interchange of variables, and over $3\mid m,r$ it is $3^{-2s}Z(s)$.
 Weighting by $w_r$ gives the last term.
 
-On the remaining columns one may replace $\zeta^r$ by
+In the other columns replace $\zeta^r$ by
 $\chi(m+rT)=\zeta^{r/m}$, where $T=\sqrt{-3}$ and the exponent is
-taken modulo three. For $m\equiv-1$ this merely interchanges conjugate
-terms. The character is multiplicative since $T^2\equiv0\pmod3$.
+taken modulo three. For $m\equiv-1$ this exchanges conjugate terms. Multiplicativity follows from $T^2\equiv0\pmod3$.
 
 Put $\omega=\frac{T-1}{2}$ and $\mathcal O=\Z[\omega]$. The pairs
 of like parity constitute $2\mathcal O$. Multiplication by $\omega$
 sends $(m,r)$ to $\bigl(-\frac{m+3r}{2},\frac{m-r}{2}\bigr)$,
 decreasing $\frac{r}{m}$ by one modulo three. These orbits cancel.
 The remaining elements are $1\bmod 2\mathcal O$. Each ideal prime to
-$6$ has just two such generators, differing by sign, since $\mathcal O$
-is Euclidean and its units map onto $\mathbb F_4^\times$. Here
-$N(m+rT)\equiv m^2\pmod3$. This accounts for the factor two.
+$6$ has two such generators. Indeed, every ideal of $\mathcal O$ is principal. For a generator
+$a+b\omega$ the coefficients of $\omega$ in its three rotations are
+$b,a-b,-a$. Exactly one is even. The six units thus leave two choices
+differing by sign. Since $N(m+rT)\equiv m^2\pmod3$, this accounts for the factor two.
 
-Write $z=p^{-s}$ for $p>3$. If $p\equiv2\pmod3$ it is inert in
+For primes $p>3$ put $z=p^{-s}$. If $p\equiv2\pmod3$ it is inert in
 $\Q(T)$ and cubing is bijective modulo $p$. The Euler factor is
 $(1-z^2)^{-1}$. At a split prime the two character values are inverse.
 Both equal $1$ precisely when $3\mid r$ in a generator $m+rT$, i.e.\
@@ -314,45 +317,39 @@ $(1+z+z^2)^{-1}$. By Gauss's criterion \cite[Thm.~4.15]{C} these
 two cases give three and no roots of $X^3-2$ respectively. All
 three factors agree with those of $\zeta_K/\zeta_\Q$.
 
-The power basis has discriminant $-108$. At $2$ and $3$ the equations
-of $\alpha$ and $\alpha+1$, respectively, are Eisenstein.
-Hence $\mathcal O_K=\Z[\alpha]$, both primes are totally ramified
-and the two missing factors are $1$. This proves \eqref{class}.
-The Minkowski bound is $\frac{16\sqrt3}{3\pi}<3$ and the prime
-above $2$ is $(\alpha)$, so $h_K=1$.
+The power basis has discriminant $-108$. The equations of $\alpha,\alpha+1$
+are Eisenstein at $2,3$ respectively. Hence $\mathcal O_K=\Z[\alpha]$, both primes
+are totally ramified and the missing factors are $1$, proving \eqref{class}.
+The Minkowski bound $\frac{16\sqrt3}{3\pi}<3$ and the equality $(2)=(\alpha)^3$ give $h_K=1$.
 
-The ellipse count $\frac{\pi X}{\sqrt3}+O(\sqrt X)$ gives
-$\lim_{s\downarrow1}(s-1)Z(s)=\frac{\pi}{\sqrt3}$. The coefficient
-of $Z(s)$ in \eqref{class} vanishes at $1$ with derivative
-$-\frac{1}{6}\log3$. By the class number formula \cite[VI, Cor.~2.12]{M}
-and Theorem~\ref{eval},
+The count $\frac{\pi X}{\sqrt3}+O(\sqrt X)$ in $m^2+3r^2\le X$ gives
+$\lim_{s\downarrow1}(s-1)Z(s)=\frac{\pi}{\sqrt3}$. The coefficient of $Z(s)$ in
+\eqref{class} vanishes at $1$ with derivative $-\frac{1}{6}\log3$.
+The class number formula \cite[VI, Cor.~2.12]{M} and Theorem~\ref{eval} give
 \[
- \mathop{\rm Res}_{s=1}\zeta_K(s)=\frac{\pi R_K}{3\sqrt3},\qquad
+ \lim_{s\downarrow1}(s-1)\zeta_K(s)=\frac{\pi R_K}{3\sqrt3},\qquad
  R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log3=\log\eps .
 \]
-Thus $\eps$ is fundamental. Interchanging the roles of the indices in
-the weight on \folio\ removes the regulator,
+Thus $\eps$ is fundamental. Weighting the other index removes the regulator,
 \[
  \sum_{m,r}'\frac{\zeta^m}{(m^2+3r^2)^s}
        =\frac{3^{1-s}-1}{2}Z(s)\ \longrightarrow\
        -\frac{\pi}{2\sqrt3}\log3 .
 \]
 
-\section{The fourteenth power}
-The three quotients enter $G$ symmetrically. Averaging the correction
-over the cyclic permutations of $C,\nu B,\nu^2A$ gives
+\section{Cyclic averaging and the joint error curve}
+Averaging $\delta$ over the cyclic permutations of $C,\nu B,\nu^2A$ gives
 \[
  \bar\delta=\frac{D^2}{27}\left(\frac{1}{BC^2}
        +\frac{1}{nAB^2}+\frac{1}{nCA^2}\right)
    =G\,\frac{D^2}{9nABC}.
 \]
-On Gauss's nine rows $G-\bar\delta$ is closer to $\alpha$ than $G-\delta$.
-The first reversal occurs at $\eps^{14}$. Cubing the midpoint of the
-two estimates and comparing it with $2$ suffices for the check.
+For $1\le j\le13$, hence on all nine rows of Gauss, $G-\bar\delta$ is closer
+to $\alpha$ than $G-\delta$ on the row $\eps^j$. The order reverses at $j=14$.
+The test for $u$ to be closer than $v$ is $(u-v)((u+v)^3-16)<0$.
 
 \begin{proposition}\label{sharp}
-Let $\eta>1$ be a unit of $R$ and $t=\eta^{-j}$. On every infinite
-arithmetic progression of positive indices, the limit points of
+Let $\eta>1$ be a unit of $R$, $t=\eta^{-j}$. Along every infinite arithmetic progression in $j\ge1$ the limit points of
 \[
  \frac{\eta^{\frac{9j}{2}}}{\nu}
  \bigl(G-\delta-\nu,\ G-\bar\delta-\nu\bigr)
@@ -362,22 +359,22 @@ form the curve $(J(\phi),h(\phi))$, where
  J=12\cos^3\phi-4\sqrt3\sin^3\phi,\qquad
  h=3\cos3\phi+\sqrt3\sin3\phi .
 \]
-The limsups in absolute value are $12$ and $2\sqrt3$. Among fixed
-real weights of sum one on the three corrections, only equal weights
-attain the minimum $2\sqrt3$.
+The limsups in absolute value are $12$ and $2\sqrt3$. For fixed real
+weights $u+v+w=1$ on the corrections in the order above put
+$r=|u+v\zeta+w\zeta^2|$. The corresponding limsup in absolute value is at least $2\sqrt3+3\sqrt3\,r$, with equality only at equal
+weights. The coefficient $3\sqrt3$ is best possible.
 \end{proposition}
 
 \begin{proof}
-Here $F(t)=\eta^j$ and $\rho=\eta^{-\frac{3j}{2}}$.
-If any of $C,\nu B,\nu^2A$ vanished, the remaining $u,v$ would give
-$\eta^{-j}=u^2-uv+v^2\ge1$ since nonzero terms have modulus at least $1$.
-With $p+iq=e^{-\frac{i\pi}{3}}\frac{\sigma(\eta^j)}{\eta^j}=\rho e^{i\phi}$ we have
+We have $F(t)=\eta^j$ and $\rho=\eta^{-\frac{3j}{2}}$.
+If one of $C,\nu B,\nu^2A$ vanished, the other two would give
+$\eta^{-j}=u^2-uv+v^2\ge1$ since each nonzero term has modulus at least $1$.
+Take $\sigma\nu=e^{\frac{2\pi i}{3}}\nu$ and write
+$p+iq=e^{-\frac{i\pi}{3}}\frac{\sigma(\eta^j)}{\eta^j}=\rho e^{i\phi}$. Then
 \[
- (X,Y,Z)=\frac{3}{L}(C,\nu B,\nu^2 A)
-       =(1+p-\sqrt3q,1+p+\sqrt3q,1-2p).
+ (X,Y,Z)=(1+p-\sqrt3q,1+p+\sqrt3q,1-2p).
 \]
-Put $P=XYZ$. Clearing denominators in $3\frac{G}{\nu}=
-\frac{Y}{Z}+\frac{X}{Y}+\frac{Z}{X}$ gives
+The cubic $H$ of \S4 becomes $\rho^3h(\phi)$. Hence, with $P=XYZ$,
 \[
  P\left(\frac{G}{\nu}-1\right)=3\rho^2+\rho^3h(\phi),\qquad
  P\frac{\delta}{\nu}=3\rho^2\frac{Z}{X},\qquad
@@ -393,11 +390,17 @@ impossible for a unit $>1$. Thus $\phi=j\arg(\sigma\eta)-\frac{\pi}{3}$
 is dense modulo $2\pi$ on every progression \cite[Lemma~2.1.27]{H}.
 Also $|J|\le12=J(0)$ and $h=2\sqrt3\cos(3\phi-\frac{\pi}{6})$.
 
-Cycling $X,Y,Z$ rotates $\phi$ by a third of a turn. Thus weights
-$u+v+w=1$ give $h$ plus a first harmonic of amplitude
-$6\sqrt3\,|u+v\zeta+w\zeta^2|$. At the three maxima of $h$ the
-harmonic has mean zero and mean square half its squared amplitude.
-The limsup of the squares is at least $12+54|u+v\zeta+w\zeta^2|^2$.
+Cycling $X,Y,Z$ shifts $\phi$ by a third of a turn. The weights give
+$h$ plus a first harmonic with cosine and sine coefficients $9(u-w)$ and
+$3\sqrt3(2v-u-w)$, of amplitude $6\sqrt3\,r$. Some maximum of $h$ lies within $\frac{\pi}{3}$ of a maximum of the harmonic.
+There the harmonic contributes at least half its amplitude. Equality in the bound would
+make this a stationary point of the harmonic, impossible unless $r=0$.
+
+Choose weights giving the harmonic $-6\sqrt3\,r\cos(\phi-\frac{\pi}{18})$.
+Writing $x=\cos(\phi-\frac{\pi}{18})$ gives, after division by $2\sqrt3$,
+$4x^3-3x-3rx\le1+\frac{3}{2}r+\frac{3}{8}r^2$.
+Indeed $1-4x^3+3x=(1-x)(2x+1)^2$. For $x<-\frac{1}{2}$ use $1-x\ge\frac{3}{2}$
+and complete the square. Oddness gives the other bound. Letting $r\downarrow0$ proves sharpness.
 \end{proof}
 \input{curve.tex}
 

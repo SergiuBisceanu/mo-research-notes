@@ -1,34 +1,31 @@
 \par\medskip\noindent
 \begin{minipage}{.59\linewidth}\centering
-\begin{tikzpicture}[font=\footnotesize,line cap=round,x=9.85pt,y=9.85pt]
+\begin{tikzpicture}[font=\footnotesize,line cap=round,x=9.7pt,y=9.7pt]
+\pgfmathsetmacro{\Hmax}{2*sqrt(3)}
+\draw[diagrampale] (-12,-\Hmax) rectangle (12,\Hmax);
 \draw[diagramguide] (-12,0)--(12,0)node[right,text=diagramink]{$J$};
-\draw[diagramguide] (0,-3.464)--(0,3.464)node[above,text=diagramink]{$h$};
-\draw[diagrampale] (-12,-3.464) rectangle (12,3.464);
-\draw[diagramink,line width=.78pt,line join=round]
- plot[domain=0:360,samples=481]({12*cos(\x)^3-4*sqrt(3)*sin(\x)^3},{3*cos(3*\x)+sqrt(3)*sin(3*\x)});
-\filldraw[draw=white,fill=crimson,line width=.6pt] (-9.264395,1.105074) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (11.670672,3.436742) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (-3.062041,0.253180) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (-6.060755,-3.336682) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (6.270709,-1.571888) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (-7.594779,2.715447) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (11.937948,2.645075) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (-6.804487,-1.670073) circle[radius=2.1pt];
-\filldraw[draw=white,fill=crimson,line width=.6pt] (-4.064653,-3.305113) circle[radius=2.1pt];
-\filldraw[fill=white,draw=crimson,line width=0.8pt] (0.000000,-1.765934) circle[radius=2.2pt];
-\filldraw[fill=white,draw=crimson,line width=0.8pt] (0.000000,1.765934) circle[radius=2.2pt];
-\filldraw[fill=white,draw=crimson,line width=0.8pt] (3.554378,0.000000) circle[radius=2.2pt];
-\filldraw[fill=white,draw=crimson,line width=0.8pt] (-3.554378,0.000000) circle[radius=2.2pt];
-\draw[crimson,line width=.55pt] (-.97328,-2.20621)--(-2.2,-3.93) node[below,inner sep=1pt]{$14$};
-\filldraw[draw=white,fill=crimson,line width=.48pt] (-.97328,-2.20621) ++(0,.3) -- ++(.3,-.3) -- ++(-.3,-.3) -- ++(-.3,.3)--cycle;
+\draw[diagramguide] (0,-\Hmax)--(0,\Hmax)node[above,text=diagramink]{$h$};
+\draw[diagramguide,densely dashed] (-\Hmax,-\Hmax)--(\Hmax,\Hmax)
+  (-\Hmax,\Hmax)--(\Hmax,-\Hmax);
+\def\errorcurve{plot[domain=0:360,samples=721]
+ ({12*cos(\x)^3-4*sqrt(3)*sin(\x)^3},{3*cos(3*\x)+sqrt(3)*sin(3*\x)})}
+\draw[diagramink,line width=.78pt,line join=round] \errorcurve;
+\begin{scope}
+\clip (0,0)--(-4,4)--(4,4)--cycle (0,0)--(-4,-4)--(4,-4)--cycle;
+\draw[crimson,line width=1.52pt,line join=round] \errorcurve;
+\end{scope}
+\foreach \x in {40,100,160,220,280,340}{
+  \filldraw[fill=white,draw=diagramink,line width=.85pt]
+   ({12*cos(\x)^3-4*sqrt(3)*sin(\x)^3},0) circle[radius=2.2pt];}
+\pgfmathsetmacro{\crossing}{atan(3^(1/6))}
+\foreach \d in {0,180}{
+  \filldraw[fill=white,draw=crimson,line width=.95pt]
+   (0,{3*cos(3*(\d+\crossing))+sqrt(3)*sin(3*(\d+\crossing))}) circle[radius=2.2pt];}
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}{.38\linewidth}\footnotesize\raggedright
-The dots give the nine manuscript phases. At the diamond, $j=14$,
-the errors before normalization are $-1.67\ldots\cdot10^{-37}$ and
-$-3.79\ldots\cdot10^{-37}$.
-\end{minipage}\par\medskip
-\noindent
-At $J=h$, $\sin\phi=\sqrt3\cos\phi$ and $J=-24\cos^3\phi\ne0$.
-The marked axis crossings give arbitrarily large relative gains either way
-on every progression.
+On the \textcolor{crimson}{heavy arcs} $|J|<|h|$.
+At $J=h$, $\sin\phi=\sqrt3\cos\phi$ and
+$J=-24\cos^3\phi\ne0$. Thus the axis crossings give arbitrarily
+large relative gains either way on every progression.
+\end{minipage}\par

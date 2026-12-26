@@ -120,19 +120,20 @@ theorem plane_estimates (hν : ν^3 = n) (hv : ν ≠ 0)
 def rad (n : ℤ) (ν : ℝ) (x : Triple) : ℝ :=
   √(|eval ν x|^3 / |(Descent.norm n x:ℝ)|)
 
-/-- A finite form of both asymptotic statements, valid for every
-nonzero integer row with real value at most 1/4 in absolute value. -/
-theorem integer_estimates {n : ℤ} {x : Triple} (hν : ν^3 = n) (hi : Irrational ν)
-    (hx : x ≠ const 0) (hs : |eval ν x| ≤ 1/4) :
+/-- The polar coordinates exist for every nonzero row, independently
+of its size. The positive real value of the adjoint fixes the sign. -/
+theorem coordinate_data {n : ℤ} {x : Triple} (hν : ν^3 = n) (hi : Irrational ν)
+    (hx : x ≠ const 0) :
     let t := eval ν x
     let D : ℝ := Descent.norm n x
     let ρ := rad n ν x
     let A : ℝ := (adj n x).c
     let B : ℝ := (adj n x).b
     let C : ℝ := (adj n x).a
-    0 < ρ ∧ ρ^2 ≤ |t|^3 ∧ A ≠ 0 ∧ B ≠ 0 ∧ C ≠ 0 ∧
-    |(G n A B C - ν)/(t^2/B)-1| ≤ 13*ρ ∧
-    |(G n A B C - D^2/(9*B*C^2) - ν) / ν| ≤ 60*ρ^3 := by
+    let L := eval ν (adj n x)
+    0 < ρ ∧ ρ^2 ≤ |t|^3 ∧ 0 < L ∧ t*L = D ∧ ρ = |t|/√L ∧
+    D^2 = C^3 + (n:ℝ)*B^3 + (n:ℝ)^2*A^3 - 3*(n:ℝ)*A*B*C ∧
+    ∃ p q, Coordinates ν A B C (L/3) p q ∧ R p q = ρ^2 := by
   let t := eval ν x
   let D : ℝ := Descent.norm n x
   let ρ := rad n ν x
@@ -167,9 +168,6 @@ theorem integer_estimates {n : ℤ} {x : Triple} (hν : ν^3 = n) (hi : Irration
   have hsmall : ρ^2 ≤ |t|^3 := by
     rw [hsq]
     exact div_le_self (by positivity) h1
-  have h8 : ρ ≤ 1/8 := by
-    have h3 : |t|^3 ≤ (1/4:ℝ)^3 := pow_le_pow_left₀ (abs_nonneg _) hs 3
-    nlinarith
   have he : R p q = ρ^2 := by
     have hR := hc.norm hk hν hD
     rw [show 3*(L/3) = L by ring] at hR
@@ -179,7 +177,40 @@ theorem integer_estimates {n : ℤ} {x : Triple} (hν : ν^3 = n) (hi : Irration
     apply mul_left_cancel₀ (show |L|^3 ≠ 0 by positivity)
     rw [← ha,← htL,abs_mul]
     field_simp
-  exact ⟨hr,hsmall,plane_estimates hν hi.ne_zero hL htL hD hc hr h8 he⟩
+  have hn := hc.norm hk hν hD
+  rw [show 3*(L/3) = L by ring, he] at hn
+  have hp : 0 < L := by
+    by_contra! h
+    have hu : L^3 ≤ 0 := by
+      rw [pow_succ]
+      exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) h
+    linarith [sq_pos_of_ne_zero hd, mul_nonpos_of_nonpos_of_nonneg hu (sq_nonneg ρ)]
+  refine ⟨hr,hsmall,hp,htL,?_,hD,p,q,hc,he⟩
+  apply (sq_eq_sq₀ hr.le (by positivity)).mp
+  rw [hsq,div_pow, Real.sq_sqrt hp.le,← htL,abs_mul,abs_of_pos hp]
+  field_simp
+  rfl
+
+/-- A relative estimate for the mean and an absolute estimate after correction.
+The two relative errors of (3) are proved in PaperMean. -/
+theorem integer_estimates {n : ℤ} {x : Triple} (hν : ν^3 = n) (hi : Irrational ν)
+    (hx : x ≠ const 0) (hs : |eval ν x| ≤ 1/4) :
+    let t := eval ν x
+    let D : ℝ := Descent.norm n x
+    let ρ := rad n ν x
+    let A : ℝ := (adj n x).c
+    let B : ℝ := (adj n x).b
+    let C : ℝ := (adj n x).a
+    0 < ρ ∧ ρ^2 ≤ |t|^3 ∧ A ≠ 0 ∧ B ≠ 0 ∧ C ≠ 0 ∧
+    |(G n A B C - ν)/(t^2/B)-1| ≤ 13*ρ ∧
+    |(G n A B C - D^2/(9*B*C^2) - ν) / ν| ≤ 60*ρ^3 := by
+  obtain ⟨hr,hsmall,hL,htL,_,hD,p,q,hc,he⟩ := coordinate_data hν hi hx
+  let t := eval ν x
+  let ρ := rad n ν x
+  have h8 : ρ ≤ 1/8 := by
+    have h3 : |t|^3 ≤ (1/4:ℝ)^3 := pow_le_pow_left₀ (abs_nonneg _) hs 3
+    nlinarith
+  exact ⟨hr,hsmall,plane_estimates hν hi.ne_zero hL.ne' htL hD hc hr h8 he⟩
 
 end
 end Gauss.SmallRows

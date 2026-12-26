@@ -1,6 +1,8 @@
 lake build Gauss
-✔ [7409/7414] Built Gauss.CubicField (4.2s)
-Build completed successfully (7414 jobs).
+✔ [7425/7428] Built Gauss.PaperSharp (7.6s)
+✔ [7426/7428] Built Gauss.PaperOpening (8.6s)
+✔ [7427/7428] Built Gauss (3.1s)
+Build completed successfully (7428 jobs).
 lake env lean -DwarningAsError=true checks/gauss/Audit.lean
 Gauss.Products    76 theorem declarations
 Gauss.Jacobi    56 theorem declarations
@@ -56,144 +58,48 @@ Gauss.EulerSieve    9 theorem declarations
 Gauss.FiniteRows    18 theorem declarations
 Gauss.Harmonic    8 theorem declarations
 Gauss.IdealEuler    14 theorem declarations
-Gauss.PowerTable    5 theorem declarations
-Gauss.Printed    18 theorem declarations
-Gauss.RationalZeta    5 theorem declarations
-Gauss.Reversal    3 theorem declarations
+Gauss.OrderBasis    25 theorem declarations
 Gauss.ZetaIdentity    5 theorem declarations
+Gauss.RationalZeta    5 theorem declarations
 Gauss.SectionSeven    6 theorem declarations
-Gauss.SmallRows    5 theorem declarations
+Gauss.PaperProducts    43 theorem declarations
+Gauss.PaperSeries    53 theorem declarations
+Gauss.PaperClass    50 theorem declarations
+Gauss.PaperCubic    8 theorem declarations
 Gauss.WeightLimit    27 theorem declarations
+Gauss.Reversal    3 theorem declarations
+Gauss.PaperHarmonics    31 theorem declarations
+Gauss.PaperFigure    4 theorem declarations
+Gauss.SmallRows    6 theorem declarations
+Gauss.PaperMean    25 theorem declarations
+Gauss.PowerTable    5 theorem declarations
+Gauss.PaperOpening    88 theorem declarations
+Gauss.PaperRows    23 theorem declarations
+Gauss.PaperUniform    19 theorem declarations
+Gauss.PaperPolar    32 theorem declarations
+Gauss.PaperPowers    8 theorem declarations
+Gauss.PaperSharp    11 theorem declarations
+Gauss.Printed    18 theorem declarations
+Verified 183 links to declarations in their defining modules.
 The §7 proof uses the ideal character and class number formula independently of the unit classification.
-Checked 1854 declarations including 1489 theorem declarations.
-Imported 62 component modules and the Gauss umbrella.
+Checked 2333 declarations including 1910 theorem declarations.
+Imported 76 component modules and the Gauss umbrella.
 Axioms [propext, Classical.choice, Quot.sound]
-'Gauss.Descent.adjoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Descent.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Optimal.content_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Optimal.affine_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Optimal.centered_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Units.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FortyOne.certificate' depends on axioms: [propext]
-'Gauss.FortyOne.no_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FortyOne.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FortyOne.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ledger.entire_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ledger.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ledger.fork' does not depend on any axioms
-'Gauss.Checks.side_note' depends on axioms: [propext]
-'Gauss.Checks.nine_powers' depends on axioms: [propext]
-'Gauss.Checks.late_collision' does not depend on any axioms
-'Gauss.Gap.rigidity_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Gap.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ending.ending' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ending.last_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ending.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ending.row29' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.mean_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.cubed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.uncorrected' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.Coordinates.cubed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Correction.Coordinates.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Optimal.minimax_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Phase.irrational_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Phase.dense_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Limit.power_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Limit.along_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.product_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.symmetric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Harmonic.sharp_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Brouillons.expansions' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Brouillons.sum_remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Bearings.braces' depends on axioms: [propext]
-'Gauss.Bearings.restart' depends on axioms: [propext]
-'Gauss.Bearings.twelve_fractions' depends on axioms: [propext]
-'Gauss.Bearings.ell_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.truncation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.disc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.square_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.absolute_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.complex_right_value' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.swapped_value' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Products.divisible_value' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.diagonal' depends on axioms: [propext, Quot.sound]
-'Gauss.Forms.shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.theta_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.two_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.four_to_seventy_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.seventy_two_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.late_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.contracting_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.additional_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.Printed.two_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.Printed.exists_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Reconstruction.Printed.through_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Bridge.integer_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Bridge.reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.SmallRows.integer_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FiniteRows.finite_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FiniteRows.finite_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FiniteRows.cube_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.FiniteRows.cubeC_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.WeightLimit.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.WeightLimit.optimal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.WeightLimit.stronger_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Comparisons.wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Comparisons.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Comparisons.factored' depends on axioms: [propext]
-'Gauss.Products.unweighted_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.swap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.third_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.difference_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Forms.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Comparisons.repeated_factor' depends on axioms: [propext]
-'Gauss.Bridge.unit_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Bridge.positive_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Bridge.error_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.adjoin_a' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.basis_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.torsion_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.above_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.above_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.class_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.split_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.cubic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.idealEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.idealEquiv_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.χ_support' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.χ_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.χ_toIdeal_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.χ_at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.ideal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.inert_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.split_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.Eisenstein.local_character' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.localK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.ideal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.equation_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.equation_six_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ellipse.ellipse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Ellipse.residue_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.class_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.quotient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.regulator_from_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.regulator_by_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperOpening.half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperOpening.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperOpening.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperMean.equation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperMean.equation_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.equation_four_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.equation_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.CubicProducts.cubic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.equation_six_punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Cubic.fundamental_by_series' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gauss.Cubic.regulator_by_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.other_index_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperMean.first_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperPowers.uniform_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperPowers.proposition_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.PaperPowers.relative_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
 lake env lean -DwarningAsError=true --run checks/gauss/Replay.lean
-Kernel replay succeeded for 1854 declarations.
+Kernel replay succeeded for 2333 declarations.

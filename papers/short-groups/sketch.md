@@ -26,7 +26,7 @@ Declare a letter of width $h$ zero if it sees a whole program halting within $h$
 
 **Reading in jumps.** The first cells of successive blocks are $1+2^h$ places apart. Modulo $16$, jumping by $9$ gives $0,9,2,11,\ldots$, one step plus a half turn. Undo the half turn in storage.
 
-![Reading every ninth entry](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/jumps.png)
+![The same circular table read at adjacent places and at successive block starts](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/jumps.png)
 
 The general trick is to cancel the two terms in $2^h$ by storing with stride $1-2^h$. Indeed,
 
@@ -46,8 +46,6 @@ Even the algorithm's own text can occur in the diagram. Give a template $B(x)$ i
 
 Keep $ab$ and $ba$ on separate tracks. One bit selects the reading of *both* blocks. Only a verified move can flip it. We may even guess $aa$ on the other track. We can never switch to it.
 
-![One switch for both blocks](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/tracks.png)
-
 Let $M_h$ be the supremum of nonzero lengths compatible with the input. For $L=2^h+1$,
 
 $$
@@ -57,8 +55,6 @@ $$
 For the left inequality expand a nonzero word into blocks. Follow *any* path, reading the word after every move. Cross out consecutive repetitions. Only the switches remain, each a legal substitution. A verified zero would therefore give a path to zero in the original word. So would a halt detected by a finer cell, since every wider window would detect it too. This is the [projection argument](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/Transfer.lean#L165-L194).
 
 For the right inequality start with an arbitrary nonzero word. Trim at most two blocks per end, since a check can span two. Each test is reversible. On failure the forward move is missing, so we can retreat. Declare the state just *beyond* the missing move zero. That state is unreachable from the start, and now even a check found halfway through a nonzero word can be retraced. Decode the remaining blocks. Any proof of zero there could be replayed in the blocks.
-
-![The interior of a block](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/blocks.png)
 
 If $p$ stops, at width $h>H$ with $h\ge\max(2P,t)$ every window sees the program and has time to see it stop. Thus $M_h=0$. Lengths are therefore bounded all the way down.
 
@@ -76,7 +72,7 @@ Naming a product by $z=[x,y]$ costs five letters $xyx^{-1}y^{-1}z^{-1}$, then on
 
 Split the $O(s\log s)$ input bits into rows of $\frac{1}{2}\log_2 s$ bits, rounded down to a power of two. At most $\sqrt s$ patterns, so name them all. High and low counter bits select row and column. Each row reading $1010$, say, uses the same sum selecting columns $0,2$. Sharing prefixes of binary addresses gives all the selectors in $O(s)$ operations. Each row then needs just a product and a sum, hence $O(s)$ letters altogether (§§14–18).
 
-![Three rows use the same sum](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/patterns.png)
+![Collect the three rows selecting columns 0 and 2. A filled disc denotes a 1.](https://raw.githubusercontent.com/SergiuBisceanu/mo-research-notes/main/papers/short-groups/patterns.png)
 
 **Conversely**, seek a finite quotient $Q$ of $G$ and a finite list $W$ of words containing $1$, provably closed in $G$ under appending generators and inverses. Every group element is represented on the list, so $|Q|\le|G|\le|W|$. For finite $G$ take $Q=G$ and one word per element. When the bounds meet, wait $|Q|$ steps and halt.
 

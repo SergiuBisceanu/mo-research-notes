@@ -44,20 +44,18 @@ At $x=4$ the three heights are $4\cdot1$, $2\cdot2$ and $1\cdot4$.
 \begin{center}
 \begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,text=diagramink,
   font=\fontsize{9.5}{11}\selectfont,
-  title/.style={inner sep=0pt,font=\fontsize{11}{12}\selectfont},
   labelat/.style={inner sep=1pt},
   vertex/.style={circle,draw=diagramink,fill=diagramink,line width=.6pt,
                  minimum size=4pt,inner sep=0pt,outer sep=0pt}]
   \path[use as bounding box] (0,0) rectangle (395,103);
-  \node[title] at (97,96) {The three chords};
-  \node[title] at (293,96) {The offset products};
-  \begin{scope}[shift={(24,16)},x=18.25pt,y=3.45pt]
-    \path[fill=diagramlight] (0,16)--(2,4)--(3,1)--(5,1)--(6,4)--(8,16)--cycle;
-    \draw[diagramguide,line width=.49pt] (0,16)--(2,4)--(3,1)--(5,1)--(6,4)--(8,16)--cycle;
+  \begin{scope}[shift={(24,16)},x=19.5pt,y=4.6pt]
+    \path[fill=diagramlight] (0,16)--(1,9)--(2,4)--(3,1)--(4,0)--(5,1)--(6,4)--(7,9)--(8,16)--cycle;
+    \draw[diagramguide,line width=.49pt] (0,16)--(1,9)--(2,4)--(3,1)--(4,0)--(5,1)--(6,4)--(7,9)--(8,16)--cycle;
     \draw[diagramgray,line width=.55pt,dash pattern=on 1.2pt off 1.9pt]
       plot[domain=0:8,samples=60] (\x,{(\x-4)^2});
+    \draw[diagramgray,line width=.6pt,densely dashed] (4,0)--(4,4);
     \draw[crimson,line width=1.04pt] (0,16)--(5,1) (2,4)--(6,4) (3,1)--(8,16);
-    \foreach \x/\pos in {0/above left,2/left,3/below,5/below,6/right,8/above right}{
+    \foreach \x/\pos in {0/left,1/left,2/left,3/below,4/below,5/below,6/right,7/right,8/right}{
       \node[vertex] at (\x,{(\x-4)^2}) {};
       \node[labelat,\pos=3.5pt] at (\x,{(\x-4)^2}) {$\x$};
     }
@@ -66,11 +64,14 @@ At $x=4$ the three heights are $4\cdot1$, $2\cdot2$ and $1\cdot4$.
     \fill[crimson] (4,4) circle[radius=1.35pt];
     \node[labelat,above=5pt,crimson] at (4,4) {$P$};
   \end{scope}
-  \begin{scope}[shift={(292,0)}]
+  \begin{scope}[shift={(299,9)}]
     \node[labelat] at (0,78) {$b=t-4$};
     \node[labelat,anchor=east] at (-63,34) {$a=4-s$};
     \draw[diagramgray,line width=.45pt] (-44,58)--(44,58);
     \foreach \i in {1,...,4}{\node[labelat] at ({22*(\i-2.5)},66) {$\i$};}
+    % A row a, column b has centre (22(b-2.5), 63-13a).
+    \draw[crimson!75,line width=.8pt] plot[domain=.942:4.4,samples=60]
+      ({22*(\x-2.5)},{63-52/\x});
     \foreach \j in {1,...,4}{
       \node[labelat] at (-53,{63-13*\j}) {$\j$};
       \foreach \i in {1,...,4}{
@@ -85,8 +86,8 @@ At $x=4$ the three heights are $4\cdot1$, $2\cdot2$ and $1\cdot4$.
   \end{scope}
 \end{tikzpicture}
 
-{\small Only the six endpoints are shown, in coordinates $(x,y-8x+16)$.\newline
-Each circled product $(4-s)(t-4)=4$ gives one chord through $P$.}
+{\small The nine vertices are shown in coordinates $(x,y-8x+16)$.\newline
+The circled entries lie on $ab=4$. Each gives one chord through $P$.}
 \end{center}
 
 Four vertices of a strictly convex polygon pick out one crossing pair of diagonals. In our example three pairs give only one point, a loss of two. How large can the total loss be? Poonen and Rubinstein~\cite{PR} counted the crossings of regular polygons. In response to Kim's question about the minimum over convex polygons, Bukh suggested consecutive integer points on a parabola \cite{kim,answer}.

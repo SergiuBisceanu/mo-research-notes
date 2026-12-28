@@ -38,14 +38,6 @@
   point/.style={draw=black,fill=white,line width=.7pt},
   run/.style={line width=.85pt,->,>=stealth},
   sweep/.style={crimson,line width=1.1pt,->,>=stealth}}
-% Front face, top face and end of a word or tape segment.
-% Arguments are the lower left corner, width, height, depth and three tints.
-\newcommand{\wordstrip}[8]{%
-  \begin{scope}[shift={(#1,#2)},draw=black!72,line width=.48pt]
-    \filldraw[fill=#7] (0,#4)--++(#5,{.64*(#5)})--++(#3,0)--++({-(#5)},{-.64*(#5)})--cycle;
-    \filldraw[fill=#8] (#3,0)--++(#5,{.64*(#5)})--++(0,#4)--++({-(#5)},{-.64*(#5)})--cycle;
-    \filldraw[fill=#6] (0,0) rectangle (#3,#4);
-  \end{scope}}
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
 \title{Short presentations, large finite groups and busy beavers}
@@ -151,32 +143,11 @@ An equality \(u=v\) with \(|u|=|v|\) lets us substitute either way
 since \(aub=avb\). A relation \(u=0\) kills every word containing \(u\).
 For instance, take \(ab=ba,\ aa=0\).
 
-\begin{center}
-\begin{tikzpicture}[ink]
- \foreach \x/\y/\a/\b/\c in {0/34/a/a/b,105/34/a/b/a,210/34/b/a/a,
-                             0/0/a/b/b,105/0/b/a/b,210/0/b/b/a}{
-   \begin{scope}[shift={(\x,\y)}]
-     \wordstrip{0}{0}{54}{17}{6}{white}{black!6}{black!22}
-     \foreach \i in {1,2}{
-       \draw[fine] (18*\i,0)--++(0,17)--++(6,3.84);}
-     \ifnum\y>0
-       \ifnum\x=0 \fill[crimson,opacity=.1] (0,0) rectangle (36,17);
-        \draw[crimson,line width=1.6pt] (1,0)--(35,0);\fi
-       \ifnum\x=210 \fill[crimson,opacity=.1] (18,0) rectangle (54,17);
-        \draw[crimson,line width=1.6pt] (19,0)--(53,0);\fi
-     \fi
-     \node at (9,9){\(\a\)};
-     \node at (27,9){\(\b\)};
-     \node at (45,9){\(\c\)};
-   \end{scope}}
- \foreach \y in {0,34}{
-   \foreach \x in {0,105}
-     \draw[<->,>=stealth,line width=.8pt] (\x+66,\y+10)--++(32,0);
-   \draw[black!38,line width=.55pt] (282,\y+10)--++(16,0);}
- \node[anchor=west,crimson] at (304,44){all three vanish};
- \node[anchor=west] at (304,10){one nonzero class};
-\end{tikzpicture}
-\end{center}
+\[
+ \underline{aa}b\longleftrightarrow aba\longleftrightarrow b\underline{aa},
+ \qquad
+ abb\longleftrightarrow bab\longleftrightarrow bba .
+\]
 Join words related by one substitution and underline forbidden
 factors. The ideal is spanned by differences along edges and by words
 with an underline. So a whole component vanishes if one word in it
@@ -238,12 +209,8 @@ after each step takes only \(O(h^2)\) squares.
 \begin{center}
 % MO-FIGURE tape
 \begin{tikzpicture}[ink]
- % Six rows of the run, read down the page.
- \wordstrip{0}{0}{144}{78}{7}{white}{black!6}{black!23}
- \foreach \i in {1,...,8}\draw[black!28,line width=.4pt] (16*\i,0)--++(0,78)--++(7,4.48);
- \foreach \i in {1,...,5}\draw[black!28,line width=.4pt] (0,13*\i)--++(144,0)--++(7,4.48);
- \fill[crimson!10] (48,39) rectangle (96,52);
- \draw[crimson,line width=.75pt] (48,39) rectangle (96,52);
+ % Each disc marks the head. The outlined neighbourhood determines one site.
+ \fill[crimson!7] (48,-34) rectangle (96,-20);
  \foreach \t in {0,...,5}{
    \pgfmathtruncatemacro{\head}{\t+1}
    \foreach \i in {0,...,8}{
@@ -252,31 +219,33 @@ after each step takes only \(O(h^2)\) squares.
        \def\shade{black!72}
        \ifnum\t=2 \def\shade{crimson}\fi
        \ifnum\t=3 \def\shade{crimson}\fi
-       \fill[\shade] (16*\i,65-13*\t) rectangle ++(16,13);
-       \node[font=\footnotesize,white] at (16*\i+8,71.5-13*\t) {\(\bit\)};
+       \fill[\shade] (16*\i+8,-13.5*\t) circle(6pt);
+       \node[font=\footnotesize,white] at (16*\i+8,-13.5*\t) {\(\bit\)};
      \else
-       \node[font=\footnotesize,black!72] at (16*\i+8,71.5-13*\t) {\(\bit\)};
+       \node[font=\footnotesize,black!72] at (16*\i+8,-13.5*\t) {\(\bit\)};
      \fi
    }
  }
- \node[anchor=east] at (-5,45.5){\(r\)};
- \node[anchor=east] at (-5,32.5){\(r+1\)};
- \node at (75,92){One row per step};
- \draw[black!55,densely dotted,line width=.6pt] (96,52)--(151,52)--(206,73) (80,26)--(151,26)--(253,5);
- % Enlarge the three sites read by the local rule.
- \wordstrip{206}{50}{138}{23}{9}{crimson!5}{black!6}{black!23}
- \foreach \x in {252,298}\draw[black!50,line width=.55pt] (\x,50)--++(0,23)--++(9,5.76);
- \foreach \x/\a/\b in {229/{i-1}/{(q,1)},275/{i}/{0},321/{i+1}/{1}}{
-   \node at (\x+4,91){\(\a\)};
-   \node at (\x,61.5){\(\b\)};
-   \draw[sweep] (\x,46)--({275+(\x-275)*.38},31);}
- \wordstrip{252}{2}{46}{21}{8}{crimson}{crimson!64}{crimson!74!black}
- \node[white] at (275,12.5){\((q',0)\)};
- \node[anchor=west] at (360,61){row \(r\)};
- \node[anchor=west] at (360,13){row \(r+1\)};
+ \draw[crimson,line width=.65pt,rounded corners=3pt]
+   (48,-20)--(96,-20)--(96,-34)--(80,-34)--(80,-48)
+      --(64,-48)--(64,-34)--(48,-34)--cycle;
+ \node[left] at (-5,-27){\(r\)};
+ \node[left] at (-5,-40.5){\(r+1\)};
+ \foreach \x/\k in {56/{i-1},72/i,88/{i+1}}
+   \node[font=\scriptsize] at (\x,14) {\(\k\)};
+ \foreach \x/\k/\a in {202/{i-1}/{(q,1)},260/i/0,318/{i+1}/1}{
+   \node at (\x,14){\(\k\)};
+   \node[font=\normalsize] at (\x,-10){\(\a\)};
+   \draw[black!62,->,>=stealth,line width=.6pt]
+       (\x,-21)--({260+(\x-260)*.26},-43);
+ }
+ \node[crimson,font=\normalsize] at (260,-56){\((q',0)\)};
+ \node[right] at (345,-10){\(r\)};
+ \node[right] at (345,-56){\(r+1\)};
 \end{tikzpicture}
 % END-FIGURE tape
-\legendline{Here the head (dark squares) flips the bit, switches between \(q\) and \(q'\), and moves right.}
+\legendline{The head (solid disc) flips the bit, switches between \(q\) and \(q'\), and moves right.
+The three sites outlined in row \(r\) determine the site below the middle one.}
 \end{center}
 Mark the scanned square with the state. The resulting space--time
 diagram is that of a one-dimensional cellular automaton~\cite[\S1]{W}.
@@ -332,49 +301,7 @@ In the other direction the word may begin or end in the middle
 of a check. A check uses at most two blocks. Discard at most two
 blocks at either end, undo the unfinished checks and decode. If
 we read \(r\) letters, the original length was at most \(L_h(r+4)\).
-\begin{center}
-% MO-FIGURE blocks
-\begin{tikzpicture}[ink]
- % Cabinet projection of a strip with long axis x, depth y, height z.
- \begin{scope}[x={(1pt,0pt)},y={(8pt,6pt)},z={(0pt,1pt)}]
- \def\strip#1#2#3#4#5#6#7{%
-  \begin{scope}[draw=#6,line width=.55pt]
-    \filldraw[fill=#4] (#1,0,#2)--(#1,1,#2)--(#1+#3,1,#2)--(#1+#3,0,#2)--cycle;
-    \filldraw[fill=#5] (#1+#3,0,#2)--(#1+#3,1,#2)--(#1+#3,1,#2-17)--(#1+#3,0,#2-17)--cycle;
-    \filldraw[fill=#7] (#1,0,#2)--(#1+#3,0,#2)--(#1+#3,0,#2-17)--(#1,0,#2-17)--cycle;
-  \end{scope}}
- \node[anchor=east] at (49,0,124.5){width \(2h\)};
- \node[anchor=east] at (49,0,89.5){width \(h\)};
- \foreach \x/\letter in {63/a,181/b,299/c}{
-   \draw[black!50,densely dotted] (\x,0,116)--(\x,0,98) (\x+104,0,116)--(\x+104,0,98);
-   \strip{\x}{133}{104}{black!6}{black!21}{black!76}{white}
-   \node at (\x+52,0,124.5){\(\letter\)};
-   \strip{\x}{98}{104}{black!5}{black!23}{black!65}{white}
-   \filldraw[draw=crimson,fill=crimson!74,line width=.55pt] (\x,0,98)--(\x,1,98)--(\x+17,1,98)--(\x+17,0,98)--cycle;
-   \filldraw[draw=crimson,fill=crimson] (\x,0,98)--(\x+17,0,98)--(\x+17,0,81)--(\x,0,81)--cycle;
-   \draw[black!55,line width=.52pt] (\x+87,1,98)--(\x+87,0,98)--(\x+87,0,81);
-   \node[white] at (\x+8.5,0,89.5){\(1\)};
-   \node at (\x+52,0,89.5){\(\cdots\)};
-   \node at (\x+95.5,0,89.5){\(\stopcell\)};
- }
- \draw[black!45,line width=.5pt] (181,0,80)--(62,1,46) (285,0,80)--(394,1,46);
- \node at (232,0,65){The block for \(b\)};
- \strip{62}{46}{29}{crimson!21}{crimson!32}{crimson}{crimson!7}
- \node[crimson] at (76.5,0,37.5){\(1\)};
- \strip{121}{46}{216}{black!8}{black!26}{black!75}{white}
- \foreach \i in {1,...,5}{\draw[black!48,line width=.5pt] (121+36*\i,0,29)--(121+36*\i,0,46)--(121+36*\i,1,46);}
- \foreach \i/\q in {0/2,1/3,2/4,3/\cdots,4/{2^h-1},5/{2^h}}{\node at (139+36*\i,0,37.5){\(\q\)};}
- \strip{367}{46}{29}{black!5}{black!16}{black!55}{white}
- \node[black!80] at (381.5,0,37.5){\(\stopcell\)};
- \draw[run] (117,0,38)--(103,0,38);
- \draw[run] (350,0,38)--(364,0,38);
- \draw[crimson,line width=.8pt] (121,0,24)--(121,0,20)--(337,0,20)--(337,0,24);
- \node[crimson] at (229,0,9){\(2^h-1\) cells remain};
- \end{scope}
-\end{tikzpicture}
-% END-FIGURE blocks
-\legendline{Each letter expands to one block. Only cell \(1\) can start a check at the next width.}
-\end{center}
+
 Suppose \(p\) halts at time \(t\). To bound \emph{all} lengths, go high
 enough to see both the program and the halt. At any width
 \(h>H\) with \(h\ge\max(2P,t)\), every window contains the program
@@ -414,36 +341,6 @@ Take \(p=110\). Start just past \(\ddelim\), the worst possible place.
 The first \(16\) symbols take us to the delimiter. The next \(16\)
 give us a complete copy, right up to the following delimiter.
 
-\begin{center}
-% MO-FIGURE periods
-\begin{tikzpicture}[ink]
- \foreach \off/\labeltext in {0/first,210/next}{
-   \begin{scope}[shift={(\off,0)}]
-   \draw[black!56,line width=.55pt] (1,18)--++(0,3)--++(198,0)--++(0,-3);
-   \node at (100,30) {\labeltext\ \(16\) symbols};
-   \wordstrip{0}{-9}{200}{18}{5.5}{white}{black!6}{black!20}
-   \ifnum\off>0
-     \fill[crimson!10] (.3,-8.7) rectangle (37.5,8.7);
-     \fill[crimson!20] (.8,9.3)--++(4.5,2.95)--++(37,0)--++(-4.5,-2.95)--cycle;
-   \fi
-   \foreach \i/\bit in {0/1,1/1,2/0,3/1,4/0,5/0,6/0,7/0,8/0,9/0,10/0,11/0,12/0,13/0,14/0}{
-     \def\shade{black!62}
-     \ifnum\off>0
-       \def\shade{black}
-       \ifnum\i<3\def\shade{crimson}\fi
-     \fi
-     \draw[black!24,line width=.38pt] (12.5*\i+12.5,-9)--++(0,18)--++(5.5,3.52);
-     \node[\shade] at (6.25+12.5*\i,0) {\(\bit\)};}
-   \wordstrip{187.5}{-9}{12.5}{18}{5.5}{crimson}{crimson!65}{crimson!76!black}
-   \node[white] at (193.75,0) {\(\ddelim\)};
-   \end{scope}}
- \draw[crimson,line width=.8pt] (210,-13)--++(0,-3)--++(37.5,0)--++(0,3);
- \node[crimson,below] at (228.75,-19) {\(p\)};
- \draw[black!55,line width=.55pt] (249,-13)--++(0,-3)--++(148,0)--++(0,3);
- \node[below] at (323,-19) {padding};
-\end{tikzpicture}
-% END-FIGURE periods
-\end{center}
 To decide how to \emph{store} the symbols, group twice.
 A block reads one symbol from each of its first \(2h\) cells. At the \emph{next}
 grouping only the first of those symbols is passed on. Thus we
@@ -456,68 +353,46 @@ places of successive blocks are
              0,\ 9,\ 2,\ 11,\ 4,\ 13,\ 6,\ 15,\ldots\pmod{16}.
 \]
 So put \(W_0\) at \(0\), \(W_1\) at \(9\), \(W_2\) at \(2\), and so on.
-Here is the first block in this arrangement.
-Cell \(1\) is at counter position \(0\).
 
+The first block starts with cells at \(0,1,\ldots,5\). They give the
+window \(\ddelim\,01010\). Even the first bit of \(110\) is wrong.
+But we run no test until we see two delimiters. Only then do we need
+the bits in order.
 \begin{center}
-% MO-FIGURE sampling
+% MO-FIGURE jumps
 \begin{tikzpicture}[ink]
- % Each strip recedes by (9,14) per symbol. Its first symbol is at the back.
- \foreach \i/\a/\labeltext in {0/\ddelim/1,1/0/2,2/1/3,3/0/4,4/1/5,5/0/6,6/0/7,7/0/8,8/0/\stopcell}{
-   \begin{scope}[shift={({32*\i},{-2*\i})}]
-    \fill[black,opacity=.11] (0,0)--(28,-1.75)--(28,-6.75)--(0,-5)--cycle;
-    \fill[black,opacity=.22] (28,-1.75)--(55,40.25)--(55,35.25)--(28,-6.75)--cycle;
-    \fill[black!3] (0,0)--(28,-1.75)--(55,40.25)--(27,42)--cycle;
-    \draw[black!55,line width=.45pt] (0,0)--(28,-1.75)--(55,40.25)--(27,42)--cycle
-       (0,0)--(0,-5)--(28,-6.75)--(55,35.25)--(55,40.25) (28,-1.75)--(28,-6.75);
-    \draw[black!35,line width=.4pt] (9,14)--(37,12.25)--++(0,-5)
-       (18,28)--(46,26.25)--++(0,-5);
-    \foreach \j in {0,1}
-       \fill[black,opacity=.32] ({18.5+9*\j},{6.125+14*\j}) circle(1.05pt);
-    \ifnum\i<6
-     \filldraw[draw=crimson,fill=crimson!9,line width=.65pt]
-        (18,28)--(46,26.25)--(55,40.25)--(27,42)--cycle;
-     \node[crimson] at (36.5,34.125){\(\a\)};
-     \draw[crimson,line width=.85pt,->,>=stealth] (36.5,44)--(36.5,65);
-    \else
-     \node at (36.5,34.125){\(\a\)};
-    \fi
-    \node[font=\scriptsize,black!75] at (14,-13.5){\(\labeltext\)};
+ % Identical tables, indexed clockwise. The label inside each place is w(s).
+ \foreach \offset in {0,212}{
+   \begin{scope}[shift={(\offset,0)}]
+   \draw[black!25,line width=.5pt] (0,0) circle (59pt);
+   \foreach \s/\bit in {0/\ddelim,1/0,2/1,3/0,4/1,5/0,6/0,7/0,
+                         8/0,9/1,10/0,11/0,12/0,13/0,14/0,15/0}{
+     \pgfmathsetmacro{\ang}{90-22.5*\s}
+     \ifnum\offset=0 \pgfmathtruncatemacro{\step}{\s}
+     \else \pgfmathtruncatemacro{\step}{mod(9*\s,16)}\fi
+     \ifnum\step<6 \def\shade{crimson}\def\fg{white}\def\idx{black}
+     \else \def\shade{black!8}\def\fg{black!70}\def\idx{black!57}\fi
+     \fill[\shade] (\ang:59pt) circle(8pt);
+     \node[\fg] at (\ang:59pt) {\(\bit\)};
+     \node[\idx,font=\footnotesize] at (\ang:77pt) {\(\s\)};
+   }
+   \ifnum\offset=0
+     \node at (0,8){one block};
+     \node[crimson] at (0,-8){\(\ddelim\,0\,1\,0\,1\,0\)};
+   \else
+     \node at (0,8){six starts};
+     \node[crimson] at (0,-8){\(\ddelim\,1\,1\,0\,1\,0\)};
+   \fi
    \end{scope}}
- % The upper strip is one letter.
- \begin{scope}[shift={(16,73)}]
-   \filldraw[draw=crimson,fill=crimson!74!black,line width=.55pt]
-     (0,0)--(192,-12)--(192,-17)--(0,-5)--cycle;
-   \filldraw[draw=crimson,fill=crimson!52!black,line width=.55pt]
-     (192,-12)--(201,2)--(201,-3)--(192,-17)--cycle;
-   \foreach \i/\a in {0/\ddelim,1/0,2/1,3/0,4/1,5/0}{
-     \begin{scope}[shift={({32*\i},{-2*\i})}]
-       \filldraw[draw=white,fill=crimson,line width=.55pt]
-          (0,0)--(32,-2)--(41,12)--(9,14)--cycle;
-       \draw[crimson!70,line width=.45pt] (0,0)--(0,-5);
-       \node[white] at (20.5,6){\(\a\)};
-     \end{scope}}
- \end{scope}
- \draw[black!45,line width=.5pt] (226,67)--(334,67) (309,8)--(334,8);
- \node[anchor=west] at (340,73){one letter};
- \node[anchor=west] at (340,60){width \(6\)};
- \node[anchor=west] at (340,14){nine letters};
- \node[anchor=west] at (340,1){width \(3\) each};
 \end{tikzpicture}
-% END-FIGURE sampling
-\legendline{For \(h=3\) the six red symbols form the new window. Grey dots mark symbols we skip.}
+% END-FIGURE jumps
+\legendline{The same table read in two ways. The first six cells occupy places \(0,1,2,3,4,5\).
+The first cells of six successive blocks occupy \(0,9,2,11,4,13\).}
 \end{center}
-
-The window reads \(\ddelim\,01010\). Even the first bit of \(110\)
-is wrong! This does no harm. We run no test until we see
-two delimiters. Only then do we need the bits in order.
-
 A jump of nine is one step followed by a half turn. Two jumps
-cancel the half turns. So the prescription above leaves the even
-symbols of \(W\) in place and moves each odd one halfway round the
-circle. For example \(W_1\) moves to place \(9\), whereas
-\(W_2\) stays at place \(2\). Reading every ninth symbol now gives
-\(W\) in order.
+cancel the half turns. So we leave the even symbols of \(W\) in
+place and move each odd one halfway round the circle. Reading
+every ninth symbol now gives \(W\) in order.
 
 \section{One permutation suffices}\label{permutation}
 Can one arrangement work through every grouping? Write the
@@ -527,35 +402,6 @@ and \(W_{s-8}\) for odd \(s\). With subscripts modulo \(16\), both are
 \[
                     (1-8)(1+8)=1-64\equiv1\pmod{16}.
 \]
-
-\begin{center}
-% MO-FIGURE jumps
-\begin{tikzpicture}[ink]
- % Place s and place s+8 always lie in the same column.
- \foreach \i/\a/\b in {0/\ddelim/0,1/1/0,2/1/0,3/0/0,4/1/0,5/0/0,6/0/0,7/0/0}{
-   \pgfmathsetmacro{\xx}{45*\i}
-   \pgfmathtruncatemacro{\j}{8+\i}
-   \ifodd\i \def\hi{0}\def\lo{51}\else \def\hi{51}\def\lo{0}\fi
-   \node[font=\footnotesize] at (\xx,74){\(\i\)};
-   \node[font=\footnotesize] at (\xx,-19){\(\j\)};
-   \wordstrip{\xx-22.5}{\lo-9}{45}{18}{7}{white}{black!5}{black!20}
-   \wordstrip{\xx-22.5}{\hi-9}{45}{18}{7}{crimson}{crimson!65}{crimson!76!black}
-   \node[white,font=\normalsize] at (\xx,\hi){\(\a\)};
-   \node[black!70] at (\xx,\lo){\(\b\)};
-   \ifnum\i<7
-    \ifodd\i
-     \draw[sweep] (\xx+6,15.5)--(\xx+39,40);
-    \else
-     \draw[sweep] (\xx+6,40)--(\xx+39,15.5);
-    \fi
-   \fi}
- \foreach \y in {74,-19}\node[anchor=east,font=\footnotesize] at (-32,\y){\(s\)};
- \foreach \y in {51,0}\node[anchor=east] at (-32,\y){\(w(s)\)};
-\end{tikzpicture}
-% END-FIGURE jumps
-\legendline{The counter reads the top row, then the bottom. The arrows join successive
-block starts. Read along them to get \(\ddelim\,1101\ldots\).}
-\end{center}
 
 On a larger circle \(64\) need not vanish. But the new width is \(6\),
 so the next block has \(1+2^6=1+64\) letters. Writing the half turn
@@ -615,46 +461,8 @@ The intermediate word \(baa\) would already prove \(bab=0\).
 Keep \(ab\) and \(ba\) on two tracks. One bit \(\epsilon\) on the checking
 head selects which track we read across \emph{both} blocks. We can spend
 as long as we like preparing and checking the other track. The
-change itself takes one move.
-
-\begin{center}
-\begin{tikzpicture}[ink]
- % Both states contain the same four layers. The selected track comes forward.
- \foreach \y/\lbl in {79/track \(0\),52/track \(1\),27/input,5/run}{
-    \node[anchor=east,font=\footnotesize] at (-14,\y){\lbl};}
- \foreach \x/\e/\selected/\leftbit/\rightbit in {0/0/1/a/b,227/1/0/b/a}{
-   \begin{scope}[shift={(\x,0)}]
-     \node at (68,104){With \(\epsilon=\e\) read \(\leftbit\rightbit\)};
-     \foreach \i in {0,1,2}{
-       \draw[black!36,densely dotted,line width=.55pt] (68*\i,20)--(68*\i,85);}
-     \wordstrip{0}{-3}{68}{16}{7}{black!8}{black!3}{black!22}
-     \node at (34,5){\(\tau\)};
-     \wordstrip{0}{19}{136}{16}{7}{black!8}{black!3}{black!22}
-     \draw[fine] (68,19)--++(0,16)--++(7,4.48);
-     \node at (34,27){\(\omega_1\)};
-     \node at (102,27){\(\omega_2\)};
-     \foreach \row/\l/\r in {0/b/a,1/a/b}{
-       \begin{scope}[shift={(0,{45+26*\row})}]
-         \ifnum\row=\selected
-           \wordstrip{-5}{-1.5}{136}{17}{12}{crimson}{crimson!60}{crimson!72!black}
-           \draw[white,line width=.6pt] (63,-1.5)--++(0,17)--++(12,7.68);
-           \node[font=\normalsize,white] at (29,7){\(\l\)};
-           \node[font=\normalsize,white] at (97,7){\(\r\)};
-           \fill[crimson] (147,7)--(154,11)--(154,3)--cycle;
-         \else
-           \wordstrip{0}{0}{136}{17}{7}{white}{black!5}{black!22}
-           \draw[fine] (68,0)--++(0,17)--++(7,4.48);
-           \node[black!77] at (34,8.5){\(\l\)};
-           \node[black!77] at (102,8.5){\(\r\)};
-         \fi
-       \end{scope}}
-   \end{scope}}
- \draw[<->,>=stealth,line width=.92pt] (163,66)--(211,66);
- \node[font=\footnotesize] at (187,77){if valid};
- \node[font=\footnotesize] at (187,54){flip \(\epsilon\)};
-\end{tikzpicture}
-\legendline{Each column is a block. Only \(\epsilon\) changes. The two windows and the computation \(\tau\) stay fixed.}
-\end{center}
+change itself takes one move. Flipping \(\epsilon\) changes \(bab\)
+directly to \(bba\), leaving the windows and the computation fixed.
 
 Call the letters at width \(h\) \emph{cells}. Each has a window and a
 position in the cycle
@@ -747,36 +555,8 @@ in either block and bits of \(\tau\) outside the numbered cells of block
 one. For a zero relation the tracks agree. Malformed cells (including
 a head out of place for its phase) and forbidden pairs are zero.
 
-\begin{center}
-\begin{tikzpicture}[ink]
- % Each strip is one block. The third block still has two idle cells.
- \foreach \x/\face in {0/black!9,109/black!9,218/white,327/white}{
-   \wordstrip{\x}{0}{96}{21}{6}{\face}{black!6}{black!22}
-   \ifnum\x=218\fill[black!9] (\x+.3,.3) rectangle ++(63.5,20.4);\fi
-   \foreach \i in {1,...,5}\draw[black!42,line width=.42pt] (\x+16*\i,0)--++(0,21)--++(6,3.84);}
- \foreach \x in {80,141,266}{
-    \filldraw[fill=crimson!68,draw=crimson,line width=.55pt]
-        (\x,21)--++(6,3.84)--++(16,0)--++(-6,-3.84)--cycle;
-    \filldraw[crimson,line width=.55pt] (\x,0) rectangle ++(16,21);}
- \filldraw[fill=crimson!75!black,draw=crimson!75!black,line width=.55pt]
-   (96,0)--++(6,3.84)--++(0,21)--++(-6,-3.84)--cycle;
- \foreach \i/\m in {0/L,1/L,2/\cdots,3/L,4/L,5/B,6/L,7/L,8/F,9/R,10/\cdots,11/R,
-   12/L,13/L,14/\cdots,15/B,16/\idle,17/\idle,18/\idle,19/\idle,20/\cdots,21/\idle,22/\idle,23/\idle}{
-   \pgfmathsetmacro{\xx}{109*floor(\i/6)+16*mod(\i,6)+8}
-   \def\shade{black}
-   \ifnum\i=5\def\shade{white}\fi
-   \ifnum\i=8\def\shade{white}\fi
-   \ifnum\i=15\def\shade{white}\fi
-   \node[\shade] at (\xx,10.5) {\(\m\)};}
- \draw[crimson,line width=1.15pt] (105.5,-2)--(105.5,39);
- \draw[sweep] (78,34)--(102,34);
- \node[above,crimson] at (97,40) {blocked};
- \draw[sweep] (275,34)--(294,34);
- \node[above] at (284,40) {free to advance};
-\end{tikzpicture}
-\end{center}
-The first cursor wants a second block, but its neighbour is
-occupied. It can retreat or wait. Starting from idle blocks, a check
+A cursor that needs a second block must wait or retreat if that
+block is occupied. Starting from idle blocks, a check
 takes only idle cells and always occupies a prefix of each block it
 enters. Each move preserves the two outside edges. Thus two checks
 can never occupy even part of the same block.
@@ -795,51 +575,15 @@ Let the test be \(\phi(a)\), where \(a\) consists of three bits scattered
 about the blocks. Starting at the final marker, the head makes a
 round trip, adding \(a\) to its three register bits \(r\) modulo two.
 It may cross the gate if \(\phi(r)\) holds. A second trip adds \(a\)
-again. For example, test whether the last two bits agree.
-
-\begin{center}
-\begin{tikzpicture}[ink]
- \foreach \x/\lab in {0/entry,118/before,232/after,350/exit}{
-   \node at (\x+1,69) {\lab};}
- \foreach \y/\a/\b/\c in {44/0/1/1,0/1/0/1}{
-   \foreach \x in {0,118,232,350}{
-     \begin{scope}[shift={(\x,\y)}]
-       \def\fg{black}\def\edge{black!45}\def\face{white}
-       \def\upper{black!6}\def\side{black!22}
-       \ifnum\x=118 \def\face{black!7}\fi
-       \ifnum\x=232
-         \def\face{black!7}
-         \ifnum\y=0
-           \def\fg{white}\def\edge{white}\def\face{crimson}
-           \def\upper{crimson!62}\def\side{crimson!76!black}
-         \fi
-       \fi
-       \wordstrip{-24}{-9}{48}{18}{5.5}{\face}{\upper}{\side}
-       \foreach \i in {-8,8}\draw[\edge,line width=.42pt] (\i,-9)--(\i,9)--++(5.5,3.52);
-       \ifnum\x=0 \def\a{0}\def\b{0}\def\c{0}\fi
-       \ifnum\x=350 \def\a{0}\def\b{0}\def\c{0}\fi
-       \foreach \i/\val in {-16/\a,0/\b,16/\c}\node[\fg] at (\i,0){\(\val\)};
-     \end{scope}}
-   \foreach \x in {0,232}{
-     \draw[<->,>=stealth,line width=.82pt] (\x+33,\y)--(\x+90,\y);
-     \node[above,font=\footnotesize] at (\x+61.5,\y+2){\(\oplus\,\a\b\c\)};}
- }
- \draw[crimson,line width=1.2pt,<->,>=stealth] (152,44)--(204,44);
- \node[above,crimson] at (178,47) {\(1=1\)};
- \draw[black!50,densely dashed] (152,0)--(170,0) (186,0)--(204,0);
- \draw[crimson,line width=1.35pt] (174,-4)--(182,4) (182,-4)--(174,4);
- \node[above,crimson] at (178,5) {\(0\ne1\)};
- \node[below,crimson] at (232,-12){forbidden};
- \node[below] at (118,-12){turn back};
-\end{tikzpicture}
-\legendline{Each outer arrow stands for a round trip. On the lower line the
-two boxes marked \(101\) have identical registers. Only the one on the right is forbidden.}
-\end{center}
-
-Read the lower line from the left. We get as far as \(101\) and
-can return to \(000\). Read it from the right and we get stuck at the
-other \(101\). Declare \emph{this} state zero. A check begun on the
-left can never reach it.
+again.
+For example, test whether the last two bits agree. With \(a=011\)
+the first trip takes \(000\) to \(011\), the head crosses the gate,
+and the second trip restores \(000\). With \(a=101\) the head
+cannot cross. Starting at the entry we reach \(101\) just before
+the gate and can return. Starting at the exit and working backwards
+we reach the same register value just \emph{after} the gate.
+Declare this second state zero. A check begun at the entry
+can never reach it.
 
 Here are the precise rules. Entry, the two sides of the gate, exit
 and final success are distinct states at the final marker. Each trip
@@ -1048,59 +792,36 @@ is graded, with the letters in degree one and the \(z_i\) in degree zero.
 
 \begin{center}
 \begin{tikzpicture}[ink]
- % Positions and the input table on two concentric ellipses.
- \filldraw[draw=black!60,fill=black!17,line width=.54pt]
-   (-79,0) arc[start angle=180,delta angle=180,x radius=79pt,y radius=48pt]
-   --++(0,-6) arc[start angle=0,delta angle=-180,x radius=79pt,y radius=48pt]--cycle;
- \filldraw[draw=black!60,fill=black!18,line width=.45pt]
-   (-49,0) arc[start angle=180,delta angle=-180,x radius=49pt,y radius=29pt]
-   --++(0,-5) arc[start angle=0,delta angle=180,x radius=49pt,y radius=29pt]--cycle;
+ % Each letter reads at its starting point. The endpoint is a matrix column.
+ \draw[black!24,line width=.55pt] (0,0) circle(55pt);
  \foreach \i/\m in {0/\ddelim,1/0,2/1,3/1,4/0,5/1,6/0,7/0}{
    \pgfmathsetmacro{\ang}{90-45*\i}
-   \def\face{black!4}\def\fg{black}\def\rim{black!60}
-   \ifnum\i>0\ifnum\i<4
-     \def\face{crimson}\def\fg{white}\def\rim{crimson!74!black}
-   \fi\fi
-   \filldraw[draw=\rim,fill=\face,line width=.53pt]
-     ({79*cos(\ang-22.5)},{48*sin(\ang-22.5)})
-      arc[start angle={\ang-22.5},delta angle=45,x radius=79pt,y radius=48pt]
-     --({49*cos(\ang+22.5)},{29*sin(\ang+22.5)})
-      arc[start angle={\ang+22.5},delta angle=-45,x radius=49pt,y radius=29pt]--cycle;
-   \node[\fg,font=\normalsize] at ({64*cos(\ang)},{38.5*sin(\ang)}) {\(\m\)};
-   \node[font=\footnotesize] at ({38*cos(\ang)},{17*sin(\ang)-1}) {\(\i\)};}
- % Carry the matching tint over the front edge of the two active sectors.
- \filldraw[draw=crimson!74!black,fill=crimson!72!black,line width=.54pt]
-    (79,0) arc[start angle=0,delta angle=-67.5,x radius=79pt,y radius=48pt]
-    --++(0,-6) arc[start angle=-67.5,delta angle=67.5,x radius=79pt,y radius=48pt]--cycle;
- \foreach \a in {-22.5,-67.5,-112.5,-157.5}
-    \draw[black!55,line width=.47pt] ({79*cos(\a)},{48*sin(\a)})--++(0,-6);
+   \def\face{black!9}\def\fg{black}
+   \ifnum\i>0\ifnum\i<4 \def\face{crimson}\def\fg{white}\fi\fi
+   \fill[\face] (\ang:55pt) circle(9pt);
+   \node[\fg,font=\normalsize] at (\ang:55pt) {\(\m\)};
+   \node[font=\footnotesize] at (\ang:36pt) {\(\i\)};}
+ \draw[crimson,line width=.8pt] (-90:55pt) circle(9pt);
  \foreach \a/\m in {45/a,0/b,-45/c}{
-   \draw[sweep] ({91*cos(\a-2)},{59*sin(\a-2)})
-     arc[start angle={\a-2},delta angle=-40,x radius=91pt,y radius=59pt];
-   \node[crimson,font=\normalsize] at ({105*cos(\a-22.5)},{69*sin(\a-22.5)}) {\(\m\)};}
- \node[font=\footnotesize] at (0,-1){place};
- \node[font=\normalsize] at (144,0) {\(1\xrightarrow[\,0\,1\,1\,]{\,abc\,}4\)};
- % The single surviving entry of the shift by three.
- \begin{scope}[shift={(205,-49)}]
- \fill[crimson!7] (0,72) rectangle (96,84) (48,0) rectangle (60,96);
+   \draw[sweep] ({\a-10}:55pt) arc[start angle={\a-10},delta angle=-24,radius=55pt];
+   \node[crimson,font=\normalsize] at ({\a-22.5}:70pt) {\(\m\)};}
+ \node at (127,0) {\(1\xrightarrow[\,0\,1\,1\,]{\,abc\,}4\)};
+ \begin{scope}[shift={(192,-56)}]
  \foreach \i in {0,...,7}{
-   \def\rowink{black!80}\def\colink{black!80}
+   \def\rowink{black!70}\def\colink{black!70}
    \ifnum\i=1\def\rowink{crimson}\fi
    \ifnum\i=4\def\colink{crimson}\fi
-   \node[left,font=\footnotesize,\rowink] at (-3,90-12*\i) {\i};
-   \node[above,font=\footnotesize,\colink] at (6+12*\i,100) {\i};
+   \node[font=\footnotesize,\rowink] at (-11,105-14*\i) {\i};
+   \node[font=\footnotesize,\colink] at (7+14*\i,123) {\i};
    \pgfmathtruncatemacro{\j}{mod(\i+3,8)}
-   \fill[black!20] (12*\j,84-12*\i) rectangle ++(12,12);}
- \foreach \i in {0,...,8}\draw[black!32,line width=.46pt]
-    (12*\i,0)--++(0,96) (0,12*\i)--++(96,0);
- \fill[crimson] (48,72) rectangle ++(12,12);
- \draw[crimson,line width=.85pt] (60,78)--(112,78);
- \node[right] at (114,78) {\(\overline{abc}\)};
- \node at (48,-14) {The shift by three};
+   \fill[black!21] (14*\j,98-14*\i) rectangle ++(14,14);}
+ \foreach \i in {0,...,8}\draw[black!21,line width=.36pt]
+    (14*\i,0)--++(0,112) (0,14*\i)--++(112,0);
+ \fill[crimson] (56,84) rectangle ++(14,14);
+ \node[font=\scriptsize,white] at (63,91) {\(\bullet\)};
  \end{scope}
 \end{tikzpicture}
-\legendline{On this smaller circle of eight places only the path from \(1\) to \(4\)
-reads \(0,1,1\). The other shifts by three, in grey, have the wrong symbols.}
+\legendline{Only the path from \(1\) to \(4\) reads \(0,1,1\). Its entry is marked in the shift by three.}
 \end{center}
 
 Move the bits left by \eqref{carry} and expand. The terms \(e_s u\)
@@ -1295,45 +1016,34 @@ Let \(\rho_i\) and \(\gamma_j\) be the corresponding idempotents,
 formed by the same products as in \S\ref{ring} but using only
 the indicated bits. Thus \(e_{4i+j}=\rho_i\gamma_j\).
 \begin{center}
+% MO-FIGURE patterns
 \begin{tikzpicture}[ink]
- % Rows 0, 3 and 6 give the same projection onto columns 0 and 2.
- \wordstrip{0}{-73.5}{84}{84}{6}{white}{black!6}{black!22}
- \foreach \i in {1,2,3}\draw[fine] (21*\i,10.5)--++(6,3.84);
- \foreach \r/\t in {0/5,1/6,2/2,3/5,4/9,5/3,6/5,7/10}{
-   \foreach \i in {0,1,2,3}{
-     \pgfmathtruncatemacro{\digit}{mod(floor(\t/pow(2,\i)),2)}
-     \ifnum\digit=1
-       \fill[black!20] (21*\i,-10.5*\r) rectangle ++(21,10.5);
-     \fi
-     \draw[black!38,line width=.42pt] (21*\i,-10.5*\r) rectangle ++(21,10.5);}
-   \def\fg{black!80}\ifnum\t=5\def\fg{crimson}\fi
-   \node[font=\footnotesize,\fg] at (-9,5.25-10.5*\r) {\(\r\)};}
- \foreach \i in {0,...,3}\node[font=\footnotesize] at (21*\i+10.5,21){\(\i\)};
- \foreach \r in {0,3,6}{
-    \foreach \x in {0,42}\fill[crimson] (\x,-10.5*\r) rectangle ++(21,10.5);
-    \draw[crimson,line width=.78pt] (0,-10.5*\r) rectangle ++(84,10.5);
-    \draw[crimson,line width=1pt] (95,-10.5*\r+5.25) .. controls +(24,0) and +(-27,0) .. (164,-26.25);}
- \fill[crimson] (164,-26.25) circle(2.1pt);
- \draw[sweep] (164,-26.25)--(183,-26.25);
- \begin{scope}[shift={(190,-37)}]
-   \foreach \i/\d in {0/1,1/0,2/1,3/0}{
-     \ifnum\d=1
-        \wordstrip{22*\i}{0}{22}{21}{6}{crimson}{crimson!66}{crimson!76!black}
-        \node[white] at (22*\i+11,10.5){\(1\)};
-     \else
-        \wordstrip{22*\i}{0}{22}{21}{6}{white}{black!6}{black!20}
-        \node at (22*\i+11,10.5){\(0\)};
-     \fi}
-   \node at (44,38){rows \(0,3,6\)};
-   \node at (44,-14){\(\textcolor{crimson}{B}=\gamma_0+\gamma_2\)};
- \end{scope}
- \draw[black!70,line width=.78pt] (292,-26.25)--(311,-26.25);
- \fill (311,-26.25) circle(1.7pt);
- \foreach \i/\y in {0/5.25,3/-26.25,6/-57.75}{
-   \draw[run] (311,-26.25)..controls (330,-26.25) and (337,\y)..(352,\y);
-   \node[anchor=west,font=\normalsize] at (358,\y) {\(\rho_\i\,\textcolor{crimson}{B}\)};}
+ % The same eight sample rows, before and after a permutation.
+ \foreach \x/\order in {0/{0,1,2,3,4,5,6,7},134/{0,3,6,1,2,4,5,7}}{
+   \begin{scope}[shift={(\x,0)}]
+   \foreach \r [count=\k from 0] in \order{
+     \pgfmathtruncatemacro{\pat}{{5,6,2,5,9,3,5,10}[\r]}
+     \ifnum\pat=5 \def\shade{crimson}\def\idx{crimson}
+     \else \def\shade{black!39}\def\idx{black!72}\fi
+     \node[font=\footnotesize,\idx] at (-10,-12*\k){\(\r\)};
+     \foreach \i in {0,...,3}{
+       \pgfmathtruncatemacro{\digit}{mod(floor(\pat/pow(2,\i)),2)}
+       \ifnum\digit=1
+          \fill[\shade] (15*\i,-12*\k) circle (3.75pt);
+       \else
+          \draw[black!29,line width=.4pt] (15*\i,-12*\k) circle (1.45pt);
+       \fi
+     }
+   }
+   \foreach \i in {0,...,3}\node[font=\footnotesize] at (15*\i,14){\(\i\)};
+   \end{scope}}
+ \node at (84,-42){\(\longmapsto\)};
+ \node[anchor=west] at (207,-12){\(\displaystyle
+    (\rho_0+\rho_3+\rho_6)\,\textcolor{crimson}{(\gamma_0+\gamma_2)}\)};
 \end{tikzpicture}
-\legendline{The first eight rows. In rows \(0,3,6\) the pattern \(1010\) selects columns \(0\) and \(2\).}
+% END-FIGURE patterns
+\legendline{Group equal rows of the input table. A filled disc denotes a \(1\).
+Rows \(0,3,6\) all select columns \(0\) and \(2\).}
 \end{center}
 
 Write \(B=\gamma_0+\gamma_2\). Row \(3\) contributes
@@ -1416,13 +1126,8 @@ joining indices \(2,3\) to the other three.
     }
    \end{scope}
  }
- % Lift the two distinguished root positions from the shaded triangles.
- \foreach \x/\y in {165/46.5,283.5/31}{
-   \begin{scope}[shift={(\x,\y)}]
-      \fill[crimson!62] (0,15.5)--(-2.5,13.9)--(13,13.9)--(15.5,15.5)--cycle;
-      \fill[crimson!74!black] (13,13.9)--(15.5,15.5)--(15.5,0)--(13,-1.6)--cycle;
-      \fill[crimson] (-2.5,-1.6) rectangle (13,13.9);
-   \end{scope}}
+ \fill[crimson] (165,46.5) rectangle ++(15.5,15.5)
+                (283.5,31) rectangle ++(15.5,15.5);
  \node at (38.75,-14){Indices \(2,3\mid 1,4,5\)};
  \node at (172.75,-14){\(U=\textcolor{crimson}{X_{23}}U_0\)};
  \node at (306.75,-14){\(V=\textcolor{crimson}{X_{32}}V_0\)};
@@ -1482,31 +1187,7 @@ hold for two words of length at most \(m\) \emph{each}. For a word of
 length \(m+1\) compare two interior cuts. They divide the word into
 three nonempty pieces \(u,v,w\). Give the cuts different intermediate
 indices \(j,k\), distinct from the endpoints \(i,l\).
-\begin{center}
-\begin{tikzpicture}[ink]
- % The same three pieces, with the two cuts on opposite sides.
- \def\piece#1#2#3#4#5{%
-   \begin{scope}[shift={(#1,#2)},draw=#4,line width=.56pt]
-    \filldraw[fill=#4!20] (0,18)--(4,21)--(#3+4,21)--(#3,18)--cycle;
-    \filldraw[fill=#4!33] (#3,0)--(#3+4,3)--(#3+4,21)--(#3,18)--cycle;
-    \filldraw[fill=#4!6] (0,0) rectangle (#3,18);
-    \node[text=#4] at (#3/2,9){\(#5\)};
-   \end{scope}}
- \piece{0}{15}{220}{crimson}{X_{ik}(uv)}
- \piece{228}{15}{108}{black}{X_{kl}(w)}
- \piece{0}{-36}{108}{black}{X_{ij}(u)}
- \piece{116}{-36}{220}{crimson}{X_{jl}(vw)}
- \draw[crimson,line width=.85pt] (224,8)--(224,15) (112,-8)--(112,-15);
- \foreach \x/\a in {0/i,112/j,224/k,336/l}{
-   \node[font=\normalsize] at (\x,0){\(\a\)};
- }
- \foreach \x/\a in {0/u,112/v,224/w}{
-   \draw[run] (\x+10,0)--(\x+102,0);
-   \node[fill=white,inner xsep=4pt,font=\normalsize] at (\x+56,0){\(\a\)};
- }
-\end{tikzpicture}
-\legendline{The two cuts \(uv\mid w\) and \(u\mid vw\) give the same element \(X_{il}(uvw)\).}
-\end{center}
+
 Put \(a=X_{ij}(u),\,b=X_{jk}(v),\,c=X_{kl}(w)\).
 Here \(a\) commutes with \(c\), and \(e=[b,c]\) commutes with
 both \(c\) and \(d=[a,b]\), by induction. Consequently
@@ -1581,38 +1262,27 @@ shared tree of depth \(b\).
 
 \begin{center}
 \begin{tikzpicture}[ink]
- % Three states of the unary counter have the same destination.
- \foreach \i/\y in {0/31,3/11,6/-9}{
-   \node[anchor=east] at (0,\y){row \(\i\)};
-   \draw[black!75,line width=.70pt]
-     (8,\y)..controls (42,\y) and (54,11)..(79,11);
-   \draw[point] (8,\y) circle(2.35pt);
+ % Leaf 0101 in root-to-leaf order. Printing goes the other way.
+ \foreach \d/\n/\x/\xx/\dy in {0/16/0/49/8,1/8/49/101/16,2/4/101/158/32,3/2/158/224/64}{
+   \pgfmathtruncatemacro{\last}{\n-1}
+   \foreach \i in {0,...,\last}{
+     \pgfmathsetmacro{\y}{(\n/2-.5-\i)*\dy}
+     \pgfmathsetmacro{\yy}{\y+(mod(\i,2)-.5)*\dy}
+     \draw[black!37,line width=.5pt] (\x,\y)--(\xx,\yy);
+     \fill[black!60] (\x,\y) circle(1.35pt);
+   }
  }
- \draw[run,black!75] (79,11)--(96,11);
- % Read from the leaf to the root. Give the first fork enough room.
- \def\branch#1#2#3#4#5{%
-   \draw[black!49,line width=.57pt] (#1,#3)--(#2,#5)--(#1,#4);
-   \fill[black!70] (#1,#3) circle(1.05pt) (#1,#4) circle(1.05pt);}
- \foreach \a/\b/\c in {35/31/33,27/23/25,19/11/15,7/3/5,-3/-7/-5,-11/-19/-15,-23/-27/-25,-31/-35/-33}
-   {\branch{100}{140}{\a}{\b}{\c}}
- \foreach \a/\b/\c in {33/25/29,15/5/10,-5/-15/-10,-25/-33/-29}
-   {\branch{140}{192}{\a}{\b}{\c}}
- \branch{192}{256}{29}{10}{19.5}
- \branch{192}{256}{-10}{-29}{-19.5}
- \branch{256}{332}{19.5}{-19.5}{0}
- \foreach \x/\xx/\y/\yy/\bit in {100/140/11/15/1,140/192/15/10/0,192/256/10/19.5/1,256/332/19.5/0/0}{
-   \node[crimson,font=\normalsize] at ({(\x+\xx)/2},44){\(\bit\)};
-   \draw[black!60,densely dotted,line width=.52pt]
-     ({(\x+\xx)/2},37.5)--({(\x+\xx)/2},{(\y+\yy)/2+3});
-   \draw[crimson,line width=1.32pt] (\x,\y)--(\xx,\yy);
-   \draw[sweep] (\x,\y)--({.42*\x+.58*\xx},{.42*\y+.58*\yy});
-   \fill[crimson] (\x,\y) circle(2.15pt);
+ \foreach \a/\b/\c/\d/\bit in {0/20/49/16/1,49/16/101/24/0,101/24/158/32/1,158/32/224/0/0}{
+   \draw[crimson,line width=1.2pt] (\a,\b)--(\c,\d);
+   \node[crimson,fill=white,font=\footnotesize,inner sep=1pt] at ({(\a+\c)/2},{(\b+\d)/2}) {\(\bit\)};
+   \fill[crimson] (\a,\b) circle(2.55pt);
  }
- \fill[crimson] (332,0) circle(2.15pt);
- \node[right] at (337,0){root};
- \node[anchor=east] at (88,44){bits printed};
+ \fill[crimson] (224,0) circle(2.55pt);
+ \node[right] at (230,0){root};
+ \node[anchor=east] at (-14,20){rows \(0,3,6\)};
 \end{tikzpicture}
-\legendline{Rows \(0,3,6\) of \S\ref{cost} choose the same leaf. Its path to the root prints \(1010\).}
+\legendline{Rows \(0,3,6\) of \S\ref{cost} choose the same leaf.
+Follow the marked path from left to right to print \(1010\).}
 \end{center}
 Walk to the root, printing \(0\) from an upper child and \(1\) from
 a lower one. A fixed routine saves the bits and increments \(i\) on tape.
@@ -1673,31 +1343,9 @@ add one instruction, writing \(h_j\) for the width at level \(j\).
 At level \(j\), if \(U(p)\) halts within \(h_j\) steps, declare every
 letter zero. Leave all the substitution rules in place.
 \end{quote}
-\begin{center}
-\begin{tikzpicture}[ink]
- \path (0,46) (0,-5);
- \node[anchor=east,black!75] at (-18,34){steps};
- \node[anchor=east,black!75] at (-18,3){algebra};
- \draw[black!55,line width=.65pt] (-6,21)--(180,21);
- \draw[crimson,line width=.90pt] (180,21)--(351,21);
- \foreach \x/\j in {0/0,72/1,144/2,226/3,315/4}{
-    \node at (\x,34){\(h_{\j}\)};
-    \draw[black!75,line width=.65pt] (\x,18)--(\x,24);
- }
- \draw[crimson,line width=1.15pt] (180,16)--(180,26);
- \node[crimson,font=\normalsize] at (180,34){\(t\)};
- \foreach \x/\j in {0/0,72/1,144/2}{\node[font=\normalsize] at (\x,3){\(A_{\j}\)};}
- \foreach \x/\j in {226/3,315/4}{\node[crimson,font=\normalsize] at (\x,3){\(A_{\j}=\F\)};}
- \draw[sweep] (57,3)--(15,3);
- \draw[sweep] (129,3)--(87,3);
- \draw[sweep] (198,3)--(159,3);
- \draw[run] (287,3)--(254,3);
- \node at (350,3){\(\cdots\)};
-\end{tikzpicture}
-\legendline{A halt at time \(h_2<t\le h_3\) leaves only scalars at level \(3\).
-A bound on nonzero word length passes from right to left along the
-arrows. Only level \(0\) is printed.}
-\end{center}
+For example, a halt at \(h_2<t\le h_3\) leaves only scalars at
+level \(3\). A bound on word length then descends to levels \(2,1,0\).
+Only the rules at level \(0\) are printed.
 \section{The initial width}\label{uniform}
 We give the details needed to vary the program in \cite[\S2.5]{O}.
 Keep \(c=10000,\ k=10,\ D>10(c+1)(k+1)\) fixed, as in
@@ -1962,38 +1610,8 @@ to have positions. Put \(a=v_1+\cdots+v_n\). Then
 \]
 Indeed the \(v_i\) start at distinct positions, so at each step only
 the next piece fits.
-\begin{center}
-% BEGIN-FIGURE consecutive
-\begin{tikzpicture}[ink,every node/.append style={font=\normalsize}]
- % Each piece advances the residue by one. Highlight the forced choice.
- \filldraw[fill=black!20,draw=black!65,line width=.55pt]
-   (310,0)--(317,4.5)--(317,22.5)--(310,18)--cycle;
- \foreach \i/\word/\face/\topface/\letter/\edge in {
-   0/u/black!9/black!17/black/black!64,
-   1/v_1/black!9/black!17/black/black!64,
-   3/v_3/white/black!7/black/black!64,
-   4/v_4/white/black!7/black/black!64,
-   2/v_2/crimson/crimson!70/white/crimson}{
-   \begin{scope}[shift={(62*\i,0)},draw=\edge,line width=.55pt]
-    \filldraw[fill=\topface] (0,18)--(7,22.5)--(69,22.5)--(62,18)--cycle;
-    \filldraw[fill=\face] (0,0) rectangle (62,18);
-    \node[text=\letter] at (31,9.5) {\(\word\)};
-   \end{scope}
- }
- \foreach \i/\pos in {0/0,1/1,2/2,3/3,4/4,5/0}{
-   \ifnum\i=2
-     \draw[crimson,line width=1.1pt] (124,0)--++(0,-4);
-     \node[crimson] at (124,-10) {\textbf{2}};
-   \else
-     \draw[black!62,line width=.55pt] (62*\i,0)--++(0,-4);
-     \node[black!78] at (62*\i,-10) {\(\pos\)};
-   \fi
- }
-\end{tikzpicture}
-% END-FIGURE consecutive
-\legendline{For \(b=5\), take the initial position as \(0\). After \(uv_1\) the next
-piece must start at \(2\). Of the four summands only \(v_2\) can follow.}
-\end{center}
+For example, with \(b=5\), \(n=4\) and initial position \(0\),
+the next piece after \(uv_1\) must start at \(2\). Only \(v_2\) can follow.
 Let \(G\) be the matrix of \(x_{12}(a)x_{21}(a)\in K_p\).
 Then \(G+G^{-1}=\diag(a^2,a^2,0,\ldots)\). If \(G\) has order \(q\),
 a power of two, then \((G+G^{-1})^q=G^q+G^{-q}=0\). Thus \(2q>n\).
@@ -2016,41 +1634,13 @@ We would like \(y^d\ne0\) exactly when \(R_d\ne0\). Adding the
 letters almost works. But if \(ab=ba\ne0\), the two cross terms
 of \((a+b)^2\) cancel in characteristic two. Put a second copy of
 the word underneath and rewrite only the top row.
-\begin{center}
-% MO-FIGURE rows
-\begin{tikzpicture}[ink,every node/.append style={font=\normalsize}]
- % Project the two top letters onto their fixed positions below.
- \def\wordpair#1#2#3#4#5{%
-  \begin{scope}[shift={(#1,0)},line width=.52pt]
-   \filldraw[draw=crimson,fill=crimson!68] (0,0)--(8,5)--(76,5)--(68,0)--cycle;
-   \filldraw[draw=crimson,fill=crimson!73!black] (68,0)--(76,5)--(76,-13)--(68,-18)--cycle;
-   \filldraw[draw=crimson,fill=crimson] (0,0) rectangle (68,-18);
-   \draw[white,line width=.58pt] (34,-18)--(34,0)--(42,5);
-   \node[white] at (17,-8.5){\(#4\)};
-   \node[white] at (51,-8.5){\(#5\)};
-   \foreach \x in {0,34,68}
-     \draw[black!58,line width=.48pt,dash pattern=on 1.2pt off 1.8pt] (\x,1.4)--(\x,12);
-   \filldraw[draw=black!68,fill=black!8] (0,31)--(8,36)--(76,36)--(68,31)--cycle;
-   \filldraw[draw=black!68,fill=black!22] (68,31)--(76,36)--(76,18)--(68,13)--cycle;
-   \filldraw[draw=black!68,fill=white] (0,31) rectangle (68,13);
-   \draw[black!58] (34,13)--(34,31)--(42,36);
-   \node at (17,22.5){\(#2\)};
-   \node at (51,22.5){\(#3\)};
-  \end{scope}}
- \node[anchor=east] at (-11,22.5){rewrite};
- \node[anchor=east,crimson] at (-11,-8.5){keep};
- \wordpair{0}{a}{b}{a}{b}
- \node[font=\large] at (101,8){\(=\)};
- \wordpair{126}{b}{a}{a}{b}
- \node[font=\large] at (227,8){\(\ne\)};
- \wordpair{252}{b}{a}{b}{a}
-\end{tikzpicture}
-% END-FIGURE rows
-\end{center}
+\[
+             \pairrow{ab}{ab}=\pairrow{ba}{ab}\ne\pairrow{ba}{ba}.
+\]
 Use all choices of bottom letters in each rule, including the zero
 rules. The counter reads the top row as before. In degree \(d\) this gives one copy
 of the old basis for each possible bottom row of length \(d\).
-In the drawing the last two terms both have \(ba\) on top. Their
+In the display the last two terms both have \(ba\) on top. Their
 bottom rows \(ab\) and \(ba\) put them in different copies.
 
 In the resulting algebra \(R'\) put
@@ -2134,37 +1724,9 @@ Call this fixed algebra \(D\). Put \(s_w=s_{\lambda_1}\cdots s_{\lambda_n}\)
 and \(u_w=LQ s_w R\). At the left end change \(Q\) to \(P\).
 Passing \(P\) to the right writes out \(X_w\). Passing \(Q\) back
 leaves the input ready to be read again.
-\begin{center}
-\begin{tikzpicture}[ink,every node/.append style={font=\normalsize}]
- % Follow the head to the right end of the input and back.
- \def\inputword#1#2#3#4#5{%
-   \begin{scope}[shift={(#1,#2)},line width=.5pt]
-    \wordstrip{0}{-9}{80}{18}{5.3}{black!8}{black!6}{black!24}
-    \foreach \j in {16,64}\draw[fine] (\j,9)--++(5.3,3.392);
-    \filldraw[draw=crimson,fill=crimson!62] (#3,9)--++(5.3,3.392)--++(16,0)--++(-5.3,-3.392)--cycle;
-    \filldraw[draw=black!64,fill=white] (16,-9) rectangle (64,9);
-    \filldraw[draw=crimson,fill=crimson] (#3,-9) rectangle ++(16,18);
-    \node at (8,0) {\(L\)};
-    \node[white] at (#3+8,0) {\(#4\)};
-    \node at (#5,0) {\(s_w\)};
-    \node at (72,0) {\(R\)};
-   \end{scope}}
- \node[anchor=east] at (-2,51){\(u_w=\)};
- \inputword{0}{51}{16}{Q}{48}
- \inputword{146}{51}{16}{P}{48}
- \inputword{312}{51}{48}{P}{32}
- \inputword{312}{0}{48}{Q}{32}
- \inputword{146}{0}{16}{Q}{48}
- \foreach \x/\y in {312/51,312/0,146/0}
-    \node[anchor=east] at (\x-2,\y) {\(X_w\)};
- \node (endword) at (39,0) {\(X_wu_w\)};
- \draw[run] (90,51)--node[above=2pt,font=\small]{\(LQ=LP\)}(139,51);
- \draw[sweep] (236,51)--node[above=2pt,font=\small,black]{read \(w\)}(282,51);
- \draw[run] (368,39)--node[left=5pt,font=\small]{\(PR=QR\)}(368,16);
- \draw[sweep] (282,0)--node[above=2pt,font=\small,black]{return}(236,0);
- \draw[run] (116,0)--(67,0);
-\end{tikzpicture}
-\end{center}
+\[
+ LQ s_w R=LP s_w R=X_wL s_w PR=X_wL s_w QR=X_wLQ s_w R.
+\]
 Thus \(u_w=X_wu_w=X_w^2u_w=\cdots\). As soon as one power of
 \(X_w\) vanishes, \(u_w=0\).
 
@@ -2267,52 +1829,11 @@ since \((gh)^{-1}=h^{-1}g^{-1}\). A shift will remove the extra entry.
 Let \(s,t\) shift a row of copies of \(E\) right and left. They commute
 with \(E\), \(ts=1\), and \(e=1-st\) projects onto the first copy.
 Move the first copy from row one to the front of row two, closing
-the gap behind it. Call this permutation \(Z\). Each box shows the
-action on one copy. Conjugate by \(Z\) and cancel the original
-action. Only the red \(g\) remains.
-\begin{center}
-% MO-FIGURE shift
-\begin{tikzpicture}[ink,every node/.append style={font=\normalsize}]
- % Follow the first copy of E through conjugation and cancellation.
- \def\rowofcopies#1#2#3#4{%
-   \begin{scope}[shift={(0,#1)},line width=.48pt]
-    \filldraw[fill=black!10,draw=black!65] (0,0)--(6,4)--(105,4)--(99,0)--cycle;
-    \filldraw[fill=black!23,draw=black!65] (99,0)--(105,4)--(105,-12.5)--(99,-16.5)--cycle;
-    \filldraw[fill=#2,draw=black!65] (0,0) rectangle (99,-16.5);
-    \foreach \x in {26,52,78}
-      \draw[black!49,line width=.42pt] (\x,-16.5)--(\x,0)--++(6,4);
-    \ifnum#3=1
-      \filldraw[draw=crimson,fill=crimson!68] (0,0)--(6,4)--(32,4)--(26,0)--cycle;
-      \filldraw[draw=crimson,fill=crimson] (0,0) rectangle (26,-16.5);
-      \node[white] at (13,-8){\(g\)};
-    \else
-      \node at (13,-8){\(#4\)};
-    \fi
-    \foreach \x in {39,65}{\node at (\x,-8){\(#4\)};}
-    \node at (88,-8){\(\cdots\)};
-   \end{scope}}
- \node at (52,63){\(D_g\)};
- \rowofcopies{46}{crimson!6}{1}{g}
- \rowofcopies{23}{white}{0}{1}
- \rowofcopies{0}{black!8}{0}{g^{-1}}
- \draw[sweep] (-3,38)..controls (-20,38) and (-20,15)..(-3,15);
- \draw[run] (112,15)--node[above=3pt,font=\small]{\(\operatorname{Ad}_Z\)} (144,15);
- \begin{scope}[shift={(151,0)}]
-   \node at (52,63){\(ZD_gZ^{-1}\)};
-   \rowofcopies{46}{crimson!6}{0}{g}
-   \rowofcopies{23}{white}{1}{1}
-   \rowofcopies{0}{black!8}{0}{g^{-1}}
- \end{scope}
- \draw[run] (263,15)--node[above=3pt,font=\small]{\(\cdot D_g^{-1}\)} (295,15);
- \begin{scope}[shift={(302,0)}]
-   \node at (52,63){\(K_g\)};
-   \rowofcopies{46}{white}{0}{1}
-   \rowofcopies{23}{white}{1}{1}
-   \rowofcopies{0}{white}{0}{1}
- \end{scope}
-\end{tikzpicture}
-% END-FIGURE shift
-\end{center}
+the gap behind it. Call this permutation \(Z\). If the first row
+acts by \(g\) on every copy and the second by the identity, conjugating
+by \(Z\) changes the action only on the first copy in row two.
+Cancelling the original action leaves \(g\) on this copy alone.
+
 Put \(w_{ij}(u,v)=x_{ij}(u)x_{ji}(v)x_{ij}(u)\). For \(uv=1\),
 in characteristic two, the \(i,j\) block is
 \[
@@ -2458,53 +1979,6 @@ Read from the right, the last three factors take \(e_s\) to \(e_su\).
 The product fills the other entries and the first factor undoes
 the pivot operation. We get \(v\) with \(v_s\) discarded and
 \(v_*\) in its place. Also \(\sigma_s(e_*)=1\).
-
-\begin{center}
-% BEGIN-FIGURE spares
-\begin{tikzpicture}[ink,every node/.append style={font=\normalsize}]
- % The pivot is fixed. Each smaller vector has one copy of the new entry.
- \def\sparevector#1#2#3#4{%
-   \begin{scope}[shift={(0,#1)},line width=.5pt]
-     \node[anchor=east] at (-12,0){\(#2\)};
-     \ifnum#4=5
-       \def\shade{crimson!74!black}\def\edge{crimson}
-     \else
-       \def\shade{black!21}\def\edge{black!64}
-     \fi
-     \filldraw[draw=\edge,fill=\shade]
-       (#3,-9)--++(6,4)--++(0,18)--++(-6,-4)--cycle;
-     \foreach \i/\letter in {0/1,1/s,2/j,3/t,4/n,5/*}{
-       \ifnum\numexpr46*\i\relax<#3
-         \begin{scope}[shift={(46*\i,0)}]
-           \ifnum\i=#4
-             \def\face{crimson}\def\lid{crimson!68}\def\linecol{crimson}
-             \def\textcol{white}\def\entry{*}
-           \else
-             \def\linecol{black!62}\def\textcol{black}\def\entry{\letter}
-             \ifnum\i=2
-               \def\face{black!14}\def\lid{black!24}
-             \else
-               \def\face{white}\def\lid{black!7}
-             \fi
-           \fi
-           \filldraw[draw=\linecol,fill=\lid] (0,9)--(6,13)--(52,13)--(46,9)--cycle;
-           \filldraw[draw=\linecol,fill=\face] (0,-9) rectangle (46,9);
-           \node[text=\textcol] at (23,.7){\(v_{\entry}\)};
-         \end{scope}
-       \fi
-     }
-   \end{scope}}
- \foreach \x/\letter in {23/1,69/s,161/t,207/n,253/*}
-   \node at (\x,20) {\(\letter\)};
- \node at (115,20) {pivot \(j\)};
- \sparevector{0}{v}{276}{5}
- \sparevector{-26}{\pi(\sigma_s(v))e_s}{230}{1}
- \sparevector{-52}{\pi(\sigma_t(v))e_t}{230}{3}
-\end{tikzpicture}
-% END-FIGURE spares
-\legendline{Six coordinates shown. Read each column vector across the page.
-Either spare can hold the new coordinate. The pivot stays in place.}
-\end{center}
 
 For a move \(v\xrightarrow{x}w\) by one root element, a spare
 index avoids the two indices of \(x\) and the pivots of \(v,w\).

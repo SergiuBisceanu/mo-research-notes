@@ -115,17 +115,12 @@ on \leaf{160}{p.~[154]}.
 Append $2A$ to the fourth triple $(A,B,C)$. Successive differences give the row above.
 The quotients have geometric mean $\alpha$. Gauss gives them to eight places in the last column.
 \par\smallskip\noindent
-\begin{minipage}{.52\linewidth}
-\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,>=stealth]
- \foreach \k/\v in {0/46,1/58,2/73,3/{[92]}}{
-   \node[inner sep=2pt] (n\k) at ({64*\k},0)
-      {\ifnum\k=1\color{crimson}\fi$\v$};}
- \foreach \a/\b/\d/\u/\v in {0/1/12/58/46,1/2/15/73/58,2/3/19/92/73}{
-   \draw[->,diagramgray,line width=.54pt] (n\a) -- (n\b)
-      node[pos=.5,above=2pt,text=diagramink,font=\small] {$+\d$}
-      node[pos=.5,below=2pt,text=diagramink,font=\small]
-       {$\times\frac{\ifnum\u=58\color{crimson}\fi\u}{\ifnum\v=58\color{crimson}\fi\v}$};}
-\end{tikzpicture}
+\begin{minipage}{.51\linewidth}\centering\small
+$\begin{array}{@{}c@{\quad}c@{\quad}c@{}}
+ \displaystyle\frac{\textcolor{crimson}{58}}{46}&
+ \displaystyle\frac{73}{\textcolor{crimson}{58}}&\displaystyle\frac{92}{73}\\[5pt]
+ 58-46=12&73-58=15&92-73=19
+\end{array}$
 \end{minipage}\hfill
 \begin{minipage}{.46\linewidth}\small\raggedright
 Lemmermeyer \cite[pp.~4--5]{L} recovered the twelve fractions and their means.
@@ -220,8 +215,8 @@ Pair opposite rows, replacing $\zeta^r$ by
 $w_r=\frac{1}{2}(\zeta^r+\zeta^{-r})$.
 \input{rows.tex}
 \smallskip
-\captionline{Each arc gives the combined weight of two opposite rows. The disc and the square preserve these pairs in each column. The middle row is counted once, with the origin omitted.}
-The sums $\sum_{r=1}^k 2w_r$ lie between $-2$ and $0$. For $s\ge1$ partial summation
+\captionline{The disc and the square keep opposite rows in pairs. The two conjugate weights add to $-1$ on the dark rows and $1+1=2$ on the red ones. Count the middle row once and omit the origin.}
+Thus $\sum_{r=1}^k 2w_r=-(k\bmod 3)$ lies between $-2$ and $0$. For $s\ge1$ partial summation
 bounds each symmetric column with denominator $(m^2+3r^2)^s$ by
 $\frac{1}{m^2}+\frac2{m^2+3}$, omitting $\frac{1}{m^2}$ at $m=0$.
 Comparison with $\sum r^{-2}$ gives continuity in $s$. Dominated convergence

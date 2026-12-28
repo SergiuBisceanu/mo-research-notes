@@ -206,23 +206,46 @@ What if two coordinates are negative? Suppose $a,b<0$. Reflect first in $a$, the
 On the first route the coordinates reflected are $a,a+b,b$, and on the second they are $b,a+b,a$. Each step lowers $h$. Induct on the initial height. If two reductions begin differently, the three-step routes have a common endpoint, and the induction hypothesis applies to each first step. Thus all reductions end at the same nonnegative quadruple.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=.73cm,text=diagramink,font=\footnotesize,
-  box/.style={inner xsep=3pt,inner ysep=2.3pt,fill=white},line cap=round,>=stealth,line width=.61pt]
- \node[box] (s) at (0,0) {$(-1,-2,8,8)$};
- \node[box] (a) at (-2.05,-1) {$(1,-3,7,7)$};
- \node[box] (b) at (2.05,-1) {$(-3,2,6,6)$};
- \node[box] (ab) at (-2.05,-2.25) {$(-2,3,4,4)$};
- \node[box] (ba) at (2.05,-2.25) {$(3,-1,3,3)$};
- \node[box,text=crimson] (t) at (0,-3.25) {$(2,1,2,2)$};
- \draw[->,crimson] (s)--node[above left] {$R_a$} (a);
- \draw[->,diagramgray] (s)--node[above right] {$R_b$} (b);
- \draw[->,crimson] (a)--node[left] {$R_b$} (ab);
- \draw[->,diagramgray] (b)--node[right] {$R_a$} (ba);
- \draw[->,crimson] (ab)--node[below left] {$R_a$} (t);
- \draw[->,diagramgray] (ba)--node[below right] {$R_b$} (t);
+\begin{tikzpicture}[x=67pt,y=67pt,font=\footnotesize,line join=round,line cap=round,
+   text=ink,>=stealth,
+   route/.style={->,line width=1.1pt,shorten <=2.5pt,shorten >=3pt},
+   label/.style={inner sep=1.5pt,fill=white}]
+  % R_a and R_b preserve a+b+c=5. The six projections have modulus sqrt(7)/5.
+  \foreach \x/\j in {0/0,212/1}{
+    \begin{scope}[xshift=\x pt]
+      \coordinate (s) at (.4,{-sqrt(3)/5});
+      \coordinate (t) at (-.5,{sqrt(3)/10});
+      \fill[crimson!10] (0,0)--(120:35.453pt)
+         arc[start angle=120,end angle=180,radius=35.453pt]--cycle;
+      \draw[guide,line width=.52pt] (0,0) circle[radius=35.453pt];
+      \draw[ink!66,line width=.59pt] (-.7,0)--(.7,0) (120:.7)--(-60:.7);
+      \node[label,right] at (.7,0) {$b=0$};
+      \node[label,left] at (120:.7) {$a=0$};
+      \fill[ink] (0,0) circle[radius=1.1pt];
+      \ifnum\j=0
+        \coordinate (p) at (.1,{-3*sqrt(3)/10});
+        \coordinate (q) at (.1,{3*sqrt(3)/10});
+        \node[label,left=3pt] at (p) {$(1,-3,7,7)$};
+        \node[label,right=3pt] at (q) {$(-2,3,4,4)$};
+      \else
+        \coordinate (p) at (.4,{sqrt(3)/5});
+        \coordinate (q) at (-.5,{-sqrt(3)/10});
+        \node[label,right=3pt] at (p) {$(-3,2,6,6)$};
+        \node[label,left=3pt] at (q) {$(3,-1,3,3)$};
+      \fi
+      \draw[route,crimson] (s)--(p);
+      \draw[route,crimson] (p)--(q);
+      \draw[route,crimson] (q)--(t);
+      \foreach \u in {s,p,q}
+        \draw[draw=ink,line width=.75pt,fill=white] (\u) circle[radius=2.2pt];
+      \fill[crimson] (t) circle[radius=2.6pt];
+      \node[label,right=3pt] at (s) {$(-1,-2,8,8)$};
+      \node[label,left=3pt] at (t) {$(2,1,2,2)$};
+    \end{scope}}
 \end{tikzpicture}
 
-{\footnotesize Two descents at determinant $18$. The height falls from $13$ to $7$ on either route.}
+{\footnotesize Two descents at determinant $18$, seen from $\infty$. Here $a+b+c=5$, so the dots are $\frac{b\omega-a}{5}$.
+Reflect first in $a=0$ on the left, in $b=0$ on the right. Both descents end at the same red point, with $h$ down from $13$ to $7$.}
 \end{center}
 
 In the interior of a face the remaining coordinates give a positive triple. On an open edge they give an ordered factorization of $n$. Weight each point by the reciprocal of its stabilizer order.

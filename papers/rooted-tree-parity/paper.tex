@@ -134,23 +134,38 @@ white and the two triangles black. The triangle boundaries run in
 opposite directions. Of the four possible pairs of parents for $a,b$,
 only the one giving $a\leftrightarrow b$ fails.
 \begin{center}
-\begin{tikzpicture}[graph plate,scale=1.1,
-    tree arc/.style={plate edge,draw=crimson,line width=1pt,->,>=stealth,
-      shorten <=3pt,shorten >=3.4pt}]
-  \foreach \xx/\j/\name in {0/0/{Both children of $r$},118/1/{Through $a$},236/2/{Through $b$}}{
+\begin{tikzpicture}[graph plate,
+   flow/.style={pos=.5,sloped,allow upside down,inner sep=0pt}]
+  % The exterior is the white r-a bigon. Both grey faces are clockwise.
+  \def\tip#1{\tikz[x=1pt,y=1pt]{\fill[#1]
+     (3.4,0)--(-2.8,2.1)--(-1.6,0)--(-2.8,-2.1)--cycle;}}
+  \foreach \xx/\j in {0/1,145/2,290/3}{
     \begin{scope}[shift={(\xx,0)}]
-      \node[plate heading,text height=8pt,text depth=2pt] at (0,69) {\name};
-      \coordinate (r) at (0,34); \coordinate (a) at (-24,0); \coordinate (b) at (24,0);
-      \ifcase\j\draw[tree arc] (r)--(a);\draw[tree arc] (r)--(b);
-        \or\draw[tree arc] (r)--(a);\draw[tree arc] (a)--(b);
-        \or\draw[tree arc] (r)--(b);\draw[tree arc] (b)--(a);\fi
+      \coordinate (r) at (-42,0); \coordinate (a) at (42,0); \coordinate (b) at (0,0);
+      \fill[black!12] (r) .. controls (-24,38) and (24,38) .. (a)
+        .. controls (24,-38) and (-24,-38) .. (r);
+      \foreach \x in {-42,0}{
+        \fill[white] (\x,0) .. controls (\x+12,8) and (\x+30,8) .. (\x+42,0)
+          .. controls (\x+30,-8) and (\x+12,-8) .. (\x,0);}
+      % Each directed edge belongs to the panels listed in the last two fields.
+      \foreach \from/\to/\s/\t/\y/\first/\last in
+        {r/a/-24/24/38/1/2,a/r/24/-24/-38/0/0,
+         r/b/-30/-12/-8/1/3,b/r/-12/-30/8/0/0,
+         a/b/30/12/8/2/2,b/a/12/30/-8/3/3}{
+        \pgfmathtruncatemacro{\active}{(\j==\first)||(\j==\last)}
+        \ifnum\active=1 \def\col{crimson}\def\lw{1.35pt}
+        \else \def\col{diagramgray}\def\lw{.55pt}\fi
+        \draw[draw=\col,line width=\lw] (\from) .. controls (\s,\y) and (\t,\y) ..
+          node[flow]{\tip{\col}} (\to);}
       \node[plate ring] at (r) {}; \node[plate dot] at (r) {};
-      \node[plate tag,above=6.7pt] at (r) {$r$};
-      \foreach \w in {a,b}{\node[plate open] at (\w) {};
-        \node[plate tag,below=4.5pt] at (\w) {$\w$};}
+      \node[plate tag,left=7pt] at (r) {$r$};
+      \foreach \w in {a,b}{\node[plate open] at (\w) {};}
+      \node[plate tag,right=4pt] at (a) {$a$};
+      \node[plate tag,above=5pt] at (b) {$b$};
     \end{scope}}
 \end{tikzpicture}
 
+{\small The three outward trees in red. The white bigon joining $r$ to $a$ is the outer face.}
 \end{center}
 
 

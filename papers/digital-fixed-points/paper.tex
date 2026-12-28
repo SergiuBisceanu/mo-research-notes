@@ -44,30 +44,38 @@ fifth vertex itself will do. Insert a sixth vertex and we can fold
 one half of the hexagon onto the other.
 \begin{center}
 \begin{tikzpicture}[graph plate,
-   map arrow/.style={draw=crimson,line width=.7pt,dash pattern=on 2.4pt off 2pt,
+   fold/.style={draw=diagramgray,line width=.78pt,dash pattern=on 2.4pt off 1.65pt,
      ->,>=stealth,shorten <=4pt,shorten >=4.3pt}]
-  \foreach \centerx/\order in {0/5,184/6}{
-    \begin{scope}[shift={(\centerx,0)}]
-      \node[plate heading] at (0,75) {$C_{\order}$};
-      \foreach \j in {0,...,3}{\coordinate (v\j) at ({32*\j-48},0);}
-      \draw[crimson,line width=1.2pt] (v0)--(v1)--(v2)--(v3);
-      \ifnum\order=5
-        \coordinate (u) at (0,43);
+  % Draw each cycle as a regular polygon, with the fixed arc below.
+  \foreach \x/\m/\first/\rad in {0/5/162/37,184/6/180/39}{
+    \begin{scope}[xshift=\x pt]
+      \foreach \i in {0,1,2,3}{
+        \coordinate (v\i) at ({\first+360*\i/\m}:\rad pt);}
+      \ifnum\m=5
+        \coordinate (u) at (90:37pt);
+        \fill[black!4] (v0)--(u)--(v3)--(v2)--(v1)--cycle;
         \draw[plate edge] (v0)--(u)--(v3);
-        \node[plate open] at (u) {}; \node[plate tag,above=4pt] at (u) {$u$};
+        \node[plate open] at (u) {};
+        \node[plate tag,above=4pt] at (u) {$u$};
       \else
-        \coordinate (x) at (-16,43); \coordinate (y) at (16,43);
+        \coordinate (x) at (120:39pt); \coordinate (y) at (60:39pt);
+        \fill[black!4] (v0)--(x)--(y)--(v3)--(v2)--(v1)--cycle;
         \draw[plate edge] (v0)--(x)--(y)--(v3);
+        \draw[diagramgray,line width=.53pt,densely dotted] (v0)--(v3);
         \foreach \w/\j in {x/1,y/2}{
-          \draw[map arrow] (\w)--(v\j);
-          \node[plate open] at (\w) {}; \node[plate tag,above=4pt] at (\w) {$\w$};}
+          \draw[fold] (\w)--(v\j);
+          \node[plate open] at (\w) {};
+          \node[plate tag,above=4pt] at (\w) {$\w$};}
       \fi
-      \foreach \j in {0,...,3}{\node[plate dot,fill=crimson,draw=crimson] at (v\j) {};
-        \node[plate tag,below=4pt] at (v\j) {$\j$};}
+      \draw[crimson,line width=1.3pt] (v0)--(v1)--(v2)--(v3);
+      \node[plate tag,fill=black!4,inner sep=2pt] at (0,0) {$C_{\m}$};
+      \foreach \i in {0,1,2,3}{
+        \node[plate dot,fill=crimson,draw=crimson] at (v\i) {};
+        \node[plate tag] at ({\first+360*\i/\m}:{\rad+11}) {$\i$};}
     \end{scope}}
 \end{tikzpicture}
-\par\smallskip
-{\footnotesize In $C_6$ both routes from $0$ to $3$ have length three. The arrows show the fold $x\mapsto1$, $y\mapsto2$.}
+
+{\footnotesize Fix the red arc. On $C_5$ this fixes $u$ too. On $C_6$ the fold sends $x$ to $1$ and $y$ to $2$.}
 \end{center}
 
 A digital image is a set $X$ with a symmetric adjacency relation between
@@ -103,25 +111,31 @@ Across an edge the distance from $v_0$ changes by at most one. Truncating
 at three preserves this bound, so $f$ is continuous. It fixes $v_i$ since
 $\operatorname{dist}(v_0,v_i)=i$.
 \begin{center}
-\begin{tikzpicture}[graph plate,
-    guide/.style={draw=diagramguide,line width=.44pt,dash pattern=on 1.1pt off 2.1pt}]
-  \foreach \j in {0,...,3}{\coordinate (p\j) at ({58*\j},0);}
-  \coordinate (a) at (58,29);  \coordinate (b) at (116,35);
-  \coordinate (c) at (174,38); \coordinate (d) at (222,27);
-  \foreach \j in {0,...,3}{\draw[guide] ({58*\j},-31)--({58*\j},-18);}
-  \draw[guide] (222,-30)--(222,20);
-  \draw[diagramguide,line width=.5pt] (174,-33)--(222,-33);
-  \draw[plate spoke] (p0)--(a)--(b)--(c)--(d)--(p3) (a)--(p2) (b)--(p3);
-  \draw[crimson,line width=1.2pt] (p0)--(p1)--(p2)--(p3);
-  \foreach \j in {0,...,3}{\node[plate dot,fill=crimson,draw=crimson] at (p\j) {};
-    \node[plate tag,below=4.3pt] at (p\j) {$v_{\j}$};}
-  \foreach \w in {a,b,c,d}{\node[plate open] at (\w) {};}
-  \node[plate tag,anchor=east] at (-17,-45) {Distance};
-  \foreach \xx/\txt in {0/0,58/1,116/2,198/{\ge3}}{
-    \node[plate tag] at (\xx,-45) {$\txt$};}
+\begin{tikzpicture}[graph plate,>=stealth]
+  % Each pale region is one fibre of the retraction.
+  \coordinate (p0) at (0,0);  \coordinate (p1) at (53,0);
+  \coordinate (p2) at (106,0); \coordinate (p3) at (159,0);
+  \coordinate (a) at (53,37); \coordinate (b) at (106,44);
+  \coordinate (c) at (159,36); \coordinate (d) at (197,18);
+  \foreach \j/\y in {1/37,2/44}{
+    \path[fill=black!6,draw=diagramguide,line width=.5pt]
+      (53*\j-11,0) arc[start angle=180,end angle=360,radius=11pt]
+      --++(0,\y) arc[start angle=0,end angle=180,radius=11pt] -- cycle;}
+  \path[fill=black!6,draw=diagramguide,line width=.5pt,line join=round]
+    (148,0) arc[start angle=180,end angle=295,radius=11pt]
+    --(201.65,8.03) arc[start angle=-65,end angle=65,radius=11pt]
+    --(163.65,45.97) arc[start angle=65,end angle=180,radius=11pt] -- cycle;
+  \draw[plate edge] (p0)--(a)--(b)--(c)--(d)--(p3) (a)--(p2) (b)--(p3);
+  \draw[crimson,line width=1.3pt] (p0)--(p1)--(p2)--(p3);
+  \foreach \j in {0,...,3}{
+    \node[plate dot,fill=crimson,draw=crimson] at (p\j) {};
+    \node[plate tag,below=13pt] at (p\j) {$v_{\j}$};}
+  \foreach \w/\val in {a/1,b/2,c/3,d/4}{
+    \node[circle,fill=white,draw=diagramink,inner sep=.65pt,
+      minimum size=13pt,line width=.63pt,font=\footnotesize] at (\w) {$\val$};}
 \end{tikzpicture}
-\par\smallskip
-{\footnotesize The two rightmost open circles are at distances three and four from $v_0$. Both go to $v_3$.}
+
+{\footnotesize The numbers are distances from $v_0$. Each shaded group maps to its red vertex.}
 \end{center}
 
 \begin{proof}[Proof of Theorem~\ref{main}]

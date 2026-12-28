@@ -105,32 +105,41 @@ In particular $z_1,z_{-1}$ are interchanged by $\sigma$. They are the
 letters $b',c'$ of another triple, in some order.
 
 \begin{center}
-\begin{tikzpicture}[graph plate,>=stealth]
- \foreach \i in {0,...,8}{\coordinate (p\i) at ({90-40*\i}:60pt);}
- \filldraw[fill=black!4,draw=black!40,line width=.55pt] (p0)--(p3)--(p6)--cycle;
- \draw[black!55,line width=.6pt] (0,0) circle (60pt);
- \draw[->,black!75,line width=.9pt] (80:60pt) arc[start angle=80,end angle=59,radius=60pt];
- \node[plate tag] at (69:67pt) {$u$};
- \draw[densely dashed,black!42] (0,55)--(0,-62);
- \draw[crimson,line width=1.2pt] (p8)--(p1) node[midway,below=2pt,inner sep=.65pt,fill=black!4] {$\sigma$};
- \draw[crimson,->,line width=1pt,shorten <=4pt,shorten >=5pt] (p1) to[bend right=18] (p2);
- \draw[crimson,->,line width=1pt,shorten <=4pt,shorten >=5pt] (p8) to[bend right=11] (p4);
- \foreach \j/\lab in {0/{a=z_0},1/1,2/2,3/{},4/4,5/5,6/{},7/7,8/{-1}}{
-   \node[plate open] at (p\j) {};
-   \node at ({90-40*\j}:72pt) {$\lab$};}
- \node[plate tag,below right=4pt] at (p3) {$b=z_3$};
- \node[plate tag,below left=4pt] at (p6) {$c=z_6$};
- \foreach \j in {0,3,6}{\node[plate dot] at (p\j) {};}
- \foreach \j in {1,8}{\node[plate dot,fill=crimson,draw=crimson] at (p\j) {};}
- \begin{scope}[shift={(135,0)}]
-   \node[anchor=west] at (-21,56) {The two letters $b',c'$};
-   \node[anchor=west] at (-21,40) {occupy the crimson pair.};
-   \node[crimson] at (25,9) {$\tau' z_1=z_2$};
-   \node[crimson] at (25,-9) {$\tau' z_{-1}=z_4$};
-   \node[anchor=west] at (-21,-40) {Neither image is fixed by $\sigma$.};
-   \node[anchor=west] at (-21,-56) {Both letters move under $\tau'$.};
- \end{scope}
+\begin{tikzpicture}[graph plate,>=stealth,
+    pair/.style={draw=diagramgray,line width=.65pt},
+    image/.style={draw=crimson,line width=1.1pt,->,shorten <=3pt,shorten >=3.8pt}]
+  % z_j is drawn at 90-40j degrees. The reflection axes make angles 90 and 30.
+  \foreach \x/\index/\angle in {0/0/90,184/1/30}{
+    \begin{scope}[xshift=\x pt]
+      \foreach \i in {0,...,8}{\coordinate (p\i) at ({90-40*\i}:48pt);}
+      \fill[black!3] (0,0) circle[radius=48pt];
+      \draw[plate spoke] (0,0) circle[radius=48pt];
+      \draw[diagramgray,densely dashed,line width=.59pt]
+        (\angle:51pt)--({\angle+180}:51pt);
+      \draw[diagramink!85,->,line width=.95pt] (82:48pt)
+        arc[start angle=82,end angle=58,radius=48pt];
+      \ifnum\index=0
+        \draw[pair] (p2)--(p7) (p3)--(p6) (p4)--(p5);
+        \draw[crimson,line width=1.3pt] (p8)--(p1);
+        \node[plate ring] at (p0) {};
+      \else
+        \draw[pair] (p0)--(p3) (p5)--(p7);
+        \draw[image] (p1)--(p2);
+        \draw[image] (p8)--(p4);
+        \node[plate ring] at (p6) {};
+      \fi
+      \foreach \i/\lab in {0/{a=z_0},1/1,2/2,3/3,4/4,5/5,6/6,7/7,8/{-1}}{
+        \node[plate open] at (p\i) {};
+        \node[plate tag] at ({90-40*\i}:60pt) {$\lab$};}
+      \foreach \i in {0,3,6}{\node[plate dot] at (p\i) {};}
+      \foreach \i in {1,8}{\node[plate dot,fill=crimson,draw=crimson] at (p\i) {};}
+    \end{scope}}
+  \node at (-67,43) {$\sigma$};
+  \node at (117,43) {$\tau'$};
 \end{tikzpicture}
+
+{\small Clockwise from $a$, the black dots give $a,b,c$. Each reflection fixes the ringed vertex.\par
+The red pair $\{b',c'\}=\{z_1,z_{-1}\}$ is sent by $\tau'$ to $\{z_2,z_4\}$.}
 \end{center}
 
 Now $\tau$ fixes $c'$, whereas $\tau'$ moves it. So $c'$ is marked.

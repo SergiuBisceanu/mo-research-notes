@@ -141,24 +141,24 @@
 \begin{document}
 \begin{abstract}
 We construct the Riemann map of a Jordan domain by matching three
-Brownian exit probabilities. One arc supplies both strip coordinates.
-Its exit probability gives the abscissa, and a mean signed crossing
-count gives differences of height. Disjoint crosscuts order the exits
-and allow us to recover the inverse by averaging.
+Brownian exit probabilities. We first map the domain to a strip,
+using an exit probability for one coordinate and an expected signed
+crossing count for the other. We recover the order of the exits before
+proving injectivity. The inverse is then an expectation.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 
 \noindent
-Start Brownian motion at a point $y$ of a bounded Jordan domain $\Omega$.
-Mark three points $z_1,z_2,z_3$ on its boundary in positive order.
-Write $q_j(y)$ for the probability of exit on the open arc from $z_j$
-to $z_{j+1}$, with $z_4=z_1$. In the unit disk $\D$, mark
+Mark three points $z_1,z_2,z_3$ in positive order on the boundary of
+a bounded Jordan domain $\Omega$. Start Brownian motion at $y\in\Omega$.
+Let $q_j(y)$ be the probability that it leaves by the open arc from
+$z_j$ to $z_{j+1}$, with $z_4=z_1$. In the unit disk $\D$ use the marks
 $1,\omega,\omega^2$, where $\omega=\exp\!\bigl(\frac{2\pi\ii}{3}\bigr)$,
-and denote the corresponding probabilities by $p_j(x)$.
+and write $p_j(x)$ for the corresponding probabilities.
 
-\claim{For each $y\in\Omega$ there is exactly one $x\in\D$ with
-$p_j(x)=q_j(y)$ for all three arcs. The map $F\colon y\mapsto x$ is a
-conformal bijection onto $\D$. It extends to a homeomorphism of the
+\claim{For each $y\in\Omega$ there is exactly one $x\in\D$ for which
+$p_j(x)=q_j(y)$ on all three arcs. The map $F\colon y\mapsto x$ is a
+conformal bijection onto $\D$ and extends to a homeomorphism of the
 closures taking each mark to its counterpart.}
 
 \noindent
@@ -173,73 +173,70 @@ about this construction.
 
 \smallskip
 Propp~\cite{P} proposed these coordinates.
-Fortier Bourque~\cite{FB} attributes the matching to Bishop.
+Fortier Bourque~\cite{FB} credits the matching rule to Bishop.
 Li~\cite{Li} proved the interior assertion for analytic boundaries
 using the Green function.
 \end{minipage}
 
 \medskip
 \noindent
-In the strip $S=\{u+\ii v:0<u<1\}$, label the right wall $1$
-and the upper and lower halves of the left wall $2$ and $3$.
-From $u+\ii v$ the probability of hitting wall $1$ is $u$, by optional
-stopping of the bounded horizontal coordinate.
+In the strip $S=\{u+\ii v:0<u<1\}$ label the right wall $1$ and the
+upper and lower halves of the left wall $2$ and $3$. By optional stopping,
+the probability of hitting wall $1$ is the initial horizontal coordinate $u$.
 
-Translate the path upwards. It hits the same wall at the same time.
-Some exits pass from $3$ to $2$, and none in the opposite direction.
+Translate the whole path upwards. It hits the same wall at the same
+time. Some exits move from $3$ to $2$ and none from $2$ to $3$.
 \fig{\resizebox{.86\linewidth}{!}{\simplexplate}}
-\captext{As the start rises along the red line, its triple moves parallel to
-$e_2e_3$. At $v=0$ the two left exits are equally likely.}
+\captext{As the starting point rises, its probability triple moves parallel to the edge $e_2e_3$.}
 \noindent
-Brownian motion can follow a narrow tube to any open interval on a
-wall and almost surely misses any prescribed point. Thus at fixed $u$
-the second probability increases continuously and strictly from $0$
-to $1-u$. Every positive triple of sum one occurs once.
+Every open wall interval has positive probability, by passage through
+a thin tube. A single point has probability zero. Thus at fixed $u$
+the second probability rises continuously and strictly from $0$ to
+$1-u$. Every positive triple of sum one occurs exactly once.
 
-We shall construct the strip coordinates in $\Omega$ from the first
-arc alone. The third mark will fix the zero of height.
+In $\Omega$ the first arc will supply both coordinates. The third mark
+fixes the zero of height.
 \newpage
 \noindent
-Let $A$ be the open arc from $z_1$ to $z_2$ in positive order,
-$C$ the open arc from $z_2$ back to $z_1$. Write $\tau$ for the first
-exit time of Brownian motion $B$ from $\Omega$ and $X=B_\tau$.
-Put
+Write $A$ for the open arc from $z_1$ to $z_2$ in positive order and
+$C$ for the open arc back from $z_2$ to $z_1$. Let $\tau$ be the first
+exit time of Brownian motion $B$ from $\Omega$ and $X=B_\tau$. Put
 \[
-                        u(x)=\PP_x\{X\in A\}.
+                       u(x)=q_1(x)=\PP_x\{X\in A\}.
 \]
-Every open boundary arc has positive exit probability.
 By Jordan--Sch\"onflies a path leads from $x$ to the exterior through
-that arc, and Brownian motion can follow it in a thin tube. Thus $0<u<1$.
+any open boundary arc. Brownian motion can follow it with positive
+probability in a thin tube. Hence $0<u<1$.
 
-As $x$ approaches a boundary point $b$, the exit concentrates at
-$b$~\cite{BN}. To see this, follow an exterior arc from $b$ to its first
-hit of the circle of radius $r$ about $b$. Rescale and turn the picture so that $b$ is
-the origin and this hit is $(1,0)$. The arc crosses the rectangle
-$[0,1]\times[-1,1]$ from left to right. Any bottom-to-top crossing must
-meet it. Brownian motion can follow a tube to a disk below the rectangle
-and then up through it. By compactness the chance of doing this before
-reaching a fixed larger circle is bounded below uniformly over starts
-in the unit disk. Scaling and the strong Markov property now give a
-geometric bound on the chance of surviving successive enlargements. Thus $u$ extends
-continuously by $1$ on $A$ and $0$ on $C$.
+As $x$ tends to a boundary point $b$, the exit concentrates at
+$b$~\cite{BN}. Follow an exterior arc from $b$ until it first reaches
+distance $r$. Rescale so that $b$ is the origin and the endpoint
+is $(1,0)$. After its last visit to the imaginary axis the arc crosses
+$[0,1]\times[-1,1]$ from left to right. A crossing from bottom to top
+must meet it. From anywhere in the unit disk the motion can follow a
+tube to a disk below the rectangle and then up through it. By compactness
+the chance of doing this before reaching a fixed larger circle is
+bounded below by some $c>0$. By scaling and the strong Markov property, survival
+through $k$ enlargements has probability at most $(1-c)^k$. Thus $u$
+extends by continuity to $1$ on $A$ and $0$ on $C$.
 
-In the strip, send a unit current horizontally to the right. The flux
-across a path is exactly its gain in height, since the right unit
-normal satisfies $\normal\,d\ell=(dv,-du)$. In $\Omega$ we measure this flux by counting
-steps across the path on their way to $A$~\cite{BGS,DS}.
+To find the height, imagine a unit current flowing to the right in
+the strip. The flux across any oriented path is its gain in height.
+Indeed, the right unit normal satisfies $\normal\,d\ell=(dv,-du)$.
+In $\Omega$ we measure the current towards $A$ by counting crossings,
+as in an electrical network~\cite{BGS,DS}.
 
-Choose $x$ uniformly by area in $\Omega$. Discard the trial unless the
-closed disk of radius $r$ about $x$ lies in $\Omega$. Run a fresh motion from $x$ to its
-first hit $Y$ on the circle. Let it continue to its exit $X$ from
-$\Omega$. Keep the straight step $xY$ if $X\in A$.
+Choose $x$ uniformly by area in $\Omega$. Discard the trial unless
+$\overline B(x,r)\subset\Omega$. Run the motion to its first hit $Y$
+on the circle and then on to $X$. Keep the straight step $xY$ if $X\in A$.
 \fig{\resizebox{.80\linewidth}{!}{\chordsplate}}
-\captext{The path selects $xY$ at the first stop. Its final exit decides whether
-to count the step. At the lower left corner of $D$ the two crossings cancel.}
+\captext{The step $xY$ crosses $P$ from left to right as we go from $a$ to $b$.
+At the lower left corner of $D$ the two crossings cancel.}
 \noindent
-Orient a polygonal path $P$ in $\Omega$ from $a$ to $b$. Count $+1$
-each time the retained step crosses $P$ from left to right and $-1$
-for the reverse crossing. Let $N_r(P)$ be the sum, zero if no step is
-kept. Vertex hits and tangencies have probability zero.
+For an oriented polygonal path $P$ in $\Omega$ let $N_r(P)$ count
+crossings of $P$ by the retained step, with sign $+1$ from left to
+right and $-1$ from right to left. Put $N_r(P)=0$ if no step was kept.
+Vertex hits and tangencies have probability zero.
 
 \claim{There is a height $v$, unique up to an additive constant, such
 that for every $P$ from $a$ to $b$ and all sufficiently small $r>0$,
@@ -247,147 +244,145 @@ that for every $P$ from $a$ to $b$ and all sufficiently small $r>0$,
                  v(b)-v(a)=\frac{4\area}{r^2}\,\EE N_r(P).
 \]}
 \noindent
-Suppose first that $P$ is closed. A kept step contributes $k(x)-k(Y)$, where $k$
-is the winding number of $P$. For a counterclockwise polygon bounding
-$D$ this is $\one_D(x)-\one_D(Y)$. Since $P$
-contracts in $\Omega$, $k$ has compact support in
-$\Omega$.
+For a counterclockwise polygon bounding $D$, a retained step contributes
+$\one_D(x)-\one_D(Y)$. For any closed $P$ the same count is
+$k(x)-k(Y)$, where $k$ is the winding number of $P$. Since $P$
+contracts in $\Omega$, $k$ has compact support there.
 
-On this support, for small $r$, retained starts and ends have the same
-area density $\frac{u(z)}{\area}$. For starts this follows from the
-definition of $u$. For an end $z$, all starts $z-r\xi$ have room for their
-disks. Each translation preserves area. At $z$ the strong Markov
-property gives retention probability $u(z)$. Thus $\EE N_r(P)=0$.
+On this support the retained starts and ends have the same density
+$\frac{u(z)}{\area}$ for small $r$. For starts this is immediate. For
+an end $z$ every possible start $z-r\xi$ has room for its disk. Each
+translation preserves area, and the chance of retention at the hit
+is $u(z)$ by the strong Markov property. Thus $\EE N_r(P)=0$.
 \newpage
 \noindent
-Two paths from $a$ to $b$ give the same mean count for small $r$,
-since reversing the second closes the path. One factor of $r$ comes from the width of the
-region of possible starts. The other comes from the bias towards $A$.
+Go from $a$ to $b$ by one path and return by another. The mean count
+round the circuit vanishes, so the two paths give the same mean count
+from $a$ to $b$ for small $r$. We still have to compare different
+radii. One factor of $r$ comes from the width of the region in which
+a crossing can start. The other comes from the bias towards $A$.
 
-Start at $z$ and stop the same motion on two concentric circles of
-radii $0<\rho<r$ with closed disks in $\Omega$. Denote the unit directions
-of first contact by $\xi_\rho,\xi_r$. Then~\cite{Ka}
+To measure the bias, start at $z$ and stop the motion on two
+concentric circles of radii $0<\rho<r$ with closed disks in $\Omega$.
+The unit directions $\xi_\rho,\xi_r$ of first contact satisfy~\cite{Ka}
 \[
  \EE_z[\xi_r\mid\xi_\rho]=\frac{\rho}{r}\xi_\rho,\qquad
  \EE_z[\xi_\rho\mid\xi_r]=\frac{\rho}{r}\xi_r .
 \]
-The mean position at the outer stop, given the inner hit, is the inner
-hit itself. This proves the first equality. To reverse it, observe
-that the initial angle is uniform and independent of the angular
-increment by rotation. Reflection preserves the law of the increment
-while reversing its sign. Thus the two directions are exchangeable.
+By optional stopping, the mean position at the outer hit, given the
+inner hit, is the inner hit itself. This gives the first formula.
+For the second, rotation makes the first angle uniform and independent
+of the angular increment. Reflection reverses this increment without changing its law.
+Hence the two directions are exchangeable.
 
-Write $E=\{X\in A\}$. By the strong Markov property at the outer stop,
+Write $E=\{X\in A\}$. Conditioning at the outer circle gives
 \[
  \EE_z[\xi_\rho\one_E]
  =\EE_z[\xi_\rho\,u(z+r\xi_r)]
  =\frac{\rho}{r}\EE_z[\xi_r\one_E].
 \]
-The weighted mean direction is therefore proportional to the radius.
-Writing $\xi$ for a uniform unit vector, we obtain a current independent of $r$,
+The bias is exactly proportional to the radius. Thus, with $\xi$
+uniform on the unit circle, the current
 \[
  \current(z)=\frac{2}{r}\EE_z[\xi_r\one_E]
-            =\frac{2}{r}\EE[\xi\,u(z+r\xi)] .
+            =\frac{2}{r}\EE[\xi\,u(z+r\xi)]
 \]
-\fig{\resizebox{.88\linewidth}{!}{\scaleplate}}
-\captext{At left, two stops of one motion. At right, the starts of all steps
-crossing in a fixed direction fill the parallelogram. The red step has
-length $\rho$ beyond $z$ and counts as $-1$.}
+is independent of $r$.
+\fig{\resizebox{.86\linewidth}{!}{\scaleplate}}
+\captext{At left, two stops of one motion. At right, slide the step first
+along the segment and then along its own direction. Its start sweeps
+out the parallelogram. The red step counts as $-1$.}
 \noindent
-On each segment of $P$ let $\tangent$ be the unit tangent and $\normal$
-the right unit normal. Take $2r<\operatorname{dist}(P,\partial\Omega)$.
-A step in direction $\xi$ crossing at $z$ with distance $\rho$ to go
-starts at $z-(r-\rho)\xi$ and ends at $z+\rho\xi$. As $z$ advances by
-$d\ell$ and $\rho$ by $d\rho$, the starting point sweeps out area
-$|\normal\cdot\xi|\,d\ell\,d\rho$~\cite{Kr}. The sign of the crossing
-removes the absolute value. Weighting by the chance of retention gives
+Take $2r<\operatorname{dist}(P,\partial\Omega)$. On a segment with unit
+tangent $\tangent$ and right normal $\normal$, fix the direction $\xi$.
+A step crossing at $z$ with length $\rho$ still to go starts at
+$z-(r-\rho)\xi$ and ends at $z+\rho\xi$. The area swept out by the start
+is $|\normal\cdot\xi|\,d\ell\,d\rho$~\cite{Kr}. The sign of the crossing
+removes the absolute value. Weighting by the chance $u(z+\rho\xi)$ of
+keeping the step and averaging over directions gives
 \[
  \area\,\EE N_r(P)
  =\int_P\!\int_0^r\EE[(\normal\cdot\xi)u(z+\rho\xi)]\,d\rho\,d\ell
- =\frac{r^2}{4}\int_P \normal\cdot\current(z)\,d\ell ,
+ =\int_P\!\int_0^r\frac{\rho}{2}\,\normal\cdot\current(z)\,d\rho\,d\ell .
 \]
-since $\int_0^r\frac{\rho}{2}\,d\rho=\frac{r^2}{4}$. The flux therefore
-vanishes on closed paths. Integrating from a fixed point defines $v$
-and proves the signed crossing identity.\proofend
+The inner integral is $\frac{r^2}{4}\normal\cdot\current(z)$.
+Thus the flux vanishes on closed paths. Integrating the flux from a
+fixed point defines $v$ and proves the signed crossing identity.\proofend
 
 \medskip
 \noindent
-To identify the current, stop at a small circle. The mean of $u$ on
-the circle is its value at the center. Averaging the radii against a
-smooth density supported away from zero writes $u$ locally as a
-convolution with a smooth radial function. Thus $u$ is smooth. Letting
-$r$ tend to zero in the formula for $\current$ gives~\cite{Ku,SC}
+Finally, $u$ equals its mean on every sufficiently small circle by
+stopping there. Averaging over radii with a smooth density supported
+away from zero writes $u$ locally as a smooth convolution. We may
+therefore let $r$ tend to zero in the current formula~\cite{Ku,SC},
 \[
- \current(z)=2\EE[\xi\xi^{\mathsf T}]\nabla u(z)=\nabla u(z),
+ \current(z)=2\EE[\xi\xi^{\mathsf T}]\nabla u(z)=\nabla u(z).
 \]
-since the two components of $\xi$ are uncorrelated with variance
-$\frac{1}{2}$. Along $\tangent$ the rate of increase of $v$ is
-$\normal\cdot\nabla u$. Taking horizontal and vertical segments gives
+The factor $2$ compensates for the variance $\frac{1}{2}$ of each
+component of $\xi$. Along $\tangent$ the height increases at rate
+$\normal\cdot\nabla u$. Horizontal and vertical segments give
 $v_x=-u_y$ and $v_y=u_x$. Thus $H=u+\ii v$ is holomorphic.
 \newpage
 \noindent
-Fix $y\in\Omega$ and put $s=H(y)$. We shall follow $H(B_t)$ by
-recording where it first hits successive circles. This lets us ignore
-the speed at which the image path is traversed.
+Fix $y\in\Omega$ and put $s=H(y)$. We can follow $H(B_t)$ from circle
+to circle without knowing an inverse for $H$.
 
-\claim{Draw any circle about $s$ with closed disk in $S$. Almost surely
-$H(B_t)$ reaches the circle before $B$ leaves $\Omega$, and its first
-point of contact $W$ is uniform on the circumference.}
+\claim{Draw a circle about $s$ with closed disk in $S$. Almost surely
+$H(B_t)$ hits the circle before $B$ leaves $\Omega$. Its first hit $W$
+is uniform on the circle.}
 
 \noindent
 Let $R$ be the radius and $U$ the component of
-$\{z\in\Omega:|H(z)-s|<R\}$ containing $y$. Since points are polar,
-$X$ misses $z_1,z_2$ almost surely. Thus $u(B_t)$ tends to $0$ or $1$.
-Either limit forces the image out of the disk. At the first exit time
-$\sigma$ from $U$ we have $\sigma<\tau$ and
+$\{z\in\Omega:|H(z)-s|<R\}$ containing $y$. Almost surely $X$ misses
+$z_1,z_2$, so $u(B_t)$ tends to $0$ or $1$. Either limit forces the
+image out of the disk. Thus the first exit time $\sigma$ from $U$
+precedes $\tau$, and
 \[
              Q=B_\sigma,\qquad W=H(Q)=s+Re^{\ii\Theta}.
 \]
 \fig{\resizebox{.99\linewidth}{!}{\walkplate}}
-\captext{The same path in two coordinates. All the small steps at left lead
-to $Q$ and give \emph{one} step $sW$ in the strip. At right the next
-circle is centered at $W$ and the successive stops tend to $Z$.}
+\captext{The first two panels show the same path. The whole sequence of
+stops converging to $Q$ gives \emph{one} step $sW$ in the strip.
+The next strip circle has center $W$.}
 \noindent
-To find the law of $\Theta$, walk on circles in $U$~\cite{Mu}.
-At $y$ draw a circle of radius half the distance to $\partial U$.
-At its first hit draw the next circle by the same rule.
-The successive stopping times increase to $\sigma$. At any earlier limit the
-radii would stay bounded away from zero, whereas continuity forces
-the steps to shrink to zero.
+The angle $\Theta$ is uniform if all its nonconstant Fourier
+coefficients vanish. To compute them, walk on circles in $U$~\cite{Mu}. At $y$ draw a circle
+of radius half the distance to $\partial U$. At its first hit draw
+the next circle by the same rule. The stopping times increase to
+$\sigma$. At any earlier limit the radii would stay bounded away from
+zero, whereas continuity forces the steps to shrink to zero.
 
-For $j\ge1$ put $f=(H-s)^j$. Its mean on each small circle equals
-its value at the center. Indeed, writing $z=c+\rho e^{\ii\theta}$,
-we have $\ii\rho\,\partial_\rho f(z)=\partial_\theta f(z)$.
-Integration in $\theta$ gives zero on the right, so the mean is
-independent of $\rho$.
+For each integer $j\ge1$ set $f=(H-s)^j$. Its mean on each of these circles equals its value
+at the center. Indeed, for $z=c+\rho e^{\ii\theta}$ holomorphy gives
+$\ii\rho\,\partial_\rho f(z)=\partial_\theta f(z)$. Integrating in
+$\theta$ shows that the mean is independent of $\rho$.
 
 Each new direction is uniform given the past, by rotation and the
-strong Markov property. The sampled values of $f$ form a martingale
+strong Markov property. Hence the sampled values of $f$ form a martingale
 bounded by $R^j$. Passing to the limit gives
 \[
-       R^j\,\EE_y e^{\ii j\Theta}=\EE_y f(Q)=f(y)=0 .
+ R^j\,\EE_y e^{\ii j\Theta}=\EE_y f(Q)=f(y)=0 .
 \]
 Conjugation supplies the negative modes. Fourier uniqueness proves
 the claim.\proofend
 
 \medskip
 \noindent
-Now walk on circles in $S$. At each new center $w$, use radius
+We can now walk on circles in the strip itself. At each new center
+$w$ take radius
 \[
   \min\{\varepsilon,\lambda\operatorname{dist}(w,\partial S)\},
      \qquad \varepsilon>0,\quad 0<\lambda<1 .
 \]
-Apply the strong Markov property to $B$ at each stop. Whatever the
-preimage of $w$, the next direction is uniform given the past. Thus
-the entire sequence of image stops has the same law as the sequence
-sampled by this rule from Brownian motion in $S$.
+The next direction is uniform from every preimage of $w$. Thus by the
+strong Markov property the image stops have the same joint law as the
+stops of strip Brownian motion sampled by this rule.
 
-In each walk the stopping times increase to exit. At any earlier
-limit the center would still be in the strip, where the radius is
-positive, yet the steps would shrink to zero. The strip stops converge to a wall, hence so do the image
-stops. Between stops the image stays within the current radius, which
-tends to zero. Writing $\zeta_s$ for the exit of strip Brownian motion
-from $s$, we have proved
+In both walks the stopping times increase to exit, since the steps
+cannot shrink to zero at an interior limit. The strip stops converge
+to a wall, hence so do the image stops. The whole image path has this
+limit, for between stops it stays within the current radius, which
+tends to zero. With $\zeta_s$ the exit of strip Brownian motion from $s$,
 \[
  Z:=\lim_{t\uparrow\tau}H(B_t)\ \overset{\mathrm{law}}{=}\ \zeta_s,
  \qquad X\in A\ \Longleftrightarrow\ \Re Z=1
@@ -397,113 +392,119 @@ The equivalence follows from the boundary values of $u$.
 For a related strip law see Davis's argument in~\cite{Du}.
 \newpage
 \noindent
-Two paths whose images lie in disjoint horizontal bands cannot meet.
-We can therefore separate paths in $\Omega$ by their heights in $S$
-before we know that $H$ is one-to-one.
+The exit $X$ tells us which wall contains $Z$. To find its position
+on that wall, we need a fact about the order of three exits.
 
-Circle sampling gives us two kinds of passage. In any open
-horizontal band containing $H(y)$ the image can reach either wall.
-In a thin vertical tube about an upward or downward ray from $H(y)$
-it can pass any prescribed height in that direction. Both events have
-positive probability. Indeed, strip Brownian motion can make the
-passage in a narrower tube, going a little farther in the vertical case.
-Take $\varepsilon$ smaller than half the margin. The stops then record
-the passage and the intervening pieces stay in the wider tube.
-
-\claim{If three independent motions, started anywhere in $\Omega$,
-leave by the same arc $A$ or $C$, then almost surely the middle exit
-on the arc has the middle height on the wall.}
+\claim{Start three independent motions anywhere in $\Omega$. If all
+three leave by the same arc $A$ or $C$, then almost surely the middle
+exit on the arc has the middle height on the wall.}
 
 \noindent
-Take finitely many such paths, allowing exits on either arc.
-Almost surely all their exits are distinct and so are their limiting
-heights. Draw disjoint horizontal bands about the heights.
-Keep a tail of each path whose image stays in its band. From the
-inner end of this tail a fresh path can reach the opposite arc in
-the same band. Since points are polar, we may avoid all previously
-chosen endpoints.
+We shall use two consequences of circle sampling. In any open
+horizontal band containing $H(y)$ the image path can reach either
+wall. In a thin vertical tube about an upward or downward ray from
+$H(y)$ it can pass any prescribed height in that direction.
+
+Both passages have positive probability. Strip Brownian motion can
+make the passage in a narrower tube, going a little farther in the
+vertical case. Choose $\varepsilon$ smaller than half the margin.
+The sampled points then record the passage, and the intervening pieces
+of the image path stay in the wider tube.
+
+Take any finite number of independent paths, allowing exits on either
+arc. Almost surely their exits are distinct and so are their limiting
+heights. Draw disjoint horizontal bands about these heights and keep
+a tail of each path whose image stays in its band.
+
+Fix these tails. From the inner end of each, choose a path to the
+opposite arc whose image stays in the same band. The horizontal
+passage guarantees such a path, and we may avoid all previously chosen
+endpoints since points are polar.
 
 Follow the tail backwards and the new path forwards. Every continuous
-path between two distinct points of the plane contains a simple arc
-joining them. Here the arc runs from $C$ to $A$ through $\Omega$.
-It is a \emph{crosscut}. Its interior maps into the prescribed band,
-so disjoint bands give disjoint crosscuts.
+path between distinct points in the plane contains a simple arc joining
+them. Here the arc runs from $C$ to $A$ through $\Omega$. Such an arc
+is called a \emph{crosscut}. The cuts are disjoint, for a common
+interior point would have to map into two disjoint bands.
 \fig{\resizebox{.88\linewidth}{!}{\orderplate}}
-\captext{The impossible order. The image rises from $H(p)$ without touching
-$J_1$ or $J_3$. The path from $p$ is confined between $\gamma_1$ and
-$\gamma_3$.}
+\captext{The order to be ruled out. The middle cut $\gamma_2$ maps above
+the other two. An ascent from $H(p)$ misses both outer bands, so the
+path from $p$ must stay between the outer cuts.}
 \noindent
-Number three cuts $\gamma_1,\gamma_2,\gamma_3$ in their order along $C$. They meet $A$ in reverse
-order by planar separation, and the middle cut lies in the region $R$
-between the other two. Write $J_i$ for the band of $\gamma_i$.
+Number three cuts $\gamma_1,\gamma_2,\gamma_3$ in their order along
+$C$. By planar separation they meet $A$ in reverse order, and
+$\gamma_2$ lies in the region $R$ between $\gamma_1$ and $\gamma_3$.
+Write $J_i$ for the band of $\gamma_i$.
 
-Suppose $J_2$ lies above both $J_1$ and $J_3$. From an interior point
-$p$ of $\gamma_2$ we can make the image rise arbitrarily high in a
-tube missing both outer bands. Choose the tube so that its horizontal
-projection lies in a closed interval $I\subset(0,1)$.
+Suppose $J_2$ lies above both other bands. From an interior point $p$
+of $\gamma_2$ the image can rise as high as we please in a fixed tube
+missing $J_1$ and $J_3$. Confine its horizontal coordinate to a closed
+interval $I\subset(0,1)$.
 
-The outer cuts prevent the path from leaving $R$ through $\Omega$.
-The restriction $u\in I$ prevents escape through the boundary, since
-$\overline R$ meets it only on subarcs of $A$ and $C$, where $u$ is
-$1$ or $0$. Thus the path stays in the compact subset
+The path from $p$ cannot cross either outer cut. Nor can it approach
+$\partial\Omega$, since $\overline R$ meets the boundary only on
+subarcs of $A$ and $C$, where $u$ is $1$ or $0$. Thus every such ascent
+takes place over the same compact set
 \[
-                  K=\{z\in\overline R:u(z)\in I\}\subset\Omega .
+                   K=\{z\in\overline R:u(z)\in I\}\subset\Omega .
 \]
 An ascent above $\max_K v$ is impossible. A descent below $\min_K v$
-likewise excludes $J_2$ below both other bands. This proves the
-claim.\proofend
+likewise excludes $J_2$ below both other bands.\proofend
 \newpage
 \noindent
-We have determined the order up to reversal. Fix two paths ending on $C$ at distinct points and distinct
-heights. Reflect the strip if necessary so that the earlier
-exit on $C$ is higher. Conjugating both $H$ and $Z$ preserves the strip exit law.
+The order is now determined up to reversal. Fix two paths with
+distinct exits on $C$ and distinct limiting heights. Reflect the strip
+if necessary so that the earlier exit on $C$ is higher. This conjugates
+both $H$ and $Z$ and preserves the strip exit law.
 
 Add two independent paths from arbitrary starts. Almost surely all
-four cuts can be drawn together. The argument applies to any three,
-even when the original exits are on different arcs. In order along $C$ their heights form a monotone sequence.
-Indeed, each consecutive triple is monotone and the two triples share
-a pair. Our fixed pair forces a decrease along $C$, hence an increase
-along $A$.
+four cuts can be drawn together. Number them along $C$. The preceding
+argument applies to any three cuts, whichever ends were the original
+exits. Hence the four heights are monotone, since the two consecutive
+triples share a pair. Our fixed pair forces a decrease along $C$ and
+therefore an increase along $A$.
 
 Read each arc in positive order, the right wall upwards and the left
-wall downwards. Write $L(b)$ for the part of the arc or wall preceding
-$b$. Choose one reference point $o\in\Omega$. To each $b\in A\cup C$
-assign the point $\psi(b)$ on the corresponding wall of equal rank,
+wall downwards. Let $L(b)$ denote the part of the arc or wall preceding
+$b$. Choose a reference point $o\in\Omega$. Match $b\in A\cup C$ to
+the point $\psi(b)$ of equal rank on its wall,
 \[
                  \PP_o\{X\in L(b)\}=\PP_o\{Z\in L(\psi(b))\}.
 \]
-The arc and its wall have the same mass. Both laws are atomless with
-full support, so both ranks increase continuously and strictly from
-zero to this mass. Thus $\psi$ maps each arc homeomorphically onto its wall.
+Each rank increases continuously and strictly from zero to the full
+mass of its arc or wall, since both laws are atomless with full support.
+The masses agree, so $\psi$ maps each arc homeomorphically onto its wall.
 \fig{\rankplate}
-\captext{The red arc and the red half-line both have exit probability
-$r$ for the indicated starts. The middle scale records the probability
-accumulated from $z_1$ on the arc and from below on the wall.}
+\captext{From $o$ the chance of leaving by the red arc is $r$. From $H(o)$
+the chance of leaving by the red half-line is the same. The common
+scale runs from $0$ to $u(o)$.}
 \noindent
 Translate the strip vertically, moving $H,Z,\psi$ together, to put
-$\psi(z_3)=0$. We used only the exit laws from $o$ to make the match.
+$\psi(z_3)=0$. We used only the exit laws from $o$ to define $\psi$.
 
-\claim{For every starting point $y$ the two exits satisfy $Z=\psi(X)$
-almost surely.}
+\claim{For every starting point $y$ the exits of the same path satisfy
+$Z=\psi(X)$ almost surely.}
 
 \noindent
-Run an independent path from $o$, with exits $X',Z'$. By the order
-just proved and the correspondence of arcs and walls,
+Compare the path from $y$ with an independent path from $o$, with
+exits $X',Z'$. By the order just proved,
 \[
                     X'\in L(X)\quad\Longleftrightarrow\quad Z'\in L(Z)
                     \quad\text{almost surely}.
 \]
-Condition on $(X,Z)$. The probabilities of the two events are precisely
-the ranks of $X$ and $Z$. Equal ranks on corresponding sides give
-$Z=\psi(X)$.\proofend
+If the exits lie on different arcs both events are false. Now hold
+$(X,Z)$ fixed. By independence the two conditional probabilities are
+exactly the ranks of $X$ and $Z$. Equal ranks give $Z=\psi(X)$.\proofend
 
 \medskip
 \noindent
-Since $\psi(z_3)=0$, the three exit probabilities at $y$ are those at
-$H(y)$. For a related use of independent walks on planar graphs see~\cite{HP}.
+Since $\psi(z_3)=0$, the three exit probabilities at $y$ are precisely
+those at $H(y)$. For a related comparison of independent walks on
+planar graphs see~\cite{HP}.
 
-Pull the strip exit back to $\partial\Omega$. Its mean will give the
-inverse. Its variance will show that $H$ fills the strip. For \emph{every} $s\in S$ put
+The strip exit law is available even at a point $s$ we do not yet
+know to be in the image. Carry it back to $\partial\Omega$ and take
+its first two moments. For every $s\in S$ put
 \[
  \eta_s=\psi^{-1}(\zeta_s),\qquad G(s)=\EE\eta_s,\qquad
  \mathcal V(s)=\EE|\eta_s-G(s)|^2 .
@@ -513,24 +514,25 @@ optional stopping gives
 \[
                          G(H(y))=\EE_y X=y .
 \]
-Thus $H$ is one-to-one. The first and second moments are smooth by
-circle averaging. Differentiating gives $DG(H(y))\,DH(y)=I$.
+Thus $H$ is one-to-one. The moments are smooth by circle averaging,
+so differentiation gives $DG(H(y))\,DH(y)=I$.
 \newpage
 \noindent
-Every disk in $S$ meets $H(\Omega)$. Indeed, strip motion from $H(y)$
-can reach the concentric disk of half the radius. If $\varepsilon$ is
-smaller than this half-radius, some circle center must then lie in the
-original disk. The same event has positive probability for the image
-stops.
-
-Fix $s\in S$ and choose $H(y_k)\to s$. Then $y_k=G(H(y_k))\to G(s)\in\overline\Omega$.
-If $G(s)$ were on the boundary, concentration of the exits and
-boundedness would give
+The law of $\eta_s$ charges every open boundary arc, so $\mathcal V(s)>0$
+throughout $S$. Yet as $y$ tends to a point of $\partial\Omega$, exit
+concentration and boundedness give
 \[
-             \mathcal V(s)=\lim_{k\to\infty}\EE_{y_k}|X-y_k|^2=0 .
+                 \mathcal V(H(y))=\EE_y|X-y|^2\longrightarrow 0 .
 \]
-Yet $\eta_s$ gives positive mass to every open boundary arc. Thus
-$G(s)\in\Omega$, and continuity gives $H(G(s))=s$.
+
+To see that $H(\Omega)$ is dense, take any disk in $S$. Strip motion
+from $H(y)$ can reach the concentric disk of half the radius. For
+$\varepsilon$ smaller than this half-radius, some stop must then lie
+in the original disk. The image stops have the same law.
+
+Given $s\in S$, choose $H(y_k)\to s$. Then $y_k=G(H(y_k))\to G(s)$.
+If $G(s)$ were on the boundary, continuity would give $\mathcal V(s)=0$.
+Hence $G(s)\in\Omega$ and $H(G(s))=s$.
 
 Apply the construction to $\Omega$ and to $\D$. Since each positive
 triple of sum one occurs just once in the strip, the required matching
@@ -539,19 +541,19 @@ and its boundary correspondence are
         F=H_{\D}^{-1}\circ H_\Omega,\qquad
         \varphi=\psi_{\D}^{-1}\circ\psi_\Omega .
 \]
-On either wall the lower end corresponds to the first mark and the
-upper end to the second. The origin corresponds to the third. Hence
-$\varphi$ extends to a homeomorphism of the boundaries taking marks to
-marks. Since $\varphi(X)$ has the disk exit law from $F(y)$, we have
-$F(y)=\EE_y\varphi(X)$. Exit concentration now gives continuity up to
-the boundary. The extension is a homeomorphism by compactness.
+On both walls the bottom end corresponds to the first mark, the top
+to the second. The origin corresponds to the third. Thus $\varphi$
+extends to a homeomorphism taking marks to marks. By the exit identity,
+$\varphi(X)$ has the disk exit law from $F(y)$. Hence $F(y)=\EE_y\varphi(X)$.
+Exit concentration gives continuity up to the boundary, and compactness
+makes the extension a homeomorphism.
 
 Each strip map is holomorphic or antiholomorphic, according to the
-choice of reflection. Both have nonsingular differentials. Hence $DF_y$
-is a similarity. Its sense can be read from the boundary.
-As $z$ runs once positively round $\partial\Omega$, the vectors $z-y$
-and $F(z)-F(y)$ each make one positive turn, since $\varphi$ preserves
-the cyclic order of the three marks. Their product makes two turns.
+choice of reflection. Both have nonsingular differentials. Thus $DF_y$ is a similarity. To determine its sense,
+let $z$ run positively round $\partial\Omega$. Since $\varphi$ preserves
+the cyclic order of the marks, $z-y$ and $F(z)-F(y)$ each make one
+positive turn. Their product makes two turns.
+
 Shrink the boundary about $y$ in Sch\"onflies coordinates. The product
 never vanishes on the intervening loops, so it continues to make two
 turns. An orientation-reversing similarity would give
@@ -559,8 +561,7 @@ turns. An orientation-reversing similarity would give
      (z-y)(F(z)-F(y))=c|z-y|^2+o(|z-y|^2),\qquad c\ne0 .
 \]
 On a sufficiently small loop the product would lie in the half-plane
-$\Re(\bar c w)>0$, where it could make no turn about zero. Thus $F$ is
-conformal.\proofend
+$\Re(\bar c w)>0$ and could make no turn about zero. Thus $F$ is conformal.\proofend
 
 \bigskip
 \noindent

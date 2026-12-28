@@ -11,6 +11,8 @@ papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
 papers/gauss-cubic-units/paper.pdf: $(wildcard papers/gauss-cubic-units/figures/*.jpg) \
     papers/gauss-cubic-units/rows.tex papers/gauss-cubic-units/curve.tex
 
+papers/brownian-geometry/paper.pdf: $(wildcard papers/brownian-geometry/figures/*.pdf)
+
 proofs:
 	lake build
 
@@ -19,6 +21,7 @@ audit: proofs
 	lake env lean FurtherAudit.lean
 	lake env lean -DwarningAsError=true checks/short-groups/Audit.lean
 	lake env lean -DwarningAsError=true checks/gauss/Audit.lean
+	lake env lean -DwarningAsError=true checks/brownian-geometry/Audit.lean
 
 .PHONY: replay-short-groups
 replay-short-groups:
@@ -31,3 +34,9 @@ replay-gauss:
 	lake build Gauss
 	lake env lean -DwarningAsError=true checks/gauss/Audit.lean
 	lake env lean -DwarningAsError=true --run checks/gauss/Replay.lean
+
+.PHONY: replay-brownian-geometry
+replay-brownian-geometry:
+	lake build BrownianGeometry
+	lake env lean -DwarningAsError=true checks/brownian-geometry/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/brownian-geometry/Replay.lean

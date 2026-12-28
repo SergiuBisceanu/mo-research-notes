@@ -8,6 +8,7 @@ Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBiscean
 
 | Paper | Result | Discussion and proof |
 |---|---|---|
+| [The Riemann mapping theorem from three exit probabilities](papers/brownian-geometry/paper.pdf) | One boundary arc gives both strip coordinates. Its exit probability gives the horizontal coordinate, and a signed crossing count gives differences of height. | [MO question](https://mathoverflow.net/questions/515949) · [Lean by page](papers/brownian-geometry/PROOFS.md) |
 | [Gauss’s cubic units and a lattice sum](papers/gauss-cubic-units/paper.pdf) | Two product identities recover $\sqrt[3]{2}-1$ from the lattice sum. Cyclic averaging reduces the sharp limiting error constant from $12$ to $2\sqrt{3}$. | [MO answer](https://mathoverflow.net/a/506658) · [Lean by statement](papers/gauss-cubic-units/PROOFS.md) · [Manuscripts](papers/gauss-cubic-units/SOURCES.md) |
 | [Two positive oscillatory integrals](papers/oscillatory-integrals/paper.pdf) | A comparison of polynomials with half-integer roots settles both sign conjectures. Moving the roots by a fixed total distance gives a sharp lower bound. | [MO answer](https://mathoverflow.net/a/515313) · [Lean](MOResearchNotes/OscillatoryIntegrals.lean) |
 | [The square factor in a bordered Legendre determinant](papers/bordered-legendre-determinant/paper.pdf) | A single square factor works for every quadratic nonresidue. A binomial residue determines the sign of the determinant. | [MO answer](https://mathoverflow.net/a/515718) · [Lean](MOResearchNotes/SunConjecture.lean) |
@@ -32,7 +33,7 @@ make audit
 
 The first command downloads mathlib’s compiled library. The second builds the proofs and checks their axiom dependencies. The [theorem guide](THEOREMS.md) gives the statements, their hypotheses and the parts of each proof covered by Lean.
 
-For Gauss’s cubic units and for short group presentations, `make replay-gauss` and `make replay-short-groups` also replay the respective declarations in the Lean kernel starting from mathlib.
+For the Brownian proof, `make replay-brownian-geometry` builds its library, audits the proof and replays its declarations in the Lean kernel starting from mathlib. The corresponding commands for Gauss’s cubic units and short group presentations are `make replay-gauss` and `make replay-short-groups`.
 
 Each paper has its LaTeX source beside its PDF. With Tectonic installed, `make papers` typesets papers whose sources have changed. The [prose guide](PROSE.md) gives examples from the Gauss note.
 

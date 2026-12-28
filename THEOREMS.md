@@ -1,6 +1,16 @@
 # The formal statements
 
-The links below lead to the Lean statements behind each paper. The [original audit](Audit.lean) and [companion audit](FurtherAudit.lean) list the selected declarations and check their axioms. The [Gauss](checks/gauss/Audit.lean) and [short presentations](checks/short-groups/Audit.lean) audits check every declaration in their respective libraries.
+The links below lead to the Lean statements behind each paper. The [original audit](Audit.lean) and [companion audit](FurtherAudit.lean) list the selected declarations and check their axioms. The [Brownian geometry](checks/brownian-geometry/Audit.lean), [Gauss](checks/gauss/Audit.lean) and [short presentations](checks/short-groups/Audit.lean) audits check every declaration in their respective libraries.
+
+### The Riemann mapping theorem from three exit probabilities
+
+[Paper](papers/brownian-geometry/paper.pdf) · [MathOverflow question](https://mathoverflow.net/questions/515949) · [Proof by page](papers/brownian-geometry/PROOFS.md) · [Lean imports](BrownianGeometry.lean) · [Audit](checks/brownian-geometry/Audit.lean) · [Kernel replay](checks/brownian-geometry/Replay.lean) · [Transcript](checks/brownian-geometry/replay.txt)
+
+[`Jordan.riemann_mapping`](BrownianGeometry/Mapping.lean) identifies the graph of the normalized conformal bijection by three equalities of Brownian exit probabilities. It proves that the derivative never vanishes and that the map extends to a homeomorphism of the closures taking the three marks to their prescribed images.
+
+The inputs are a [planar Brownian motion](BrownianGeometry/Motion.lean) and an [oriented](BrownianGeometry/Sense.lean) Jordan–Schoenflies presentation of the marked domain. The proof starts with these data. The construction of Wiener measure and the Jordan–Schoenflies theorem lie outside it.
+
+[`Jordan.signed_count`](BrownianGeometry/Count.lean) proves the normalized crossing identity for every polygonal path and all sufficiently small radii. [The order argument](BrownianGeometry/Bands.lean) precedes injectivity. [The mean and variance of the transported exit](BrownianGeometry/Recovery.lean) give the inverse and establish surjectivity. All names here omit `BrownianGeometry.`.
 
 ### Gauss’s cubic units and a lattice sum
 

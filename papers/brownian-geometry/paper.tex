@@ -1,0 +1,592 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\graphicspath{{figures/}}
+\geometry{paperwidth=7.50in,paperheight=10.85in,top=.68in,bottom=.75in,
+          footskip=24pt,left=.83in,right=.75in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson,
+  pdftitle={The Riemann mapping theorem from three exit probabilities},pdfauthor={Sergiu Alexandru Bîsceanu},
+  pdfsubject={Brownian exit coordinates, signed crossings and boundary order},
+  pdfkeywords={Riemann mapping theorem, Brownian motion, harmonic measure, Jordan domains}}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\claim}[1]{\par\medskip\noindent\llap{\BourbakiBend\hspace{.65em}}\emph{#1}\par\medskip}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathbb D}
+\newcommand{\captext}[1]{\par\smallskip{\small\noindent #1\par}\medskip}
+\newcommand{\fig}[1]{\par\smallskip{\centering #1\par}\smallskip}
+\newcommand{\pairedplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11.4}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=198pt]{paired.pdf}};
+\node at (31,64) {$x$};
+\node at (128,63) {$y$};
+\node at (90,74) {$1$};
+\node at (22,115) {$\omega$};
+\node at (21,34) {$\omega^2$};
+\node at (179,49) {$z_1$};
+\node at (117,107) {$z_2$};
+\node at (137,35) {$z_3$};
+\node at (47,136) {$\mathbb D$};
+\node at (146,136) {$\Omega$};
+\node at (94,8) {$F$};
+\end{tikzpicture}}
+\newcommand{\orderplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=397pt]{crosscuts.pdf}};
+\node at (96,5) {$z_1$}; \node at (96,165) {$z_2$};
+\node at (8,89) {$C$}; \node at (181,93) {$A$};
+\node at (17,119) {$\gamma_1$}; \node[crimson] at (6,70) {$\gamma_2$};
+\node at (21,35) {$\gamma_3$};
+\node at (66,97) {$R$}; \node[crimson] at (100,67) {$p$};
+\node at (206,94) {$H$};
+\node at (274,7) {$u=0$};\node at (366,7) {$u=1$};
+\node[crimson] at (244,93) {$J_2$};
+\node at (244,59) {$J_1$};\node at (244,28) {$J_3$};
+\node[crimson] at (341,111) {$H(p)$};
+\node at (309,163) {$I$};
+\end{tikzpicture}}
+
+\newcommand{\simplexplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=395pt]{simplex.pdf}};
+\node at (10,96) {$2$};
+\node at (10,33) {$3$};
+\node at (110,72) {$1$};
+\node at (13,63) {$0$};
+\node at (59,8) {$u$};
+\node at (144,84) {exit law};
+\node at (370,45) {$e_1$};
+\node at (276,132) {$e_2$};
+\node at (174,33) {$e_3$};
+\node at (268,3) {$0$};
+\end{tikzpicture}}
+\newcommand{\chordsplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{12}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=392pt]{chords.pdf}};
+\node[crimson] at (82,151) {$A$};
+\node at (57,56) {$x$};
+\node at (108,73) {$Y$};
+\node at (63,116) {$b$};
+\node at (104,28) {$a$};
+\node at (93,56) {$P$};
+\node[crimson] at (107,149) {$X$};
+\node at (308,80) {$D$};
+\node at (269,144) {$+1$};
+\node at (370,99) {$-1$};
+\node at (228,46) {$0$};
+\end{tikzpicture}}
+\newcommand{\scaleplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=390pt]{scale.pdf}};
+\node at (70,54) {$z$};
+\node at (88,88) {$\rho$};
+\node at (116,50) {$r$};
+\node at (77,112) {$\xi_\rho$};
+\node at (147,61) {$\xi_r$};
+\node at (270,47) {$x$};
+\node at (298,76) {$z$};
+\node at (320,101) {$Y$};
+\node at (270,96) {$\tangent$};
+\node at (287,106) {$\rho$};
+\node at (366,48) {$\normal$};
+\end{tikzpicture}}
+\newcommand{\walkplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=432pt]{walk.pdf}};
+\node at (57,42) {$y$};
+\node at (36,66) {$U$};
+\node[crimson] at (129,100) {$Q$};
+\node at (157,71) {$H$};
+\node at (222,51) {$s$};
+\node at (253,71) {$\Theta$};
+\node at (258,52) {$R$};
+\node[crimson] at (267,105) {$W$};
+\node at (331,99) {$S$};
+\node at (353,36) {$s$};
+\node[crimson] at (393,73) {$W$};
+\node at (425,88) {$Z$};
+\end{tikzpicture}}
+\newcommand{\current}{\mathbf{j}}
+\newcommand{\normal}{\mathbf{n}}
+\newcommand{\tangent}{\mathbf{t}}
+\newcommand{\area}{\lvert\Omega\rvert}
+\newcommand{\proofend}{\unskip\nobreak\hfill\penalty50\hskip.8em\hbox{$\square$}}
+\newcommand{\rankplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=390pt]{rank.pdf}};
+\node at (95,9) {$z_1$}; \node at (61,117) {$z_2$};
+\node at (111,96) {$A$}; \node at (55,54) {$o$};
+\node at (314,24) {$H(o)$}; \node at (262,111) {$S$};
+\node[crimson] at (124,61) {$b$}; \node[crimson] at (203,67) {$r$};
+\node[crimson,anchor=west] at (358,74) {$\psi(b)$};
+\node at (205,18) {$0$}; \node at (212,103) {$u(o)$};
+\end{tikzpicture}}
+\title{The Riemann mapping theorem from three exit probabilities}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct the Riemann map of a Jordan domain by matching three
+Brownian exit probabilities. One arc supplies both strip coordinates.
+Its exit probability gives the abscissa, and a mean signed crossing
+count gives differences of height. Disjoint crosscuts order the exits
+and allow us to recover the inverse by averaging.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+
+\noindent
+Start Brownian motion at a point $y$ of a bounded Jordan domain $\Omega$.
+Mark three points $z_1,z_2,z_3$ on its boundary in positive order.
+Write $q_j(y)$ for the probability of exit on the open arc from $z_j$
+to $z_{j+1}$, with $z_4=z_1$. In the unit disk $\D$, mark
+$1,\omega,\omega^2$, where $\omega=\exp\!\bigl(\frac{2\pi\ii}{3}\bigr)$,
+and denote the corresponding probabilities by $p_j(x)$.
+
+\claim{For each $y\in\Omega$ there is exactly one $x\in\D$ with
+$p_j(x)=q_j(y)$ for all three arcs. The map $F\colon y\mapsto x$ is a
+conformal bijection onto $\D$. It extends to a homeomorphism of the
+closures taking each mark to its counterpart.}
+
+\noindent
+\begin{minipage}[c]{.435\linewidth}
+\resizebox{\linewidth}{!}{\pairedplate}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}\raggedright
+Both paths leave by the first arc.
+A sketch by \href{https://x.com/nihilunbounded/status/2109322783071338606}{@nihilunbounded}
+prompted my \href{https://mathoverflow.net/questions/515949}{MathOverflow question}~\cite{MO}
+about this construction.
+
+\smallskip
+Propp~\cite{P} proposed these coordinates.
+Fortier Bourque~\cite{FB} attributes the matching to Bishop.
+Li~\cite{Li} proved the interior assertion for analytic boundaries
+using the Green function.
+\end{minipage}
+
+\medskip
+\noindent
+In the strip $S=\{u+\ii v:0<u<1\}$, label the right wall $1$
+and the upper and lower halves of the left wall $2$ and $3$.
+From $u+\ii v$ the probability of hitting wall $1$ is $u$, by optional
+stopping of the bounded horizontal coordinate.
+
+Translate the path upwards. It hits the same wall at the same time.
+Some exits pass from $3$ to $2$, and none in the opposite direction.
+\fig{\resizebox{.86\linewidth}{!}{\simplexplate}}
+\captext{As the start rises along the red line, its triple moves parallel to
+$e_2e_3$. At $v=0$ the two left exits are equally likely.}
+\noindent
+Brownian motion can follow a narrow tube to any open interval on a
+wall and almost surely misses any prescribed point. Thus at fixed $u$
+the second probability increases continuously and strictly from $0$
+to $1-u$. Every positive triple of sum one occurs once.
+
+We shall construct the strip coordinates in $\Omega$ from the first
+arc alone. The third mark will fix the zero of height.
+\newpage
+\noindent
+Let $A$ be the open arc from $z_1$ to $z_2$ in positive order,
+$C$ the open arc from $z_2$ back to $z_1$. Write $\tau$ for the first
+exit time of Brownian motion $B$ from $\Omega$ and $X=B_\tau$.
+Put
+\[
+                        u(x)=\PP_x\{X\in A\}.
+\]
+Every open boundary arc has positive exit probability.
+By Jordan--Sch\"onflies a path leads from $x$ to the exterior through
+that arc, and Brownian motion can follow it in a thin tube. Thus $0<u<1$.
+
+As $x$ approaches a boundary point $b$, the exit concentrates at
+$b$~\cite{BN}. To see this, follow an exterior arc from $b$ to its first
+hit of the circle of radius $r$ about $b$. Rescale and turn the picture so that $b$ is
+the origin and this hit is $(1,0)$. The arc crosses the rectangle
+$[0,1]\times[-1,1]$ from left to right. Any bottom-to-top crossing must
+meet it. Brownian motion can follow a tube to a disk below the rectangle
+and then up through it. By compactness the chance of doing this before
+reaching a fixed larger circle is bounded below uniformly over starts
+in the unit disk. Scaling and the strong Markov property now give a
+geometric bound on the chance of surviving successive enlargements. Thus $u$ extends
+continuously by $1$ on $A$ and $0$ on $C$.
+
+In the strip, send a unit current horizontally to the right. The flux
+across a path is exactly its gain in height, since the right unit
+normal satisfies $\normal\,d\ell=(dv,-du)$. In $\Omega$ we measure this flux by counting
+steps across the path on their way to $A$~\cite{BGS,DS}.
+
+Choose $x$ uniformly by area in $\Omega$. Discard the trial unless the
+closed disk of radius $r$ about $x$ lies in $\Omega$. Run a fresh motion from $x$ to its
+first hit $Y$ on the circle. Let it continue to its exit $X$ from
+$\Omega$. Keep the straight step $xY$ if $X\in A$.
+\fig{\resizebox{.80\linewidth}{!}{\chordsplate}}
+\captext{The path selects $xY$ at the first stop. Its final exit decides whether
+to count the step. At the lower left corner of $D$ the two crossings cancel.}
+\noindent
+Orient a polygonal path $P$ in $\Omega$ from $a$ to $b$. Count $+1$
+each time the retained step crosses $P$ from left to right and $-1$
+for the reverse crossing. Let $N_r(P)$ be the sum, zero if no step is
+kept. Vertex hits and tangencies have probability zero.
+
+\claim{There is a height $v$, unique up to an additive constant, such
+that for every $P$ from $a$ to $b$ and all sufficiently small $r>0$,
+\[
+                 v(b)-v(a)=\frac{4\area}{r^2}\,\EE N_r(P).
+\]}
+\noindent
+Suppose first that $P$ is closed. A kept step contributes $k(x)-k(Y)$, where $k$
+is the winding number of $P$. For a counterclockwise polygon bounding
+$D$ this is $\one_D(x)-\one_D(Y)$. Since $P$
+contracts in $\Omega$, $k$ has compact support in
+$\Omega$.
+
+On this support, for small $r$, retained starts and ends have the same
+area density $\frac{u(z)}{\area}$. For starts this follows from the
+definition of $u$. For an end $z$, all starts $z-r\xi$ have room for their
+disks. Each translation preserves area. At $z$ the strong Markov
+property gives retention probability $u(z)$. Thus $\EE N_r(P)=0$.
+\newpage
+\noindent
+Two paths from $a$ to $b$ give the same mean count for small $r$,
+since reversing the second closes the path. One factor of $r$ comes from the width of the
+region of possible starts. The other comes from the bias towards $A$.
+
+Start at $z$ and stop the same motion on two concentric circles of
+radii $0<\rho<r$ with closed disks in $\Omega$. Denote the unit directions
+of first contact by $\xi_\rho,\xi_r$. Then~\cite{Ka}
+\[
+ \EE_z[\xi_r\mid\xi_\rho]=\frac{\rho}{r}\xi_\rho,\qquad
+ \EE_z[\xi_\rho\mid\xi_r]=\frac{\rho}{r}\xi_r .
+\]
+The mean position at the outer stop, given the inner hit, is the inner
+hit itself. This proves the first equality. To reverse it, observe
+that the initial angle is uniform and independent of the angular
+increment by rotation. Reflection preserves the law of the increment
+while reversing its sign. Thus the two directions are exchangeable.
+
+Write $E=\{X\in A\}$. By the strong Markov property at the outer stop,
+\[
+ \EE_z[\xi_\rho\one_E]
+ =\EE_z[\xi_\rho\,u(z+r\xi_r)]
+ =\frac{\rho}{r}\EE_z[\xi_r\one_E].
+\]
+The weighted mean direction is therefore proportional to the radius.
+Writing $\xi$ for a uniform unit vector, we obtain a current independent of $r$,
+\[
+ \current(z)=\frac{2}{r}\EE_z[\xi_r\one_E]
+            =\frac{2}{r}\EE[\xi\,u(z+r\xi)] .
+\]
+\fig{\resizebox{.88\linewidth}{!}{\scaleplate}}
+\captext{At left, two stops of one motion. At right, the starts of all steps
+crossing in a fixed direction fill the parallelogram. The red step has
+length $\rho$ beyond $z$ and counts as $-1$.}
+\noindent
+On each segment of $P$ let $\tangent$ be the unit tangent and $\normal$
+the right unit normal. Take $2r<\operatorname{dist}(P,\partial\Omega)$.
+A step in direction $\xi$ crossing at $z$ with distance $\rho$ to go
+starts at $z-(r-\rho)\xi$ and ends at $z+\rho\xi$. As $z$ advances by
+$d\ell$ and $\rho$ by $d\rho$, the starting point sweeps out area
+$|\normal\cdot\xi|\,d\ell\,d\rho$~\cite{Kr}. The sign of the crossing
+removes the absolute value. Weighting by the chance of retention gives
+\[
+ \area\,\EE N_r(P)
+ =\int_P\!\int_0^r\EE[(\normal\cdot\xi)u(z+\rho\xi)]\,d\rho\,d\ell
+ =\frac{r^2}{4}\int_P \normal\cdot\current(z)\,d\ell ,
+\]
+since $\int_0^r\frac{\rho}{2}\,d\rho=\frac{r^2}{4}$. The flux therefore
+vanishes on closed paths. Integrating from a fixed point defines $v$
+and proves the signed crossing identity.\proofend
+
+\medskip
+\noindent
+To identify the current, stop at a small circle. The mean of $u$ on
+the circle is its value at the center. Averaging the radii against a
+smooth density supported away from zero writes $u$ locally as a
+convolution with a smooth radial function. Thus $u$ is smooth. Letting
+$r$ tend to zero in the formula for $\current$ gives~\cite{Ku,SC}
+\[
+ \current(z)=2\EE[\xi\xi^{\mathsf T}]\nabla u(z)=\nabla u(z),
+\]
+since the two components of $\xi$ are uncorrelated with variance
+$\frac{1}{2}$. Along $\tangent$ the rate of increase of $v$ is
+$\normal\cdot\nabla u$. Taking horizontal and vertical segments gives
+$v_x=-u_y$ and $v_y=u_x$. Thus $H=u+\ii v$ is holomorphic.
+\newpage
+\noindent
+Fix $y\in\Omega$ and put $s=H(y)$. We shall follow $H(B_t)$ by
+recording where it first hits successive circles. This lets us ignore
+the speed at which the image path is traversed.
+
+\claim{Draw any circle about $s$ with closed disk in $S$. Almost surely
+$H(B_t)$ reaches the circle before $B$ leaves $\Omega$, and its first
+point of contact $W$ is uniform on the circumference.}
+
+\noindent
+Let $R$ be the radius and $U$ the component of
+$\{z\in\Omega:|H(z)-s|<R\}$ containing $y$. Since points are polar,
+$X$ misses $z_1,z_2$ almost surely. Thus $u(B_t)$ tends to $0$ or $1$.
+Either limit forces the image out of the disk. At the first exit time
+$\sigma$ from $U$ we have $\sigma<\tau$ and
+\[
+             Q=B_\sigma,\qquad W=H(Q)=s+Re^{\ii\Theta}.
+\]
+\fig{\resizebox{.99\linewidth}{!}{\walkplate}}
+\captext{The same path in two coordinates. All the small steps at left lead
+to $Q$ and give \emph{one} step $sW$ in the strip. At right the next
+circle is centered at $W$ and the successive stops tend to $Z$.}
+\noindent
+To find the law of $\Theta$, walk on circles in $U$~\cite{Mu}.
+At $y$ draw a circle of radius half the distance to $\partial U$.
+At its first hit draw the next circle by the same rule.
+The successive stopping times increase to $\sigma$. At any earlier limit the
+radii would stay bounded away from zero, whereas continuity forces
+the steps to shrink to zero.
+
+For $j\ge1$ put $f=(H-s)^j$. Its mean on each small circle equals
+its value at the center. Indeed, writing $z=c+\rho e^{\ii\theta}$,
+we have $\ii\rho\,\partial_\rho f(z)=\partial_\theta f(z)$.
+Integration in $\theta$ gives zero on the right, so the mean is
+independent of $\rho$.
+
+Each new direction is uniform given the past, by rotation and the
+strong Markov property. The sampled values of $f$ form a martingale
+bounded by $R^j$. Passing to the limit gives
+\[
+       R^j\,\EE_y e^{\ii j\Theta}=\EE_y f(Q)=f(y)=0 .
+\]
+Conjugation supplies the negative modes. Fourier uniqueness proves
+the claim.\proofend
+
+\medskip
+\noindent
+Now walk on circles in $S$. At each new center $w$, use radius
+\[
+  \min\{\varepsilon,\lambda\operatorname{dist}(w,\partial S)\},
+     \qquad \varepsilon>0,\quad 0<\lambda<1 .
+\]
+Apply the strong Markov property to $B$ at each stop. Whatever the
+preimage of $w$, the next direction is uniform given the past. Thus
+the entire sequence of image stops has the same law as the sequence
+sampled by this rule from Brownian motion in $S$.
+
+In each walk the stopping times increase to exit. At any earlier
+limit the center would still be in the strip, where the radius is
+positive, yet the steps would shrink to zero. The strip stops converge to a wall, hence so do the image
+stops. Between stops the image stays within the current radius, which
+tends to zero. Writing $\zeta_s$ for the exit of strip Brownian motion
+from $s$, we have proved
+\[
+ Z:=\lim_{t\uparrow\tau}H(B_t)\ \overset{\mathrm{law}}{=}\ \zeta_s,
+ \qquad X\in A\ \Longleftrightarrow\ \Re Z=1
+ \quad\text{almost surely}.
+\]
+The equivalence follows from the boundary values of $u$.
+For a related strip law see Davis's argument in~\cite{Du}.
+\newpage
+\noindent
+Two paths whose images lie in disjoint horizontal bands cannot meet.
+We can therefore separate paths in $\Omega$ by their heights in $S$
+before we know that $H$ is one-to-one.
+
+Circle sampling gives us two kinds of passage. In any open
+horizontal band containing $H(y)$ the image can reach either wall.
+In a thin vertical tube about an upward or downward ray from $H(y)$
+it can pass any prescribed height in that direction. Both events have
+positive probability. Indeed, strip Brownian motion can make the
+passage in a narrower tube, going a little farther in the vertical case.
+Take $\varepsilon$ smaller than half the margin. The stops then record
+the passage and the intervening pieces stay in the wider tube.
+
+\claim{If three independent motions, started anywhere in $\Omega$,
+leave by the same arc $A$ or $C$, then almost surely the middle exit
+on the arc has the middle height on the wall.}
+
+\noindent
+Take finitely many such paths, allowing exits on either arc.
+Almost surely all their exits are distinct and so are their limiting
+heights. Draw disjoint horizontal bands about the heights.
+Keep a tail of each path whose image stays in its band. From the
+inner end of this tail a fresh path can reach the opposite arc in
+the same band. Since points are polar, we may avoid all previously
+chosen endpoints.
+
+Follow the tail backwards and the new path forwards. Every continuous
+path between two distinct points of the plane contains a simple arc
+joining them. Here the arc runs from $C$ to $A$ through $\Omega$.
+It is a \emph{crosscut}. Its interior maps into the prescribed band,
+so disjoint bands give disjoint crosscuts.
+\fig{\resizebox{.88\linewidth}{!}{\orderplate}}
+\captext{The impossible order. The image rises from $H(p)$ without touching
+$J_1$ or $J_3$. The path from $p$ is confined between $\gamma_1$ and
+$\gamma_3$.}
+\noindent
+Number three cuts $\gamma_1,\gamma_2,\gamma_3$ in their order along $C$. They meet $A$ in reverse
+order by planar separation, and the middle cut lies in the region $R$
+between the other two. Write $J_i$ for the band of $\gamma_i$.
+
+Suppose $J_2$ lies above both $J_1$ and $J_3$. From an interior point
+$p$ of $\gamma_2$ we can make the image rise arbitrarily high in a
+tube missing both outer bands. Choose the tube so that its horizontal
+projection lies in a closed interval $I\subset(0,1)$.
+
+The outer cuts prevent the path from leaving $R$ through $\Omega$.
+The restriction $u\in I$ prevents escape through the boundary, since
+$\overline R$ meets it only on subarcs of $A$ and $C$, where $u$ is
+$1$ or $0$. Thus the path stays in the compact subset
+\[
+                  K=\{z\in\overline R:u(z)\in I\}\subset\Omega .
+\]
+An ascent above $\max_K v$ is impossible. A descent below $\min_K v$
+likewise excludes $J_2$ below both other bands. This proves the
+claim.\proofend
+\newpage
+\noindent
+We have determined the order up to reversal. Fix two paths ending on $C$ at distinct points and distinct
+heights. Reflect the strip if necessary so that the earlier
+exit on $C$ is higher. Conjugating both $H$ and $Z$ preserves the strip exit law.
+
+Add two independent paths from arbitrary starts. Almost surely all
+four cuts can be drawn together. The argument applies to any three,
+even when the original exits are on different arcs. In order along $C$ their heights form a monotone sequence.
+Indeed, each consecutive triple is monotone and the two triples share
+a pair. Our fixed pair forces a decrease along $C$, hence an increase
+along $A$.
+
+Read each arc in positive order, the right wall upwards and the left
+wall downwards. Write $L(b)$ for the part of the arc or wall preceding
+$b$. Choose one reference point $o\in\Omega$. To each $b\in A\cup C$
+assign the point $\psi(b)$ on the corresponding wall of equal rank,
+\[
+                 \PP_o\{X\in L(b)\}=\PP_o\{Z\in L(\psi(b))\}.
+\]
+The arc and its wall have the same mass. Both laws are atomless with
+full support, so both ranks increase continuously and strictly from
+zero to this mass. Thus $\psi$ maps each arc homeomorphically onto its wall.
+\fig{\rankplate}
+\captext{The red arc and the red half-line both have exit probability
+$r$ for the indicated starts. The middle scale records the probability
+accumulated from $z_1$ on the arc and from below on the wall.}
+\noindent
+Translate the strip vertically, moving $H,Z,\psi$ together, to put
+$\psi(z_3)=0$. We used only the exit laws from $o$ to make the match.
+
+\claim{For every starting point $y$ the two exits satisfy $Z=\psi(X)$
+almost surely.}
+
+\noindent
+Run an independent path from $o$, with exits $X',Z'$. By the order
+just proved and the correspondence of arcs and walls,
+\[
+                    X'\in L(X)\quad\Longleftrightarrow\quad Z'\in L(Z)
+                    \quad\text{almost surely}.
+\]
+Condition on $(X,Z)$. The probabilities of the two events are precisely
+the ranks of $X$ and $Z$. Equal ranks on corresponding sides give
+$Z=\psi(X)$.\proofend
+
+\medskip
+\noindent
+Since $\psi(z_3)=0$, the three exit probabilities at $y$ are those at
+$H(y)$. For a related use of independent walks on planar graphs see~\cite{HP}.
+
+Pull the strip exit back to $\partial\Omega$. Its mean will give the
+inverse. Its variance will show that $H$ fills the strip. For \emph{every} $s\in S$ put
+\[
+ \eta_s=\psi^{-1}(\zeta_s),\qquad G(s)=\EE\eta_s,\qquad
+ \mathcal V(s)=\EE|\eta_s-G(s)|^2 .
+\]
+At $s=H(y)$ the law of $\eta_s$ is that of $X$. Since $\Omega$ is bounded,
+optional stopping gives
+\[
+                         G(H(y))=\EE_y X=y .
+\]
+Thus $H$ is one-to-one. The first and second moments are smooth by
+circle averaging. Differentiating gives $DG(H(y))\,DH(y)=I$.
+\newpage
+\noindent
+Every disk in $S$ meets $H(\Omega)$. Indeed, strip motion from $H(y)$
+can reach the concentric disk of half the radius. If $\varepsilon$ is
+smaller than this half-radius, some circle center must then lie in the
+original disk. The same event has positive probability for the image
+stops.
+
+Fix $s\in S$ and choose $H(y_k)\to s$. Then $y_k=G(H(y_k))\to G(s)\in\overline\Omega$.
+If $G(s)$ were on the boundary, concentration of the exits and
+boundedness would give
+\[
+             \mathcal V(s)=\lim_{k\to\infty}\EE_{y_k}|X-y_k|^2=0 .
+\]
+Yet $\eta_s$ gives positive mass to every open boundary arc. Thus
+$G(s)\in\Omega$, and continuity gives $H(G(s))=s$.
+
+Apply the construction to $\Omega$ and to $\D$. Since each positive
+triple of sum one occurs just once in the strip, the required matching
+and its boundary correspondence are
+\[
+        F=H_{\D}^{-1}\circ H_\Omega,\qquad
+        \varphi=\psi_{\D}^{-1}\circ\psi_\Omega .
+\]
+On either wall the lower end corresponds to the first mark and the
+upper end to the second. The origin corresponds to the third. Hence
+$\varphi$ extends to a homeomorphism of the boundaries taking marks to
+marks. Since $\varphi(X)$ has the disk exit law from $F(y)$, we have
+$F(y)=\EE_y\varphi(X)$. Exit concentration now gives continuity up to
+the boundary. The extension is a homeomorphism by compactness.
+
+Each strip map is holomorphic or antiholomorphic, according to the
+choice of reflection. Both have nonsingular differentials. Hence $DF_y$
+is a similarity. Its sense can be read from the boundary.
+As $z$ runs once positively round $\partial\Omega$, the vectors $z-y$
+and $F(z)-F(y)$ each make one positive turn, since $\varphi$ preserves
+the cyclic order of the three marks. Their product makes two turns.
+Shrink the boundary about $y$ in Sch\"onflies coordinates. The product
+never vanishes on the intervening loops, so it continues to make two
+turns. An orientation-reversing similarity would give
+\[
+     (z-y)(F(z)-F(y))=c|z-y|^2+o(|z-y|^2),\qquad c\ne0 .
+\]
+On a sufficiently small loop the product would lie in the half-plane
+$\Re(\bar c w)>0$, where it could make no turn about zero. Thus $F$ is
+conformal.\proofend
+
+\bigskip
+\noindent
+{\small\emph{AI acknowledgment.} 6.3 was used for literature search and
+it helped me in developing the crucial signed crossing identity and in
+constructing the illustrations.\par}
+
+\bigskip
+\begingroup
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.6}{12.15}\selectfont}
+\RenewDocumentCommand{\section}{s o m}{}
+\begin{thebibliography}{99}
+\bibitem{BN} N.~Berestycki and J.~R.~Norris, \href{https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2023/08/SLEvienna.pdf}{Lectures on Schramm--Loewner evolution}, 2023, \S\S1--2.
+\bibitem{BGS} F.~Bertacco, E.~Gwynne and S.~Sheffield, \href{https://arxiv.org/abs/2306.02988}{Scaling limits of planar maps under the Smith embedding}, 2023, \S2.4, Lemma~2.9.
+\bibitem{MO} S.~A.~B\^{\i}sceanu, \href{https://mathoverflow.net/questions/515949}{MathOverflow question 515949}.
+\bibitem{DS} P.~G.~Doyle and J.~L.~Snell, \href{https://arxiv.org/pdf/math/0001057\#page=39}{Random walks and electric networks}, 1984, pp.~37--39.
+\bibitem{Du} R.~Durrett, \href{https://www.numdam.org/item/SPS_1985__19__27_0.pdf\#page=2}{On the unboundedness of martingale transforms}, 1985, pp.~27--28.
+\bibitem{FB} M.~Fortier Bourque, \href{https://mathoverflow.net/a/138846}{MathOverflow answer 138846}, 2013.
+\bibitem{HP} T.~Hutchcroft and Y.~Peres, \href{https://arxiv.org/pdf/1508.03923\#page=11}{Boundaries of planar graphs: A unified approach}, proof of Theorem~1.1.
+\bibitem{Kr} D.~Karrasch, \href{https://arxiv.org/pdf/1501.07804\#page=3}{Lagrangian transport through surfaces in volume-preserving flows}, 2016, (1).
+\bibitem{Ka} S.~Kato, \href{https://arxiv.org/pdf/0909.1221\#page=5}{A distribution for a pair of unit vectors generated by Brownian motion}, 2009.
+\bibitem{Ku} N.~Kuznetsov, \href{https://arxiv.org/pdf/2210.00879\#page=3}{Weighted means of harmonic functions and characterization of balls}, 2023, Cor.~1.
+\bibitem{Li} Z.~Li, \href{https://digital.lib.washington.edu/bitstreams/2db794ca-34a5-4af2-83d1-3fb16f1ef32b/download\#page=11}{Brownian motion, quasiconformal mappings and the Beltrami equation}, Ph.D. thesis, University of Washington, 2021, Theorem~1.5 and \S4.
+\bibitem{Mu} M.~E.~Muller, \href{https://www.cs.fsu.edu/~mascagni/Muller_1956_Annals_Mathematical_Statistics.pdf\#page=8}{Some continuous Monte Carlo methods for the Dirichlet problem}, \emph{Ann. Math. Statist.} \textbf{27} (1956), 569--589, Thm.~3.7.
+\bibitem{P} J.~Propp, \href{https://mathoverflow.net/questions/44057}{MathOverflow question 44057}, 2010. See also W.~P.~Thurston's answer.
+\bibitem{SC} R.~Sawhney and K.~Crane, \href{https://www.cs.cmu.edu/~kmcrane/Projects/MonteCarloGeometryProcessing/paper.pdf\#page=5}{Monte Carlo geometry processing}, 2020, (12)--(13).
+\end{thebibliography}
+\endgroup
+\end{document}

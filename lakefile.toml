@@ -1,6 +1,6 @@
 name = "moResearchNotes"
 version = "0.1.0"
-defaultTargets = ["MOResearchNotes", "FurtherResults", "ShortGroups", "Gauss"]
+defaultTargets = ["MOResearchNotes", "FurtherResults", "ShortGroups", "Gauss", "BrownianGeometry"]
 
 [[require]]
 name = "mathlib"
@@ -20,4 +20,8 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "Gauss"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "BrownianGeometry"
 leanOptions = { warningAsError = true }

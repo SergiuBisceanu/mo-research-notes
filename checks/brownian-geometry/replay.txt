@@ -1,0 +1,83 @@
+lake build BrownianGeometry
+Build completed successfully (2979 jobs).
+lake env lean -DwarningAsError=true checks/brownian-geometry/Audit.lean
+'BrownianGeometry.Jordan.signed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.riemann_mapping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.unique_disk_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.three_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.probability_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.crossing_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.MarkedMap.holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.closed_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.StripFunction.image_exit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.StripFunction.ranked_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.jordan_concentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.Jordan.face_decompositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.jordan_crossing_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.angular_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.strong_markov_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.sample_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.mean_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.points_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.exit_noAtoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.strip_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.PlanarMotion.arc_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.chord_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.height_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.BandGeometry.both_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.StripProfile.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.ExitChart.BoundaryMatch.three_exits_of_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrownianGeometry.ExitChart.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownianGeometry.ExitChart.holomorphic_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 1672 declarations (1206 theorem declarations) in 80 modules
+Axioms [propext, Classical.choice, Quot.sound]
+Verified the first coordinate and the target-circle proof.
+Verified 60 dependencies of Jordan.riemann_mapping from the motion through the marked disk.
+Disk theorem axioms [propext, Quot.sound, Classical.choice]
+BrownianGeometry.Jordan.signed_count {W : Type} {m : MeasurableSpace W} {F : MeasureTheory.Filtration ℝ m}
+  {μ : MeasureTheory.Measure W} {X : ℝ → W → ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (h : BrownianGeometry.PlanarMotion F μ X) (e : ℂ ≃ₜ ℂ) :
+  MeasureTheory.IsProbabilityMeasure (BrownianGeometry.Jordan.trials μ e) ∧
+    ∃ H,
+      Set.BijOn H (BrownianGeometry.Jordan.region e) BrownianGeometry.verticalStrip ∧
+        (∀ z ∈ BrownianGeometry.Jordan.region e, DifferentiableAt ℂ H z) ∧
+          (∀ (z : ℂ),
+              (H z).re =
+                BrownianGeometry.arcProbability μ X (BrownianGeometry.Jordan.region e)
+                  (BrownianGeometry.Jordan.rightArc e) z) ∧
+            BrownianGeometry.Jordan.Counts μ X e (Complex.im ∘ H) ∧
+              ∀ (v : ℂ → ℝ),
+                BrownianGeometry.Jordan.Counts μ X e v → ∃ c, ∀ z ∈ BrownianGeometry.Jordan.region e, v z = (H z).im + c
+BrownianGeometry.Jordan.riemann_mapping {W : Type} {m : MeasurableSpace W} {F : MeasureTheory.Filtration ℝ m}
+  {μ : MeasureTheory.Measure W} {X : ℝ → W → ℂ} {e : ℂ ≃ₜ ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (h : BrownianGeometry.PlanarMotion F μ X) (oe : BrownianGeometry.Jordan.Positive e) (a : ℝ) :
+  ∃ G,
+    Set.BijOn G (BrownianGeometry.Jordan.region e) (Metric.ball 0 1) ∧
+      (∀ y ∈ BrownianGeometry.Jordan.region e, DifferentiableAt ℂ G y ∧ deriv G y ≠ 0) ∧
+        (∃ B, ∀ (z : ↑(closure (BrownianGeometry.Jordan.region e))), ↑(B z) = G ↑z) ∧
+          G (e.symm (-Complex.I)) = 1 ∧
+            G (e.symm Complex.I) = BrownianGeometry.Jordan.omega ∧
+              G (BrownianGeometry.Jordan.point e (-1) a) = BrownianGeometry.Jordan.omega ^ 2 ∧
+                ∀ y ∈ BrownianGeometry.Jordan.region e,
+                  ∀ x ∈ Metric.ball 0 1,
+                    (∀ (j : Fin 3),
+                        BrownianGeometry.Jordan.chance μ X (Metric.ball 0 1)
+                            (BrownianGeometry.Jordan.labels BrownianGeometry.Jordan.disk 0 j) x =
+                          BrownianGeometry.Jordan.chance μ X (BrownianGeometry.Jordan.region e)
+                            (BrownianGeometry.Jordan.labels e a j) y) ↔
+                      x = G y
+BrownianGeometry.Jordan.unique_disk_match {W : Type} {m : MeasurableSpace W} {F : MeasureTheory.Filtration ℝ m}
+  {μ : MeasureTheory.Measure W} {X : ℝ → W → ℂ} {e : ℂ ≃ₜ ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (h : BrownianGeometry.PlanarMotion F μ X) (oe : BrownianGeometry.Jordan.Positive e) (a : ℝ) {y : ℂ}
+  (hy : y ∈ BrownianGeometry.Jordan.region e) :
+  ∃! x,
+    x ∈ Metric.ball 0 1 ∧
+      ∀ (j : Fin 3),
+        BrownianGeometry.Jordan.chance μ X (Metric.ball 0 1)
+            (BrownianGeometry.Jordan.labels BrownianGeometry.Jordan.disk 0 j) x =
+          BrownianGeometry.Jordan.chance μ X (BrownianGeometry.Jordan.region e) (BrownianGeometry.Jordan.labels e a j) y
+lake env lean -DwarningAsError=true --run checks/brownian-geometry/Replay.lean
+Kernel replay succeeded for 1672 declarations.

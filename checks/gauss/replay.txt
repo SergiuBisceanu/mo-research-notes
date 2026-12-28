@@ -1,5 +1,7 @@
 lake build Gauss
-Build completed successfully (7441 jobs).
+✔ [7442/7444] Built Gauss.LatticePlate (2.0s)
+✔ [7443/7444] Built Gauss (2.8s)
+Build completed successfully (7444 jobs).
 lake env lean -DwarningAsError=true checks/gauss/Audit.lean
 Gauss.Products    76 theorem declarations
 Gauss.Jacobi    56 theorem declarations
@@ -63,9 +65,11 @@ Gauss.CubicContinuation    28 theorem declarations
 Gauss.EllipsePole    12 theorem declarations
 Gauss.FiniteRows    18 theorem declarations
 Gauss.Harmonic    8 theorem declarations
-Gauss.OrderBasis    25 theorem declarations
 Gauss.PaperProducts    43 theorem declarations
 Gauss.PaperSeries    53 theorem declarations
+Gauss.LatticePlate    9 theorem declarations
+Gauss.OrderBasis    25 theorem declarations
+Gauss.OrbitBySeries    7 theorem declarations
 Gauss.PaperClass    50 theorem declarations
 Gauss.PaperContinuation    10 theorem declarations
 Gauss.PaperCubic    8 theorem declarations
@@ -83,6 +87,7 @@ Gauss.PaperPolar    32 theorem declarations
 Gauss.PaperPowers    8 theorem declarations
 Gauss.PaperSharp    11 theorem declarations
 Gauss.Printed    18 theorem declarations
+Gauss.TableOrbit    28 theorem declarations
 Gauss.ThetaDefs    0 theorem declarations
 Gauss.ThetaSummable    6 theorem declarations
 Gauss.ThetaLimit    8 theorem declarations
@@ -90,18 +95,35 @@ Gauss.ThetaExponent    13 theorem declarations
 Gauss.ThetaFinite    38 theorem declarations
 Gauss.ThetaB    6 theorem declarations
 Gauss.ThetaAC    69 theorem declarations
-Verified 230 links to declarations in their defining modules.
+Verified 249 links to declarations in their defining modules.
 The §7 proof uses the ideal character and class number formula independently of the unit classification.
+The single orbit of the substitution follows from the regulator computed by the lattice sum.
 Verified the theta-series specialization and the analytic route to the logarithmic residue.
-Checked 2630 declarations including 2166 theorem declarations.
-Imported 89 component modules and the Gauss umbrella.
+Checked 2681 declarations including 2210 theorem declarations.
+Imported 92 component modules and the Gauss umbrella.
 Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.PaperOpening.half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperOpening.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperOpening.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.TableOrbit.substitution_mul' depends on axioms: [propext]
+'Gauss.TableOrbit.substitution_norm' depends on axioms: [propext, Quot.sound]
+'Gauss.TableOrbit.specialization' depends on axioms: [propext, Quot.sound]
+'Gauss.TableOrbit.difference_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.TableOrbit.table_directions' depends on axioms: [propext, Quot.sound]
+'Gauss.TableOrbit.fourth_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.TableOrbit.successive_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.TableOrbit.invariant' depends on axioms: [propext, Quot.sound]
+'Gauss.TableOrbit.recover_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.TableOrbit.one_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Cubic.classification_by_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperMean.equation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperMean.equation_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Products.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.ordinate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.plate_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.plate_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.plate_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gauss.Products.paired_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Products.equation_four_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Products.equation_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.Products.CubicProducts.cubic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -132,4 +154,4 @@ Axioms [propext, Classical.choice, Quot.sound]
 'Gauss.PaperPowers.proposition_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gauss.PaperPowers.relative_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
 lake env lean -DwarningAsError=true --run checks/gauss/Replay.lean
-Kernel replay succeeded for 2630 declarations.
+Kernel replay succeeded for 2681 declarations.

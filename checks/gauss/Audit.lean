@@ -27,7 +27,7 @@ run_cmd do
           if let .thmInfo _ := c then count := count + 1
       nTheorems := nTheorems + count
       if moduleName != `Gauss then logInfo m!"{moduleName}    {count} theorem declarations"
-  if nModules != 90 then throwError "Expected the Gauss umbrella and 89 components, got {nModules} modules"
+  if nModules != 93 then throwError "Expected the Gauss umbrella and 92 components, got {nModules} modules"
   if nTheorems == 0 then throwError "No theorems found"
   -- Every declaration linked in the paper's guide must be defined in
   -- the named module. The mathematical comparison is made by the reader.
@@ -57,6 +57,16 @@ run_cmd do
       `Gauss.Units.classification] do
     if route.visited.contains n then throwError "Unexpected use of the unit classification: {n}"
   logInfo "The §7 proof uses the ideal character and class number formula independently of the unit classification."
+  -- Keep the proof of the complete orbit independent of reduction to
+  -- a fundamental interval. Both directions use the manuscript ordering.
+  let (_, orbit) := ((CollectAxioms.collect `Gauss.TableOrbit.one_orbit).run env).run {}
+  for n in [`Gauss.TableOrbit.T_power, `Gauss.Cubic.classification_by_series,
+      `Gauss.Cubic.fundamental_by_series, `Gauss.Cubic.regulator_by_series] do
+    unless orbit.visited.contains n do throwError "Missing dependency in the orbit proof: {n}"
+  for n in [`Gauss.Units.classification, `Gauss.Units.reduced,
+      `Gauss.Cubic.units_eq_power_or_neg_power, `Gauss.Cubic.regulator_by_units] do
+    if orbit.visited.contains n then throwError "Unexpected use of elementary reduction: {n}"
+  logInfo "The single orbit of the substitution follows from the regulator computed by the lattice sum."
   let (_, theta) := ((CollectAxioms.collect `Gauss.Products.Theta.specialization).run env).run {}
   for n in [`Gauss.Products.Theta.finite_b, `Gauss.Products.Theta.finite_sum_limit,
       `Gauss.Products.Theta.b_product, `Gauss.Products.Theta.a_product,
@@ -82,9 +92,25 @@ run_cmd do
 #print axioms Gauss.PaperOpening.half_step
 #print axioms Gauss.PaperOpening.counterexample
 #print axioms Gauss.PaperOpening.column
+#print axioms Gauss.TableOrbit.substitution_mul
+#print axioms Gauss.TableOrbit.substitution_norm
+#print axioms Gauss.TableOrbit.specialization
+#print axioms Gauss.TableOrbit.difference_value
+#print axioms Gauss.TableOrbit.table_directions
+#print axioms Gauss.TableOrbit.fourth_row
+#print axioms Gauss.TableOrbit.successive_quotients
+#print axioms Gauss.TableOrbit.invariant
+#print axioms Gauss.TableOrbit.recover_fourth
+#print axioms Gauss.TableOrbit.one_orbit
+#print axioms Gauss.Cubic.classification_by_series
 #print axioms Gauss.PaperMean.equation_two
 #print axioms Gauss.PaperMean.equation_three
 #print axioms Gauss.Products.theorem_one
+#print axioms Gauss.Products.ordinate_eq
+#print axioms Gauss.Products.plate_square
+#print axioms Gauss.Products.plate_disc
+#print axioms Gauss.Products.plate_labels
+#print axioms Gauss.Products.paired_prefix
 #print axioms Gauss.Products.equation_four_value
 #print axioms Gauss.Products.equation_five
 #print axioms Gauss.Products.CubicProducts.cubic_identity

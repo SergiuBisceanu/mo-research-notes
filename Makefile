@@ -9,7 +9,10 @@ papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
 	cd $(@D) && tectonic paper.tex
 
 papers/gauss-cubic-units/paper.pdf: $(wildcard papers/gauss-cubic-units/figures/*.jpg) \
-    papers/gauss-cubic-units/rows.tex papers/gauss-cubic-units/curve.tex
+    papers/gauss-cubic-units/table.tex papers/gauss-cubic-units/rows.tex papers/gauss-cubic-units/curve.tex
+
+papers/gauss-cubic-units/lattice.pdf: papers/gauss-cubic-units/lattice.tex papers/gauss-cubic-units/rows.tex
+	cd $(@D) && tectonic lattice.tex
 
 papers/brownian-geometry/paper.pdf: $(wildcard papers/brownian-geometry/figures/*.pdf)
 

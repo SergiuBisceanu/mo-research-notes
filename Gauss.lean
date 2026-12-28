@@ -37,11 +37,13 @@ import Gauss.IdealEuler
 import Gauss.Jacobi
 import Gauss.Lattice
 import Gauss.LatticeContinuation
+import Gauss.LatticePlate
 import Gauss.LatticeWeight
 import Gauss.Ledger
 import Gauss.Limit
 import Gauss.Normalized
 import Gauss.Optimal
+import Gauss.OrbitBySeries
 import Gauss.OrderBasis
 import Gauss.PaperClass
 import Gauss.PaperContinuation
@@ -72,6 +74,7 @@ import Gauss.Reversal
 import Gauss.SectionSeven
 import Gauss.SimplePole
 import Gauss.SmallRows
+import Gauss.TableOrbit
 import Gauss.ThetaAC
 import Gauss.ThetaB
 import Gauss.ThetaDefs

@@ -20,7 +20,9 @@ The [proof map](papers/gauss-cubic-units/PROOFS.md) follows the text, displays a
 
 **§§1–2.** A triple lists coefficients of $1,\nu,\nu^2$. The [power basis and norm](Gauss/OrderBasis.lean) identify this model with $\mathbb Z[\nu]$ for $\nu^3=n$ a positive noncube. [`PaperOpening.half_step`](Gauss/PaperOpening.lean) proves (1) with the signed divisor. The real absolute value can decrease indefinitely without producing a unit. At $n=3$, [`PaperOpening.counterexample`](Gauss/PaperOpening.lean) gives the primitive rows $\nu^2(\nu^2-2)^j$ of norm nine. The same file checks the steps at 41 and 2, the signs and the inverse powers.
 
-**§§3–4.** [`PaperOpening.decimal_columns`](Gauss/PaperOpening.lean) verifies the twelve proposed truncations. The [three expansions](Gauss/Brouillons.lean) and [`PaperMean.equation_two`](Gauss/PaperMean.lean) give the factorizations. For any family of integral triples with $0\ne t\to0$, [`PaperMean.equation_three`](Gauss/PaperMean.lean) proves $\rho\to0$, eventual nonvanishing of $ABC$ and both relative estimates in (3). For $0<|t|\le1/4$ the bounds are
+**§§3–4.** Append $2A$ to $A,B,C$. For the fourth row the result is $46,58,73,92$. Successive quotients give the three fractions, and successive differences give the preceding row $12,15,19$. The [substitution below the decimals](papers/gauss-cubic-units/figures/substitution.jpg) specializes to $T(x,y,z)=(y-x,z-y,2x-z)$. [`TableOrbit.table_directions`](Gauss/TableOrbit.lean) proves that $T$ runs up the right half of the table and down the left half when both are read in descending powers.
+
+[`PaperOpening.decimal_columns`](Gauss/PaperOpening.lean) verifies the twelve proposed truncations. The [three expansions](Gauss/Brouillons.lean) and [`PaperMean.equation_two`](Gauss/PaperMean.lean) give the factorizations. For any family of integral triples with $0\ne t\to0$, [`PaperMean.equation_three`](Gauss/PaperMean.lean) proves $\rho\to0$, eventual nonvanishing of $ABC$ and both relative estimates in (3). For $0<|t|\le1/4$ the bounds are
 
 $$
 \left|\frac{G-\nu}{t^2/B}-1\right|\le13\rho,\qquad
@@ -28,6 +30,13 @@ $$
 $$
 
 **§§5–6, Theorem 1.** [`Products.theorem_one`](Gauss/PaperSeries.lean) gives the logarithmic value for either primitive cube root, omitting the origin. It covers symmetric rows and square and disc cutoffs in both the integer and the drawn coordinates. The proof uses [Euler’s row formula and the two series](Gauss/PaperSeries.lean), [Jacobi’s identity](Gauss/Jacobi.lean) and the [dissection and reciprocity](Gauss/PaperProducts.lean) in (4) and (5).
+
+The arcs in the [lattice plate](papers/gauss-cubic-units/lattice.pdf) pair rows $r$ and $-r$ in each column. [`Products.paired_prefix`](Gauss/LatticePlate.lean) gives the sum of the first $k$ pairs of weights as $-(k\bmod 3)$. For the common limit $S$, [`TableOrbit.recover_fourth`](Gauss/TableOrbit.lean) gives
+
+$$
+3\exp\left(\frac{6\sqrt3}{\pi}S\right)=\varepsilon^4=46\alpha^2+58\alpha+73,\qquad
+\alpha=\sqrt[3]{2},\quad\varepsilon=1+\alpha+\alpha^2.
+$$
 
 For $Q(m,n)=m^2+mn+n^2$, put
 
@@ -68,6 +77,13 @@ R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log 3=\log(1+\alpha+\alpha^2).
 $$
 
 [`Cubic.fundamental_by_series`](Gauss/SectionSeven.lean) deduces that $1+\alpha+\alpha^2$ generates the units modulo torsion. The [audit](checks/gauss/Audit.lean) checks that this proof uses (6) and the class number formula and is independent of [`Units.classification`](Gauss/Units.lean). The latter gives a [second computation of the regulator](Gauss/CubicRegulator.lean). [`Continuation.dedekind_residue`](Gauss/CubicContinuation.lean) gives the logarithmic residue. The [two continued values](Gauss/PaperContinuation.lean) are $S(1)=S$ and $W(1)=-\pi\log 3/(2\sqrt3)$.
+
+The [real embedding](Gauss/OrbitBySeries.lean) removes the torsion ambiguity for norm-one triples. [`TableOrbit.one_orbit`](Gauss/TableOrbit.lean) deduces from the series that
+
+$$
+x^3+2y^3+4z^3-6xyz=1\quad\Longleftrightarrow\quad
+\exists!\,j\in\mathbb Z,\quad (z,y,x)=T^j(0,0,1).
+$$
 
 **§8, Proposition 2.** [`PaperMean.first_reversal`](Gauss/PaperMean.lean) compares the actual corrected means on the first fourteen powers of $\varepsilon$. The averaged correction is closer for $1\le j\le13$. The marginal correction is closer at $14$.
 

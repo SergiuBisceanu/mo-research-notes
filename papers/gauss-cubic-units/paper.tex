@@ -37,11 +37,11 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Two product identities of Gauss recover $\sqrt[3]2-1$ from a lattice
-sum in his notes on cubic residues. Powers of this unit explain a denominator
-in the \emph{Brouillons}. We interpret a marginal subtraction as a correction to
-the mean of three quotients. Along powers of a unit, cyclic averaging reduces the
-sharp limiting error constant from $12$ to $2\sqrt3$.
+A substitution in Gauss's \emph{Brouillons} runs up one half of a
+table of cubic units and down the other. Two product identities of Gauss
+recover its fourth row from a lattice sum in his notes on cubic residues.
+Cyclic averaging of a marginal correction reduces the sharp limiting error
+constant from $12$ to $2\sqrt3$.
 \end{abstract}
 \maketitle
 
@@ -98,8 +98,7 @@ Take $n=3$, $t=\nu^2$. Then $g=3$, $\ell=1$ and $v=\nu^2-2$ is a unit
 in $(0,\frac{1}{2})$. Here $N(v)=1$ and $F(tv)=F(t)v^{-1}$. Both contents are preserved. Thus $\nu^2v^j$ stays primitive with norm $9$ and the same $g,\ell$.
 
 \section{The first unit for the cube root of two}
-Gauss starts at $1$ on \leaf{162}{p.~[156]}. In my MathOverflow answer \cite{B} I take
-$t=\alpha=\sqrt[3]2$. Then $u=\alpha^2$, $\ell=2$ and
+Gauss starts at $1$ on \leaf{162}{p.~[156]}. My choice $t=\alpha=\sqrt[3]2$ \cite{B} gives $u=\alpha^2$, $\ell=2$ and
 \[
  \frac{\alpha(\alpha^2-2)}{2}=1-\alpha,\qquad
  (\alpha-1)^{-1}=1+\alpha+\alpha^2=:\eps .
@@ -108,41 +107,48 @@ Up to sign this recovers the first row $(-1,1,0)$, $(1,1,1)$
 on \leaf{160}{p.~[154]}.
 
 \par\medskip\noindent
-\begin{minipage}{.437\linewidth}
-\includegraphics[width=\linewidth,trim=0 64 0 0,clip]{figures/powers.jpg}
-\end{minipage}\hfill
-\begin{minipage}{.527\linewidth}
-\includegraphics[width=\linewidth]{figures/mean.jpg}
-\end{minipage}
-\captionline{\leaf{160}{Handb.\ 5, p.~[154]}. The first four pairs $(\alpha-1)^j,\eps^j$ \cite[p.~25]{VIII} give the four columns at right.}
-
-\section{The denominator 58}
+\input{table.tex}
+\section{Two readings of the fourth row}
 \begingroup
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
-Lemmermeyer \cite[pp.~4--5]{L} recovered the fractions and their means.
-He singled out $\frac{73}{58}$ after $\frac{29}{23}$. Reducing the first fraction hides a common coefficient,
-\[
- \eps^4=46\alpha^2+58\alpha+73,\qquad
- \frac{\textcolor{crimson}{58}}{46},\quad
- \frac{73}{\textcolor{crimson}{58}},\quad\frac{2\cdot46}{73}.
-\]
-Truncation gives the twelve decimal quotients, omitted in the printed extract.
-
-\par\smallskip\noindent\makebox[\linewidth]{%
-\includegraphics[width=.705\linewidth]{figures/ratios.jpg}}\par
-\captionline{Immediately above the powers on \leaf{160}{p.~[154]}.
-Gauss writes $\Delta$ for $t$. At the right, \emph{Correction von $\nu$ à peu près}.}
-
+Append $2A$ to the fourth triple $(A,B,C)$. Successive differences give the row above.
+The quotients have geometric mean $\alpha$. Gauss gives them to eight places in the last column.
+\par\smallskip\noindent
+\begin{minipage}{.52\linewidth}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,>=stealth]
+ \foreach \k/\v in {0/46,1/58,2/73,3/{[92]}}{
+   \node[inner sep=2pt] (n\k) at ({64*\k},0)
+      {\ifnum\k=1\color{crimson}\fi$\v$};}
+ \foreach \a/\b/\d/\u/\v in {0/1/12/58/46,1/2/15/73/58,2/3/19/92/73}{
+   \draw[->,diagramgray,line width=.54pt] (n\a) -- (n\b)
+      node[pos=.5,above=2pt,text=diagramink,font=\small] {$+\d$}
+      node[pos=.5,below=2pt,text=diagramink,font=\small]
+       {$\times\frac{\ifnum\u=58\color{crimson}\fi\u}{\ifnum\v=58\color{crimson}\fi\v}$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\small\raggedright
+Lemmermeyer \cite[pp.~4--5]{L} recovered the twelve fractions and their means.
+Reducing $\frac{58}{46}$ to $\frac{29}{23}$ hides the next denominator.
+\end{minipage}
+\par\smallskip\noindent
+\begin{minipage}{.684\linewidth}
+\includegraphics[width=\linewidth]{figures/ratios.jpg}
+\end{minipage}\hfill
+\begin{minipage}{.296\linewidth}
+\includegraphics[width=\linewidth]{figures/substitution.jpg}
+\end{minipage}
+\captionline{Above the powers and below the decimals on \leaf{160}{p.~[154]}. Gauss writes $\Delta$ for $t$.}
 \noindent
-The geometric mean is $\alpha$. Gauss records the arithmetic mean.
-For $ABC\ne0$ put
+Specialize Gauss's \emph{Forma ternaria per subst.}\ \cite[p.~25]{VIII} at $n=2$,
+$(a,b,c)=(-1,1,0)$. The substitution $T(x,y,z)=(y-x,z-y,2x-z)$
+multiplies $x\alpha^2+y\alpha+z$ by $\alpha-1$. It takes $(A,B,C)$ up one
+row and $(c,b,a)$ down one. I read the marginal
+\emph{Correction von $\nu$ à peu près} as $-\delta$ applied to the mean $G$, where $ABC\ne0$ and
 \[
  G=\frac{1}{3}\left(\frac{B}{A}+\frac{C}{B}+\frac{nA}{C}\right),
  \qquad \delta=\frac{D^2}{9BC^2}.
 \]
-I read the marginal $-\delta$ as a correction to $G$.
-
 \section{The cancellation in the mean}
 With the letters of \leaf{159}{p.~153} cyclically relabeled, the three errors have a factor $t$,
 \[
@@ -172,12 +178,15 @@ Since $H=O(\rho^3)$ and $\frac{t^2}{B}=\frac{3\nu\rho^2}{Y}=X^2\delta$,
 \end{equation}
 
 \endgroup
+\begingroup
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
 \section{The sentence on folio 15r}
 On an undated leaf cited by user2554 \cite{Q}, Gauss writes
 
-\par\medskip\noindent
+\par\smallskip\noindent
 \begin{minipage}{.425\linewidth}
-\includegraphics[width=\linewidth]{figures/series.jpg}
+\includegraphics[width=.89\linewidth]{figures/series.jpg}
 \end{minipage}\hfill
 \begin{minipage}{.54\linewidth}\centering
 \emph{Solutio aequationis}\\[2pt]
@@ -190,34 +199,33 @@ $\displaystyle\sum\frac{\epsilon^n}{mm+3nn}$
 \folio. The apparent fourth power is retained.}
 
 \noindent
-The solution of the equation \emph{must be connected} with the sum of
-the series. Following \cite{Q}, I read $4z^3$, supply $=1$ and take
-$\epsilon$ to be a primitive cube root $\zeta$ of unity. This gives
-$N(x+y\alpha+z\alpha^2)=1$ as in the diary \cite[no.~137]{D}.
-For the punctured lattice proposed in \cite{Q}, I use symmetric rows
-and write $r$ for the index $n$.
+The solution of the equation \emph{must be connected} with the sum of the series.
+I follow \cite{Q} in reading $4z^3$, supplying $=1$ and taking $\epsilon$ to be a
+primitive cube root $\zeta$ of unity. This gives the diary equation
+$N(x+y\alpha+z\alpha^2)=1$ \cite[no.~137]{D}. In the order $(z,y,x)$
+it is preserved by $T$. I omit the origin as in \cite{Q}, write $r$ for $n$
+and sum in symmetric rows.
 
 \principalresult
 \begin{theorem}\label{eval}
-With the origin omitted,
+Symmetric rows, squares and discs on the punctured lattice give the same sum,
 \[
  S=\lim_{N\to\infty}\sum_{r=-N}^N\sum_{m\in\Z}'
        \frac{\zeta^r}{m^2+3r^2}
    =\frac{2\pi}{3\sqrt3}\log\frac{1+\alpha+\alpha^2}{3^{\frac{1}{4}}}.
 \]
-Squares and discs give the same limit.
 \end{theorem}
 \begin{proof}
-Pair opposite rows. The new weight is
+Pair opposite rows, replacing $\zeta^r$ by
 $w_r=\frac{1}{2}(\zeta^r+\zeta^{-r})$.
 \input{rows.tex}
-The partial sums of $2w_r$ from $r=1$ repeat $-1,-2,0$. Hence by
-partial summation any symmetric column is bounded in absolute value
-by $\frac{1}{m^2}+\frac{2}{m^2+3}$, dropping the first term at $m=0$.
-The same bound holds for denominators $(m^2+3r^2)^s$, $s\ge1$.
-Each column converges uniformly there by comparison with $\sum r^{-2}$.
-Dominated convergence in $m$ gives both the cutoff assertion and the
-limit as $s\downarrow1$.
+\smallskip
+\captionline{Each arc gives the combined weight of two opposite rows. The disc and the square preserve these pairs in each column. The middle row is counted once, with the origin omitted.}
+The sums $\sum_{r=1}^k 2w_r$ lie between $-2$ and $0$. For $s\ge1$ partial summation
+bounds each symmetric column with denominator $(m^2+3r^2)^s$ by
+$\frac{1}{m^2}+\frac2{m^2+3}$, omitting $\frac{1}{m^2}$ at $m=0$.
+Comparison with $\sum r^{-2}$ gives continuity in $s$. Dominated convergence
+in $m$ gives both cutoffs and the limit as $s\downarrow1$.
 
 Write $q=e^{-\frac{2\pi}{\sqrt3}}$, $P(u)=\prod_{k\ge1}(1-u^k)$ for $|u|<1$.
 Euler \cite[\S183]{E} gives for $r>0$
@@ -225,7 +233,7 @@ Euler \cite[\S183]{E} gives for $r>0$
  \sum_{m\in\Z}\frac{1}{m^2+3r^2}
  =\frac{\pi}{\sqrt3\,r}\frac{1+q^{3r}}{1-q^{3r}}.
 \]
-The middle row contributes $\frac{\pi^2}{3}$. Splitting the last fraction gives
+Adding $\frac{\pi^2}{3}$ for $r=0$ gives
 \[
  S=\frac{\pi^2}{3}+\frac{2\pi}{\sqrt3}\sum_{r\ge1}\frac{w_r}{r}
       +\frac{4\pi}{\sqrt3}\sum_{r\ge1}\frac{w_rq^{3r}}{r(1-q^{3r})}.
@@ -247,19 +255,15 @@ $y\mapsto\frac{1}{y}$. At $y=\frac{1}{\sqrt3}$,
 \begin{equation}\label{rec}
  P(q)=3^{\frac{1}{4}}q^{\frac{1}{12}}P(q^3).
 \end{equation}
-The factor $P(q^9)$ occurs in the first entry after separation of
-the exponents modulo three,
+Separate the exponents in the first entry modulo three,
 \[
  P(u)^3=\sum_{k\ge0}(-1)^k(2k+1)u^{\frac{k(k+1)}{2}}
  =1\textcolor{crimson}{-3u}+5u^3-7u^6\textcolor{crimson}{+9u^{10}}-\cdots .
 \]
-For $k=3j+1$ the exponent is
-$1+9\frac{j(j+1)}{2}$. Its coefficient is $-3(-1)^j(2j+1)$.
-Thus the terms of degree $1$ modulo three sum to $\textcolor{crimson}{-3uP(u^9)^3}$.
-
-All other exponents are divisible by three. Replacing $u$ by $\zeta u$
-therefore affects just this part. With
-$x=9q\bigl(\frac{P(q^9)}{P(q)}\bigr)^3$ we get
+Only $k=3j+1$ gives degree $1\bmod3$, namely $1+9\frac{j(j+1)}{2}$,
+with coefficient $-3(-1)^j(2j+1)$. These terms sum to
+$\textcolor{crimson}{-3uP(u^9)^3}$. All others have degree $0\bmod3$.
+Thus with $x=9q\bigl(\frac{P(q^9)}{P(q)}\bigr)^3$,
 \[
  \frac{P(\zeta^j q)^3}{P(q)^3}=1+\frac{1-\zeta^j}{3}x,\qquad
  \prod_{j=0}^2 P(\zeta^j q)=\frac{P(q^3)^4}{P(q^9)}.
@@ -271,9 +275,14 @@ and applying \eqref{rec} now gives
  1+x+\frac{x^2}{3}=\frac{P(q^3)^{12}}{P(q)^9P(q^9)^3}
      =\frac{1}{3x},\qquad\text{or}\qquad (1+x)^3=2.
 \]
-Thus $x=\alpha-1$. Cubing the argument of the logarithm in \eqref{prod}
-gives $3^{\frac{1}{4}}x$.
+Thus $x=\alpha-1$. The argument of the logarithm in \eqref{prod} cubes to $3^{\frac{1}{4}}x$.
 \end{proof}
+\endgroup
+
+Exponentiating Theorem~\ref{eval} and clearing the fourth root gives Gauss's fourth row,
+\[
+ 3\exp\left(\frac{6\sqrt3}{\pi}S\right)=\eps^4=46\alpha^2+58\alpha+73.
+\]
 
 Schering tentatively dates the two entries to 1808 \cite[p.~494]{III}.
 Gauss's diary for 23 December [1808] mentions the norm equation
@@ -281,7 +290,7 @@ Gauss's diary for 23 December [1808] mentions the norm equation
 In the notation of Borwein, Borwein and Garvan \cite[(2.1), Prop.~2.2, Thm.~2.3]{BBG},
 $a$ sums $q^{m^2+mn+n^2}$ over $\Z^2$, $b$ inserts the weight $\zeta^{m-n}$
 and $c$ shifts both indices by $\frac13$. Their products give
-$\frac{a(q)}{b(q)}=1+x$ and, by \eqref{rec}, $b(q)=c(q)$. The last cubic is $a^3=b^3+c^3$ at this nome.
+$\frac{a(q)}{b(q)}=1+x$ and, by \eqref{rec}, $b(q)=c(q)$. Thus $(1+x)^3=2$ is the specialization of $a^3=b^3+c^3$ at this nome.
 
 \section{The fourth root of three}
 The fourth root of three in Theorem~\ref{eval} comes from the columns $3\mid m$.
@@ -294,11 +303,11 @@ be the same sum with weight $\zeta^r$. For $\Re s>1$,
 Interchanging the variables gives $3^{-s}Z(s)$ on $3\mid m$ and scaling
 gives $3^{-2s}Z(s)$ on $3\mid m,r$. Weighting by $w_r$ gives the last term.
 
-For $3\nmid m$ put $\chi(m+rT)=\zeta^{r/m}$, with $T=\sqrt{-3}$ and $r/m$
+For $3\nmid m$ put $\chi(m+r\tau)=\zeta^{r/m}$, with $\tau=\sqrt{-3}$ and $r/m$
 taken modulo three. For $m\equiv-1$ this swaps conjugate weights.
-Since $T^2\equiv0\pmod3$, $\chi$ is multiplicative.
+Since $\tau^2\equiv0\pmod3$, $\chi$ is multiplicative.
 
-Put $\omega=\frac{T-1}{2}$ and $\mathcal O=\Z[\omega]$. The pairs
+Put $\omega=\frac{\tau-1}{2}$ and $\mathcal O=\Z[\omega]$. The pairs
 of like parity constitute $2\mathcal O$. Multiplication by $\omega$
 sends $(m,r)$ to $\bigl(-\frac{m+3r}{2},\frac{m-r}{2}\bigr)$,
 decreasing $\frac{r}{m}$ by one modulo three. These orbits cancel.
@@ -306,7 +315,7 @@ The remaining elements are $1\bmod 2\mathcal O$. Each ideal prime to
 $6$ has two such generators. Indeed $\mathcal O$ is principal, and among the
 three coefficients $b,a-b,-a$ of $\omega$ in the rotations of a generator
 $a+b\omega$ exactly one is even. Both signs remain.
-Also $N(m+rT)\equiv m^2\bmod3$.
+Also $N(m+r\tau)\equiv m^2\bmod3$.
 
 Put $z=p^{-s}$ for $p>3$. At an inert prime $p\equiv2\pmod3$ the factor is
 $(1-z^2)^{-1}$ and cubing is bijective modulo $p$. At a split prime the
@@ -321,23 +330,23 @@ are Eisenstein at $2,3$ respectively. Hence $\mathcal O_K=\Z[\alpha]$, both prim
 are totally ramified and the missing factors are $1$, proving \eqref{class}.
 The Minkowski bound $\frac{16\sqrt3}{3\pi}<3$ and the equality $(2)=(\alpha)^3$ give $h_K=1$.
 
-Write $W$ for the sum with weight $\zeta^m$. Then $2W(s)=(3^{1-s}-1)Z(s)$.
-Give the kernel the value $1$ at the origin for the moment. Subtracting its translate
-by one in the weighted index multiplies each enlarged sum by $1-\zeta^{-1}$.
-The differences
-are $O((m^2+3r^2)^{-\Re s-1/2})$ locally uniformly. Thus $S,W$ are holomorphic
-for $\Re s>\frac12$. Division gives $Z$ and $2\zeta_K=\zeta_\Q(S-3^{-s}W)$
-continues $\zeta_K$ meromorphically there.
+With weight $\zeta^m$ the sum is $W=(3^{1-s}-1)Z/2$. Give the kernel
+value $1$ at the origin temporarily. Subtracting its translate by one in
+the weighted index multiplies each enlarged sum by $1-\zeta^{-1}$. The
+differences are $O((m^2+3r^2)^{-\Re s-1/2})$ locally uniformly.
+Thus $S,W$ are holomorphic for $\Re s>\frac12$. Division gives $Z$
+and $2\zeta_K=\zeta_\Q(S-3^{-s}W)$ continues $\zeta_K$ there.
 
 Counting points in $m^2+3r^2\le X$ gives $\frac{\pi X}{\sqrt3}+O(\sqrt X)$,
-so $\operatorname{Res}_{s=1}Z(s)=\frac{\pi}{\sqrt3}$.
+so $\operatorname{Res}_{s=1}Z(s)=\frac{\pi}{\sqrt3}$ and $W(1)=-\frac{\pi}{2\sqrt3}\log3$.
 The coefficient of $Z$ in \eqref{class} vanishes at $1$ with derivative
 $-\frac16\log3$. The class number formula \cite[VI, Cor.~2.12]{M} and Theorem~\ref{eval} give
 \[
  \operatorname{Res}_{s=1}\zeta_K(s)=\frac{\pi R_K}{3\sqrt3},\qquad
  R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log3=\log\eps .
 \]
-Thus $\eps$ is fundamental. The other weight gives $W(1)=-\frac{\pi}{2\sqrt3}\log3$.
+Thus $\eps$ is fundamental. Since $N(-1)=-1$, the integral solutions in \S5 form
+a single orbit $(z,y,x)=T^j(0,0,1)$, each occurring once as $j$ runs through $\Z$.
 
 \section{Cyclic averaging and the joint error curve}
 Averaging $\delta$ over the cyclic permutations of $C,\nu B,\nu^2A$ gives

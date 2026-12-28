@@ -13,8 +13,8 @@ rl_config.useA85 = 0
 ink = "#212429"
 slate = "#51595F"
 guide = "#8B9398"
-teal = "#00796E"
-wash = "#DEF0EB"
+crimson = "#991F37"
+wash = "#F6E8EB"
 light = "#EEF0F1"
 white = "#FFFFFF"
 
@@ -112,7 +112,7 @@ def paired():
     for place in [domain,disk]:
         def rim(t):return place(cmath.exp(1j*t))
         line([rim(t) for t in span(2*pi/3,2*pi,280)],ink,1.02)
-        line([rim(t) for t in span(0,2*pi/3,140)],teal,2.38)
+        line([rim(t) for t in span(0,2*pi/3,140)],crimson,2.38)
         for t in (0,2*pi/3,4*pi/3):dot(rim(t),2.13)
         trace=[place(complex(*p)) for p in path]
         line(trace,ink,.91)
@@ -134,18 +134,18 @@ def simplex():
     for x in (43,111):line([(x,13),(x,121)],ink,1.08)
     line([(43,67),(77,67)],guide,.69,[2,2.7])
     line([(43,strip_start),(77,strip_start)],guide,.69,[2,2.7])
-    line([(43,strip_start),(43,67)],teal,2.75)
+    line([(43,strip_start),(43,67)],crimson,2.75)
     for y in (67,strip_start): line([(39.9,y),(46.1,y)],ink,.91)
     link((148,67),(200,67))
     # In probability coordinates the side opposite e1 is also vertical.
     e2,e3,e1=(239,121),(239,13),(341,67)
-    line([e1,e2,e3,e1],ink,1.05,fill="#F4F7F6")
+    line([e1,e2,e3,e1],ink,1.05,fill="#F7F6F6")
     for p in (e1,e2,e3):dot(p,2.05)
     for x,extent,y0 in ((77,54,strip_start),(290,27,67-dy)):
         line([(x,67-extent),(x,67+extent)],slate,.77,[2.1,2.7])
-        arrow((x,y0),(x,67),teal,1.65,.71,6.05)
-        open_dot((x,y0),2.46,teal)
-        dot((x,67),2.89,teal)
+        arrow((x,y0),(x,67),crimson,1.65,.71,6.05)
+        open_dot((x,y0),2.46,crimson)
+        dot((x,67),2.89,crimson)
     finish()
 
 def chords():
@@ -159,7 +159,7 @@ def chords():
             ((128,17),(90,4),(53,18)),
             ((10,34),(-3,95),a))
     line(rim,ink,1.03)
-    line(arc,teal,2.22)
+    line(arc,crimson,2.22)
     for p in (a,b):dot(p)
     # Tilt the edge very slightly so that its orientation is unambiguous.
     x,Y=(64,73),(110,73)
@@ -179,10 +179,10 @@ def chords():
                    for (x1,y1),(x2,y2) in zip(polygon,polygon[1:]))%2
     assert inside(x,arc+rim) and all(inside(p,arc+rim) for p in path[:-1])
     line(path,slate,.91)
-    arrow(x,Y,teal,1.84,.39,6.5)
+    arrow(x,Y,crimson,1.84,.39,6.5)
     dot(x,2.55)
     dot(z,2.15)
-    open_dot(Y,2.55,teal)
+    open_dot(Y,2.55,crimson)
     open_dot(top,2.48)
     # Positive orientation. The third step cuts off one vertex.
     D=[(230,81),(258,32),(333,32),(361,81),(333,130),(258,130),(230,81)]
@@ -195,9 +195,9 @@ def chords():
         assert abs(hypot(start[0]-end[0],start[1]-end[1])-r)<1e-8
         assert inside(start,D)-inside(end,D)==score
         if score==0:assert inside(mix(start,end,.5),D)
-        arrow(start,end,teal,1.72,position,6.74)
+        arrow(start,end,crimson,1.72,position,6.74)
         dot(start,2.04)
-        open_dot(end,2.19,teal)
+        open_dot(end,2.19,crimson)
     finish()
 
 def scales():
@@ -209,8 +209,8 @@ def scales():
     ring(z,31,ink,.87,wash)
     for radius,theta in ((31,2.10),(59,.23)):
         q=pair(centre+radius*cmath.exp(1j*theta))
-        arrow(z,q,teal,1.48,.68,5.75)
-        open_dot(q,2.21,teal)
+        arrow(z,q,crimson,1.48,.68,5.75)
+        open_dot(q,2.21,crimson)
     dot(z,2.55)
     finish()
 
@@ -228,9 +228,9 @@ def crosscuts():
     panel(top+east[::-1]+low[::-1]+west[::-1],light)
     line([rim(t) for t in span(0,2*pi,360)],ink,1)
     for cut in (top,low):line(cut,ink,1.14)
-    line([rim(pi),rim(0)],teal,2.1)
+    line([rim(pi),rim(0)],crimson,2.1)
     for t in (pi/2,-pi/2):dot(rim(t),2.1)
-    for t in (pi,0):dot(rim(t),2.4,teal)
+    for t in (pi,0):dot(rim(t),2.4,crimson)
     p=(84,77)
     trace=bez(p,((82,88),(95,97),(105,91)),((117,84),(124,94),(133,96)))
     assert all(70<y<104 for x,y in trace)
@@ -239,12 +239,12 @@ def crosscuts():
     open_dot(p,2.7)
 
     left,right=237,365
-    for y,c in [(24,ink),(57,ink),(90,teal)]:
-        panel([(left,y-7),(right,y-7),(right,y+7),(left,y+7)],wash if c==teal else light)
-        line([(left,y),(right,y)],c,1.98 if c==teal else 1.1)
+    for y,c in [(24,ink),(57,ink),(90,crimson)]:
+        panel([(left,y-7),(right,y-7),(right,y+7),(left,y+7)],wash if c==crimson else light)
+        line([(left,y),(right,y)],c,1.98 if c==crimson else 1.1)
     for x in (left,right):
         line([(x,4),(x,150)],ink,1.06)
-        dot((x,90),2.4,teal)
+        dot((x,90),2.4,crimson)
     for x in (283,319):line([(x,98),(x,150)],guide,.67,[3,2.8])
     start=(301,90)
     path=bez(start,((302,103),(285,107),(299,117)),((314,127),(301,133),(301,149)))
@@ -312,10 +312,10 @@ def circle_walk():
         if j<3:ring(place(w),radius,guide,.81)
     assert max(abs(forward(w)) for w in chain)<1
     assert abs(forward(Q)-cis(angle))<1e-8
-    line([place(z) for z in chain[:4]],teal,1.58)
-    line([place(z) for z in chain[3:]+[Q]],teal,1.52,[.33,2.88])
+    line([place(z) for z in chain[:4]],crimson,1.58)
+    line([place(z) for z in chain[3:]+[Q]],crimson,1.52,[.33,2.88])
     for z in chain[:4]:dot(place(z),2.1 if z else 2.45,ink)
-    dot(place(Q),2.85,teal)
+    dot(place(Q),2.85,crimson)
 
     link((145,60),(166,60))
     s,W=disk(0j),disk(cis(angle))
@@ -323,8 +323,8 @@ def circle_walk():
     panel(cap,wash)
     line(cap[1:],ink,.76)
     line([s,disk(1)],slate,.73,[2.8,2.35])
-    line([s,W],teal,1.94)
-    dot(s,2.48);dot(W,2.87,teal)
+    line([s,W],crimson,1.94)
+    dot(s,2.48);dot(W,2.87,crimson)
 
     lo,hi=305,414
     for x in (lo,hi):line([(x,6),(x,118)],ink,1.07)
@@ -334,11 +334,11 @@ def circle_walk():
     r=2*(hi-first[0])/3
     second=pair(complex(*first)+r*cis(113*d))
     ring(start,radius,ink,1.03)
-    ring(first,r,teal,.99,dash=[3,2.35])
-    line([start,first],teal,1.94)
+    ring(first,r,crimson,.99,dash=[3,2.35])
+    line([start,first],crimson,1.94)
     line([first,second],ink,1.02)
     dot(start,2.45)
-    dot(first,2.84,teal)
+    dot(first,2.84,crimson)
     dot(second,2.1)
     finish()
 
@@ -366,14 +366,14 @@ def rank():
     arc=[rim(t) for t in span(-pi/2,a,210)]
     rest=[rim(t) for t in span(a,3*pi/2,360)]
     line(rest,ink,1.04)
-    line(arc,teal,2.47)
+    line(arc,crimson,2.47)
     for z in (-1j,1j):dot(domain(z),2.28)
-    dot(domain(disk(cut)),2.84,teal)
+    dot(domain(disk(cut)),2.84,crimson)
     wall=strip(cut)
     line([(247,3),(247,118)],ink,1.04)
     line([wall,(351,118)],ink,1.04)
-    line([(351,3),wall],teal,2.47)
-    dot(wall,2.84,teal)
+    line([(351,3),wall],crimson,2.47)
+    dot(wall,2.84,crimson)
     link((175,58),(220,58))
     # Smooth schematic trace in the strip and its pointwise image in the domain.
     chain=bez(strip(start),((302,33),(319,60),(324,39)),((328,25),(340,39),strip(hit)))

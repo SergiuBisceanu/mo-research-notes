@@ -12,9 +12,9 @@
 \geometry{paperwidth=7.50in,paperheight=10.85in,top=.68in,bottom=.75in,
           footskip=24pt,left=.83in,right=.75in}
 \definecolor{crimson}{HTML}{991F37}
-\definecolor{blueink}{HTML}{155694}
+\definecolor{markink}{HTML}{006C62}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson,
-  pdftitle={The Riemann mapping theorem from three exit probabilities},pdfauthor={Sergiu Alexandru Bîsceanu},
+  pdftitle={Brownian exit probabilities and the Riemann mapping theorem},pdfauthor={Sergiu Alexandru Bîsceanu},
   pdfsubject={Brownian exit coordinates, signed crossings and boundary order},
   pdfkeywords={Riemann mapping theorem, Brownian motion, harmonic measure, Jordan domains}}
 \let\plainbend\BourbakiBend
@@ -31,86 +31,89 @@
 \newcommand{\captext}[1]{\par{\small\centering #1\par}\medskip}
 \newcommand{\fig}[1]{\par\smallskip{\centering #1\par}\smallskip}
 \newcommand{\pairedplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{11.8}{13}\selectfont]
+\begin{tikzpicture}[graph plate,font=\fontsize{11.35}{13}\selectfont]
 \node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=305pt]{paired.pdf}};
-\node at (48,43) {$x$};
-\node at (213,39) {$y$};
-\node at (115,57) {$1$};
-\node at (35,103) {$\omega$};
-\node at (33,14) {$\omega^2$};
-\node at (266,24) {$z_1$};
-\node at (204,83) {$z_2$};
-\node at (229,9) {$z_3$};
-\node at (40,65) {$\mathbb D$};
-\node at (267,70) {$\Omega$};
-\node at (149,70) {$F$};
+\node at (44,35) {$y$};
+\node at (98,69) {$\Omega$};
+\node at (115,31) {$z_1$};
+\node at (38,89) {$z_2$};
+\node at (57,6) {$z_3$};
+\node at (158,66) {$F$};
+\node at (212,37) {$x$};
+\node at (258,55) {$\mathbb D$};
+\node at (287,55) {$1$};
+\node at (208,101) {$\omega$};
+\node at (206,11) {$\omega^2$};
 \end{tikzpicture}}
+
+\newcommand{\simplexplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=395pt]{simplex.pdf}};
+\node at (31,99) {$2$};
+\node at (31,20) {$3$};
+\node at (26,39.8) {$-h$};
+\node[markink] at (89,53) {$h$};
+\node at (123,67) {$1$};
+\node at (31,67) {$0$};
+\node at (77,5) {$u$};
+\node at (174,82) {exit law};
+\node[anchor=west] at (345,67) {$(1,0,0)$};
+\node[anchor=east] at (233,121) {$(0,1,0)$};
+\node[anchor=east] at (233,13) {$(0,0,1)$};
+\end{tikzpicture}}
+
+\newcommand{\chordsplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11.7}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=392pt]{chords.pdf}};
+\node[markink] at (66,147) {$A$};
+\node at (56,65) {$x$};
+\node at (122,68) {$Y$};
+\node at (101,125) {$b$};
+\node at (91,25) {$a$};
+\node at (71,95) {$P$};
+\node at (79,82) {$z$};
+\node at (97,63) {$\rho$};
+\node at (115,148) {$X$};
+\node at (295,78) {$D$};
+\node at (268,145) {$+1$};
+\node at (373,109) {$-1$};
+\node at (217,81) {$0$};
+\end{tikzpicture}}
+
+\newcommand{\scaleplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=158pt]{scale.pdf}};
+\node at (72,57) {$z$};
+\node at (59,81) {$\rho$};
+\node at (114,66) {$r$};
+\node at (55,109) {$\xi_\rho$};
+\node at (146,84) {$\xi_r$};
+\end{tikzpicture}}
+
+\newcommand{\walkplate}{%
+\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=432pt]{walk.pdf}};
+\node at (58,41) {$y$};
+\node at (36,66) {$U$};
+\node at (130,100) {$Q$};
+\node at (156,71) {$H$};
+\node at (222,51) {$s$};
+\node at (252,70) {$\theta$};
+\node at (258,52) {$R$};
+\node at (267,105) {$W$};
+\node at (329,102) {$S$};
+\node at (352,36) {$s$};
+\node at (394,73) {$W$};
+\end{tikzpicture}}
+
 \newcommand{\orderplate}{%
 \begin{tikzpicture}[graph plate,font=\fontsize{11.2}{13}\selectfont]
 \node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=400pt]{crosscuts.pdf}};
 \node at (99,3) {$z_1$}; \node at (99,152) {$z_2$};
-\node at (10,87) {$C$}; \node at (190,90) {$A$};
-\node at (52,90) {$R$};
-\node[blueink] at (86,61) {$p$};
-\node[blueink] at (291,76) {$H(p)$};
-\end{tikzpicture}}
-\newcommand{\simplexplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
-\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=395pt]{simplex.pdf}};
-\node at (10,96) {$2$};
-\node at (10,22) {$3$};
-\node[blueink] at (8,37) {$-h$};
-\node[blueink] at (71,54) {$h$};
-\node at (110,72) {$1$};
-\node at (13,63) {$0$};
-\node at (59,8) {$u$};
-\node at (144,84) {exit law};
-\node at (370,45) {$e_1$};
-\node at (276,132) {$e_2$};
-\node at (174,33) {$e_3$};
-\node at (268,3) {$0$};
-\end{tikzpicture}}
-\newcommand{\chordsplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{12}{13}\selectfont]
-\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=392pt]{chords.pdf}};
-\node[crimson] at (82,151) {$A$};
-\node at (56,55) {$x$};
-\node at (114,70) {$Y$};
-\node at (52,122) {$b$};
-\node at (114,32) {$a$};
-\node at (67,49) {$P$};
-\node at (72,77) {$z$};
-\node[blueink] at (94,58) {$\rho$};
-\node[crimson] at (107,149) {$X$};
-\node at (308,80) {$D$};
-\node at (269,144) {$+1$};
-\node at (373,102) {$-1$};
-\node at (219,45) {$0$};
-\end{tikzpicture}}
-\newcommand{\scaleplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
-\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=158pt]{scale.pdf}};
-\node at (70,54) {$z$};
-\node[blueink] at (88,88) {$\rho$};
-\node[crimson] at (116,50) {$r$};
-\node[blueink] at (77,112) {$\xi_\rho$};
-\node[crimson] at (147,61) {$\xi_r$};
-\end{tikzpicture}}
-\newcommand{\walkplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
-\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=432pt]{walk.pdf}};
-\node at (56,41) {$y$};
-\node at (36,66) {$U$};
-\node[crimson] at (129,100) {$Q$};
-\node at (157,71) {$H$};
-\node at (222,51) {$s$};
-\node at (253,71) {$\theta$};
-\node at (258,52) {$R$};
-\node[crimson] at (267,105) {$W$};
-\node at (331,99) {$S$};
-\node at (353,36) {$s$};
-\node[crimson] at (394,73) {$W$};
-\node at (425,88) {$Z$};
+\node at (11,77) {$C$}; \node at (187,77) {$A$};
+\node at (54,93) {$R$};
+\node at (84,64) {$p$};
+\node at (301,77) {$H(p)$};
 \end{tikzpicture}}
 \newcommand{\area}{\lvert\Omega\rvert}
 \newcommand{\proofend}{\unskip\nobreak\hfill\penalty50\hskip.8em\hbox{$\square$}}
@@ -120,12 +123,12 @@
 \node at (76,4) {$z_1$}; \node at (83,117) {$z_2$};
 \node at (85,68) {$o$}; \node at (299,68) {$H(o)$};
 \node at (198,73) {$H$};
-\node[crimson] at (154,101) {$b$};
-\node[crimson,anchor=west] at (356,74) {$\psi(b)$};
-\node[blueink] at (141,16) {$X'$};
-\node[blueink,anchor=west] at (356,29) {$Z'$};
+\node[markink] at (154,101) {$b$};
+\node[markink,anchor=west] at (356,74) {$\psi(b)$};
+\node at (141,16) {$X'$};
+\node[anchor=west] at (356,29) {$Z'$};
 \end{tikzpicture}}
-\title{The Riemann mapping theorem from three exit probabilities}
+\title{Brownian exit probabilities and the Riemann mapping theorem}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
@@ -159,22 +162,23 @@ $p_j(x)=q_j(y)$ for all three arcs. The map $F\colon y\mapsto x$ is a
 conformal bijection onto $\D$ and extends to a homeomorphism of the
 closures taking each mark to its counterpart.}
 
-\fig{\resizebox{.685\linewidth}{!}{\pairedplate}}
-\captext{When $x=F(y)$, the red arcs have the same exit probability.}
+\fig{\resizebox{.729\linewidth}{!}{\pairedplate}}
+\captext{When $x=F(y)$, the marked arcs have the same exit probability.}
 \noindent
-We shall match both domains to the strip $S=\{u+\ii v:0<u<1\}$.
-Take the right wall for the first arc and the upper and lower halves
-of the left wall for the other two. The first probability is $u$ by
-optional stopping.
-\fig{\resizebox{.815\linewidth}{!}{\simplexplate}}
-\captext{Raising the starting point transfers probability from the third arc to the second.}
+We compare both domains with the strip $S=\{u+\ii v:0<u<1\}$.
+Number its boundary arcs as shown. By optional stopping the
+probability of exit on the right is $u$.
+
+The exit probabilities $(a,b,c)$ are nonnegative and sum to one.
+Thus $(a,b,c)$ is a weighted average of the vertices of the triangle below.
+\fig{\resizebox{.84\linewidth}{!}{\simplexplate}}
+\captext{At fixed $u$, increasing the height moves $(u,t,1-u-t)$ up the dashed segment.}
 \noindent
-Translate a Brownian path upwards by $h$. It hits the same wall at
-the same time, $h$ higher. The second arc gains precisely those exits
-that fell on the blue interval $(-h,0)$ of the left wall. Every open
-interval has positive probability and a point has none. Thus at fixed
-$u$ the second probability increases continuously and strictly from
-$0$ to $1-u$. Every positive triple of sum one occurs exactly once.
+Shift a Brownian path up by $h$. It hits the same wall $h$ higher.
+Only exits on $(-h,0)$ change arcs, from $3$ to $2$. Every open
+interval has positive mass and points have none, so the second
+probability $t$ increases continuously and strictly from $0$ to $1-u$.
+Each interior point of the triangle thus determines a unique start in $S$.
 \newpage
 \noindent
 Set $z_3$ aside. The first arc $A$, from $z_1$ to $z_2$, will give us
@@ -192,7 +196,7 @@ of $P$ by the \emph{straight segment} $xY$, with sign $+1$ from left
 to right and $-1$ in reverse. Set the count $N_r(P)$ equal to zero
 if $X\notin A$ or the closed disk fails to lie in $\Omega$.
 \fig{\resizebox{.86\linewidth}{!}{\chordsplate}}
-\captext{The step $xY$ crosses $P$ once from left to right. At the corner of $D$ the crossings cancel.}
+\captext{The step $xY$ contributes $+1$. The two crossings at the corner of $D$ cancel.}
 \claim{There is a function $v$ on $\Omega$, unique up to an additive constant,
 such that for every $P$ as above and all sufficiently small $r>0$,
 \[
@@ -336,21 +340,22 @@ Since points are polar, we can take all endpoints distinct.
 
 Each joined path contains a simple arc from $C$ to $A$, a \emph{crosscut}.
 The cuts are disjoint since their images lie in disjoint bands. Thus
-they meet $A$ and $C$ in opposite orders. The middle cut, shown in
-red, lies in the region $R$ between the other two.
+they meet $A$ and $C$ in opposite orders. The middle cut lies in the
+region $R$ between the other two.
 
-Suppose the red cut maps into the highest band. Start a new motion at $p$ on this cut.
-\fig{\resizebox{.922\linewidth}{!}{\orderplate}}
-\captext{If the red band were highest, the blue path could stay in $R$ while its image rose to any height.}
+Suppose this cut maps into the highest band. Start a new motion at
+$p$ on the cut.
+\fig{\resizebox{.86\linewidth}{!}{\orderplate}}
+\captext{If the middle cut mapped highest, the path could stay in $R$ while its image rose to any height.}
 \noindent
 From $H(p)$ the image could climb as high as we please in the
-vertical tube. The tube misses both black bands, so the blue path
-can cross neither black cut. It must stay in $R$, with $u$ in a
-fixed closed interval $I\subset(0,1)$.
+vertical tube. The tube misses both lower bands, so the path can
+cross neither outer cut. It must stay in $R$, with $u$ in a fixed
+closed interval $I\subset(0,1)$.
 
 Since $\overline R$ meets the boundary only where $u=0$ or $1$,
 this confines the path to a compact subset of $\Omega$, where $v$
-is bounded. A descent rules out the red band lying lowest.\proofend
+is bounded. A descent excludes the lowest band as well.\proofend
 
 \medskip
 \noindent
@@ -370,7 +375,7 @@ $\psi(b)$ on its wall by the rule
 \]
 \newpage
 \fig{\resizebox{.865\linewidth}{!}{\rankplate}}
-\captext{Move $\psi(b)$ up the wall until the red arc and the red half-line have equal exit probability.}
+\captext{Move $\psi(b)$ up the wall until the marked arc and half-line have equal exit probability.}
 \noindent
 Each arc and its wall have equal mass. Both laws have full support
 and no atoms, so the match is a homeomorphism. For an independent

@@ -1,4 +1,4 @@
-# The Riemann mapping theorem from three exit probabilities
+# Brownian exit probabilities and the Riemann mapping theorem
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [MathOverflow question](https://mathoverflow.net/questions/515949) · [Lean imports](../../BrownianGeometry.lean)
 
@@ -64,6 +64,6 @@ make replay-brownian-geometry
 
 The first drawing follows [@nihilunbounded’s sketch](https://x.com/nihilunbounded/status/2109322783071338606), which prompted the MathOverflow question. The figures in this edition are original vector drawings. Run `python3 diagrams.py` in [figures](figures/) with ReportLab installed to regenerate them. The labels are set in [the paper](paper.tex).
 
-On page 3 the first two panels show a single path in two coordinate systems. The [drawing code](figures/diagrams.py) uses an explicit conformal map to place the two traces and checks the first contacts. The proof of the first-contact law works before an inverse is available.
+The curves representing Brownian paths are schematic. On pages 1 and 5, each pair of traces comes from a single curve drawn in two coordinates. The [drawing code](figures/diagrams.py) uses explicit maps to place the marks. Those maps play no part in the proof.
 
-Page 4 illustrates the order ruled out in the proof. If the middle cut mapped highest, the blue path could stay between the black cuts while its image climbed to any height. On page 5 the two blue traces show a single path in the two coordinates. The function `rank` maps the vertices of the strip path into a deformed disk. Only the drawing uses this explicit map.
+Page 2 shows the straight step from the starting point to the first circle hit, then the continuation to the boundary. On page 3 only the stops and the chords joining them are shown. The code checks the first three stopping circles and the correspondence of the two marked hits. The order on page 4 is the one the proof rules out.

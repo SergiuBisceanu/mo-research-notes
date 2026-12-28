@@ -2,7 +2,7 @@
 
 The links below lead to the Lean statements behind each paper. The [original audit](Audit.lean) and [companion audit](FurtherAudit.lean) list the selected declarations and check their axioms. The [Brownian geometry](checks/brownian-geometry/Audit.lean), [Gauss](checks/gauss/Audit.lean) and [short presentations](checks/short-groups/Audit.lean) audits check every declaration in their respective libraries.
 
-### The Riemann mapping theorem from three exit probabilities
+### Brownian exit probabilities and the Riemann mapping theorem
 
 [Paper](papers/brownian-geometry/paper.pdf) · [MathOverflow question](https://mathoverflow.net/questions/515949) · [Proof by page](papers/brownian-geometry/PROOFS.md) · [Lean imports](BrownianGeometry.lean) · [Audit](checks/brownian-geometry/Audit.lean) · [Kernel replay](checks/brownian-geometry/Replay.lean) · [Transcript](checks/brownian-geometry/replay.txt)
 

@@ -1,5 +1,5 @@
 """Original vector artwork for the exit probability proof. Requires Python and ReportLab."""
-from math import sin,cos,pi
+from math import sin,cos,pi,atan,tan,log,exp
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab import rl_config
@@ -104,6 +104,7 @@ def paired():
         bridge(path[-1],q,.118,6)
     def omega(z):
         return z/(1+.18j*z-.388*circle(-1.06)*z*z)
+    assert all(abs(q)<1 for q in path[:-1]) and abs(abs(path[-1])-1)<1e-10
     for k in (0,1):
         def place(z):
             v=64+58j+42*z if k==0 else 229+53j+34*omega(z)
@@ -115,7 +116,7 @@ def paired():
         flow(arc,1.6,wine)
         tip(arc,.785,7,wine)
         for t in (0,2*pi/3,4*pi/3):dot(p(t),2.13,ink)
-        line([place(z) for z in path],ink,.77)
+        line([place(z) for z in path],gray,.76)
         dot(place(path[0]),2.67,ink)
         dot(place(path[-1]),3.07,wine)
     edge=curve((173,55),(159,61),(139,61),(125,55))
@@ -139,11 +140,19 @@ def simplex():
     line([S(0,0),S(1,0)],gray,.64,[3,2.2])
     arm(S(0,1.10),S(0,-1.10),ink,1.48,.29,6)
     arm(S(1,-1.10),S(1,1.10),ink,1.48,.70,6)
-    for u in (.167,.333,.667,.833):
-        arm(S(u,-1),S(u,1),gray,.64,.76,4.7)
-    arm(S(.5,-1.06),S(.5,1.06),blue,1.62,.71,6.7)
-    dot(S(.5,0),2.85,blue)
-    dot(S(0,0),2.31,ink)
+    for u in (.226,.774):
+        arm(S(u,-1),S(u,1),gray,.7,.76,4.9)
+    # Translate from height -h to zero. The highlighted portion of the
+    # wall consists of precisely the exits changing arcs in the coupling.
+    h=.55
+    line([S(.5,-1.06),S(.5,1.06)],blue,.88)
+    line([S(0,-h),S(.5,-h)],blue,.66,[2,2])
+    line([S(0,0),S(0,-h)],blue,2.4)
+    line([(21,63-47*h),(29,63-47*h)],blue,.91)
+    arm(S(.5,-h),S(.5,0),blue,1.96,.6,6.8)
+    dot(S(.5,-h),2.65,white,blue)
+    dot(S(.5,0),2.98,blue)
+    dot(S(0,0),2.38,ink)
     g=curve((119,62),(135,68),(155,68),(171,62))
     flow(g,1.04);tip(g,.96,7.05)
     o,x,y,z=(268,14),(357,46),(276,122),(187,33)
@@ -153,12 +162,17 @@ def simplex():
     def pt(u,v):return lerp(lerp(z,y,v),x,u)
     line([lerp(o,y,.237),y],steel,.75,[3,2.1])
     line([pt(0,.5),pt(1,.5)],gray,.64,[3,2.2])
-    for u in (.167,.333,.667,.833):
-        arm(pt(u,0),pt(u,1),gray,.65,.76,4.4)
+    for u in (.226,.774):
+        arm(pt(u,0),pt(u,1),gray,.72,.76,4.6)
     for a,b in [(x,y),(y,z),(z,x)]:stroke(a,b,1.28)
     for p in (x,y,z):dot(p,2.14,ink,ink)
-    arm(pt(.5,0),pt(.5,1),blue,1.62,.74,6.3)
-    dot(pt(.5,.5),2.8,blue)
+    # The conditional fraction on the upper part of the left wall at u=1/2.
+    # This formula and the quantile below are used solely to draw the plates.
+    t=2*atan(exp(-pi*h))/pi
+    line([pt(.5,0),pt(.5,1)],blue,.9)
+    arm(pt(.5,t),pt(.5,.5),blue,1.98,.59,6.7)
+    dot(pt(.5,t),2.65,white,blue)
+    dot(pt(.5,.5),3.01,blue)
     C.showPage();C.save()
 
 simplex()
@@ -180,43 +194,63 @@ def xy(o,r,t):return add(o,(r*cos(t),r*sin(t)))
 def mathdist(p,q):return ((p[0]-q[0])**2+(p[1]-q[1])**2)**.5
 def chords():
     new("chords",392,158)
-    segs=[((26,116),(55,134),(65,144),(98,139)),((98,139),(117,134),(140,134),(156,117)),
+    segs=[((22,116),(51,137),(65,143),(98,139)),((98,139),(117,136),(144,133),(156,117)),
          ((156,117),(186,92),(142,76),(161,47)),((161,47),(173,21),(123,29),(100,14)),
-         ((100,14),(65,-1),(58,29),(27,29)),((27,29),(5,30),(6,60),(20,77)),
-         ((20,77),(30,91),(1,99),(26,116))]
+         ((100,14),(63,-2),(54,27),(22,28)),((22,28),(1,29),(3,58),(14,76)),
+         ((14,76),(22,90),(-5,99),(22,116))]
     rim=[curve(*seg,78) for seg in segs]
     for j,path in enumerate(rim):
         flow(path,1.85 if j<2 else 1.1,wine if j<2 else ink)
     for p in [segs[0][0],segs[1][-1]]:dot(p,2,ink)
-    pts=[(95,32),(76,62),(85,94),(70,107)]
-    for p,q in zip(pts,pts[1:]):stroke(p,q,1.14)
-    arm(pts[0],pts[1],ink,1.12,.53,6)
-    x=(64,65);y=(97,82);r=mathdist(x,y)
-    line([xy(x,r,t) for t in span(0,2*pi,180)],gray,.77,[3,2.4])
-    P=trace([x,(52,73),(63,88),(72,79),(85,79),(89,85),y],56,2.3)
+    pts=[(102,29),(77,54),(83,96),(61,115)]
+    for p,q in zip(pts,pts[1:]):stroke(p,q,1.24)
+    arm(pts[0],pts[1],ink,1.16,.62,6.52)
+    x=(62,66);y=(102,76);r=mathdist(x,y)
+    line([xy(x,r,t) for t in span(0,2*pi,180)],gray,.76,[3,2.4])
+    P=trace([x,(42,72),(50,84),(41,91),(60,97),(70,88),(87,87),(94,83),y],74,2.27)
     for j,p in enumerate(P[:-1]):
         d=mathdist(p,x)
         if d>=r-.6:P[j]=lerp(x,p,(r-.63)/d)
-    Q=trace([y,(119,86),(110,108),(125,119),(104,126),(98,139)],58,2.65)
-    line(P,ink,.68);line(Q,ink,.68)
+    Q=trace([y,(119,86),(110,108),(125,119),(104,126),(98,139)],81,2.65)
+    border=[p for arc in rim for p in arc]
+    def interior(q):
+        a,b=q
+        return sum((y1>b)!=(y2>b) and a<x1+(b-y1)*(x2-x1)/(y2-y1)
+                   for (x1,y1),(x2,y2) in zip(border,border[1:]))%2
+    assert min(mathdist(p,x) for p in border)>r+1 and interior(x)
+    assert max(mathdist(p,x) for p in P[:-1])<r
+    assert all(interior(p) for p in Q[:-1]) and Q[-1]==border[78]
+    line(P,gray,.72);line(Q,gray,.74)
     line([x,y],white,3.8)
-    arm(x,y,wine,2,.81,6.25)
-    for q in (pts[0],pts[-1]):dot(q,1.85,ink)
-    dot(x,2.41,ink);dot(y,2.55,wine);dot(Q[-1],2.42,wine)
-    D=[(240,51),(293,19),(359,49),(344,112),(273,123),(240,51)]
+    arm(x,y,wine,2.14,.216,6.62)
+    # Mark the point where the retained step meets the middle edge of P.
+    def cross(a,b):return a[0]*b[1]-a[1]*b[0]
+    edge=add(pts[2],mul(pts[1],-1))
+    ratio=cross(add(pts[1],mul(x,-1)),edge)/cross(add(y,mul(x,-1)),edge)
+    z=lerp(x,y,ratio)
+    assert .40<ratio<.50 and cross(add(y,mul(x,-1)),edge)>0
+    dot(z,2.1,ink)
+    n=unit((y[1]-x[1],x[0]-y[0]))
+    line([add(z,mul(n,6.5)),add(y,mul(n,6.5))],blue,.8)
+    for p in (z,y):line([add(p,mul(n,4.35)),add(p,mul(n,8.65))],blue,.79)
+    for q in (pts[0],pts[-1]):dot(q,1.96,ink)
+    dot(x,2.55,ink);dot(y,2.74,wine);dot(Q[-1],2.65,wine)
+    D=[(232,46),(300,17),(359,49),(344,112),(266,116),(232,46)]
     for i,(p,q) in enumerate(zip(D,D[1:])):
         arm(p,q,ink,1.22,[.69,.49,.33,.32,.50][i],6)
-    for a,d in [((288,98),(-17,38)),((375,83),(-41,-7)),((239,72),(16,-36))]:
+    # Counterclockwise polygon. All three steps have length r.
+    for a,d,loc in [((298,94),(-17,38),.27),((375,87),(-41,-7),.24),
+                    ((236.1,66.1),(1,-3**.5),.45)]:
         end=add(a,mul(unit(d),r))
-        arm(a,end,wine,1.85,.51,6.5)
-        dot(a,1.83,ink)
-        dot(end,2.18,wine)
+        arm(a,end,wine,1.98,loc,6.92)
+        dot(a,2.04,ink)
+        dot(end,2.35,wine)
     C.showPage();C.save()
 
 chords()
 
 def scales():
-    new("scale",390,142)
+    new("scale",158,142)
     o=(76,69)
     for r in (60,30):
         pts=[xy(o,r,t) for t in span(0,2*pi,262)]
@@ -231,30 +265,6 @@ def scales():
         arm(o,end,col,1.55,.68,5.8)
         dot(end,2.17,col)
     dot(o,1.85,ink,ink)
-    # A strip of possible starting points, with the right normal drawn at the far end.
-    p=(248,84);q=(354,84);step=(46,51)
-    f=add(p,mul(step,-1));g=add(q,mul(step,-1))
-    face([p,q,g,f],pale)
-    for a,b in [(f,p),(g,q),(f,g)]: stroke(a,b,.9,gray)
-    arm(p,q,ink,1.4,.28)
-    arm(q,(354,44),ink,.89,.92)
-    line([(343,84),(343,73),(354,73)],ink,.6)
-    z=(294,84);a=add(z,mul(step,-.72));b=add(a,step)
-    arm(a,b,wine,1.92,.45,6.9)
-    for k in (a,b): dot(k,2.24,wine)
-    dot(z,1.91,ink)
-    # Dimension line between the crossing and the end of the step.
-    a1=add(z,(-5.5,4.96))
-    b1=add(b,(-5.5,4.96))
-    line([a1,b1],gray,.62)
-    for center in (a1,b1):
-        line([add(center,(-1.85,1.67)),add(center,(1.85,-1.67))],gray,.65)
-    for u in (0,.25,.5,.75,1):
-        a=lerp(p,q,u)
-        w=add(a,mul(step,-.48))
-        if abs(a[0]-294)<19:continue
-        arm(w,add(w,step),gray,.72,.79,5.1)
-        dot(w,1.05,ink,ink)
     C.showPage();C.save()
 scales()
 
@@ -311,7 +321,7 @@ def crosscuts():
         for t in [(lo,y+1),(hi,y-1)]:dot(t,2.05,c)
     for x in (296,322):
         line([(x,69),(x,154)],gray,.71,[3.2,2])
-    stroke((296,154),(322,154),.71,gray)
+    line([(296,154),(296,157),(322,157),(322,154)],gray,.76)
     track=[(309,93)]
     for target in [(313,102),(304,118),(312,127),(310,136),(313,144)]:
         track+=jagged(track[-1],target,2.45,6,False)[1:]
@@ -319,7 +329,8 @@ def crosscuts():
     line(track,wine,1.07)
     t=curve(track[-1],(313,145),(311,147),(311,151))
     flow(t,1.19,wine);tip(t,.86,6.65,wine)
-    dot(track[0],2.65,wine)
+    line([(312,94.8),(326,109),(329,109)],wine,.59)
+    dot(track[0],2.79,wine)
     C.showPage()
     C.save()
 
@@ -385,8 +396,8 @@ def circle_walk():
         chain.append(v)
         if j<5:
             x,y=place(w)
-            C.setStrokeColor(color('#626E7D'))
-            C.setLineWidth(.68)
+            C.setStrokeColor(color('#7C899B'))
+            C.setLineWidth(.72)
             C.circle(x,y,radius,fill=0,stroke=1)
         # One irregular polygonal trace, constrained to remain in each disk
         # until the sampled point. Its vertices are transported to the center.
@@ -404,9 +415,9 @@ def circle_walk():
         assert max(abs(p-w) for p in full[begin:])<radius and abs(abs(v-w)-radius)<1e-10
     full.append(Q)
     assert max(abs(forward(w)) for w in full[:-1])<1 and abs(forward(Q)-cis(angle))<1e-8
-    line([place(z) for z in full],ink,.66)
+    line([place(z) for z in full],ink,.6)
     assert max(abs(inv(forward(z))-z) for z in full)<1e-8
-    line([disk(forward(z)) for z in full],ink,.67)
+    line([disk(forward(z)) for z in full],ink,.63)
     line([place(z) for z in chain[:6]],white,2.4)
     line([place(z) for z in chain[:6]],wine,1.55)
     line([place(z) for z in chain[5:]+[Q]],wine,1.17,[.25,2.36])
@@ -426,7 +437,7 @@ def circle_walk():
     for x in (lo,hi):stroke((x,8),(x,117),1.33)
     start=(359.5,44)
     first=xy(start,(hi-lo)/3,angle)
-    C.setLineWidth(1)
+    C.setLineWidth(1.11)
     C.setStrokeColor(color(ink))
     C.circle(*start,(hi-lo)/3,fill=0,stroke=1)
     points=[first]
@@ -434,13 +445,15 @@ def circle_walk():
         x,y=points[-1]
         r=2/3*min(x-lo,hi-x)
         if len(points)==1:
-            line([xy((x,y),r,t) for t in span(0,2*pi,140)],gray,.72,[2.65,2.1])
+            line([xy((x,y),r,t) for t in span(0,2*pi,140)],blue,.86,[2.85,1.97])
         points.append(xy((x,y),r,theta*d))
     end=hi,points[-1][1]-5
     line(points,white,2.4)
-    line(points,ink,1.04)
+    line(points[1:],ink,1.04)
+    line(points[:2],blue,1.45)
     line([points[-1],end],ink,1.12,[.15,1.95])
-    for p in points[1:]:dot(p,1.83,ink)
+    for p in points[2:]:dot(p,1.92,ink)
+    dot(points[1],2.45,blue)
     stroke(start,first,1.8,wine)
     dot(start,2.42,ink);dot(first,2.85,wine);dot(end,2.8,ink)
     C.showPage()
@@ -452,35 +465,41 @@ circle_walk()
 def rank():
     """Three readings of the same mass on A, an interval, and the right wall."""
     new("rank",390,122)
-    z1,b,z2=(81,14),(113,51),(67,106)
-    lo=curve(z1,(98,21),(111,32),b,100)
-    hi=curve(b,(117,78),(95,104),z2,100)
-    rim=[lo,hi,
-        curve(z2,(42,108),(40,90),(27,80),85),
-        curve((27,80),(14,70),(1,72),(10,44),86),
-        curve((10,44),(20,13),(53,1),z1,120)]
-    for j,path in enumerate(rim):
-        flow(path,1.95 if j==0 else 1.16,wine if j==0 else ink)
-    tip(lo,.39,6.6,wine)
-    tip(hi,.62,5.6)
-    for p in (z1,z2,(65,56)):dot(p,2.37,ink)
-    # Faint guides meet at the cumulative mass, neither a length nor an angle.
+    # Mark the same three quantiles on a deformed disk and on the wall.
+    # The disk map has derivative with positive real part. Its centre o and
+    # the centre of the strip each assign mass 1/2 to the marked side.
+    import cmath
+    def rim(t):
+        z=cmath.exp(1j*pi*(t-.5))
+        w=60+57j+48*(z+(.084+.031j)*z*z+(.068-.09j)*z*z*z)
+        return w.real,w.imag
     scale,left,right=191,275,353
-    for x in (left,right):
-        stroke((x,5),(x,117),1.25)
-    dot((314,36),2.37,ink)
-    arm((right,5),(right,74),wine,1.95,.34,6.9)
-    arm((right,74),(right,117),ink,1.22,.72,5.6)
+    def side(y):return rim((y-18)/85)
+    def height(y):return 67+(right-left)*log(tan(pi*(y-18)/170))/pi
+    level=52
+    v=height(level)
+    lo=[side(y) for y in span(18,level,120)]
+    hi=[side(y) for y in span(level,103,160)]
+    flow([rim(t) for t in span(1,2,220)],1.26)
+    flow(lo,2.05,wine)
+    flow(hi,1.28)
+    tip(lo,.48,6.65,wine)
+    tip(hi,.49,5.9)
+    for p in (rim(0),rim(1),(60,57)):dot(p,2.39,ink)
+    for x in (left,right):stroke((x,5),(x,117),1.25)
+    dot((314,67),2.37,ink)
+    arm((right,5),(right,v),wine,2.01,.36,6.9)
+    arm((right,v),(right,117),ink,1.22,.72,5.6)
     stroke((scale,18),(scale,103),.92)
-    stroke((scale,18),(scale,57),1.85,wine)
+    stroke((scale,18),(scale,level),1.85,wine)
     for y in (18,103):stroke((scale-4,y),(scale+4,y),.96)
-    for p,r,v in [(lo[62],37,47),(hi[32],79,92),(b,57,74)]:
-        active=p==b
-        t,u=(scale,r),(right,v)
-        line([p,t,u],wine if active else gray,1 if active else .65,[4,2.6] if active else [1.35,2.5])
-        for z in [p,t,u]:
-            if active:dot(z,2.78,wine)
-            else:dot(z,1.65,white,ink)
+    for y in (31,81,level):
+        active=y==level
+        marks=[side(y),(scale,y),(right,height(y))]
+        line(marks,wine if active else gray,1 if active else .63,[4,2.6] if active else [1.35,2.5])
+        for z in marks:
+            if active:dot(z,2.9,wine)
+            else:dot(z,1.67,white,ink)
     C.showPage()
     C.save()
 

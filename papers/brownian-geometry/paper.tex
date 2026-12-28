@@ -46,21 +46,14 @@
 \node at (149,70) {$F$};
 \end{tikzpicture}}
 \newcommand{\orderplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
-\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=397pt]{crosscuts.pdf}};
-\node at (96,5) {$z_1$}; \node at (96,165) {$z_2$};
-\node at (8,89) {$C$}; \node at (181,93) {$A$};
-\node at (17,119) {$\gamma_1$}; \node[crimson] at (6,70) {$\gamma_2$};
-\node at (21,35) {$\gamma_3$};
-\node at (66,97) {$R$}; \node[crimson] at (100,67) {$p$};
-\node at (206,94) {$H$};
-\node at (274,7) {$u=0$};\node at (366,7) {$u=1$};
-\node[crimson] at (244,93) {$J_2$};
-\node at (244,59) {$J_1$};\node at (244,28) {$J_3$};
-\node[crimson] at (344,110) {$H(p)$};
-\node at (309,165) {$I$};
+\begin{tikzpicture}[graph plate,font=\fontsize{11.2}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=400pt]{crosscuts.pdf}};
+\node at (99,3) {$z_1$}; \node at (99,152) {$z_2$};
+\node at (10,87) {$C$}; \node at (190,90) {$A$};
+\node at (52,90) {$R$};
+\node[blueink] at (86,61) {$p$};
+\node[blueink] at (291,76) {$H(p)$};
 \end{tikzpicture}}
-
 \newcommand{\simplexplate}{%
 \begin{tikzpicture}[graph plate,font=\fontsize{11.6}{13}\selectfont]
 \node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=395pt]{simplex.pdf}};
@@ -122,14 +115,15 @@
 \newcommand{\area}{\lvert\Omega\rvert}
 \newcommand{\proofend}{\unskip\nobreak\hfill\penalty50\hskip.8em\hbox{$\square$}}
 \newcommand{\rankplate}{%
-\begin{tikzpicture}[graph plate,font=\fontsize{11}{13}\selectfont]
-\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=390pt]{rank.pdf}};
-\node at (49,7) {$z_1$}; \node at (47,113) {$z_2$};
-\node at (123,82) {$A$}; \node at (48,55) {$o$};
-\node at (314,77) {$H(o)$}; \node at (262,111) {$S$};
-\node[crimson] at (118,30) {$b$}; \node[crimson] at (203,63) {$\alpha$};
-\node[crimson,anchor=west] at (358,59) {$\psi(b)$};
-\node at (205,18) {$0$}; \node at (212,103) {$u(o)$};
+\begin{tikzpicture}[graph plate,font=\fontsize{11.2}{13}\selectfont]
+\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=400pt]{rank.pdf}};
+\node at (76,4) {$z_1$}; \node at (83,117) {$z_2$};
+\node at (85,68) {$o$}; \node at (299,68) {$H(o)$};
+\node at (198,73) {$H$};
+\node[crimson] at (154,101) {$b$};
+\node[crimson,anchor=west] at (356,74) {$\psi(b)$};
+\node[blueink] at (141,16) {$X'$};
+\node[blueink,anchor=west] at (356,29) {$Z'$};
 \end{tikzpicture}}
 \title{The Riemann mapping theorem from three exit probabilities}
 \author{Sergiu Alexandru B\^{\i}sceanu}
@@ -206,17 +200,18 @@ such that for every $P$ as above and all sufficiently small $r>0$,
 \]}
 
 \noindent
-For the boundary of $D$ in the figure a counted step contributes
-$\one_D(x)-\one_D(Y)$. For a closed path $P$ with winding number $k$
-it contributes $k(x)-k(Y)$. Since $P$ contracts in $\Omega$, $k$
-vanishes outside a compact subset of $\Omega$.
+To compare two paths, follow one out and the other back. For the
+boundary of $D$ a counted step contributes $\one_D(x)-\one_D(Y)$.
+For any closed path $P$ with winding number $k$ it contributes
+$k(x)-k(Y)$. Since $P$ contracts in $\Omega$, $k$ vanishes outside
+a compact subset of $\Omega$.
 
 On this compact set the steps we count begin and end with the same
-density $\frac{u(z)}{\area}$ for small $r$. For the start this is
-the definition of $u$. For the end, the direction of the step is
-uniform at every start. In each direction translation preserves
-area and every possible start is admissible. From $z$ the chance
-of leaving by $A$ is $u(z)$, however we arrived. Thus $\EE N_r(P)=0$.
+density $\frac{u(z)}{\area}$ for small $r$. For the start this is the
+definition of $u$. For the end, fix the direction $\xi$ of the step.
+Every start $z-r\xi$ is admissible, translation preserves area, and
+from $z$ the chance of leaving by $A$ is $u(z)$ in every case.
+Averaging over $\xi$ therefore gives the same density. Thus $\EE N_r(P)=0$.
 
 \medskip
 \noindent
@@ -233,7 +228,7 @@ negative.
 \end{minipage}\par\smallskip
 \noindent
 Given the inner hit, the mean outer hit is the inner hit itself.
-Thus by optional stopping, and then by exchangeability,
+Optional stopping gives the first equality below and symmetry the second.
 \[
  \EE_z[\xi_r\mid\xi_\rho]=\frac{\rho}{r}\xi_\rho,\qquad
  \EE_z[\xi_\rho\mid\xi_r]=\frac{\rho}{r}\xi_r .
@@ -243,28 +238,27 @@ $E=\{X\in A\}$. Multiply the second equality by $\one_E$ and average.
 Thus $\frac{1}{\rho}\EE_z[\xi_\rho\one_E]$ is independent of $\rho$.
 \newpage
 \noindent
-Now let $z$ be the crossing and $\rho=|z-Y|$ the distance still to go.
-Take $2r<\operatorname{dist}(P,\partial\Omega)$ so that every possible
-start is admissible. Measure the angle $\theta$ of the step clockwise
-from the edge.
-For a fixed direction, moving the crossing along the edge by $d\ell$
-and varying the remaining length by $d\rho$ sweeps out an area
-$|\sin\theta|\,d\ell\,d\rho$ of possible starts~\cite{Kr}. The crossing
-sign removes the absolute value.
+Return to the step $xY$. It crosses an edge of $P$ at $z$ with
+$\rho=|z-Y|$ still to go. Take $2r<\operatorname{dist}(P,\partial\Omega)$
+so that every such start is admissible. Measure the angle $\theta$
+of the step clockwise from the edge. For fixed $\theta$, moving $z$
+along the edge by $d\ell$ and varying $\rho$ by $d\rho$ sweeps out
+an area $|\sin\theta|\,d\ell\,d\rho$ of possible starts~\cite{Kr}.
+The crossing sign removes the absolute value.
 
-From $Y$ the chance of leaving by $A$ is $u(Y)$. We get exactly this
-weight by starting at $z$, hitting the circle of radius $\rho$ in the
-same direction and then running on to the boundary. Write
-$\theta_\rho$ for the angle of $\xi_\rho$. The two-circle argument
-gives $\EE_z[\sin\theta_\rho\,\one_E]=\frac{\rho}{r}\EE_z[\sin\theta_r\,\one_E]$.
-Averaging over directions gives
+We count the step with probability $u(Y)$. To average
+$\sin\theta\,u(Y)$ over directions, start a fresh motion at $z$.
+Its first hit $z+\rho\xi_\rho$ plays the part of $Y$. Write
+$\theta_\rho$ for the angle of $\xi_\rho$. By the two-circle argument,
+$\EE_z[\sin\theta_\rho\,\one_E]=\frac{\rho}{r}\EE_z[\sin\theta_r\,\one_E]$.
+Hence
 \[
  \area\,\EE N_r(P)
    =\int_P\!\int_0^r\EE_z[\sin\theta_\rho\,\one_E]\,d\rho\,d\ell
    =\frac{r^2}{2}\int_P\frac{\EE_z[\sin\theta_r\,\one_E]}{r}\,d\ell .
 \]
-Thus the normalized count is independent of $r$ and vanishes on closed
-paths. It defines $v(b)$ once we fix the height at one point.\proofend
+The normalized count is independent of $r$ and vanishes on closed
+paths. It therefore defines $v(b)$ once we fix the height at one point.\proofend
 
 \medskip
 \noindent
@@ -294,10 +288,10 @@ to $0$ on the complementary open arc $C$.
 $s=H(y)$ with closed disk in $S$ is uniform on the circle.}
 
 \noindent
-The circle is hit before $\tau$, since $X$ almost surely misses
-$z_1,z_2$ and hence $u(B_t)$ tends to $0$ or $1$. Let $U$ be the component
-containing $y$ of $\{|H-s|<R\}$, where $R$ is the radius.
-Write $Q$ for the exit from $U$ and $W=H(Q)$.
+Since $X$ almost surely misses $z_1,z_2$, $u(B_t)$ tends to $0$ or $1$.
+Thus the circle is hit before $\tau$. Write $R$ for its radius and
+$U$ for the component of $\{|H-s|<R\}$ containing $y$. At the exit
+$Q$ from $U$ the image first hits the circle at $W=H(Q)$.
 \fig{\resizebox{.98\linewidth}{!}{\walkplate}}
 \captext{All the stops leading to $Q$ give one step $sW$. The next circle is centred at $W$.}
 \noindent
@@ -341,50 +335,53 @@ motion to the opposite arc with image still in the band.
 Since points are polar, we can take all endpoints distinct.
 
 Each joined path contains a simple arc from $C$ to $A$, a \emph{crosscut}.
-No two cuts can meet, for their images lie in disjoint bands.
-\fig{\resizebox{.83\linewidth}{!}{\orderplate}}
-\captext{If the middle cut were highest, an ascent from $H(p)$ would miss both outer bands.}
+The cuts are disjoint since their images lie in disjoint bands. Thus
+they meet $A$ and $C$ in opposite orders. The middle cut, shown in
+red, lies in the region $R$ between the other two.
+
+Suppose the red cut maps into the highest band. Start a new motion at $p$ on this cut.
+\fig{\resizebox{.922\linewidth}{!}{\orderplate}}
+\captext{If the red band were highest, the blue path could stay in $R$ while its image rose to any height.}
 \noindent
-Number the cuts $\gamma_i$ along $C$ and call their bands $J_i$.
-By planar separation the cuts meet $A$ in reverse order, and
-$\gamma_2$ lies in the region $R$ between $\gamma_1$ and $\gamma_3$.
+From $H(p)$ the image could climb as high as we please in the
+vertical tube. The tube misses both black bands, so the blue path
+can cross neither black cut. It must stay in $R$, with $u$ in a
+fixed closed interval $I\subset(0,1)$.
 
-If $J_2$ were highest, a motion from $p\in\gamma_2$ could make its
-image rise arbitrarily high in a thin vertical tube missing $J_1$
-and $J_3$. The motion itself could cross neither outer cut. It would
-have to stay in $R$.
-
-Throughout the ascent we can keep $u$ in a fixed closed interval
-$I\subset(0,1)$. Since $\overline R$ meets the boundary only where
-$u=0$ or $1$, the path stays in a compact subset of $\Omega$.
-There $v$ is bounded. A descent rules out $J_2$ below both other bands.\proofend
+Since $\overline R$ meets the boundary only where $u=0$ or $1$,
+this confines the path to a compact subset of $\Omega$, where $v$
+is bounded. A descent rules out the red band lying lowest.\proofend
 
 \medskip
 \noindent
-Fix two paths leaving by $C$ at distinct points and heights. Reflect the strip if necessary so
-that the earlier exit is higher. Add two independent paths from any
-starts. The argument applies to every three of the four cuts, whichever
-ends were the original exits. Consecutive triples share a pair, so
-the heights are monotone. They decrease along $C$ and
-increase along $A$, in positive boundary order.
+Fix two paths leaving by $C$ at distinct points and heights. Reflect
+the strip if necessary so that the first exit in boundary order is
+higher. Add two independent paths from arbitrary starts. The argument
+applies to any three of the four cuts, whichever ends were the original
+exits. Consecutive triples share a pair, so the heights are monotone.
+They decrease along $C$ and increase along $A$.
 
-Read the right wall upwards and the left downwards. Fix $o\in\Omega$.
-Match $b$ to $\psi(b)$ on its wall so that the arc up to $b$ and
-the half-line up to $\psi(b)$ have the same exit probability from
-$o$ and $H(o)$ respectively.
+Read the right wall upwards and the left downwards. Let $X',Z'$ be
+the two exits for a motion from a fixed point $o$. Match $b$ to
+$\psi(b)$ on its wall by the rule
+\[
+ \PP\{X'\text{ precedes }b\text{ on its arc}\}
+   =\PP\{Z'\text{ precedes }\psi(b)\text{ on its wall}\}.
+\]
 \newpage
-\fig{\resizebox{.82\linewidth}{!}{\rankplate}}
-\captext{The red arc and half-line have the same exit probability $\alpha$.}
+\fig{\resizebox{.865\linewidth}{!}{\rankplate}}
+\captext{Move $\psi(b)$ up the wall until the red arc and the red half-line have equal exit probability.}
 \noindent
-The match is a homeomorphism on each arc since the exit laws have
-full support, no atoms and equal masses on corresponding sides.
-For a path from any $y$, an independent exit from $o$ precedes $X$
-on its arc exactly when its image precedes $Z$ on its wall. Taking
-probabilities conditional on $(X,Z)$ gives $Z=\psi(X)$ almost surely~\cite{HP}.
+Each arc and its wall have equal mass. Both laws have full support
+and no atoms, so the match is a homeomorphism. For an independent
+path from $y$, $X'$ precedes $X$ precisely when $Z'$ precedes $Z$.
+Conditioning on $(X,Z)$ gives the defining equality for $\psi$,
+hence $Z=\psi(X)$ almost surely~\cite{HP}.
 
-To recover the starting point, carry the strip exit $\zeta_s$ from $s$
-back to the boundary and average. Put $\eta_s=\psi^{-1}(\zeta_s)$ and
-$G(s)=\EE\eta_s$. By optional stopping,
+To invert $H$, carry the strip exit $\zeta_s$ from $s$ back to
+$\partial\Omega$ and take its mean. Put $\eta_s=\psi^{-1}(\zeta_s)$
+and $G(s)=\EE\eta_s$. Then $\eta_{H(y)}$ has the law of $X$,
+so by optional stopping,
 \[
                        G(H(y))=\EE_y X=y .
 \]
@@ -407,10 +404,10 @@ $\varphi=\psi_\D^{-1}\circ\psi_\Omega$. Since $\varphi(X)$ has the disk
 exit law from $F(y)$, we have $F(y)=\EE_y\varphi(X)$. Exit concentration
 gives continuity up to the boundary.
 
-Even after reflection $DF_y$ is a similarity. The three marks give
-the boundary map positive orientation. Shrinking the boundary to a
-small circle about $y$ preserves the winding of its image about $F(y)$,
-so the linear part also has winding $+1$. Thus $F$ is conformal.\proofend
+Even after reflection $DF_y$ is a similarity. The three marks fix the
+positive boundary orientation. Shrink the boundary to a small circle
+about $y$. Its image still winds once positively about $F(y)$, so
+$DF_y$ preserves orientation. Thus $F$ is conformal.\proofend
 
 \medskip
 \noindent

@@ -64,4 +64,6 @@ make replay-brownian-geometry
 
 The first drawing follows [@nihilunbounded’s sketch](https://x.com/nihilunbounded/status/2109322783071338606), which prompted the MathOverflow question. The figures in this edition are original vector drawings. Run `python3 diagrams.py` in [figures](figures/) with ReportLab installed to regenerate them. The labels are set in [the paper](paper.tex).
 
-On page 3 the first two panels show a single path in two coordinate systems. The [drawing code](figures/diagrams.py) uses an explicit conformal map to place the two traces and checks the first contacts. The proof of the first-contact law works before an inverse is available. The diagram on page 4 shows the order that the proof rules out. On pages 1 and 5, the positions of corresponding points use the strip exit law solely to place the marks in the drawings.
+On page 3 the first two panels show a single path in two coordinate systems. The [drawing code](figures/diagrams.py) uses an explicit conformal map to place the two traces and checks the first contacts. The proof of the first-contact law works before an inverse is available.
+
+Page 4 illustrates the order ruled out in the proof. If the middle cut mapped highest, the blue path could stay between the black cuts while its image climbed to any height. On page 5 the two blue traces show a single path in the two coordinates. The function `rank` maps the vertices of the strip path into a deformed disk. Only the drawing uses this explicit map.

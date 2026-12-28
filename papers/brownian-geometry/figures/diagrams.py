@@ -269,68 +269,66 @@ def scales():
 scales()
 
 def crosscuts():
-    """The excluded order. Two constraints on the same Brownian path."""
-    new("crosscuts",397,168)
-    rng=Random(1701)
-    left=[(96,18),(43,41),(24,75),(36,115),(96,151)]
-    right=[(96,18),(141,42),(164,78),(147,117),(96,151)]
-    def pieces(rim,ctl):
-        return [curve(rim[i],a,b,rim[i+1],65) for i,(a,b) in enumerate(ctl)]
-    a=pieces(left,[((71,24),(62,9)),((31,60),(19,49)),((29,94),(25,108)),((57,131),(62,157))])
-    b=pieces(right,[((120,11),(126,25)),((149,51),(172,56)),((158,91),(172,112)),((129,120),(123,155))])
-    for side in (a,b):
-        for path in side:
-            flow(path,1.3)
-    for t in (left[0],left[4]):dot(t,1.88,ink,ink)
-    def jagged(A,B,delta,n,simple=True):
-        if n==0:return [A,B]
-        m=lerp(A,B,.5)
-        m=add(m,(0 if simple else rng.gauss(0,delta),rng.gauss(0,delta)))
-        return jagged(A,m,delta*.61,n-1,simple)[:-1]+jagged(m,B,delta*.61,n-1,simple)
-    def ridge(anchors,d=1.98):
-        out=[anchors[0]]
-        for x,y in zip(anchors, anchors[1:]):
-            out+=jagged(x,y,d,5)[1:]
-        return out
-    bot=ridge([left[1],(61,44),(79,49),(118,42),right[1]])
-    mid=ridge([left[2],(58,70),(93,79),(122,74),right[2]])
-    top=ridge([left[3],(60,119),(88,113),(113,108),right[3]])
-    # Close the corridor along the actual boundary arcs between the cuts.
-    face(top+(b[1]+b[2])[::-1]+bot[::-1]+a[1]+a[2],pale)
-    for path in (a[1],a[2],b[1],b[2]):flow(path,1.32)
-    tip(a[2],.54,6.7,rev=True)
-    tip(b[2],.45,6.7)
-    for path,c in [(top,ink),(mid,wine),(bot,ink)]:
-        line(path,c,1.06 if c==ink else 1.62)
-        for t in (path[0],path[-1]):dot(t,2.27,c)
-    dot((93,79),2.85,wine)
-    # The arrow records a proposed order, not an actual strip map.
-    link=curve((185,77),(195,83),(211,83),(227,77))
-    flow(link,1.15);tip(link,.95,6.85)
-    # Strip. Dotted lines project to the same horizontal interval I.
-    lo,hi=259,381
-    def rect(l,r,b,t):return [(l,b),(r,b),(r,t),(l,t)]
-    face(rect(296,322,70,154),"#F6F7F9")
-    for y,c in [(28,ink),(59,ink),(93,wine)]:
-        face(rect(lo,hi,y-7.7,y+7.7),pale if c==ink else rose)
-        path=ridge([(lo,y+1),(280,y-1),(309,y),(349,y+1),(hi,y-1)],1.5)
-        line(path,c,1.08 if c==ink else 1.54)
-    for x in (lo,hi):
-        stroke((x,15),(x,156),1.42)
-    for y,c in [(28,ink),(59,ink),(93,wine)]:
-        for t in [(lo,y+1),(hi,y-1)]:dot(t,2.05,c)
-    for x in (296,322):
-        line([(x,69),(x,154)],gray,.71,[3.2,2])
-    line([(296,154),(296,157),(322,157),(322,154)],gray,.76)
-    track=[(309,93)]
-    for target in [(313,102),(304,118),(312,127),(310,136),(313,144)]:
-        track+=jagged(track[-1],target,2.45,6,False)[1:]
-    assert min(x for x,y in track)>296 and max(x for x,y in track)<322
-    line(track,wine,1.07)
-    t=curve(track[-1],(313,145),(311,147),(311,151))
-    flow(t,1.19,wine);tip(t,.86,6.65,wine)
-    line([(312,94.8),(326,109),(329,109)],wine,.59)
-    dot(track[0],2.79,wine)
+    """The forbidden order. Black cuts separate; a new path starts on the red cut."""
+    new("crosscuts",400,155)
+
+    # Smooth representatives keep the three cuts distinct from the wandering path.
+    L=[(99,14),(33,44),(23,76),(42,114),(99,142)]
+    R=[L[0],(161,40),(178,78),(162,114),L[-1]]
+    def side(pts,controls):
+        return [curve(a,c,d,b,60) for a,b,(c,d) in zip(pts,pts[1:],controls)]
+    west=side(L,[((73,14),(53,18)),((27,52),(20,63)),
+                 ((25,91),(37,103)),((57,137),(75,144))])
+    east=side(R,[((124,15),(149,14)),((167,53),(179,66)),
+                 ((177,94),(172,105)),((133,141),(121,141))])
+    top=curve(L[3],(84,131),(118,97),R[3],100)
+    low=curve(L[1],(75,26),(113,61),R[1],100)
+    p=(86,72)
+    middle=curve(L[2],(42,65),(66,68),p,60)+curve(p,(131,81),(132,90),R[2],76)[1:]
+    face(top+east[2][::-1]+east[1][::-1]+low[::-1]+west[1]+west[2],"#E8EFF5")
+    for wall in (west,east):
+        for part in wall:flow(part,1.27)
+    for cut in (top,low,middle):
+        c=wine if cut is middle else ink
+        flow(cut,2.1 if cut is middle else 1.53,c)
+        for endpoint in (cut[0],cut[-1]):dot(endpoint,2.35,c)
+    for end in (L[0],L[-1]):dot(end,2.17,ink)
+    tip(west[2],.54,6.1,rev=True)
+    tip(east[2],.46,6.1)
+    # A finite portion of a path is shown in R. No shape is assumed for
+    # the inverse image of the vertical tube.
+    path=trace([p,(82,88),(99,95),(106,88),(119,95),(127,90),(143,93)],411,2.25)
+    assert min(y for x,y in path)>60 and max(y for x,y in path)<105
+    line(path,blue,1.04)
+    dot(p,3.05,blue)
+    dot(path[-1],1.85,blue)
+
+    # In the hypothetical order both black bands lie below the red band.
+    lo,hi=234,366
+    marks=[]
+    for y,c,offsets in ((24,ink,(2,-5,-3,1,6,-6,-2)),
+                        (57,ink,(-1,4,5,0,-6,5,2)),
+                        (91,wine,(1,-5,6,0,-6,6,-1))):
+        face([(lo,y-8),(hi,y-8),(hi,y+8),(lo,y+8)],rose if c==wine else pale)
+        a,b,d,e,f,g,h=offsets
+        mid=(292,y+e)
+        strand=curve((lo,y+a),(254,y+b),(268,y+d),mid,45)
+        strand+=curve(mid,(320,y+f),(340,y+g),(hi,y+h),64)[1:]
+        assert all(abs(q[1]-y)<8 for q in strand)
+        flow(strand,2.0 if c==wine else 1.46,c)
+        for endpoint in strand[0],strand[-1]:marks.append((endpoint,c))
+    for x in (lo,hi):stroke((x,4),(x,151),1.29)
+    for endpoint,c in marks:dot(endpoint,2.28,c)
+    for x in (276,308):
+        line([(x,101),(x,151)],blue,.61,[2.8,2.4])
+    start=(292,91)
+    path=trace([start,(286,103),(297,115),(285,126),(293,139)],211,1.93)
+    assert min(x for x,y in path)>276 and max(x for x,y in path)<308
+    line(path,blue,1.07)
+    arrow=curve(path[-1],(295,142),(294,146),(294,151))
+    flow(arrow,1.3,blue)
+    tip(arrow,.83,7.15,blue)
+    dot(start,3.05,blue)
     C.showPage()
     C.save()
 
@@ -463,43 +461,55 @@ circle_walk()
 
 
 def rank():
-    """Three readings of the same mass on A, an interval, and the right wall."""
-    new("rank",390,122)
-    # Mark the same three quantiles on a deformed disk and on the wall.
-    # The disk map has derivative with positive real part. Its centre o and
-    # the centre of the strip each assign mass 1/2 to the marked side.
+    """One pair of exits. The two highlighted boundary sets have equal mass."""
     import cmath
-    def rim(t):
-        z=cmath.exp(1j*pi*(t-.5))
-        w=60+57j+48*(z+(.084+.031j)*z*z+(.068-.09j)*z*z*z)
-        return w.real,w.imag
-    scale,left,right=191,275,353
-    def side(y):return rim((y-18)/85)
-    def height(y):return 67+(right-left)*log(tan(pi*(y-18)/170))/pi
-    level=52
-    v=height(level)
-    lo=[side(y) for y in span(18,level,120)]
-    hi=[side(y) for y in span(level,103,160)]
-    flow([rim(t) for t in span(1,2,220)],1.26)
-    flow(lo,2.05,wine)
-    flow(hi,1.28)
-    tip(lo,.48,6.65,wine)
-    tip(hi,.49,5.9)
-    for p in (rim(0),rim(1),(60,57)):dot(p,2.39,ink)
-    for x in (left,right):stroke((x,5),(x,117),1.25)
-    dot((314,67),2.37,ink)
-    arm((right,5),(right,v),wine,2.01,.36,6.9)
-    arm((right,v),(right,117),ink,1.22,.72,5.6)
-    stroke((scale,18),(scale,103),.92)
-    stroke((scale,18),(scale,level),1.85,wine)
-    for y in (18,103):stroke((scale-4,y),(scale+4,y),.96)
-    for y in (31,81,level):
-        active=y==level
-        marks=[side(y),(scale,y),(right,height(y))]
-        line(marks,wine if active else gray,1 if active else .63,[4,2.6] if active else [1.35,2.5])
-        for z in marks:
-            if active:dot(z,2.9,wine)
-            else:dot(z,1.67,white,ink)
+    new("rank",400,121)
+    # The drawing uses a strip coordinate w with centre 1/2. Map the
+    # strip to the disk, then deform it by a polynomial whose derivative
+    # has positive real part throughout the disk. Only the artwork uses it.
+    def deform(z):
+        return z+(.08+.022j)*z*z+(.061-.095j)*z*z*z
+    def domain(z):
+        v=95+61j+50*deform(z)
+        return v.real,v.imag
+    def strip(w):
+        return 247+104*w.real,55+104*w.imag
+    def disk(w):return cmath.tan(pi*(w-.5)/2)
+    def rim(t):return domain(cmath.exp(1j*t))
+    cut=1+.184j
+    hit=1-.247j
+    start=.5+0j
+    a,b=cmath.phase(disk(cut)),cmath.phase(disk(hit))
+    assert -pi/2<b<a<pi/2 and abs(abs(disk(cut))-1)<1e-10
+    assert abs(abs(disk(hit))-1)<1e-10
+    arc=[rim(t) for t in span(-pi/2,a,210)]
+    rest=[rim(t) for t in span(a,3*pi/2,360)]
+    flow(rest,1.32)
+    flow(arc,2.58,wine)
+    tip(arc,.69,6.7,wine)
+    for z in (-1j,1j):dot(domain(z),2.52,ink)
+    dot(domain(disk(cut)),3.06,wine)
+    wall=strip(cut)
+    stroke((247,3),(247,118),1.28)
+    stroke(wall,(351,118),1.29)
+    arm((351,3),wall,wine,2.56,.677,6.98)
+    dot(wall,3.07,wine)
+    link=curve((175,58),(187,62.5),(208,62.5),(220,58))
+    flow(link,1.02)
+    tip(link,.942,6.8)
+
+    # Both traces are drawn from the same vertices, with no intermediate
+    # boundary contact. The two exits precede the marked points.
+    stops=[start,.43-.081j,.515-.19j,.62-.106j,.748-.17j,.78-.292j,.93-.22j,hit]
+    chain=trace([strip(w) for w in stops],728,2.65)
+    def recover(p):return (complex(*p)-(247+55j))/104
+    points=[recover(p) for p in chain]
+    assert all(0<w.real<1 for w in points[:-1])
+    assert abs(points[-1]-hit)<1e-8
+    for view in (chain,[domain(disk(w)) for w in points]):
+        line(view,blue,1.02)
+        dot(view[0],2.65,ink)
+        dot(view[-1],2.81,blue)
     C.showPage()
     C.save()
 

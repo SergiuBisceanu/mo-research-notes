@@ -55,31 +55,31 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-We compare the largest order of a finite group presented in \(n\)
-letters with the longest halting time of an \(n\)-state two-symbol
-machine on a blank tape. Up to a constant factor in the number of
-states the two functions have the same growth. This remains true for
-the largest order of a generator of a finite perfect group. Finiteness
-is undecidable even for residually finite \(2\)-groups with a uniform
-solution to the word problem.
+Let \(f(n)\) be the largest order of a finite group admitting a
+presentation of total relator length at most \(n\). We prove that
+\(f\) is uncomputable and grows like the two-symbol busy beaver
+function up to a constant factor in the number of states. The same
+holds for the largest order of a generator of a finite perfect group.
+We also prove that finiteness is undecidable for finitely presented
+residually finite \(2\)-groups with a uniform solution to the word problem.
 \end{abstract}
 \maketitle
 
 \section{Eleven letters}
 Let \(f(n)\) be the largest order of a finite group presentable in at
-most \(n\) letters. By Rokicki's census \cite[Table~1]{R} we have
-\(f(10)=1080\) and \(f(11)=2\,361\,960\). The latter is attained by
+most \(n\) letters. Rokicki's census \cite[Table~1]{R} gives \(f(10)=1080\)
+and \(f(11)=2\,361\,960\). The latter is attained by
 \[
              \langle a,b\mid a^4,\; ababbab^{-1}\rangle .
 \]
-Sipo\textcommabelow{s}~\cite{S} asks whether this sequence of maxima
-is computable. Given a presentation of a finite group one can compute
-its order (\S\ref{finish}). Given just the length, one cannot even give
-a computable upper bound for the order.
+Here \(a^4\) costs four letters and \(b^{-1}\) costs one. We count
+only the letters in the relators. Let \(f_{\mathrm{perf}}(n)\) denote
+the corresponding maximum over perfect groups.
 
-We count letters in the relators, writing out powers. Thus \(a^4\)
-costs four letters and \(b^{-1}\) costs one. Write \(f_{\mathrm{perf}}(n)\) for the corresponding
-maximum over perfect groups.
+Sipo\textcommabelow{s}~\cite{S} asks whether \(f\) is computable.
+Given a presentation of a finite group one can compute its order
+(\S\ref{finish}). Given just the length, one cannot even give a
+computable upper bound for the order.
 
 Let \(\steps(n)\) be the longest finite run from a blank tape of a
 two-symbol machine with at most \(n\) working states. Each step,
@@ -196,21 +196,22 @@ for the computation. Every blank stretch in a nonzero word is itself
 nonzero. A long stretch needed for one program would therefore be
 available to every other program.
 
-Repeat the input instead. A \(k\)-bit counter advances once per letter.
-Its \(P=2^k\) readings index a table containing \(p\), padding and one
-delimiter \(\ddelim\). Any \(2P\) consecutive entries include two delimiters,
-hence a whole copy of \(p\). We shall permute the table in \S\ref{sample}.
-The counter belongs to the algebra (\S\ref{ring}), so the alphabet is fixed.
+Repeat the input periodically. A \(k\)-bit counter advances once per
+letter, reading a table of period \(P=2^k\). Put a delimiter \(\ddelim\),
+then \(p\), then padding. From any starting point \(2P\) symbols
+suffice to read from one delimiter to the next. We shall permute the
+table to allow for grouping (\S\ref{sample}). The counter belongs to
+the algebra (\S\ref{ring}), so the alphabet stays fixed.
 
-Suppose for the moment that a letter can read a window of \(h\)
-symbols and test whether the program it sees halts in \(h\) steps.
-We would like to do the same with \(2h\) in place of \(h\).
+Think of a letter as a cell of width \(h\). It reads \(h\) input
+symbols. If it sees a whole program it can test for a halt within
+\(h\) steps. We want to double both numbers.
 
-With \(h\) bits we can number \(2^h\) cells. Regard such a block,
-followed by an end marker, as a single letter. The first symbol from each
-of its first \(2h\) cells gives the new window. We have the whole block
-in which to check the computation. Even writing out the tape afresh
-at each step takes only \(O(h^2)\) squares.
+With \(h\) bits we can number \(2^h\) cells. Regard these cells and
+an end marker as a single letter. Its window consists of the first
+symbol of each of the first \(2h\) cells. We have the \emph{whole} block
+in which to check \(2h\) steps. Even writing out the tape afresh at
+every step takes only \(O(h^2)\) squares.
 
 \begin{center}
 % MO-FIGURE tape
@@ -262,26 +263,22 @@ as in Cook's construction~\cite{C}. For instance, the head in row \(r\)
 moves onto square \(i\) without writing there. In row \(r+1\) that
 square must still contain \(0\).
 
-We have much more room than we need for \(2h\) steps. Let
-\(\mathcal A(h,r)\) decide
-whether \(r\) is a rule at width \(h\). One such rule declares a letter
-zero if it sees a complete program halting within \(h\) steps.
-We shall make this decision in polynomial time in \(h\), so even the diagram of
-\(\mathcal A(2h,r)\) fits in a block.
+We use the spare room to check \emph{all} the rules. Let \(\mathcal A(h,r)\)
+decide if \(r\) is a rule at width \(h\). One rule sets a cell to zero
+if it sees a program halt within \(h\) steps. Since \(\mathcal A\) takes
+polynomial time, the diagram of \(\mathcal A(2h,r)\) fits in a block.
 
-We write down only the rules at some large width \(H\).
-They allow us to verify a computation of \(\mathcal A(2H,r)\), and
-hence to perform the move \(r\) on blocks. Apply this to the moves
-of the verifier itself. Checking a rule at \(4H\) is a succession
-of moves at \(2H\), each of which we now know how to perform at \(H\).
-To approve one step of the head at \(2H\) we inspect two adjacent
-letters. We need not know the outcome of the check at \(4H\)
+Write down only the rules at some large width \(H\). They let us
+check an accepting computation of \(\mathcal A(2H,r)\) and perform
+\(r\) on blocks. Now a check at \(4H\) consists of moves at \(2H\),
+\emph{each} of which we can already perform at \(H\). To check one
+step of the moving head at \(2H\) we inspect two adjacent letters.
+We need not know whether the computation at \(4H\) will accept
 (\S\S\ref{table}--\ref{fixed}).
 
-Here the symmetry of the relations matters. One path to a forbidden
-factor proves that a word is zero. To show that it is nonzero we must
-account for \emph{every} path, including those along which the computation
-runs backwards.
+One path to a forbidden factor proves that a word is zero. To prove
+it nonzero we must account for \emph{every} path. A substitution can always
+be used backwards, even halfway through a check.
 
 \section{All sufficiently long words and one long word}\label{last}
 Let \(h\) run through \(H,2H,4H,\ldots\), with \(H\) a large power of
@@ -552,7 +549,7 @@ track. Changing the word we read takes one move.
 \legendline{Each column is a block. Only \(\epsilon\) changes. The two windows and the computation \(\tau\) stay fixed.}
 \end{center}
 
-Call the letters at width \(h\) \emph{cells}. Each has its window and a position in the cycle
+Each cell at width \(h\) has its window and a position in the cycle
 \[
            1,\ 2,\ \ldots,\ q,\ \stopcell,\qquad q=2^h .
 \]
@@ -580,11 +577,11 @@ The head checks it at most three bits at a time (\S\ref{table}). On
 success with blank registers we may flip \(\epsilon\) for a substitution.
 For a zero relation the success state itself is zero.
 
-During verification the tracks and the guess \(\tau\) are fixed.
-The tests ignore \(\epsilon\). We can therefore
-retrace it just as well after the switch as before. Release the cells
-in reverse order, keeping the selected bits. This gives the old word
-if we turned back before the switch, and the new word otherwise.
+During verification both tracks and \(\tau\) stay fixed.
+The tests ignore \(\epsilon\), so we can retrace the computation even
+after a switch. We release the cells in reverse order, keeping the
+selected bits. We get the old word if we turn back before the switch
+and the new word if we turn back afterwards.
 
 In \(bab\) we may even guess \(aa\) on the other track, together
 with a purported verification of \(ab=aa\). We cannot switch to it.
@@ -703,12 +700,12 @@ A second trip adds \(a\) again.
  \node[below,crimson] at (232,-12){forbidden};
  \node[below] at (118,-12){turn back};
 \end{tikzpicture}
-\legendline{Each outer arrow is a round trip. Below, the two states marked \(101\) differ only in the position of the head relative to the test.}
+\legendline{Each outer arrow is a round trip. The two states marked \(101\) have the same register. Only the one just past the failed test is forbidden.}
 \end{center}
 
-In the lower row the head can return from the first \(101\) to
-\(000\) by adding \(101\) again. From the second \(101\) the way back
-is barred. This is the one we forbid.
+From the first \(101\) we can return to \(000\) by adding \(101\) again.
+From the second \(101\) the very first step back would have to cross
+the missing edge.
 
 In general \(\phi\) may be any test on three bits. Entry, the two
 sides of the test, exit and final success are distinct states at the
@@ -865,11 +862,11 @@ word there. With none, the word has length at most \(2L_h\).
 
 The factor between the extreme cuts is nonzero. By \S\ref{ownership}
 each interval is idle, partly occupied by a cursor \(L^*B\), or occupied
-by a check \(L^*FR^*\). In the last case follow the check backwards
-to its first entry. We cannot get stuck at the red \(101\) of
-\S\ref{verifier}, or at any other forbidden state, since the factor
-would then be zero. We now have a cursor and can release its cells.
-No step requires a cell outside the interval.
+by a check \(L^*FR^*\). In the last case retrace the check. If the way back were blocked,
+we would have reached a forbidden state, as on the lower right in
+\S\ref{verifier}. The steps already taken would then prove our factor
+zero. Thus we get back to the cursor and can release its cells.
+No step needs a cell outside the interval.
 
 This leaves idle blocks \(E(u)\) with the same selected bits.
 Grouping at the first cut shows that \(u\) is admissible. If \(u=0\),
@@ -955,7 +952,7 @@ span \(R\). To survive, \(u\) must be nonzero in \(B_0\) and its input
 must agree with the table starting at \(s\). Thus \(M_H<\infty\)
 implies that \(R\) is finite-dimensional over \(\F\).
 
-In the picture \(a,b,c\) carry \(0,1,1\), so \(e_1abc=ae_2bc=abe_3c=abc\,e_4\).
+In this example of period \(8\), \(a,b,c\) carry \(0,1,1\), so \(e_1abc=ae_2bc=abe_3c=abc\,e_4\).
 Starting instead at \(4\) gives \(0,1,0\). The first two steps are legal,
 but \(e_6 c=0\). Thus \(e_4abc=0\).
 
@@ -1386,32 +1383,40 @@ at least as long, and by \S\ref{cost} its group costs
 \(O(\frac{m}{\log m})=O(s)\) letters. Thus \(f_{\mathrm{perf}}(as)\ge\steps(s)\)
 for some integer \(a>0\).
 
-In \S\ref{cost} we chose a generator to specify a row of bits. To print
-the presentation we choose a state \cite{BP,A}. Append \(1\), pad with
-zeros and split into \(O(n)\) rows of \(b=\lfloor\log n\rfloor\) bits. A chain
-reads \(i\) in unary. State \(i\) jumps to the leaf for row \(i\) in a
-shared tree of depth \(b\).
+In \S\ref{cost} we chose a generator to specify a row of bits.
+To print the presentation we choose a state \cite{BP,A}. Append \(1\)
+to the \(O(n\log n)\)-bit description above, pad with zeros and cut it
+into \(O(n)\) rows of \(b=\lfloor\log n\rfloor\) bits. A chain reads the row
+number \(i\) in unary. State \(i\) jumps to the leaf for row \(i\) in
+a single binary tree of depth \(b\).
 
 \begin{center}
 \begin{tikzpicture}[ink]
- % Leaf 0101 in root-to-leaf order. Printing goes the other way.
+ % Number the leaves from 0. Leaf 5 prints its bits low to high.
+ \def\chosenleaf{5}
  \foreach \d/\n/\x/\xx/\dy in {0/16/0/49/8,1/8/49/101/16,2/4/101/158/32,3/2/158/224/64}{
    \pgfmathtruncatemacro{\last}{\n-1}
+   \pgfmathtruncatemacro{\chosen}{floor(\chosenleaf/pow(2,\d))}
    \foreach \i in {0,...,\last}{
      \pgfmathsetmacro{\y}{(\n/2-.5-\i)*\dy}
      \pgfmathsetmacro{\yy}{\y+(mod(\i,2)-.5)*\dy}
+     \ifnum\i=\chosen
+       \coordinate (print\d) at (\x,\y);
+       \coordinate (parent\d) at (\xx,\yy);
+     \fi
      \draw[black!37,line width=.5pt] (\x,\y)--(\xx,\yy);
      \fill[black!60] (\x,\y) circle(1.35pt);
    }
  }
- \foreach \a/\b/\c/\d/\bit in {0/20/49/16/1,49/16/101/24/0,101/24/158/32/1,158/32/224/0/0}{
-   \draw[crimson,line width=1.2pt] (\a,\b)--(\c,\d);
-   \node[crimson,fill=white,font=\footnotesize,inner sep=1pt] at ({(\a+\c)/2},{(\b+\d)/2}) {\(\bit\)};
-   \fill[crimson] (\a,\b) circle(2.55pt);
+ \foreach \d in {0,...,3}{
+   \pgfmathtruncatemacro{\bit}{mod(floor(\chosenleaf/pow(2,\d)),2)}
+   \draw[crimson,line width=1.2pt] (print\d)--(parent\d)
+       node[midway,crimson,fill=white,font=\footnotesize,inner sep=1pt] {\(\bit\)};
+   \fill[crimson] (print\d) circle(2.55pt);
  }
- \fill[crimson] (224,0) circle(2.55pt);
+ \fill[crimson] (parent3) circle(2.55pt);
  \node[right] at (230,0){root};
- \node[anchor=east] at (-14,20){rows \(0,3,6\)};
+ \node[anchor=east] at ([xshift=-14pt]print0){rows \(0,3,6\)};
 \end{tikzpicture}
 \legendline{Rows \(0,3,6\) of \S\ref{cost} choose the same leaf.
 Follow the marked path from left to right to print \(1010\).}
@@ -2246,9 +2251,10 @@ use \S\ref{finish} with self-delimiting counts. The bounds become
 \(\BB(\lfloor cn\rfloor)\) and \(\BB(\lceil Cn\rceil)\), since the search
 reads the description directly and \(O(\frac{m}{\log m})\) letters
 take \(O(m)\) bits. The degree is unchanged for any computable
-length allowing a finite effective list covering all finite groups
-within budget. For the lower bound measure \(K_p\) in the new units and apply
-the ball test of \S\ref{two}.
+length for which we can produce, given \(n\), a finite list of
+presentations of length at most \(n\) representing every finite group
+of that budget. For the lower bound measure \(K_p\) in the new units
+and apply the ball test of \S\ref{two}.
 For Betti numbers the analogous maxima reach higher busy beaver
 functions \cite{NW}.
 

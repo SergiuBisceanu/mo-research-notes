@@ -38,7 +38,7 @@ Let $p=4m+1=x^2+4y^2$ be prime, with $y>0$. For every quadratic nonresidue $d$, 
 \maketitle
 
 \section{What the border does}
-The smallest case of Sun's question \cite{Q} already shows what the border does. Take $p=5$ and $d=2$. The matrix is
+For $p=5$ and $d=2$, Sun's bordered matrix \cite{Q} is
 \[
   \begin{pmatrix}
   0&\textcolor{crimson}{-1}&\textcolor{crimson}{-1}\\
@@ -46,7 +46,7 @@ The smallest case of Sun's question \cite{Q} already shows what the border does.
   \textcolor{crimson}{1}&1&-1
   \end{pmatrix}.
 \]
-The lower right block kills $(1,1)$, yet the full matrix has determinant $-4$. The same thing happens in every size. The border couples the constant vector to the new coordinate and leaves the other Fourier modes alone.
+The lower right block annihilates $(1,1)$, yet the full matrix has determinant $-4$. In every size the border couples the constant vector to the new coordinate and preserves all the other Fourier modes.
 
 Write $\chi$ for the quadratic character modulo $p$, with $\chi(0)=0$. Sun proved that the inner block is singular for a nonresidue $d$ and asked about the square factor after bordering \cite{Sun,Q}. Put
 \[
@@ -63,7 +63,7 @@ Let $p=4m+1=x^2+4y^2$ be prime, with $x,y$ positive integers. There is a positiv
 \end{theorem}
 
 \begin{proof}
-Fix a primitive root $g$. Every nonresidue $d$ is $g$ times a square, so the passage from $g$ to $d$ permutes the columns and preserves the absolute determinant. For $N=2m$ set
+Fix a primitive root $g$. Since every nonresidue $d$ is $g$ times a square, replacing $g$ by $d$ merely permutes the columns. It therefore suffices to compute the absolute determinant for $g$. For $N=2m$ set
 \[
  a_k=\chi(g^{2k}+g),\qquad F(z)=\sum_{k=0}^{N-1}a_kz^k,\qquad
  \zeta=e^{\frac{2\pi i}{N}}.
@@ -72,7 +72,7 @@ The coefficients are signs, since $-g$ is a nonresidue. Read the indices modulo 
 \[
                        a_{1-k}=-a_k,\qquad F(1)=0.
 \]
-Order the nonzero square indices on both axes as $1,g^2,\ldots,g^{2(N-1)}$. The inner block is now $(a_{i-j})$. The vector with entries $z^{-i}$ has eigenvalue $F(z)$ for $z^N=1$. If $z\ne1$, the entries sum to zero. Extend the vector by zero at the border and it remains an eigenvector.
+Order the nonzero squares on both axes as $1,g^2,\ldots,g^{2(N-1)}$. In this order the inner block is $(a_{i-j})$. For $z^N=1$ the vector with entries $z^{-i}$ has eigenvalue $F(z)$. When $z\ne1$, its entries sum to zero, so adjoining a zero in the border coordinate preserves the eigenvalue.
 
 On the span of the first coordinate vector and $(0,1,\ldots,1)$, in that order, the matrix is $\left(\begin{smallmatrix}0&-N\\1&0\end{smallmatrix}\right)$. This gives Sawin's reduction \cite{Sawin}
 \begin{equation}
@@ -81,11 +81,11 @@ On the span of the first coordinate vector and $(0,1,\ldots,1)$, in that order, 
 \end{equation}
 
 \section{The trace of an inverse pair}
-In \eqref{eq:saw} the two factors in each pair are conjugate. To get a square we want them to be \emph{equal}. The key is to divide out $z-1$. Indeed, pairing the indices $j+1$ and $-j$ gives, for $z^N=1$,
+The factors in each pair in \eqref{eq:saw} are conjugate. Dividing $F(z)$ by $z-1$ makes the two quotients \emph{equal}. To see this, pair the indices $j+1$ and $-j$. For $z^N=1$ we get
 \[
  F(z)=\sum_{j=0}^{m-1}a_{j+1}(z^{j+1}-z^{-j}).
 \]
-We can make every coefficient even at no cost. In the last sum replace $a_{j+1}$ by $(-1)^j$. The result is $-1+z-z^2+\cdots+z^{N-1}$, which vanishes unless $z=-1$. Subtract this sum from $F(z)$. Now
+We can also extract a factor of two. Replacing $a_{j+1}$ by $(-1)^j$ in the last sum gives $-1+z-z^2+\cdots+z^{N-1}$, which vanishes unless $z=-1$. Subtracting this sum from $F(z)$ leaves only even coefficients. Now
 \[
   \frac{z^{j+1}-z^{-j}}{z-1}=z^{-j}+\cdots+1+\cdots+z^j
                        =P_j(\textcolor{crimson}{z+z^{-1}}).
@@ -97,7 +97,7 @@ Indeed $P_0=1$, $P_1=1+S$ and $P_{j+2}=SP_{j+1}-P_j$. Thus for every $N$th root 
  \label{eq:trace}
 \end{equation}
 
-Both members of the pair now contribute $A(s_j)$, where $s_j=\zeta^j+\zeta^{-j}$. Why is the product $q=\prod_{j=1}^{m-1}A(s_j)$ an integer? Put $V_0=1$, $V_1=S$ and $V_{r+2}=SV_{r+1}-V_r$. Then
+Both members of the pair contribute the same $A(s_j)$, where $s_j=\zeta^j+\zeta^{-j}$. To see that $q=\prod_{j=1}^{m-1}A(s_j)$ is an integer, put $V_0=1$, $V_1=S$ and $V_{r+2}=SV_{r+1}-V_r$. Then
 \[
  V_{m-1}(2\cos\theta)=\frac{\sin(m\theta)}{\sin\theta}
  \qquad(0<\theta<\pi).
@@ -153,10 +153,10 @@ Take $p=13$ and $g=2$. We have $(a_1,a_2,a_3)=(-1,-1,1)$. Subtracting $(1,-1,1)$
 
 {\footnotesize Each vertical chord contributes one factor to $q$. The open points are the two exceptional modes.}
 \end{center}
-Thus $q=A(1)A(-1)=1$. Since $F(-1)=-2$, we get $T(2,13)=-576$. At $29$ the product is $-13$. In general $\ell$ divides $q$ precisely when $V_{m-1}$ and $A$ have a common factor of positive degree modulo the prime $\ell$.
+Thus $q=A(1)A(-1)=1$ and $F(-1)=-2$ gives $T(2,13)=-576$. At $29$ we find $q=-13$. In general a prime $\ell$ divides $q$ precisely when $V_{m-1}$ and $A$ have a common factor of positive degree modulo $\ell$.
 
 \section{Recovering the sign and the square root modulo the prime}
-For the sign of $T(g,p)$ we need only $F(-1)$, by \eqref{eq:assembled}. This sum of $N$ signs lies in $[-N,N]$. Since $2N+1=p$, its residue modulo $p$ determines it exactly. Write $[a]_p$ for the representative in this interval and put $w=g^2$ in $\mathbb F_p$.
+By \eqref{eq:assembled}, $F(-1)$ determines the sign of $T(g,p)$. As a sum of $N$ signs, it lies in $[-N,N]$. This interval contains exactly one representative of each residue modulo $p$, since $2N+1=p$. Write $[a]_p$ for the representative of $a$ and put $w=g^2$ in $\mathbb F_p$.
 
 \begin{proposition}
 For any nonresidue $d$ the sign of $T(d,p)$ is the sign of
@@ -184,11 +184,11 @@ Thus $w^j+w^{-j}$ for $1\le j<m$ give all $m-1$ roots. They are distinct since t
 At $13$ this gives $[6\binom632^3]_{13}=-2$. Replacing $2$ by $8$ gives $+2$, and the determinant becomes $576$. All the binomial factors above are nonzero modulo $p$, so this also proves $q\ne0$ directly.
 
 \section{Computing a nontrivial resultant}
-Why does $-13$ appear at $p=29$? For $g=2$ only three terms survive in the formula for $A$, giving
+For $p=29$ and $g=2$, the factor $-13$ comes from one of two cubic resultants. Only three terms survive in the formula for $A$, giving
 \[
   A=-P_2-P_4+P_5=S^5-5S^3-S^2+4S+1.
 \]
-Factor $V_6=(S^3+S^2-2S-1)(S^3-S^2-2S+1)$. Modulo the two cubics, $A$ reduces to $-1-S$ and $3-S-2S^2$, respectively. Reduce $A,SA,S^2A$ modulo each cubic and read off the coefficients in ascending order. These give the columns of the two matrices below. Thus
+Factor $V_6=(S^3+S^2-2S-1)(S^3-S^2-2S+1)$. The residues of $A$ modulo the two cubics are $-1-S$ and $3-S-2S^2$, respectively. For each cubic, reduce $A,SA,S^2A$ and write their coefficients in ascending order as the columns of a matrix. This gives
 \[
  q=\begin{vmatrix}-1&0&-1\\-1&-1&-2\\0&-1&0\end{vmatrix}
    \begin{vmatrix}3&2&3\\-1&-1&-4\\-2&-3&-4\end{vmatrix}
@@ -196,10 +196,9 @@ Factor $V_6=(S^3+S^2-2S-1)(S^3-S^2-2S+1)$. Modulo the two cubics, $A$ reduces to
 \]
 
 \section{Two checks on the exceptional modes}
-The two classical inputs to the proof have short explanations in the present notation.
+We can also check the nonvanishing of the determinant and the magnitude of the exceptional eigenvalue directly.
 
-\emph{Nonvanishing.}
-In $\mathbb F_p$ put $v_i=i^2$, $w_j=dj^2$ for $0\le i,j\le N$. Euler's criterion turns the whole bordered matrix into
+For the determinant, put $v_i=i^2$, $w_j=dj^2$ in $\mathbb F_p$ for $0\le i,j\le N$. Euler's criterion turns the whole bordered matrix into
 \[
  [(v_i+w_j)^N]_{i,j}
    =[v_i^h]_{i,h}\,\operatorname{diag}\bigl(\tbinom Nh\bigr)_{h=0}^N
@@ -207,8 +206,7 @@ In $\mathbb F_p$ put $v_i=i^2$, $w_j=dj^2$ for $0\le i,j\le N$. Euler's criterio
 \]
 The two outer matrices are Vandermonde matrices up to transposition and reversal. Both lists have distinct entries for any $d\ne0$ in the field. Thus all three matrices are invertible, even when $d$ is a square. Scaling the second list by $d$ also shows that $T(d,p)\equiv T(1,p)d^{\frac{N(N+1)}{2}}\pmod p$.
 
-\emph{The factor $2y$.}
-Choose a quartic character $\rho$ with $\rho(g)=i$ and $\rho(0)=0$. Write
+To evaluate $|F(-1)|$, choose a quartic character $\rho$ with $\rho(g)=i$ and $\rho(0)=0$. Write
 \[
  K=\sum_{t\in\mathbb F_p}\rho(t)\chi(t+g)
    =\rho(-g)\chi(g)\sum_{s\in\mathbb F_p}\rho(s)\chi(1-s).

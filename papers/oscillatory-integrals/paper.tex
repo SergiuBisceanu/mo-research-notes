@@ -36,7 +36,7 @@ We prove the two sign conjectures of Milovanovi\'c, Cvetkovi\'c and Stani\'c for
 \maketitle
 
 \section{An unmatched zero}
-The polynomial $x(x^2-4)$ changes sign with $\sin(\pi x)$ at $2$, but misses the zero at $1$. How do we know that the positive part of their product outweighs the negative part?
+The polynomial $x(x^2-4)$ changes sign with $\sin(\pi x)$ at $2$, but misses the zero at $1$. By the next positive crest the integral of the product is positive.
 \begin{center}
 \begin{minipage}[c]{.53\linewidth}\centering
 \begin{tikzpicture}[x=2.13cm,y=.30cm,font=\footnotesize,line cap=round,line join=round,
@@ -91,10 +91,10 @@ where the products below run from $k=N-n+1$ to $N$,
  P(x)=\prod_k\bigl(x^2-(k-\frac{1}{2})^2\bigr).
 \]
 
-\section{Why stop at a crest?}
-In the sine case put $T=N+\frac{1}{2}$. In the cosine case put $T=N$. The sign condition on $\sin(2\xi)$ says exactly that $T<X<T+\frac{1}{2}$ in the respective cases. The signed trigonometric factor is $\cos(\pi(x-T))$ in either case. From $T$ to $X$ it is positive, as are all the polynomial factors.
+\section{Truncation at the last crest}
+Take $T=N+\frac{1}{2}$ for sine and $T=N$ for cosine. In either case the condition on $\sin(2\xi)$ says exactly that $T<X<T+\frac{1}{2}$. The signed trigonometric factor is $\cos(\pi(x-T))$. It and every polynomial factor are positive from $T$ to $X$.
 
-Write $W=R$ or $P$, and translate the crest to zero. The truncated integral is
+Write $W=R$ or $P$. Stop at $T$ and translate the crest to zero. This leaves
 \[
        \int_{-T}^0 p(y)\cos(\pi y)\,dy,\qquad p(y)=W(T+y).
 \]
@@ -117,7 +117,7 @@ The series stops and $q+\frac{q''}{\pi^2}=p$. Hence
  \frac{d}{dy}\left(\frac{q(y)\sin(\pi y)}{\pi}
        +\frac{q'(y)\cos(\pi y)}{\pi^2}\right)=p(y)\cos(\pi y).
 \end{equation}
-The primitive equals $L(p)$ at $0$ and vanishes at $-T$ for either translated weight. Indeed $q$ has the same parity about $-T$ as $W$ about $0$, since only even derivatives occur. For the sine problem $q(-T)=\cos(\pi T)=0$. For the cosine problem $q'(-T)=\sin(\pi T)=0$. Thus both truncated integrals are values of $L$.
+The primitive equals $L(p)$ at $0$. Only even derivatives enter $q$, so its parity about $-T$ is that of $W$ about $0$. Thus $q(-T)=\cos(\pi T)=0$ for sine and $q'(-T)=\sin(\pi T)=0$ for cosine. In both cases the lower endpoint contributes nothing.
 
 \section{The consecutive zeros}
 We have $L(B_0)=0$ for $B_0=1$. For $d\ge1$ put
@@ -155,7 +155,7 @@ Reflection about $-\frac{d}{2}$ multiplies $B_d$ and its even derivatives by $(-
 \]
 
 \section{The cost of skipping zeros}
-List the offsets in increasing order. The $j$th is at least $j-\frac{1}{2}$, so it has the form $j-\frac{1}{2}+u_j$ with $u_j\ge0$. We can now forget that the $u_j$ were integers. They need no longer be ordered, and two roots may even coincide.
+The $j$th smallest offset has the form $j-\frac{1}{2}+u_j$ with $u_j\ge0$. The estimate allows arbitrary nonnegative real displacements, even those that reorder the roots or make them coincide.
 
 \begin{theorem}\label{stability}
 Let $d\ge1$, $u_1,\ldots,u_d\ge0$, $S_j=\sum_{i=1}^j u_i$ and $S_0=0$. Put
@@ -176,14 +176,14 @@ Multiply in order, writing each partial product in the basis $B_0,B_1,\ldots$. T
    (y+j-\frac{1}{2}+u_j)B_i
       = B_{i+1}+(j-1-i+u_j)B_i.
 \]
-Every coefficient stays nonnegative. The leading coefficient remains one. The next coefficient increases by $u_j$, so it is $S_j$. The coefficient two places down increases by $(1+u_j)S_{j-1}$, so it is $Q_j$. Applying $L$ and dropping the lower levels gives \eqref{cost}. The argument works for every linear functional nonnegative on the lower levels.
+All coefficients remain nonnegative and the leading coefficient stays one. The next coefficient grows by $u_j$, reaching $S_j$. The coefficient two places below the leading one grows by $(1+u_j)S_{j-1}$, reaching $Q_j$. Applying $L$ and dropping the lower levels gives \eqref{cost}. Only nonnegativity on the discarded levels is needed for this step.
 
 If only the last root moves, $p=B_d+E B_{d-1}$. If an earlier root moves then $Q_d\ge(1+u_d)S_{d-1}>0$, and $L(B_{d-2})>0$ for $d\ge3$. For $d=2$ the term $Q_2B_0$ is constant and $L$ kills it. In degree one the entire change is constant.
 \end{proof}
 
-Moving just the first root by $h>0$ gives $S_d=h$ and $Q_d=(d-1)h$. Moving just the last root gives the same $S_d$, but $Q_d=0$. Thus $S_d$ records the total displacement, while $Q_d$ distinguishes its location in this example.
+Moving the first root alone by $h>0$ gives $S_d=h$ and $Q_d=(d-1)h$. Moving the last root instead leaves $S_d$ unchanged and gives $Q_d=0$. Thus $Q_d$ distinguishes these two displacements.
 
-This proves Theorem~1. Each truncated integral is at least $L(B_d)>0$, and the discarded interval adds positive area. To compute the first correction we need only the mean of the offsets. By symmetry it is $T$, while the mean for $B_d$ is $\frac{d}{2}$. Consequently
+For Theorem~1 each truncated integral is at least $L(B_d)>0$, and the discarded interval adds positive area. The first correction depends only on the mean offset. Symmetry gives mean $T$ for the translated weight and $\frac{d}{2}$ for $B_d$. Consequently
 \[
      S_d=d(T-\frac{d}{2})=d(N-n)
 \]
@@ -246,7 +246,7 @@ In the opening example $T=\frac{5}{2}$, so the three offsets are $\frac{1}{2},\f
    = \underbrace{\frac{23}{4\pi^2}-\frac{6}{\pi^4}}_{L(B_3)}
        + \frac{9}{\pi^2}.
 \]
-The missing zero at $1$ left a negative lobe. Yet the integral up to the crest is larger than the one for three consecutive roots.
+Despite the negative lobe on $(0,1)$, the integral up to the crest exceeds the value for three consecutive roots.
 
 \begin{thebibliography}{9}
 \bibitem{mcs} G. V. Milovanovi\'c, A. S. Cvetkovi\'c and M. P. Stani\'c, \href{https://www.mi.sanu.ac.rs/~gvm/radovi/f22-1-077-090.pdf}{Two conjectures for integrals with oscillatory integrands}, Facta Univ. Ser. Math. Inform. \textbf{22} (2007), 77--90.

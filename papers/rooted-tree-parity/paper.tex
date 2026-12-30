@@ -42,9 +42,9 @@ Colour the faces of a connected plane multigraph black and white so that
 neighbouring faces have opposite colours and the outer face is white.
 Direct every edge with black on its right. Fix a root and count the
 outward spanning trees, those in which every vertex can be reached from
-the root along the arrows. Suppose there are $n+1$ vertices and $n$
-black faces, all nondegenerate triangles. If $n$ is even, must the count
-be odd~\cite{Q}?
+the root along the arrows. For a graph with $n+1$ vertices and $n$
+black faces, all nondegenerate triangles, the proposed rule predicts
+an odd count whenever $n$ is even~\cite{Q}.
 
 \principalresult
 \begin{theorem}
@@ -54,9 +54,9 @@ $16\cdot3^k$ outward trees at a specified root.
 
 Take a triangular bipyramid with equator $014$ and apices $2,3$.
 Colour $013$ and $024$ white and the other four faces black. The white
-faces meet only at $0$. The trouble is with the black faces, which share
-three edges. Double each shared edge and colour the narrow bigon between
-its copies white~\cite{MO}.
+faces meet only at $0$, but three edges separate pairs of black faces.
+Double each of these edges and colour the narrow bigon between its
+copies white~\cite{MO}.
 
 \begin{center}
 \begin{tikzpicture}[graph plate,scale=1.09,
@@ -110,9 +110,9 @@ the black faces clockwise gives
 Take $0$ for the root. It has only two possible children, $2$ and $3$.
 
 \section{Counting by the children of the root}
-For each $i\ne0$ choose the tail $p_i$ of the arrow entering $i$ in
-the tree. We need only avoid cycles, for then every chain of parents
-ends at the root. The four circuits give
+For each $i\ne0$ choose the tail $p_i$ of the arrow entering $i$.
+These choices give a tree precisely when they form no cycle, since
+then every chain of parents ends at the root. The four circuits give
 \[
 \begin{array}{c|cccc}
  i&1&2&3&4\\ \hline
@@ -176,14 +176,15 @@ of each exposed bigon in turn. The other two bigons and both black
 triangles of each block remain faces.
 
 Each attachment adds two vertices, six edges and four faces, including
-two black triangles. Since the pieces meet only at the root, we can
-choose the outward tree on each independently. This gives $16\cdot3^k$ trees.\hfill\qedsymbol
+two black triangles. The pieces meet only at the root, so a choice of one
+outward tree in each piece gives a unique tree in the union, and conversely.
+There are therefore $16\cdot3^k$ trees.\hfill\qedsymbol
 
 \section{Why the factor sixteen is cyclic}
-Why is the count even? Vertices $1$ and $4$ have almost the same
-list of parents. Both lists contain $2$ and $3$, and each vertex appears
-in the other's list. This shows up in the reduced incoming Laplacian $L$.
-Omit the root. In row $i$ put the indegree of $i$ on the diagonal and
+The parity of the count is already visible in the parent lists for
+$1$ and $4$. Both contain $2$ and $3$, and each vertex occurs in the
+other's list. Form the reduced incoming Laplacian $L$ by omitting the
+root and putting in row $i$ the indegree of $i$ on the diagonal and
 $-1$ under each possible nonroot parent. In the order $1,2,3,4$ this gives
 \[
  L=\begin{pmatrix}
@@ -196,8 +197,9 @@ $\{1,4\}\mid\{0,2,3\}$, as in Petrov's observation~\cite{Q}. Thus the
 determinant, which counts outward trees by the directed matrix-tree
 theorem, is even.
 
-Give each nonroot vertex an integer weight. Starting from zero,
-which configurations can we reach by adding or subtracting columns of $L$?
+Give each nonroot vertex an integer weight. The cokernel of $L$
+records precisely the obstruction to reaching a configuration from
+zero by adding or subtracting columns of $L$.
 
 \begin{proposition}
 With $k$ attachments the reduced incoming Laplacian has cokernel
@@ -234,10 +236,10 @@ $\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$,
 so $e_b=2e_a$ and $3e_a=0$, with residue $x_a+2x_b\pmod3$.
 \end{proof}
 
-A configuration is reachable exactly when its residue on each block
-is zero. For instance, four units at vertex $1$ cancel one unit at vertex
-$2$ since $4+12=16$. No change on an attached triangle can help cancel
-a lone unit at vertex $1$.
+A configuration is reachable exactly when its residue vanishes on
+every block. For instance, four units at vertex $1$ cancel one unit
+at vertex $2$ since $4+12=16$. A lone unit at vertex $1$ cannot be
+cancelled by changing the weights on any attached triangle.
 
 After one attachment the group is cyclic of order $48$. After two it
 has order $144$, but every element still has order dividing $48$.

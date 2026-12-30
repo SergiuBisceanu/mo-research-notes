@@ -36,7 +36,7 @@ Let $I(n)$ count distinct interior diagonal intersections of the polygon with ve
 \maketitle
 
 \section{Three chords at one height}
-Take the chords joining $0$ to $5$, $2$ to $6$, and $3$ to $8$ on the parabola $y=x^2$. All three pass through $(4,20)$. Indeed, the chord from $s$ to $t$ has equation $y=(s+t)x-st$, so its height above the parabola at $s<x<t$ is
+On the parabola $y=x^2$ the chords joining $0$ to $5$, $2$ to $6$, and $3$ to $8$ all pass through $(4,20)$. The chord from $s$ to $t$ has equation $y=(s+t)x-st$, so at $s<x<t$ its height above the parabola is
 \begin{equation}\label{height}
               y-x^2=(x-s)(t-x).
 \end{equation}
@@ -90,7 +90,7 @@ At $x=4$ the three heights are $4\cdot1$, $2\cdot2$ and $1\cdot4$.
 The circled entries lie on $ab=4$. Each gives one chord through $P$.}
 \end{center}
 
-Four vertices of a strictly convex polygon pick out one crossing pair of diagonals. In our example three pairs give only one point, a loss of two. How large can the total loss be? Poonen and Rubinstein~\cite{PR} counted the crossings of regular polygons. In response to Kim's question about the minimum over convex polygons, Bukh suggested consecutive integer points on a parabola \cite{kim,answer}.
+Four vertices of a strictly convex polygon determine one crossing pair of diagonals. In our example three pairs give a single point, a loss of two. We estimate the total loss for consecutive integer points on a parabola, the configuration Bukh suggested in response to Kim's question about the minimum over convex polygons \cite{kim,answer}. For regular polygons Poonen and Rubinstein~\cite{PR} counted the crossings.
 
 \principalresult
 \begin{theorem}\label{main}
@@ -103,10 +103,10 @@ The lower bound already holds on verticals of reduced denominator at most $c\log
             D_{\mathbb Z}(n)=\frac{n^3\log n}{\pi^2}+O(n^3).
 \]
 \end{theorem}
-We count triples of diagonals for the upper bound. For the lower bound we stay on one vertical line at a time and count repeated products in the table of offsets.
+For the upper bound we count concurrent triples of diagonals. For the lower bound we count repeated products in the table of offsets, one vertical line at a time.
 
 \section{Six endpoints and five gaps}\label{upper}
-Write $r_P$ for the number of diagonals through an interior intersection $P$. A point on two diagonals costs us nothing. Counting first pairs and then triples gives
+Write $r_P$ for the number of diagonals through an interior intersection $P$. The $\binom{r_P}{2}$ crossing pairs at $P$ contribute just one point to $I(n)$. Comparing pairs with triples gives
 \begin{equation}\label{triples}
  D(n)=\sum_P\left(\binom{r_P}{2}-1\right)
               \le 2\sum_P\binom{r_P}{3}.
@@ -117,7 +117,7 @@ The inequality holds term by term. At a point shared by $r\ge2$ diagonals the di
 \]
 Thus we count the loss exactly at a triple crossing. At a point on four diagonals we count eight in place of five.
 
-List the six endpoints of three concurrent diagonals in increasing order as $A,B,C,D,E,F$. They are distinct, since two different lines through $P$ cannot share a vertex. Their order along the parabola is also their cyclic order. Each chord must separate the endpoints of both others, so the three chords are $AD,BE,CF$.
+List the six endpoints of three concurrent diagonals as $A,B,C,D,E,F$ in increasing order of abscissa. They are distinct, since two different lines through $P$ cannot share a vertex. This is also their cyclic order. Each chord must separate the endpoints of both others, forcing the pairing $AD,BE,CF$.
 
 Write $a,b,c,d,e$ for the gaps between consecutive abscissae and $L$ for their sum. The map $(x,y)\mapsto(x-t,y-2tx+t^2)$ preserves the parabola and translates its parameters by $-t$. Moving $A$ to the origin gives the six parameters
 \[
@@ -131,11 +131,11 @@ Eliminating $u$ gives $a(L-e)(L-c)=(a+b)(a+d)L$. Since $L-c-e=a+b+d$, cancellati
 \[
                \textcolor{crimson}{ace=bdL}.
 \]
-Thus $(a,c,e)$ and $(-b,-d,L)$ have equal products. By the definition of $L$ they also have equal sums. All six entries are nonzero and of absolute value at most $n-1$. No entry of the first triple occurs in the second, since all three are positive and smaller than $L$. In the opening example the gaps are $2,1,2,1,2$, giving
+The triples $(a,c,e)$ and $(-b,-d,L)$ therefore have equal products and, by the definition of $L$, equal sums. All six entries are nonzero and of absolute value at most $n-1$. No entry of the first triple occurs in the second, since all three are positive and smaller than $L$. In the opening example the gaps are $2,1,2,1,2$, giving
 \[
              (2,2,2),\qquad (-1,-1,8).
 \]
-Notice that repeats \emph{within} one triple are allowed.
+Repetitions \emph{within} a triple are allowed.
 
 De la Bret\`eche~\cite[Corollary~1.4, model (1.7)--(1.8)]{breteche} counts pairs of integer triples satisfying
 \[
@@ -145,7 +145,7 @@ De la Bret\`eche~\cite[Corollary~1.4, model (1.7)--(1.8)]{breteche} counts pairs
 with $\max_i|X_i|\le B$, all $X_i\ne0$, and $X_i\ne X_j$ for $i\le3<j$. His estimate is $O(B^2(\log B)^5)$ for $B\ge2$. The corollary counts integral vectors without a primitivity condition. We may therefore apply it with $B=n-1$ even when the gaps have a common factor. The ordered pair recovers all five gaps. There are at most $n$ choices of $A$, so \eqref{triples} gives the upper bound in Theorem~\ref{main}.
 
 \section{An elementary route to the leading term}
-To show that almost every quadruple gives a crossing all its own, we can dispense with the estimate on the Segre cubic.
+An elementary divisor bound suffices to show that almost every quadruple gives a crossing shared by no other quadruple.
 \begin{proposition}
 For each $\varepsilon>0$,
 \[
@@ -167,7 +167,7 @@ Use $(v-u)^2=(u+v)^2-4uv$ and complete the square in $b$,
  \bigl(b+(1-\lambda)a+\lambda c\bigr)^2-(v-u)^2
                   =4\lambda(1-\lambda)ac.
 \end{equation}
-The right side is independent of $b$. Once we know $a,c,\lambda$, a single divisor will determine that middle gap.
+The right side is independent of $b$. For fixed $a,c,\lambda$, a single divisor will therefore determine the middle gap.
 
 Write $\lambda=\frac{A}{B}$ in lowest terms with $B>0$. Integrality gives $B\mid H$ and $B\mid a(H+b)$, so $B\mid\gcd(H,ab)$. Choose $L=\lfloor n^{\frac{1}{6}}\rfloor$. Set aside the triples for which
 \[
@@ -180,7 +180,7 @@ Set $U=Bb+(B-A)a+Ac$ and $V=B(v-u)$. Multiplying \eqref{dif} by $B^2$ gives
 \[
               (U-V)(U+V)=4A(B-A)ac=:m .
 \]
-This product is nonzero and $|m|\le24L^6n^2\le24n^3$. Knowing the signed divisor $U-V$ gives $U+V$, then $U$ by addition, and hence $b$.
+The product is nonzero and $|m|\le24L^6n^2\le24n^3$. The signed divisor $U-V$ determines $U+V$ by division. Adding the two factors gives $2U$ and hence determines $b$.
 
 For each fixed positive integer $k$, the divisor function satisfies $\tau(|m|)^k\ll_k |m|$. Indeed $(e+1)^k\le2^{ke}\le p^e$ for primes $p\ge2^k$, while for each smaller prime $\frac{(e+1)^k}{p^e}$ is bounded independently of $e$. Multiply over prime powers in $|m|$. Taking $k>\frac{3}{\varepsilon}$ leaves $O_\varepsilon(n^\varepsilon)$ signed divisors.
 
@@ -191,7 +191,7 @@ The loss is at most the number of quadruples sharing a crossing. There are at mo
 \end{proof}
 
 \section{A rectangle of products}
-For the lower bound we count pairs on one vertical line at a time. Fix an integer $1\le m\le n-2$ and put $a=m$, $b=n-1-m$. Every chord strictly spanning $m$ has parameters $m-i,m+j$ with $(i,j)\in[1,a]\times[1,b]$. By \eqref{height} the height there is $ij$. The closing side has the unique maximal product $ab$, so it creates no spurious crossing.
+Fix a vertical line at an integer $1\le m\le n-2$ and put $a=m$, $b=n-1-m$. Chords strictly spanning $m$ correspond to pairs $(i,j)\in[1,a]\times[1,b]$ via the endpoints $m-i,m+j$. By \eqref{height} the height there is $ij$. The closing side contributes the unique maximal product $ab$, so it creates no spurious crossing.
 
 Return to the table on the first page. For $n=9$ and $m=4$ there are sixteen products. The height $4$ occurs three times. The five heights $2,3,6,8,12$ each occur twice. Thus the eight crossing pairs on this line give only six distinct points.
 
@@ -205,7 +205,7 @@ Indeed, divide the two first coordinates by their gcd $k$ and put the smaller fi
                    \left\lfloor\frac{a}{v}\right\rfloor
                    \left\lfloor\frac{b}{v}\right\rfloor .
 \]
-To obtain the loss on this line, subtract the number of heights attained at least twice, which is at most $ab$. Removing the floors costs $O((a+b)K)=O(ab)$ since $\varphi(v)\le v$. The logarithm comes from the sum $\sum_{v\le K}\frac{\varphi(v)}{v^2}$. To see why, divide $\sum_{v\mid h}\varphi(v)=h$ by $h^2$, sum over $h\le K$ and write $h=vj$. This gives
+To pass from pairs to loss, subtract the number of heights attained at least twice, at most $ab$. Removing the floors costs $O((a+b)K)=O(ab)$ since $\varphi(v)\le v$. The leading term depends on $\sum_{v\le K}\frac{\varphi(v)}{v^2}$. Divide $\sum_{v\mid h}\varphi(v)=h$ by $h^2$, sum over $h\le K$ and write $h=vj$ to obtain
 \[
  \sum_{h\le K}\frac{1}{h}
    = \sum_{v\le K}\frac{\varphi(v)}{v^2}\sum_{j\le \frac{K}{v}}\frac{1}{j^2}.
@@ -223,7 +223,7 @@ Replacing $\log K$ by $\log n$ costs at most $O(n^2)$ per line, since $ab\le nK$
 \]
 
 \section{A second logarithm}
-The integer verticals give us one logarithm. We shall recover as much again for each of about $\log n$ different denominators.
+Each of $\gg\log n$ denominators contributes at least a constant multiple of the loss on the integer verticals.
 
 Write $x=m+\frac{r}{q}$ with $1\le r<q$ and $(r,q)=1$. For a chord from $s$ to $t$ with $s<x<t$ put $A=q(x-s)$ and $B=q(t-x)$. By \eqref{height},
 \[
@@ -242,14 +242,14 @@ Then choose $k,l\le \frac{qN}{v}$ with $ku\equiv r$ and $lu\equiv-r\bmod q$. Eac
 \[
       \frac{N^2}{4}\sum_{u,v}\frac{1}{v^2}.
 \]
-At most $N^2$ heights must be subtracted. Once the sum exceeds $8$, at least half the displayed bound remains.
+At most $N^2$ heights occur in this table. Once the sum exceeds $8$, subtracting them leaves at least half the bound. Adding chords can only increase the loss.
 
 \section{Counting the primitive ratios}
 Call $q$ good if $\varphi(q)\ge \frac{q}{2}$. For good $q\le\log N$ we claim, uniformly in $q$, that
 \begin{equation}\label{weighted}
   \sum_{u,v}\frac{1}{v^2}\gg\frac{\log N}{q}.
 \end{equation}
-The same estimate will count the primitive ratios in \eqref{weighted} and then the good denominators. Bounding the odd primes by all odd integers greater than one gives
+We use the next bound for both \eqref{weighted} and the count of good denominators. Replacing the odd primes by all odd integers greater than one gives
 \[
   \sum_{p\ \mathrm{prime}}\frac{1}{p^2}
          \le \frac{\pi^2}{8}-\frac{3}{4}<\frac{49}{100}.
@@ -260,7 +260,7 @@ Take a dyadic block $V<v\le2V$ with $\sqrt N\le V\le \frac{N}{4}$. Set $H=\lfloo
  \sum_{p\le H}\left(\frac{V}{p}+1\right)\frac{H}{p}
     \le \frac{49}{100} VH+H(1+\log V).
 \]
-Here $p$ runs over primes. Since $q\le\log N$ and $V\ge\sqrt N$, at least $\frac{VH}{200}$ pairs remain for large $N$. Each contributes at least $\frac{1}{4V^2}$. Since $H\asymp \frac{V}{q}$, each block contributes $\gg \frac{1}{q}$. Summing over the $\gg\log N$ disjoint blocks gives \eqref{weighted}.
+Here $p$ runs over primes. For $q\le\log N$ and $V\ge\sqrt N$, at least $\frac{VH}{200}$ pairs remain for large $N$. Each contributes at least $\frac{1}{4V^2}$. Since $H\asymp \frac{V}{q}$, the block contributes $\gg\frac{1}{q}$. Summing over $\gg\log N$ disjoint blocks gives \eqref{weighted}.
 
 It remains to count good denominators. Since $1-\frac{\varphi(q)}{q}$ is the proportion of residues divisible by at least one prime factor of $q$, we have
 \[
@@ -268,15 +268,15 @@ It remains to count good denominators. Since $1-\frac{\varphi(q)}{q}$ is the pro
  \le\sum_{q\le Q}\sum_{p\mid q}\frac{1}{p}
  \le Q\sum_p\frac{1}{p^2}<\frac{49Q}{100} .
 \]
-Each bad denominator costs more than $\frac{1}{2}$, so at least $\frac{Q}{50}$ are good for integral $Q$.
+Each bad denominator contributes more than $\frac{1}{2}$, so at least $\frac{Q}{50}$ are good for integral $Q$.
 
-Now choose $0<c\le1$ so small that the sum in \eqref{weighted} exceeds $8$ whenever $q$ is good and $2\le q\le c\log N$. The loss per line is then $\gg N^2\log \frac{N}{q}$. Each good $q$ supplies $N\varphi(q)\ge \frac{Nq}{2}$ distinct lines. Reduced fractions from different denominators cannot coincide. For a fixed good denominator the gain is therefore at least a constant times
+Choose $0<c\le1$ so small that the sum in \eqref{weighted} exceeds $8$ for all good $q$ with $2\le q\le c\log N$. Each such $q$ supplies $N\varphi(q)\ge \frac{Nq}{2}$ lines, distinct across denominators by reduction. The loss for each good denominator is therefore at least a constant times
 \[
           \underbrace{Nq}_{\text{lines}}\,
           \underbrace{\frac{N^2\log N}{q}}_{\text{loss per line}}
              = N^3\log N .
 \]
-The two factors of $q$ have cancelled. Summing over the $\gg\log N$ good denominators gives
+The factors of $q$ cancel. Summing over the $\gg\log N$ good denominators gives
 \[
                D(n)\gg N^3(\log N)^2\gg n^3(\log n)^2 .
 \]

@@ -38,10 +38,10 @@ We count continuous self-maps of a labelled cycle by the size of their fixed set
 \maketitle
 
 \section{One vertex short}
-Fix four consecutive vertices of a pentagon. Where can we send the fifth?
-Its image must be within one step of both its neighbours. Only the
-fifth vertex itself will do. Insert a sixth vertex and we can fold
-one half of the hexagon onto the other.
+A continuous map fixing four consecutive vertices of a pentagon fixes
+the fifth as well. Only that vertex lies within one step of both its
+neighbours. In a hexagon we can fix four consecutive vertices and
+fold the other half of the hexagon onto the arc they span.
 \begin{center}
 \begin{tikzpicture}[graph plate,
    fold/.style={draw=diagramgray,line width=.78pt,dash pattern=on 2.4pt off 1.65pt,
@@ -82,8 +82,9 @@ A digital image is a set $X$ with a symmetric adjacency relation between
 distinct vertices. A map $f\colon X\to X$ is \emph{digitally continuous} if adjacent
 vertices have equal or adjacent images. Write $F(X)$ for the set of
 possible numbers of fixed vertices. Boxer and Staecker showed that
-$0,1,2,3,|X|$ belong to $F(X)$ for $|X|\ge4$. Do these five numbers exhaust $F(X)$ for any image on more than four
-vertices besides $C_5$? This is their Question~9.7~\cite{BS,Q}.
+$0,1,2,3,|X|$ belong to $F(X)$ for $|X|\ge4$. In Question~9.7
+they asked whether the pentagon is the only image on more than four
+vertices for which these five numbers exhaust $F(X)$~\cite{BS,Q}.
 
 \principalresult
 \begin{theorem}\label{main}
@@ -98,9 +99,9 @@ A retraction fixes precisely the vertices in its image. The argument
 of~\cite{MO} applies equally to disconnected and infinite images.
 
 \section{Three neighbours or three steps}
-If a vertex $v$ has three distinct neighbours, fix $v$ and those three
-and send every other vertex to $v$~\cite[Lemma~4.5]{BS}. Any edge that
-changes now has one end at $v$ and its other end equal or adjacent to $v$.
+If $v$ has three distinct neighbours, fix these four vertices and
+send all others to $v$~\cite[Lemma~4.5]{BS}. Every edge with a moved
+endpoint then maps to $v$ or to an edge incident with $v$.
 
 Now suppose $v_0,v_1,v_2,v_3$ is a shortest path from $v_0$ to $v_3$.
 On its component put
@@ -148,12 +149,12 @@ Otherwise choose a vertex $v$ with two neighbours. If its component
 $C$ is not the whole graph, fix these three vertices and send the rest of
 $C$ to $v$. Map $X\setminus C$ constantly to one of its own vertices.
 
-If $X$ is connected, some edge leaves the three vertices. It must leave
-at an endpoint of the path through $v$. This gives a path of length three.
-Unless it is shortest, a shorter route between its ends gives a cycle of
-length at most five. Each vertex of this cycle already has two neighbours
-on it, so the cycle is all of $X$. Since $|X|>4$, this leaves precisely
-the pentagon we began with. In every other case use the distance map.
+If $X$ is connected, some edge leaves the three vertices. Since $v$
+already has two neighbours, this edge extends the path through $v$ to
+one of length three. If the path is shortest, use the distance map.
+Otherwise a shorter route between its ends gives a cycle of length at
+most five. Each vertex on the cycle already has two neighbours there,
+so the cycle exhausts $X$. Since $|X|>4$, only the pentagon remains.
 \end{proof}
 
 \section{Counting maps of a cycle}
@@ -176,18 +177,18 @@ Put $B(z)=1+z+z^2$ and read a negative coefficient index as zero. Then
 \end{proposition}
 
 \begin{proof}
-Compare $F$ with a walk that always steps forward. At step $i$
-the walk $F$ loses $d_i=1+F(i)-F(i+1)$. These digits lie in $\{0,1,2\}$
+Relative to a walk that always steps forward, $F$ loses
+$d_i=1+F(i)-F(i+1)$ at step $i$. These digits lie in $\{0,1,2\}$
 and sum to $n$. Conversely the digits and $c=F(0)\pmod n$ determine the
 map. Since $F(i)=F(0)+i-S_i$, vertex $i$ is fixed precisely when
 \[
                      S_i=d_0+\cdots+d_{i-1}\equiv c\pmod n.
 \]
 
-For a fixed-point-free map the sums skip $c$. Each digit $2$ skips
-exactly one level, and the sums never go back. Marking one such digit
-therefore specifies $c$. There are $n$ possible positions for the mark,
-leaving $n-1$ digits of sum $n-2$.
+For a fixed-point-free map the partial sums skip $c$. They never
+decrease, and each digit $2$ skips exactly one level. Marking the digit
+that skips $c$ therefore records $c$ uniquely. The mark has $n$ possible
+positions, leaving $n-1$ digits of sum $n-2$.
 
 If there is a fixed vertex, move it to the origin by relabelling.
 Now $c=0$. Since $S_i$ increases weakly from $0$ to $n$, the fixed
@@ -211,9 +212,9 @@ $84,115,50,15,\textcolor{crimson}{0},1$, totalling $265$.
 In general, counting words directly gives $n[z^n]B(z)^n+2n$ maps.
 
 \section{The first return that strays}
-How many of the $M_{n,4}$ maps are retractions? All have displacement
-zero. Rotate the fixed arc to $0,1,2,3$. A retraction must walk back from $3$ to $0$ in $n-3$
-steps, staying in the arc. Conversely every such walk works. The count is
+All $M_{n,4}$ maps have displacement zero. Rotate the fixed arc to
+$0,1,2,3$. Such a map is a retraction precisely when its $n-3$ steps
+from $3$ back to $0$ stay in the arc. The number of retractions is
 $nt_{n-3}$ where $t_m=(A^m)_{3,0}$ and $A$ is the $4\times 4$ matrix
 with entry $1$ for $|i-j|\le1$ and $0$ elsewhere.
 Since $\det(xI-A)=(x-1)^4-3(x-1)^2+1$, the sequence starting
@@ -229,12 +230,12 @@ with $0,0,0,1$ satisfies
 \end{array}
 \]
 
-Why do the counts first differ at nine? To visit $-1$ from $3$ takes
-at least four steps.
-Returning to $0$ takes a fifth, and we cannot end with this upward
-step since that would extend the fixed arc. So we need at least six
-return steps, hence $n\ge9$. At equality the two possibilities, related
-by reversing the walk and interchanging the ends, are
+The counts first differ at nine because a walk leaving the arc needs
+at least six return steps. By symmetry suppose it visits $-1$. Getting
+there from $3$ takes at least four steps, and returning to $0$ takes a
+fifth. This upward step cannot be the last, since it would extend the
+fixed arc. Thus $n\ge9$. At equality the two possibilities, related by
+reversing the walk and interchanging the ends, are
 \[
   (3,2,1,0,\textcolor{crimson}{-1},0,0)
   \qquad\text{and}\qquad

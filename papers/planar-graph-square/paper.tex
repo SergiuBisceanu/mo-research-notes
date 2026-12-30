@@ -39,12 +39,12 @@ one common fixed vertex.
 \maketitle
 
 \section{Two wheels}
-Glue two pentagonal disks along a path of three edges. Label the rims
-$abcdu$ and $abcdv$, so that $abcd$ is the common path. Put a hub in
-each disk, $p$ in the first and $q$ in the second, and join each hub
-to its five rim vertices. The boundary of the union is the quadrilateral
-$audv$. Cap it with a third disk and join its centre $z$ to the four
-corners. This gives the triangulation $G$ of the sphere in~\cite{answer}.
+Glue two pentagonal disks along three consecutive edges. Label the
+rims $abcdu$ and $abcdv$, with $abcd$ the common path. Join a hub in
+each disk, $p$ in the first and $q$ in the second, to its five rim
+vertices. The two disks together have boundary $audv$. Cap this
+quadrilateral with a third disk and join its centre $z$ to all four
+corners. The resulting triangulation of the sphere is the graph $G$ of~\cite{answer}.
 
 \begin{center}
 \begin{tikzpicture}[graph plate]
@@ -127,15 +127,15 @@ Each is a cycle.
     b,c,u,v,z & C_4 & N(z)=(a,u,d,v)
  \end{array}
 \]
-An endomorphism $h$ maps $N(w)$ into $N(h(w))$. A pentagon cannot
-map to an even cycle, or it would inherit a two-colouring. Hence hubs
-map to hubs.
+An endomorphism $h$ sends $N(w)$ into $N(h(w))$. A map from a
+pentagon to an even cycle would induce a two-colouring of the pentagon.
+Thus $h$ must send hubs to hubs.
 
 If neither hub is fixed, $h$ interchanges them. A closed walk of length
-five on a pentagon goes once round it, so $h$ takes each rim
-isomorphically to the other. It permutes their common path $abcd$,
-preserving $\{a,d\}$ and interchanging $u,v$. Thus it fixes $z$, the only
-common neighbour of $a,d,u,v$.
+five on a pentagon goes once round it, so $h$ maps each rim
+isomorphically to the other. It therefore permutes the common path
+$abcd$, preserves $\{a,d\}$ and interchanges $u,v$. The unique common
+neighbour of $a,d,u,v$ is $z$, which $h$ must fix.
 
 \section{Moving the last vertex}
 Fold the second wheel onto the first by sending $q$ to $p$ and $v$ to
@@ -182,8 +182,8 @@ Hence $H(x,y)$ is adjacent to $(p,z)$. All $81$ vertices now move.
 \hfill\qedsymbol
 
 \section{The same move in other graphs}
-The same trick works in any loopless graph with endomorphisms $r,s$
-such that $s$ fixes only $z$ and $r(z)=z$.
+Only a local condition on the fold was needed. Let $r,s$ be
+endomorphisms of a loopless graph with $s$ fixing only $z$ and $r(z)=z$.
 If $r(N(z))\subseteq N(t)$ for some $t\ne z$, put
 \[
     F(x,y)=\begin{cases}
@@ -191,11 +191,11 @@ If $r(N(z))\subseteq N(t)$ for some $t\ne z$, put
            (r(y),s(y))&\text{otherwise}.
           \end{cases}
 \]
-Again $F$ preserves the edges at $(z,z)$, so it is a fixed-point-free endomorphism.
+The inclusion ensures that $F$ preserves every edge at $(z,z)$. Elsewhere the two endomorphisms preserve adjacency, so $F$ is a fixed-point-free endomorphism.
 
 \section{Recognizing the centre in every power}
-Could an automorphism of the square move every vertex? We can
-recognize $(z,z)$ just from the degrees of vertices near it.
+Every automorphism of the square fixes $(z,z)$. The degrees of this
+vertex and its neighbours distinguish it from every other vertex.
 
 \begin{proposition}
 For $k\ge 1$ the automorphisms of $G^{\times k}$ have exactly one common
@@ -224,15 +224,15 @@ coordinates and the identity in the rest.
 \end{proof}
 
 \section{The 36 endomorphisms of the original graph}
-How many endomorphisms does $G$ itself have? If the hubs have distinct
-images, we have two choices for their order and two for the orientation
-of the common path. These determine the images of $u,v,z$. All four
-choices give automorphisms.
+To count the endomorphisms of $G$, first suppose the hubs have
+distinct images. There are two orders for the hubs and two orientations
+for the common path. These choices determine the images of $u,v,z$,
+and all four maps are automorphisms.
 
 If both hubs map to $p$, the path $abcd$ covers four consecutive
-vertices of the first rim. Let $w$ be the vertex it misses. Both $u$
-and $v$ must go to $w$. The possible images of $z$ are precisely the
-common neighbours of $w$ and its two neighbours on the rim.
+vertices of the first rim. Both $u$ and $v$ must map to the missing
+vertex $w$. The possible images of $z$ are precisely the common
+neighbours of $w$ and its two neighbours on the rim.
 \[
  \begin{array}{c|ccccc}
  w&a&b&c&d&u\\\hline

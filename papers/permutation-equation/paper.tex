@@ -39,23 +39,22 @@ involutions that admit an exact solution.
 \maketitle
 
 \section{Three letters}
-On three letters $a,b,c$, take $\sigma=(b\,c)$ and $\tau=(a\,b)$.
-Can we solve $x^2\sigma=\tau x$? A solution would make
+Take $\sigma=(b\,c)$ and $\tau=(a\,b)$ on three letters $a,b,c$.
+A solution of $x^2\sigma=\tau x$ would make
 $x\sigma=x^{-1}\tau x$ an involution. Hence
 \[
         \sigma x\sigma=x^{-1},\qquad
         \tau\sigma=x^2\sigma x^{-1}\sigma=x^3.
 \]
-But $\tau\sigma=(a\,b\,c)$, and no permutation of three letters cubes
-to a three-cycle. So $x^2\sigma$ and $\tau x$ must disagree on at
-least two letters, as any distinct permutations do. For $x=\tau$ we
-are comparing $\sigma$ with the identity, so two errors suffice.
+Now $\tau\sigma=(a\,b\,c)$, and no permutation of three letters has
+a three-cycle as its cube. The distinct permutations $x^2\sigma$ and
+$\tau x$ must therefore disagree on at least two letters. Taking
+$x=\tau$ attains this bound, since we then compare $\sigma$ with the identity.
 
-Now take $k$ disjoint copies of this example~\cite{answer}. Keeping the
-triples separate costs $2k$ errors. Can we save any by mixing triples?
-For $k=3$ we can at
-least solve the cube equation. Cubing a nine-cycle gives three disjoint
-three-cycles.
+Take $k$ disjoint copies of this example~\cite{answer}. Keeping the
+triples separate costs $2k$ errors. Mixing triples changes even the
+obstruction to taking a cube root. For $k=3$ a nine-cycle cubes to
+three disjoint three-cycles.
 
 Write $d(g,h)$ for the number of letters on which $g$ and $h$ disagree.
 We compose from right to left.
@@ -69,10 +68,11 @@ $\sigma=\prod_i(b_i\,c_i)$ and $\tau=\prod_i(a_i\,b_i)$. Then
 \]
 \end{theorem}
 
-Mixing saves exactly half the errors. This answers Thom's question
-\cite{thom} about achieving $o(n)$ errors uniformly for $\sigma,\tau\in S_n$.
-Here the minimum is $\frac{n}{3}$ even though the involutions are conjugate.
-Exchanging $a_i$ with $c_i$ on every triple conjugates $\sigma$ to $\tau$.
+Mixing triples saves exactly half the errors. This answers Thom's
+question \cite{thom} about achieving $o(n)$ errors uniformly for
+$\sigma,\tau\in S_n$. Here the minimum is $\frac{n}{3}$ even for conjugate
+involutions, since exchanging $a_i$ with $c_i$ on each triple conjugates
+$\sigma$ to $\tau$.
 For commuting permutations R\"uping's choice
 $x=\tau\sigma^{-1}$ solves the equation exactly~\cite{thom}.
 
@@ -142,16 +142,16 @@ letters $b',c'$ of another triple, in some order.
 The red pair $\{b',c'\}=\{z_1,z_{-1}\}$ is sent by $\tau'$ to $\{z_2,z_4\}$.}
 \end{center}
 
-Now $\tau$ fixes $c'$, whereas $\tau'$ moves it. So $c'$ is marked.
-Also $\tau$ sends $b'$ to the $\sigma$-fixed letter $a'$, whereas
+Since $\tau$ fixes $c'$ and $\tau'$ moves it, the singleton orbit
+$\{c'\}$ must carry a mark. The orbit $\{a',b'\}$ must carry one too.
+Indeed, $\tau$ sends $b'$ to the $\sigma$-fixed letter $a'$, while
 $\tau'$ sends it to $z_2$ or $z_4$, neither fixed by $\sigma$.
-Thus at least one of $a',b'$ is marked too.
 
-Pair the unmarked triple with $(a',b',c')$. Distinct unmarked triples
-use disjoint nine-cycles, since $z_0$ is the only $\sigma$-fixed letter
-in its cycle. Hence their partners are distinct too, for the pair
-$\{b',c'\}$ lies in that same cycle. Each pair contributes at least two
-marks and each unpaired triple at least one, giving $k$ or more in all.
+Pair the unmarked triple with $(a',b',c')$. The nine-cycle contains
+only one $\sigma$-fixed letter, $z_0$, so distinct unmarked triples
+give disjoint nine-cycles. Their partners are also distinct, since
+$\{b',c'\}$ lies in the same cycle as $a$. Each pair contributes at
+least two marks and each remaining triple at least one, giving at least $k$ marks.
 
 \section{Attaining the bound}
 Number the letters $a_1,b_1,c_1,a_2,\ldots$ from zero. The rows below
@@ -194,8 +194,8 @@ If $3\nmid d$, take $x=p^a$ on the $d$-cycles, where $3a\equiv1\pmod d$.
 This root is automatically reversed by $\sigma$.
 
 Suppose $3\mid d$. Cubing a cycle of length $m$ gives cycles of
-length $\frac{m}{\gcd(m,3)}$. To get length $d$ we therefore need $m=3d$.
-Number the positions modulo $3d$. The three $p$-cycles are the
+length $\frac{m}{\gcd(m,3)}$. To obtain length $d$ we must have $m=3d$.
+Number the positions modulo $3d$, so the three $p$-cycles are the
 residue classes modulo three. If $\sigma$ preserves the long cycle it acts by $j\mapsto h-j$,
 fixing one class and exchanging the other two. If it exchanges two long
 cycles it gives three exchanged pairs of classes. Thus each preserved
@@ -216,10 +216,10 @@ $\sigma v^{-1}\sigma$ on their partners. Its cube there is
 $\sigma p^{-1}\sigma=p$. Together these cycles give $x$.
 \end{proof}
 
-Return to three disjoint three-cycles. If $\sigma$ preserves all three,
-then $(f_3,b_3)=(3,0)$ and no solution exists. If it preserves one and
-exchanges the other two, then $(f_3,b_3)=(1,1)$. Now the nine-cycle in
-the drawing gives exactly the root we need.
+For three disjoint three-cycles the distinction is decisive.
+If $\sigma$ preserves all three, then $(f_3,b_3)=(3,0)$ and no solution
+exists. If it preserves one and exchanges the others, then
+$(f_3,b_3)=(1,1)$ and the nine-cycle in the drawing supplies the root.
 
 For the ordinary root problem see~\cite{roots}. The preserved long cycle
 for odd $d$ also occurs in~\cite[proof of Prop.~6.23]{dihedral}.

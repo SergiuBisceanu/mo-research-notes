@@ -66,9 +66,9 @@ The first column records the absolute norms.
 {\footnotesize SUB Göttingen, Cod.\ Ms.\ Gau\ss\ Handb.\ 5, \leaf{161}{p.~155}.}
 \end{minipage}\par\medskip
 
-On the verso Gauss prescribes a small multiplier $v$ with
-$tv\equiv0\pmod\ell$ \cite[pp.~21--22]{VIII}. The square in his
-formula for $\ell$ comes from taking the adjoint twice.
+On the verso Gauss prescribes a small multiplier $v$ satisfying
+$tv\equiv0\pmod\ell$ \cite[pp.~21--22]{VIII}. Taking the adjoint
+twice explains the square in his formula for $\ell$.
 
 Now let $\nu=\sqrt[3]n$ for a positive noncube $n\in\Z$. For
 $t=a+b\nu+c\nu^2\in R=\Z[\nu]$ put
@@ -82,10 +82,10 @@ Then $g^2F(u)=Dt$, so
 \[
  \ell=\frac{D}{\textcolor{crimson}{g^2}}\in\Z,\qquad F(u)=\ell t,\qquad tu=g\ell.
 \]
-Write $u=u_0+u_1\nu+u_2\nu^2$. A prime dividing both $\ell$ and $u_2$ divides
-$u_1^2-u_0u_2$ and $u_0^2-nu_1u_2$, hence all three $u_i$.
+Write $u=u_0+u_1\nu+u_2\nu^2$. A prime dividing $\ell,u_2$ would divide
+$u_1^2-u_0u_2$ and $u_0^2-nu_1u_2$, hence all three $u_i$, against primitivity.
 Choose $s$ with $su_2\equiv1\pmod\ell$ and take $v=\nu^2+y\nu+x\equiv su\pmod{\ell R}$.
-Vary $x$ by multiples of $\ell$. Irrationality of $v$ excludes a tie, so
+Minimize $|v|$ by varying $x$ in its class. Irrationality excludes a tie, so
 \begin{equation}\label{step}
  |v|<\frac{|\ell|}{2},\qquad t'=\frac{tv}{\ell}\in R,\qquad
  |t'|<\frac{|t|}{2},\qquad N(t')=\frac{g^2N(v)}{\ell^2}.
@@ -93,9 +93,10 @@ Vary $x$ by multiples of $\ell$. Irrationality of $v$ excludes a tie, so
 At $41$ Gauss's fourth multiplier already exceeds the bound, $\nu^2+13\nu-27>\frac{49}{2}$. Fricke says that Gauss left the object of
 the iteration unstated \cite[p.~25]{VIII}.
 
-Iterating \eqref{step} on primitive parts can miss the units altogether.
-Take $n=3$, $t=\nu^2$. Then $g=3$, $\ell=1$ and $v=\nu^2-2$ is a unit
-in $(0,\frac{1}{2})$. Here $N(v)=1$ and $F(tv)=F(t)v^{-1}$. Both contents are preserved. Thus $\nu^2v^j$ stays primitive with norm $9$ and the same $g,\ell$.
+Iterating \eqref{step} on primitive parts can miss all units. For $n=3$, $t=\nu^2$ we have
+$g=3$, $\ell=1$ and $v=\nu^2-2$ a unit in $(0,\frac{1}{2})$. Since $N(v)=1$ and
+$F(tv)=F(t)v^{-1}$, both contents are preserved. Thus $\nu^2v^j$ stays primitive
+with norm $9$ and the same $g,\ell$.
 
 \section{The first unit for the cube root of two}
 Gauss starts at $1$ on \leaf{162}{p.~[156]}. My choice $t=\alpha=\sqrt[3]2$ \cite{B} gives $u=\alpha^2$, $\ell=2$ and
@@ -113,7 +114,7 @@ on \leaf{160}{p.~[154]}.
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
 Append $2A$ to the fourth triple $(A,B,C)$. Successive differences give the row above.
-The quotients have geometric mean $\alpha$. Gauss gives them to eight places in the last column.
+The quotients have geometric mean $\alpha$. Gauss lists them to eight places in the last column.
 \par\smallskip\noindent
 \begin{minipage}{.51\linewidth}\centering\small
 $\begin{array}{@{}c@{\quad}c@{\quad}c@{}}
@@ -145,7 +146,7 @@ row and $(c,b,a)$ down one. I read the marginal
  \qquad \delta=\frac{D^2}{9BC^2}.
 \]
 \section{The cancellation in the mean}
-With the letters of \leaf{159}{p.~153} cyclically relabeled, the three errors have a factor $t$,
+Cyclically relabeling the letters on \leaf{159}{p.~153} gives three errors divisible by $t$,
 \[
  \nu A-B=(b-\nu c)t,\quad
  \nu B-C=(\nu^2c-a)t,\quad \nu C-nA=\nu(a-\nu b)t .
@@ -195,10 +196,10 @@ $\displaystyle\sum\frac{\epsilon^n}{mm+3nn}$
 
 \noindent
 The solution of the equation \emph{must be connected} with the sum of the series.
-I follow \cite{Q} in reading $4z^3$, supplying $=1$ and taking $\epsilon$ to be a
-primitive cube root $\zeta$ of unity. This gives the diary equation
-$N(x+y\alpha+z\alpha^2)=1$ \cite[no.~137]{D}. In the order $(z,y,x)$
-it is preserved by $T$. I omit the origin as in \cite{Q}, write $r$ for $n$
+Following \cite{Q}, I read $4z^3$, supply $=1$ and take $\epsilon$ to be a
+primitive cube root $\zeta$ of unity. This yields the diary equation
+$N(x+y\alpha+z\alpha^2)=1$ \cite[no.~137]{D}, preserved by $T$ in the order
+$(z,y,x)$. I omit the origin as in \cite{Q}, write $r$ for $n$
 and sum in symmetric rows.
 
 \principalresult
@@ -216,11 +217,11 @@ $w_r=\frac{1}{2}(\zeta^r+\zeta^{-r})$.
 \input{rows.tex}
 \smallskip
 \captionline{The disc and the square keep opposite rows in pairs. The two conjugate weights add to $-1$ on the dark rows and $1+1=2$ on the red ones. Count the middle row once and omit the origin.}
-Thus $\sum_{r=1}^k 2w_r=-(k\bmod 3)$ lies between $-2$ and $0$. For $s\ge1$ partial summation
-bounds each symmetric column with denominator $(m^2+3r^2)^s$ by
+Since $\sum_{r=1}^k 2w_r=-(k\bmod 3)$ lies between $-2$ and $0$, partial summation
+bounds each symmetric column with denominator $(m^2+3r^2)^s$, $s\ge1$, by
 $\frac{1}{m^2}+\frac2{m^2+3}$, omitting $\frac{1}{m^2}$ at $m=0$.
-Comparison with $\sum r^{-2}$ gives continuity in $s$. Dominated convergence
-in $m$ gives both cutoffs and the limit as $s\downarrow1$.
+Comparison with $\sum r^{-2}$ gives continuity in $s$ column by column.
+Dominated convergence in $m$ gives both cutoffs and the limit as $s\downarrow1$.
 
 Write $q=e^{-\frac{2\pi}{\sqrt3}}$, $P(u)=\prod_{k\ge1}(1-u^k)$ for $|u|<1$.
 Euler \cite[\S183]{E} gives for $r>0$
@@ -243,9 +244,9 @@ absolutely convergent expansion of $-\log P(q^3)$. Hence
 \end{equation}
 
 \section{The dissection modulo three}
-We use two consecutive entries in Gauss's papers \cite[pp.~440--441]{III}
-in reverse order. His $[u]$ is our $P(u)$. The second gives the invariance
-of $y^{\frac{1}{4}}e^{-\frac{\pi y}{12}}P(e^{-2\pi y})$ under
+Read two consecutive entries in Gauss's papers \cite[pp.~440--441]{III}
+in reverse order, writing $P(u)$ for his $[u]$. The second entry gives
+the invariance of $y^{\frac{1}{4}}e^{-\frac{\pi y}{12}}P(e^{-2\pi y})$ under
 $y\mapsto\frac{1}{y}$. At $y=\frac{1}{\sqrt3}$,
 \begin{equation}\label{rec}
  P(q)=3^{\frac{1}{4}}q^{\frac{1}{12}}P(q^3).
@@ -263,9 +264,9 @@ Thus with $x=9q\bigl(\frac{P(q^9)}{P(q)}\bigr)^3$,
  \frac{P(\zeta^j q)^3}{P(q)^3}=1+\frac{1-\zeta^j}{3}x,\qquad
  \prod_{j=0}^2 P(\zeta^j q)=\frac{P(q^3)^4}{P(q^9)}.
 \]
-Indeed the three factors of index $k$ give $1-q^{3k}$ if $3\nmid k$
-and $(1-q^k)^3$ otherwise. Multiplying the first identity over $j$
-and applying \eqref{rec} now gives
+For the product identity, the three factors of index $k$ multiply to
+$1-q^{3k}$ if $3\nmid k$ and to $(1-q^k)^3$ otherwise.
+Multiplying the first identity over $j$ and applying \eqref{rec} gives
 \[
  1+x+\frac{x^2}{3}=\frac{P(q^3)^{12}}{P(q)^9P(q^9)^3}
      =\frac{1}{3x},\qquad\text{or}\qquad (1+x)^3=2.
@@ -295,35 +296,32 @@ be the same sum with weight $\zeta^r$. For $\Re s>1$,
  S(s)=2\frac{\zeta_K(s)}{\zeta_\Q(s)}
        +\frac{3^{1-2s}-3^{-s}}{2}Z(s).
 \end{equation}
-Interchanging the variables gives $3^{-s}Z(s)$ on $3\mid m$ and scaling
-gives $3^{-2s}Z(s)$ on $3\mid m,r$. Weighting by $w_r$ gives the last term.
+Interchanging variables gives $3^{-s}Z(s)$ on $3\mid m$, scaling gives
+$3^{-2s}Z(s)$ on $3\mid m,r$. Combining with weights $w_r$ gives the last term.
 
-For $3\nmid m$ put $\chi(m+r\tau)=\zeta^{r/m}$, with $\tau=\sqrt{-3}$ and $r/m$
-taken modulo three. For $m\equiv-1$ this swaps conjugate weights.
+For $3\nmid m$ set $\chi(m+r\tau)=\zeta^{r/m}$ with $\tau=\sqrt{-3}$ and $r/m$ taken
+modulo three. This interchanges conjugate weights for $m\equiv-1$.
 Since $\tau^2\equiv0\pmod3$, $\chi$ is multiplicative.
 
-Put $\omega=\frac{\tau-1}{2}$ and $\mathcal O=\Z[\omega]$. The pairs
-of like parity constitute $2\mathcal O$. Multiplication by $\omega$
-sends $(m,r)$ to $\bigl(-\frac{m+3r}{2},\frac{m-r}{2}\bigr)$,
-decreasing $\frac{r}{m}$ by one modulo three. These orbits cancel.
-The remaining elements are $1\bmod 2\mathcal O$. Each ideal prime to
-$6$ has two such generators. Indeed $\mathcal O$ is principal, and among the
-three coefficients $b,a-b,-a$ of $\omega$ in the rotations of a generator
-$a+b\omega$ exactly one is even. Both signs remain.
+Let $\omega=\frac{\tau-1}{2}$ and $\mathcal O=\Z[\omega]$. Pairs of like parity form $2\mathcal O$.
+Multiplication by $\omega$ takes $(m,r)$ to $\bigl(-\frac{m+3r}{2},\frac{m-r}{2}\bigr)$,
+decreasing $\frac{r}{m}$ by one modulo three. Each orbit cancels.
+The rest are $1\bmod 2\mathcal O$. Each ideal prime to $6$ has two such generators.
+Indeed $\mathcal O$ is principal, and rotating a generator $a+b\omega$ gives
+$\omega$-coefficients $b,a-b,-a$, exactly one even. Both signs remain.
 Also $N(m+r\tau)\equiv m^2\bmod3$.
 
-Put $z=p^{-s}$ for $p>3$. At an inert prime $p\equiv2\pmod3$ the factor is
-$(1-z^2)^{-1}$ and cubing is bijective modulo $p$. At a split prime the
-two character values are inverse. Both are $1$ precisely when $3\mid r$,
-i.e.\ $p=m^2+27b^2$. The factors are $(1-z)^{-2}$ in this case and
-$(1+z+z^2)^{-1}$ otherwise. Gauss's criterion \cite[Thm.~4.15]{C} gives
-three roots of $X^3-2$ in the first case and none in the second.
-Thus all three factors agree with those of $\zeta_K/\zeta_\Q$.
+For $p>3$ put $z=p^{-s}$. At inert $p\equiv2\pmod3$ the factor is
+$(1-z^2)^{-1}$ and cubing is bijective modulo $p$. At split $p$ the two
+character values are inverse. Both equal $1$ exactly for $3\mid r$, or
+$p=m^2+27b^2$. The factor is then $(1-z)^{-2}$, otherwise $(1+z+z^2)^{-1}$.
+Gauss's criterion \cite[Thm.~4.15]{C} gives three roots of $X^3-2$ in the first
+case and none in the second. All factors agree with those of $\zeta_K/\zeta_\Q$.
 
 The power basis has discriminant $-108$. The equations of $\alpha,\alpha+1$
-are Eisenstein at $2,3$ respectively. Hence $\mathcal O_K=\Z[\alpha]$, both primes
-are totally ramified and the missing factors are $1$, proving \eqref{class}.
-The Minkowski bound $\frac{16\sqrt3}{3\pi}<3$ and the equality $(2)=(\alpha)^3$ give $h_K=1$.
+are Eisenstein at $2,3$ respectively, so $\mathcal O_K=\Z[\alpha]$ and both primes
+ramify totally. The missing factors are $1$, proving \eqref{class}.
+The Minkowski bound $\frac{16\sqrt3}{3\pi}<3$ and $(2)=(\alpha)^3$ give $h_K=1$.
 
 With weight $\zeta^m$ the sum is $W=(3^{1-s}-1)Z/2$. Give the kernel
 value $1$ at the origin temporarily. Subtracting its translate by one in
@@ -340,8 +338,8 @@ $-\frac16\log3$. The class number formula \cite[VI, Cor.~2.12]{M} and Theorem~\r
  \operatorname{Res}_{s=1}\zeta_K(s)=\frac{\pi R_K}{3\sqrt3},\qquad
  R_K=\frac{3\sqrt3}{2\pi}S+\frac{1}{4}\log3=\log\eps .
 \]
-Thus $\eps$ is fundamental. Since $N(-1)=-1$, the integral solutions in \S5 form
-a single orbit $(z,y,x)=T^j(0,0,1)$, each occurring once as $j$ runs through $\Z$.
+Thus $\eps$ is fundamental. Since $N(-1)=-1$, the integral solutions in \S5 are
+$(z,y,x)=T^j(0,0,1)$, each occurring once for $j\in\Z$.
 
 \section{Cyclic averaging and the joint error curve}
 Averaging $\delta$ over the cyclic permutations of $C,\nu B,\nu^2A$ gives
@@ -350,9 +348,9 @@ Averaging $\delta$ over the cyclic permutations of $C,\nu B,\nu^2A$ gives
        +\frac{1}{nAB^2}+\frac{1}{nCA^2}\right)
    =G\,\frac{D^2}{9nABC}.
 \]
-For $1\le j\le13$, hence on all nine rows of Gauss, $G-\bar\delta$ is closer
-to $\alpha$ than $G-\delta$ on the row $\eps^j$. The order reverses at $j=14$.
-The test for $u$ to be closer than $v$ is $(u-v)((u+v)^3-16)<0$.
+On row $\eps^j$, $G-\bar\delta$ is closer to $\alpha$ than $G-\delta$ for $1\le j\le13$, including
+all nine rows of Gauss. The order reverses at $j=14$. The test for $u$ to be
+closer than $v$ is $(u-v)((u+v)^3-16)<0$.
 
 \begin{proposition}\label{sharp}
 Let $\eta>1$ be a unit of $R$, $t=\eta^{-j}$. Along every infinite arithmetic progression in $j\ge1$ the limit points of
@@ -397,9 +395,9 @@ Thus $\phi=j\arg(\sigma\eta)-\frac{\pi}{3}$ is dense modulo $2\pi$ on every prog
 
 Cycling $X,Y,Z$ shifts $\phi$ by a third of a turn. The weights add to $h$ a
 first harmonic with coefficients $9(u-w),3\sqrt3(2v-u-w)$ and amplitude
-$6\sqrt3\,r$. Some maximum of $h$ lies within $\frac{\pi}{3}$ of a maximum of the harmonic,
-which thus contributes at least half its amplitude. For $r>0$ equality
-would require the harmonic to be stationary at half its maximum.
+$6\sqrt3\,r$. At some maximum of $h$, within $\frac{\pi}{3}$ of a maximum of
+the harmonic, the harmonic contributes at least half its amplitude. For $r>0$
+equality would require it to be stationary at half its maximum.
 
 Choose the harmonic $-6\sqrt3\,r\cos(\phi-\frac{\pi}{18})$.
 With $x=\cos(\phi-\frac{\pi}{18})$ the sum divided by $2\sqrt3$ is

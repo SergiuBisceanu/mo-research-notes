@@ -37,10 +37,10 @@ For $n\ge3$ every basis of $\ell_\infty^n$ misses at least $2^n-2n$ corners, ans
 \end{abstract}
 \maketitle
 
-\section{How many directions does a cube need?}
-At a corner of a square both axes run along edges. One diagonal takes us straight to the centre. Two directions suffice for the square. Do three suffice for the cube?
+\section{The number of directions for a cube}
+At a corner of a square the axes follow the edges. Two diagonal directions reach all four corners. A cube needs four directions.
 
-Let $B$ be the closed unit ball of a real normed space. A direction $v$ \emph{X-rays} a point $x\in\partial B$ if the line $x+\mathbb Rv$ meets the interior of $B$ \cite{bezdek}. A basis is \emph{extremal} if some boundary point escapes all its directions. Such a point is a \emph{witness}. Banakh asked in the \emph{Lviv Scottish Book} whether every finite-dimensional space has a non-extremal basis \cite{book,question}.
+Let $B$ be the closed unit ball of a real normed space. A direction $v$ \emph{X-rays} $x\in\partial B$ if $x+\mathbb Rv$ meets the interior \cite{bezdek}. A basis is \emph{extremal} if some boundary point, a \emph{witness}, escapes all its directions. In the \emph{Lviv Scottish Book} Banakh asked whether every finite-dimensional space has a non-extremal basis \cite{book,question}.
 
 \principalresult
 \begin{theorem}
@@ -51,13 +51,13 @@ At a corner $s$ the test in coordinate $j$ is
 \[
  |s_j+t v_j|<1\quad\Longleftrightarrow\quad -2<t\,s_jv_j<0.
 \]
-A small $t$ works in every coordinate precisely when the products $s_jv_j$ have the same strict sign. Thus $v$ reaches the two corners $\pm\operatorname{sgn}v$ if all its entries are nonzero, and none otherwise. So $r$ directions reach at most $2r$ corners~\cite{answer}.
+One small $t$ works throughout precisely when the products $s_jv_j$ have the same strict sign. Thus $v$ reaches $\pm\operatorname{sgn}v$ if all its entries are nonzero and no corner otherwise. Hence $r$ directions reach at most $2r$ corners~\cite{answer}.
 
-Conversely, take all the diagonals. Given $x$, take $s_j=\operatorname{sgn}x_j$, choosing either sign at zero. Then
+Conversely, take all diagonals. Put $s_j=\operatorname{sgn}x_j$, choosing either sign at zero. Then
 \[
           \bigl\|x-\frac{1}{2}s\bigr\|_\infty\le\frac{1}{2} .
 \]
-Indeed each coordinate has absolute value $\bigl||x_j|-\frac{1}{2}\bigr|$ after the step. The diagonals form a basis for $n=1,2$. From $n=3$ on, there are more diagonals than basis vectors.
+Each coordinate now has absolute value $\bigl||x_j|-\frac{1}{2}\bigr|$. The diagonals form a basis for $n=1,2$ and outnumber the basis vectors for $n\ge3$.
 \end{proof}
 
 \newcommand{\cubeedges}{%
@@ -96,9 +96,9 @@ The three diagonals in the first drawing have directions
 \[
        (-1,1,1),\qquad (1,-1,1),\qquad (1,1,-1).
 \]
-They form a basis. In fact, for $n\ge3$ the matrix with columns $\mathbf1-2e_i$ acts by $n-2$ on the constant vectors and by $-2$ on their orthogonal complement. Its columns reach $n$ different pairs of corners. Thus the bound $2^n-2n$ is sharp.
+They form a basis. More generally, for $n\ge3$ the matrix with columns $\mathbf1-2e_i$ acts by $n-2$ on the constant vectors and by $-2$ on their orthogonal complement. Its columns reach $n$ distinct pairs of corners, attaining the bound $2^n-2n$.
 
-If the basis vectors occupy $m$ opposite pairs of open orthants, exactly $2^n-2m$ corners escape. Might linear independence restrict which $m$ pairs we can choose?
+If the basis vectors occupy $m$ opposite pairs of open orthants, exactly $2^n-2m$ corners escape. Linear independence places no further restriction on the choice of pairs.
 
 \begin{proposition}
 For $n\ge2$ the corners X-rayed by a basis are precisely the unions of at most $n$ antipodal pairs. Every such union occurs arbitrarily close to the coordinate basis.
@@ -108,7 +108,7 @@ Assign the desired pairs to distinct axes. For the pair assigned to axis $i$, ta
 \[
              v_i=(1-\eta)e_i+\eta s^{(i)},\qquad 0<\eta<\frac{1}{n} .
 \]
-Keep the remaining coordinate vectors. They reach no corners, and each tilted vector has precisely the prescribed signs. The matrix tends to the identity as $\eta\to0$. In fact its diagonal entries are $1$ and the other entries in each row have total absolute value at most $(n-1)\eta<1$, so it is invertible throughout the stated range.
+Keep the remaining coordinate vectors. They reach no corners, and each tilted vector has the prescribed signs. The matrix tends to the identity as $\eta\to0$. Its diagonal entries are $1$ and the other entries in each row have absolute sum at most $(n-1)\eta<1$, so it is invertible.
 \end{proof}
 
 \begin{center}
@@ -149,11 +149,11 @@ The three bases reach zero, one and two antipodal pairs, respectively.}
 \section{Looking along a face}
 On the relative interior of a face we need only test the coordinates for which $|x_j|=1$. The others already lie in $(-1,1)$ and stay there for every sufficiently short step.
 
-For example, on a cube edge two signs are prescribed. To reach the edges with $x_1=x_2=\pm1$ we need a direction with its first two signs alike. To reach those with $x_1=-x_2=\pm1$ we need them unlike. Even a direction which misses a corner may reach an entire open edge ending there. In the first drawing consider the edge from $(-1,1,1)$ to $\mathbf1$. The last two coordinates are fixed, and a step along the first diagonal gives
+On an open edge of the cube two signs matter. For $x_1=x_2=\pm1$ the first two entries must have like signs, and for $x_1=-x_2=\pm1$ opposite signs. A direction can reach the entire open edge while missing an endpoint. On the edge from $(-1,1,1)$ to $\mathbf1$ in the first drawing, a step along the first diagonal gives
 \[
            (u,1,1)-t(-1,1,1)=(u+t,1-t,1-t).
 \]
-For $-1<u<1$ the admissible steps are exactly $0<t<1-u$. As we approach $\mathbf1$, this interval shrinks to nothing. The other two diagonals each have opposite signs in the last two coordinates, so neither of them can help.
+For $-1<u<1$ the admissible steps are exactly $0<t<1-u$. The interval shrinks to nothing at $\mathbf1$. The last two signs disagree on each of the other diagonals, so neither reaches this open edge.
 
 \section{Two active coordinates}
 \begin{proposition}
@@ -162,7 +162,7 @@ For $n\ge2$, the least number of directions X-raying the relative interiors of a
 \begin{proof}
 Write the signs of the $r$ directions in rows, one column per coordinate. We may replace each zero by either sign. Indeed, a direction that reaches a face already has nonzero entries in both coordinates fixed on that face.
 
-Each pair of columns must agree in some row and differ in another, to account for the two possible relative signs on the face. Negating a column interchanges agreement and disagreement with each of the others. We can therefore make the first row entirely positive. The columns must still be distinct below that row, whence $n\le2^{r-1}$.
+To realise both relative signs on a face, each pair of columns must agree in some row and differ in another. Negating a column interchanges agreement and disagreement with each of the others, so we may make the first row entirely positive. The columns must then be distinct below that row, whence $n\le2^{r-1}$.
 
 Conversely, let $m=\lceil\log_2 n\rceil$. Give each coordinate a different binary label of length $m$, say the numbers $0,\ldots,n-1$ padded on the left with zeros. One direction is $(1,\ldots,1)$. For each of the $m$ digits take one further direction, reading $0$ as $+$ and $1$ as $-$. The first direction takes care of like signs. For unlike signs use any digit where the two labels differ.
 \end{proof}
@@ -173,8 +173,7 @@ They reach all the square face interiors and six of the sixteen corners.
 Yet they miss the whole edge $\{(1,-1,-1,t):|t|\le1\}$.
 Each pair of the first three signs can be matched up to a common reversal, but no row begins with $({+}{-}{-})$ or $({-}{+}{+})$.
 
-The same question arises in the study of binary covering schemes of strength two.
-Castoldi and coauthors obtained the same minimum in that setting \cite[Theorem~4]{schemes}.
+Castoldi and coauthors obtained this minimum for the equivalent problem of binary covering schemes of strength two \cite[Theorem~4]{schemes}.
 
 \begin{thebibliography}{9}
 \bibitem{book} T. Banakh, problem of 30 March 2021, \href{https://www.math.lviv.ua/szkocka/viewpage.php?vol=3\&page=64}{\emph{The Lviv Scottish Book}, vol.~3, p.~64}.

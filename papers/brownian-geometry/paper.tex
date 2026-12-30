@@ -141,9 +141,9 @@ boundary correspondence and hence the inverse map.
 \maketitle\thispagestyle{folio}
 
 \noindent
-A Riemann map reduces the calculation of Brownian exit probabilities
-to the case of the disk. I wanted to reverse the argument and recover
-the map from the probabilities~\cite{MO}.
+A Riemann map reduces Brownian exit probabilities to those of the disk.
+I wanted to reverse the argument and recover the map from the
+probabilities~\cite{MO}.
 
 Mark three points $z_1,z_2,z_3$ in positive order on the boundary of
 a bounded Jordan domain $\Omega$. Write $q_j(y)$ for the probability
@@ -168,16 +168,16 @@ closures taking each mark to its counterpart.}
 We shall map both domains to the strip $S=\{u+\ii v:0<u<1\}$.
 From $u+\ii v$ the probability of exit on the right is $u$ by optional stopping.
 
-The exit probabilities $(a,b,c)$ are nonnegative and sum to one.
-Thus $(a,b,c)$ is a weighted average of the three vertices shown below.
+Since the exit probabilities $(a,b,c)$ are nonnegative and sum to one,
+they give barycentric coordinates in the triangle below.
 \fig{\resizebox{.84\linewidth}{!}{\simplexplate}}
 \captext{At fixed $u$, increasing the height moves $(u,t,1-u-t)$ up the dashed segment.}
 \noindent
-Shift a Brownian path up by $h$. It hits the same wall $h$ higher.
-Only exits on $(-h,0)$ change arcs, from $3$ to $2$. Every open
-interval has positive mass and points have none, so the second
-probability $t$ increases continuously and strictly from $0$ to $1-u$.
-Each point inside the triangle determines a unique starting point in $S$.
+Raise a Brownian path by $h>0$. It exits $h$ higher on the same wall.
+Only exits in $(-h,0)$ switch arcs, from $3$ to $2$, up to null events.
+Every open interval has positive mass and points have none, so $t$
+increases continuously and strictly from $0$ to $1-u$. Each interior
+point of the triangle determines a unique start in $S$.
 \newpage
 \noindent
 The arc $A$ from $z_1$ to $z_2$ gives both strip coordinates.
@@ -202,18 +202,19 @@ such that for every $P$ as above and all sufficiently small $r>0$,
 \]}
 
 \noindent
-To compare two paths, follow one out and the other back. On the
-positively oriented boundary of $D$ a counted step contributes
-$\one_D(x)-\one_D(Y)$. For any closed $P$ the same rule gives
+To compare paths with the same endpoints, follow one out and the other
+back. For the positively oriented boundary of $D$ a counted step contributes
+$\one_D(x)-\one_D(Y)$. For any closed $P$ it contributes
 $k(x)-k(Y)$, where $k$ is the winding number of $P$. Since $P$
 contracts in $\Omega$, $k$ has compact support in $\Omega$.
 
-On this compact set, for small $r$, the steps we count begin and end
-with the same density $\frac{u(z)}{\area}$. At the start this is the definition
-of $u$. For a step ending at $z$ in direction $\xi$, the start $z-r\xi$ is
-admissible and translation preserves area. By the strong Markov
-property the chance of exit through $A$ is $u(z)$, whatever the direction
-of arrival. Averaging over $\xi$ gives the same density. Thus $\EE N_r(P)=0$.
+On this compact set, for small $r$, the counted steps begin and end
+with the same density $\frac{u(z)}{\area}$. At the start this follows from
+the definition of $u$. For a step ending at $z$ in direction $\xi$, the
+start $z-r\xi$ is admissible and translation preserves area. By the
+strong Markov property the probability of exit through $A$ is $u(z)$
+regardless of $\xi$. Averaging over directions gives the same density at
+the end, so $\EE N_r(P)=0$.
 
 \medskip
 \noindent
@@ -228,15 +229,15 @@ reflection the increment has the same law as its negative.
 \resizebox{\linewidth}{!}{\scaleplate}
 \end{minipage}\par\smallskip
 \noindent
-From the inner circle to the outer one the conditional mean displacement
-is zero by optional stopping. This gives the first identity and symmetry the second.
+Optional stopping gives zero conditional mean displacement from the inner
+circle to the outer one. Exchangeability then gives the second identity below.
 \[
  \EE_z[\xi_r\mid\xi_\rho]=\frac{\rho}{r}\xi_\rho,\qquad
  \EE_z[\xi_\rho\mid\xi_r]=\frac{\rho}{r}\xi_r .
 \]
-Given the outer hit, the inner hit tells us nothing more about
-$E=\{X\in A\}$. Multiply the second equality by $\one_E$ and average.
-Thus $\frac{1}{\rho}\EE_z[\xi_\rho\one_E]$ is independent of $\rho$.
+Given the outer hit, the event $E=\{X\in A\}$ is independent of the
+inner hit. Multiplying the second identity by $\one_E$ and averaging
+shows that $\frac{1}{\rho}\EE_z[\xi_\rho\one_E]$ is independent of $\rho$.
 \newpage
 \noindent
 Suppose the step $xY$ crosses an edge of $P$ at $z$ with
@@ -266,7 +267,7 @@ paths. It therefore defines $v(b)$ once we fix the height at one point.\proofend
 \noindent
 Along the edge the slope of $v$ is
 $\frac{2}{r}\EE_z[\sin\theta_r\,u(z+r\xi_r)]$.
-This is the derivative of $u$ in the direction of the right normal.
+This equals the derivative of $u$ along the right normal.
 Indeed, stopping on circles gives $u$ the mean value property.
 Averaging over radii against a smooth density supported away from
 zero expresses $u$ locally as a smooth convolution~\cite{Ku,SC}.
@@ -277,8 +278,8 @@ Hence $v_x=-u_y$, $v_y=u_x$ and $H=u+\ii v$ is holomorphic.
 Every open arc has positive exit probability, since Brownian motion
 can follow a path across it in a thin tube. Thus $0<u<1$. As the
 start tends to $b\in\partial\Omega$, the exit tends to $b$ in
-probability~\cite{BN}. Take an exterior arc from $b$ by Sch\"onflies.
-Stop it at distance $r$ and rescale its ends to $0$ and $1$. Its last
+probability~\cite{BN}. To see this, take an exterior arc from $b$ by
+Sch\"onflies. Stop it at distance $r$ and rescale its ends to $0$ and $1$. Its last
 stretch from the imaginary axis crosses $[0,1]\times[-1,1]$ horizontally.
 From anywhere in the unit disk the chance of crossing vertically
 before reaching radius $4$ exceeds a fixed $c>0$. Such a crossing meets the arc.
@@ -307,26 +308,23 @@ a bounded martingale and $\EE_y[(W-s)^j]=f(y)=0$. Dividing by $R^j$
 gives $\EE_y e^{\ii j\theta}=0$ for $\theta=\arg(W-s)$. Thus $\theta$ is uniform.\proofend
 \newpage
 \noindent
-Repeat the construction in $S$, using circles of radius half the
-distance to the nearer wall, capped at $\varepsilon$. Whichever
-preimage of the centre the motion has reached, its image next hits
-the circle uniformly. By the strong Markov property the successive
-hits have the same joint law as those of Brownian motion in $S$.
+Repeat in $S$ with radii half the distance to the nearer wall,
+capped at $\varepsilon$. The next hit is uniform for every preimage of
+the centre. By the strong Markov property these hits have the same
+joint law as those of Brownian motion in $S$.
 
 In particular the hits converge to a strip exit $Z$. Their times
 tend to $\tau$, since an earlier limit would map inside $S$. Between
 hits the image stays within the shrinking radius. Thus
 $H(B_t)\to Z$~\cite{Du}, with $\Re Z=1$ precisely when $X\in A$.
 
-We shall need paths whose images follow a horizontal segment to
-either wall or a vertical segment to any prescribed height. Strip
-Brownian motion can stay within $\varepsilon$ of such a segment
-with positive probability. The same holds for the sequence of hits.
-Between hits the image can stray by at most another $\varepsilon$.
-For a vertical passage, extend the segment far enough to ensure a
-hit beyond the desired height.
+Strip Brownian motion can follow a horizontal segment to either
+wall or a vertical one to any prescribed height within $\varepsilon$ with
+positive probability. So can the sequence of hits. Between them the
+image strays by at most another $\varepsilon$. For a vertical passage extend
+the segment far enough to force a hit beyond the desired height.
 
-This gives the order of the exits before we know that $H$ is one-to-one.
+These paths determine the exit order before we know that $H$ is one-to-one.
 
 \claim{If three independent motions leave by the same arc, the middle
 exit on the arc almost surely gives the middle height on the wall.}
@@ -347,13 +345,13 @@ $p$ on it.
 \fig{\resizebox{.86\linewidth}{!}{\orderplate}}
 \captext{In this order, a vertical ascent from $H(p)$ misses the images of both outer cuts.}
 \noindent
-From $H(p)$ the image can climb to any height while $u$ stays in
-a fixed closed interval $I\subset(0,1)$. It can do so without meeting
-either lower band. The path then crosses neither outer cut and stays in $R$.
+From $H(p)$ the image can ascend to any height while $u$ stays in
+a fixed closed interval $I\subset(0,1)$, avoiding both lower bands.
+The path then crosses neither outer cut and stays in $R$.
 
 But $\overline R$ meets the boundary only where $u=0$ or $1$.
-The part of $\overline R$ with $u\in I$ is therefore compact in $\Omega$,
-so $v$ is bounded there. A descent rules out the lowest band.\proofend
+Its part with $u\in I$ is compact in $\Omega$, so $v$ is bounded
+there. A descent rules out the lowest band.\proofend
 
 \medskip
 \noindent
@@ -379,9 +377,9 @@ $\psi(b)$ on its wall by the rule
 Each arc and its wall have equal mass. Full support and absence of
 atoms make $\psi$ a homeomorphism on each arc. For an independent
 path from $y$, $X'$ precedes $X$ on its arc exactly when $Z'$ precedes
-$Z$ on its wall. Conditioning on $(X,Z)$ shows that the two initial
-segments have equal mass for the laws from $o$. Thus $Z=\psi(X)$
-almost surely~\cite{HP}.
+$Z$ on its wall. Conditioning on $(X,Z)$ equates the masses of these
+two initial segments under the laws from $o$. By uniqueness in the
+matching rule, $Z=\psi(X)$ almost surely~\cite{HP}.
 
 We can now invert $H$ by averaging. If $\zeta_s$ is the strip exit
 from $s$, put $\eta_s=\psi^{-1}(\zeta_s)$ and $G(s)=\EE\eta_s$.
@@ -392,8 +390,8 @@ Then $\eta_{H(y)}$ has the law of $X$, so by optional stopping
 Thus $H$ is one-to-one. Since $G$ is smooth by circle averaging,
 $DH$ is nonsingular.
 
-Every disk in $S$ meets the image. Strip Brownian motion can reach
-the concentric disk of half the radius, so for small $\varepsilon$ a stop lies in the original disk.
+The image is dense in $S$. Strip Brownian motion can reach the inner
+half of any disk in $S$, so for small $\varepsilon$ a stop lies in the disk.
 
 The image is also closed in $S$. If $H(y_k)\to s\in S$, then
 $y_k\to G(s)$. Were $G(s)$ on the boundary, exit concentration would
@@ -408,10 +406,10 @@ $\varphi=\psi_\D^{-1}\circ\psi_\Omega$. Since $\varphi(X)$ has the disk
 exit law from $F(y)$, we have $F(y)=\EE_y\varphi(X)$. Exit concentration
 gives continuity up to the boundary.
 
-Even after reflection $DF_y$ is a similarity. The three marks fix
-the boundary orientation. Shrink the boundary to a small circle
-about $y$. Its image still winds once positively about $F(y)$, so
-$DF_y$ preserves orientation. Thus $F$ is conformal.\proofend
+Even after reflection $DF_y$ is a similarity. The order of the three
+marks fixes the boundary orientation. Shrink the boundary to a small
+circle about $y$. Its image still winds once positively about $F(y)$,
+so $DF_y$ preserves orientation. Thus $F$ is conformal.\proofend
 
 \medskip
 \noindent

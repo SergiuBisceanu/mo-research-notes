@@ -57,13 +57,13 @@
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
 Let \(f(n)\) be the largest order of a finite group admitting a
-presentation of total relator length at most \(n\). We prove that
-\(f\) has the Turing degree of the halting problem. It grows like the
+presentation of total relator length at most \(n\). We prove that \(f\)
+has the Turing degree of the halting problem and grows like the
 two-symbol busy beaver function up to a constant factor in the number
-of states. The same growth is attained by the order of one generator
-of a finite perfect group.
-We also prove that finiteness is undecidable for finitely presented
-residually finite \(2\)-groups with a uniform solution to the word problem.
+of states. The same holds if we maximize the order of a single
+generator and require the group to be perfect. We also construct a
+family of finitely presented residually finite \(2\)-groups for which
+the word problem is uniformly solvable but finiteness is undecidable.
 \end{abstract}
 \maketitle
 
@@ -135,28 +135,27 @@ an oracle for \(f\) it suffices to compute from \(p\) a presentation of \(G_p\) 
              U(p)\text{ halts at time }t
              \quad\Longrightarrow\quad t\le |G_p|<\infty .
 \]
-Indeed, if the presentation costs \(n\) letters, we need only run \(p\)
-for \(f(n)\) steps. No condition on \(G_p\) is needed when \(p\) runs for ever.
+In fact we need only compute a bound \(n\) on the presentation
+length. If \(U(p)\) has not halted by time \(f(n)\), it never will.
+We need no information about \(G_p\) in that case.
 
-Take \(Q\) trivial precisely when \(p\) halts (Adian--Rabin).
-Then \commentlink{1251484}{HJRW}'s \(C_N\times(Q*Q)\) has order
+Adian--Rabin gives a group \(Q\) trivial precisely when \(p\)
+halts. Then \commentlink{1251484}{HJRW}'s \(C_N\times(Q*Q)\) has order
 \(N\) in the halting case and is infinite otherwise. As \commentlink{1251488}{HJRW} and
 \commentlink{1251505}{Hamkins} noted, we must choose \(N\) before
 we know \(t\).
 
-With infinitely many relations we can leave the choice to the
-computation. In \(\F[x]\) impose
+Infinitely many relations would let \(p\) choose for us. In \(\F[x]\) impose
 \[
             x^{r+1}=0\qquad\text{if \(U(p)\) halts within \(r\) steps.}
 \]
-For each \(r\) we can decide whether to impose the relation. A first
-halt at \(t\) leaves the basis \(1,x,\ldots,x^t\).
+Each test is finite. A first halt at \(t\) leaves the basis \(1,x,\ldots,x^t\).
 
-The last surviving power need not be \(x^t\). Any \(x^M\) with
-\(t\le M<\infty\) would do. To obtain finitely many relations we
-replace powers by words. One nonzero word of length \(t\) will give
-us the \(t+1\) prefixes. For finiteness we need all sufficiently
-long words to vanish.
+We could let any finite number of further powers survive.
+To obtain finitely many relations we replace powers by words.
+All sufficiently long words must vanish, but we want one nonzero
+word of length \(t\). Its \(t+1\) prefixes will take the place of
+the basis above.
 
 In the free associative algebra over \(\F\) allow two kinds of
 relations. A relation \(u=0\) forbids the factor \(u\). A relation
@@ -191,9 +190,9 @@ of the lengths of admissible nonzero words. Then
 \]
 \end{result}
 
-Only the input varies with \(p\). A binary counter imposes it in
-the algebra (\S\ref{ring}). Commutators give multiplication in the
-group (\S\ref{group}). The \(O(s\log s)\) bits of an \(s\)-state
+Only the input varies with \(p\). We impose it by a binary
+counter (\S\ref{ring}) and use commutators to express multiplication
+in the group (\S\ref{group}). The \(O(s\log s)\) bits of an \(s\)-state
 machine will cost \(O(s)\) relator letters (\S\ref{cost}).
 
 \section{A computation in a block}\label{space}
@@ -263,25 +262,29 @@ out the tape afresh at every step takes only \(O(h^2)\) squares.
 \end{center}
 
 We adapt the block construction of \cite[Proposition~2.2]{O} to
-carry this input. Use the spare room to verify \emph{any} proposed
-rule on one or two letters of width \(2h\). A single
-algorithm decides in polynomial time in \(h\) whether the rule
-belongs to the table at that width. Its space-time diagram fits
-in the block. We can guess the diagram and check it one square
-at a time (\S\ref{table}). Among the rules the algorithm recognizes
-are the individual moves of the checking head at the next width.
+carry this input. The block has room to check \emph{any} rule at
+width \(2h\). Given a proposed substitution or zero relation on
+one or two letters, a single algorithm decides in time polynomial
+in \(h\) whether it belongs to the table at \(2h\). Its space-time
+diagram fits in the block. The rules at \(h\) let us guess this
+diagram and check it one square at a time (\S\ref{table}).
 
-We therefore write down only the rules at a fixed width \(H\),
-a sufficiently large power of two. These give us all moves at
-\(2H\), including those which check a rule at \(4H\). To recognize one move we need only inspect two
-adjacent cells, without finishing the check of which it is a part.
+Choose a sufficiently large power of two \(H\) and write down
+only the rules at \(H\). They let us perform any one move at \(2H\).
+A check of a rule at \(4H\) consists entirely of such moves. The
+checking head may travel over two whole blocks, but to decide
+whether it may advance one cell we need inspect only two adjacent
+cells at \(2H\).
 
 At \(H\) prescribe only the first symbol of each window and omit
 the halting test. Group doubly infinite sequences of these windows,
 starting anywhere at each stage. Call the resulting sequences
-and their finite segments \emph{admissible}. We arrange the input
-(\S\S\ref{sample}--\ref{permutation}) so that above \(H\) every complete
-program seen is \(p\) and windows of length at least \(2P\) see it.
+and their finite segments \emph{admissible}. A window of width \(2H\)
+reads consecutive symbols. At \(4H\) it reads the starts of successive
+blocks, \(2^H+1\) places apart. We permute the input in advance
+(\S\S\ref{sample}--\ref{permutation}) so that above \(H\) the only complete
+program a window can see is \(p\), and every window of length at least
+\(2P\) sees it.
 
 \section{All sufficiently long words and one long word}\label{last}
 Call a block of \(L_h=2^h+1\) cells \emph{idle} if no check is in
@@ -341,8 +344,8 @@ take us through \(baa=0\), killing \(bab\).
  \node[font=\footnotesize] at (187,54){flip \(\epsilon\)};
 \end{tikzpicture}
 % END-FIGURE tracks
-\legendline{Each column is a block. The input windows \(\omega_1,\omega_2\) and
-the proposed computation \(\tau\) stay fixed. Only \(\epsilon\) changes.}
+\legendline{Each column is a block. Only \(\epsilon\) changes.
+The inputs \(\omega_1,\omega_2\) and the proposed run \(\tau\) stay fixed.}
 \end{center}
 Keep both versions. One bit selects the pair to read. Only a
 verified substitution can flip it. Thus every path from \(E(u)\)
@@ -350,13 +353,15 @@ reads as a path from \(u\), possibly with repetitions. Conversely,
 we can perform each substitution on the blocks and leave them idle.
 
 An arbitrary word may begin or end inside a check. Discarding
-at most two blocks per end removes the truncated checks. Each
-failed test allows retreat and forbids the state just beyond it.
-Getting stuck on the way back would therefore expose a forbidden
-factor. We can retrace all remaining checks (\S\S\ref{target}--\ref{read}).
+at most two blocks per end removes the truncated checks. A failed
+test cuts a path in two. The head can turn back just before the
+test. The state just beyond it is forbidden. Thus in a nonzero word
+we can retrace all remaining checks (\S\S\ref{target}--\ref{read}).
+Read one letter per idle block. The word we obtain is nonzero,
+since any proof of zero could be repeated on the blocks.
 
-Let \(M_h\) be the supremum of the lengths of admissible nonzero
-words at width \(h\). Expansion and decoding, respectively, give
+Write \(M_h\) for the supremum of the lengths of admissible
+nonzero words at width \(h\). Expanding and decoding, respectively, give
 \[
               M_{2h}\ \le\ \frac{M_h}{L_h}\ \le\ M_{2h}+4 .
 \]
@@ -372,11 +377,10 @@ start a check at \(2h\). Expanding the surviving interior gives
 at every width.
 
 \section{The counter in the algebra}\label{ring}
-We now deduce Theorem A from the word lemma. We must impose
-admissibility by algebra relations without spending one relation
-per input bit. The useful place to keep the counter is \emph{between}
-letters. A word of length three, say \(abc\), gives four readings
-\(s,s+1,s+2,s+3\) modulo \(P=2^k\).
+We now deduce Theorem A from the word lemma. The periodic input
+has \(P=2^k\) symbols and we cannot afford a relation per symbol.
+Put a counter \emph{between} letters. Thus \(abc\) gives four readings
+\(s,s+1,s+2,s+3\) modulo \(P\).
 
 Let \(A\) be the initial alphabet, \(B_0\) its word algebra,
 \(\sigma(a)\) the first symbol of \(a\in A\), and \(w(s)\) the table
@@ -604,21 +608,20 @@ the commutations of \S\ref{group}, and require
 \[
  [x_{ij}(1),x_{jl}(u)]=x_{il}(u)=[x_{ij}(u),x_{jl}(1)] .
 \]
-Thus we prescribe only multiplication by \(1\). These relations
-suffice (\S\ref{cuts}) and cost \(O_d((1+r)^2)\) letters.
+We have prescribed only multiplication by \(1\).
+In \S\ref{cuts} we prove that these relations suffice.
+They cost \(O_d((1+r)^2)\) letters.
 
-Give each gate a name in each of the \(d(d-1)\) roots. For a product
-use any intermediate index distinct from the endpoints. For zero
-use \(1+1\). Impose \(x_{ij}(u)=1\) in every root for each required
-output \(u\). In rank five this costs at most \(20\cdot5=100\) letters
-per gate and \(20\) per output.
+Name each gate in each of the \(d(d-1)\) roots. Use any third
+index for a product and \(1+1\) for zero. Impose \(x_{ij}(u)=1\) in
+every root for each required output \(u\). In rank five this costs
+at most \(20\cdot5=100\) letters per gate and \(20\) per output.
 
-Those \(u\) in the free algebra for which \(x_{ij}(u)=1\) in
-the quotient for all \(i\ne j\) form a two-sided ideal. Indeed the first
-relation gives closure under addition, and the second lets us
-multiply on either side by any element. This ideal contains all
-required outputs, so the root maps descend to \(R\). They give
-the inverse to the natural map onto \(\St_d(R)\).
+In the quotient each root map is additive. If \(x_{ij}(u)=1\)
+for all \(i\ne j\), then \(x_{il}(uv)=[1,x_{jl}(v)]=1\) for any \(v\),
+and similarly for \(vu\). Thus the common kernel is a two-sided ideal
+containing the required outputs. The root maps descend to \(R\)
+and give the inverse to the natural map onto \(\St_d(R)\).
 \end{proof}
 
 In our algebra \(r=|A|+k\), with \(A\) fixed. The word rules

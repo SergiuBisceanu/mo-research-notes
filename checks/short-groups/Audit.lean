@@ -48,6 +48,7 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.Steinberg.finite_ring
 #print axioms ShortGroups.Steinberg.perfect
 #print axioms ShortGroups.Steinberg.ShortFamily.extend_x
+#print axioms ShortGroups.Paper.circuit_presentation
 #print axioms ShortGroups.Span.Presentation.compile
 #print axioms ShortGroups.Span.Presentation.linear_charge
 #print axioms ShortGroups.Search.upper
@@ -163,6 +164,13 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.exponential_program_groups
 #print axioms ShortGroups.effective_program_groups
 #print axioms ShortGroups.states
+#print axioms ShortGroups.Beaver.S_mono
+#print axioms ShortGroups.linear_comparison
+#print axioms ShortGroups.read_order
+#print axioms ShortGroups.Beaver.read_time
+#print axioms ShortGroups.linear_queries
+#print axioms ShortGroups.Beaver.upper_degree
+#print axioms ShortGroups.beaver_degree
 #print axioms ShortGroups.bits
 #print axioms ShortGroups.degree
 #print axioms ShortGroups.perfect_degree
@@ -403,6 +411,7 @@ run_cmd do
       `ShortGroups.Steinberg.finite_ring,
       `ShortGroups.Steinberg.perfect,
       `ShortGroups.Steinberg.ShortFamily.extend_x,
+      `ShortGroups.Paper.circuit_presentation,
       `ShortGroups.Span.Presentation.compile,
       `ShortGroups.Span.Presentation.linear_charge,
       `ShortGroups.Search.upper,
@@ -517,6 +526,13 @@ run_cmd do
       `ShortGroups.exponential_program_groups,
       `ShortGroups.effective_program_groups,
       `ShortGroups.states,
+      `ShortGroups.Beaver.S_mono,
+      `ShortGroups.linear_comparison,
+      `ShortGroups.read_order,
+      `ShortGroups.Beaver.read_time,
+      `ShortGroups.linear_queries,
+      `ShortGroups.Beaver.upper_degree,
+      `ShortGroups.beaver_degree,
       `ShortGroups.bits,
       `ShortGroups.degree,
       `ShortGroups.perfect_degree,

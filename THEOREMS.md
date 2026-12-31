@@ -175,24 +175,30 @@ Write $f(n)$ for the largest order of a finite group presented with at most $n$ 
 
 #### The two length scales · §§1–22
 
-The main statements are at the end of [FixedRules.lean](ShortGroups/FixedRules.lean) in the namespace `ShortGroups`. The theorem `states` gives positive integers $a,b$ such that, for all large $n$,
+The theorem [`linear_comparison`](ShortGroups/FixedRules.lean#L256-L278) gives a positive integer $C$ such that, for every $n\ge1$,
 
 $$
- S\left(\left\lfloor\frac{n}{a}\right\rfloor\right)
- \le f_{\mathrm{perf}}(n)\le f(n)\le S(bn).
+ S(n)\le f_{\mathrm{perf}}(Cn)\le f(Cn),
+ \qquad f(n)\le S(Cn).
 $$
 
-Here [S](ShortGroups/Beaver.lean) counts steps on a blank two-symbol tape with at most the indicated number of working states. The last write and move count. In `bits` the corresponding budgets are $\left\lfloor\frac{n\lfloor\log_2 n\rfloor}{a}\right\rfloor$ and $bn\lfloor\log_2 n\rfloor$. This holds for every [effective universal clock](ShortGroups/Invariance.lean) that can run a fixed routine on literal input with at least the reported running time. The [binary machine](ShortGroups/Driver.lean) and [printing argument](ShortGroups/BinaryPrinter.lean) supply the change of units.
+Here [S](ShortGroups/Beaver.lean) counts steps on a blank two-symbol tape with at most the indicated number of working states. The last write and move count. The theorem `states` gives the equivalent bounds $S(\lfloor\frac{n}{a}\rfloor)$ and $S(bn)$ for large $n$. In `bits` the corresponding budgets are $\left\lfloor\frac{n\lfloor\log_2 n\rfloor}{a}\right\rfloor$ and $bn\lfloor\log_2 n\rfloor$. This holds for every [effective universal clock](ShortGroups/Invariance.lean) that can run a fixed routine on literal input with at least the reported running time. The [binary machine](ShortGroups/Driver.lean) and [printing argument](ShortGroups/BinaryPrinter.lean) supply the change of units.
 
 For a fixed effective machine $V$, `exponential_program_groups` gives a constant $C$ with the following property. For $m\ge16$ and a program $p$ of at most $m\lfloor\log_2 m\rfloor$ bits, there is a perfect group presented with at most $Cm$ letters. It is finite exactly when $V(p)$ halts. If $V(p)$ reports $t$, the group has order at least $2^{t+1}$. The theorem `effective_program_groups` gives the weaker bound $t$ as a corollary.
 
 The paper counts all linear combinations of the prefixes of a word. Lean uses [distinct prefixes](ShortGroups/Assembly.lean) and gets the exponential bound from the clock of the [padded interpreter](ShortGroups/Interpreter.lean). A fixed prefix for $V$ preserves both halting and divergence. The statement quantifies over presentations for each input. The one-query reduction below computes the budget directly.
 
-The proof uses [local rules](ShortGroups/UniversalRules.lean), [admissible nonzero words](ShortGroups/Tower.lean), a [binary counter](ShortGroups/Phases.lean), [short Steinberg presentations](ShortGroups/ShortFamily.lean) and the [length estimate](ShortGroups/Scale.lean). In [the finite-ring argument](ShortGroups/FiniteRing.lean), the two rectangles of §19 give a finite set of conjugates. A [shortest word](ShortGroups/FiniteConjugates.lean) in this set uses each letter fewer times than its order.
+The proof uses [local rules](ShortGroups/UniversalRules.lean), [admissible nonzero words](ShortGroups/Tower.lean), a [binary counter](ShortGroups/Phases.lean), [short Steinberg presentations](ShortGroups/ShortFamily.lean) and the [length estimate](ShortGroups/Scale.lean). In [the finite-ring argument](ShortGroups/FiniteRing.lean), the two rectangles of §21 give a finite set of conjugates. A [shortest word](ShortGroups/FiniteConjugates.lean) in this set uses each letter fewer times than its order.
 
-The [sampling argument](ShortGroups/Sampling.lean) explains why all sufficiently wide windows read the same program. In §6 of the paper, each grouping contributes a factor $1+2^h$. `stride_formula` multiplies this by $1-2^h$, and `encode_formula` identifies the resulting order of input symbols with the one used by the construction. `packet_visible` proves that two periods suffice from any starting position.
+In §22 the two cuts may coincide. The empty middle word lets us change the intermediate index in a commutator without moving the cut. Thus the [induction](ShortGroups/MonomialRoots.lean) starts at length one. For an algebra given by $r$ generators, $s$ arithmetic operations and $b$ outputs set to zero, [`circuit_presentation`](ShortGroups/Algebra.lean#L17-L27) gives a rank-five Steinberg presentation in at most $20000(1+r)^2+100s+20b$ relator letters. The [rank-twelve printer](ShortGroups/RankTwelve.lean) retains its redundant two-letter names.
 
-The paper describes one computation checking a proposed rule. Lean divides the work among [parallel checks](ShortGroups/Parallel.lean) sharing the same guessed data. A [clock](ShortGroups/SlowClock.lean) reporting $2^t$ for a halt at time $t$ keeps the record of a run short enough. The [fixed point](ShortGroups/FixedRules.lean) uses an adaptation of the arithmetic interpreter and computation tableau from OpenAI’s periodic-group proof. [Source, changes and license](ShortGroups/Vendor/README.md)
+The [block lemma](ShortGroups/Transfer.lean#L365-L399) in §4 is proved in §§12–20. In Lean, `liftWord` expands a nonzero word, while `readWord` takes an arbitrary nonzero word and recovers one letter per block, losing at most four blocks in total. The abstract [Tower](ShortGroups/Tower.lean) argument allows a loss of six. Only the existence of a constant matters.
+
+The [sampling argument](ShortGroups/Sampling.lean) in §§12–13 uses the fact that the distance between successive block starts stabilizes modulo the period. `stride_stable` proves this has happened by the time two delimiters fit in a window. The definition `encode` stores the symbols in that final order. The formula for the inverse permutation follows in `encode_formula`.
+
+In §§18–19 the first row contains the verifier twice, as instructions and as ordinary input. A local test checks a tape square against the three above it. Lean uses [three-bit tests on gates](ShortGroups/Vendor/Formulas/Tableaux.lean) and divides the work among [parallel checks](ShortGroups/Parallel.lean) sharing the same guessed data. A [clock](ShortGroups/SlowClock.lean) reporting $2^t$ for a halt at time $t$ keeps the record of a run short enough. The [fixed point](ShortGroups/FixedRules.lean) uses an adaptation of the arithmetic interpreter and computation tableau from OpenAI’s periodic-group proof. [Source, changes and license](ShortGroups/Vendor/README.md)
+
+The stronger reduction [`linear_queries`](ShortGroups/BeaverDegree.lean#L127-L141) uses one upper bound at a linearly larger argument. The remaining computation is primitive recursive. To recover $S(n)$, [simulate the machines](ShortGroups/BeaverDegree.lean#L97-L120) up to the supplied time. To recover $f(n)$, [bound the search](ShortGroups/ReadOrder.lean) for a finite cover and a count of the corresponding Cayley ball. A cover gives an upper bound $b$ on the order. The ball of radius $b$ then gives the exact answer. The paper searches directly for a multiplication table. Either way, taking the largest order found gives $f(n)$. [`beaver_degree`](ShortGroups/BeaverDegree.lean#L158-L162) deduces $f\equiv_T S$.
 
 `degree` and `perfect_degree` identify both Turing degrees with $\mathbf 0'$. The [upper reduction](ShortGroups/Degree.lean) asks which searches for finite covers terminate. The [perfect case](ShortGroups/Perfect.lean) also checks for trivial abelianization. For the [running time bound](ShortGroups/Search.lean) a cover alone suffices. For the exact order the oracle can test whether a smaller cover exists.
 
@@ -254,6 +260,6 @@ For comparison, [Google DeepMind’s Higman formalization](https://github.com/go
 
 #### Verification
 
-Run `make replay-short-groups` to build the library, [audit the axioms](checks/short-groups/Audit.lean) and [replay the declarations](checks/short-groups/Replay.lean) starting with mathlib. The repository and standalone builds both passed with Lean and mathlib 4.24.0. All 21,366 declarations in 302 modules were replayed, including 14,378 theorem declarations and generated lemmas. The only axioms used were `propext`, `Quot.sound` and `Classical.choice`. Historical examples and the last remarks on other length conventions are outside these results.
+Run `make replay-short-groups` to build the library, [audit the axioms](checks/short-groups/Audit.lean) and [replay the declarations](checks/short-groups/Replay.lean) starting with mathlib. The repository and standalone builds both passed with Lean and mathlib 4.24.0. All 21,408 declarations in 304 modules were replayed, including 14,411 theorem declarations and generated lemmas. The only axioms used were `propext`, `Quot.sound` and `Classical.choice`. Historical examples and the last remarks on other length conventions are outside these results.
 
 [Paper](papers/short-groups/paper.pdf) · [Proof sketch](papers/short-groups/sketch.md) · [Audit output](checks/short-groups/replay.txt)

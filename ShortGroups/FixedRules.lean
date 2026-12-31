@@ -253,4 +253,28 @@ theorem effective_program_groups {V : Machine} (ev : Invariance.Effective V) :
   refine ⟨d,cost,perfect,finite,fun t ht => le_trans ?_ (bound t ht)⟩
   exact (Nat.le_succ t).trans Nat.lt_two_pow_self.le
 
+/-- A single change of scale works in both directions for every positive budget. -/
+theorem linear_comparison :
+    ∃ C : ℕ, 0 < C ∧ ∀ n : ℕ, 0 < n →
+      Beaver.S n ≤ perfectOrder (C*n) ∧ perfectOrder (C*n) ≤ maxOrder (C*n) ∧
+      maxOrder n ≤ Beaver.S (C*n) := by
+  obtain ⟨a, b, ha, hb, N, bound⟩ := states
+  let k := N + 1
+  let C := max a (b*k)
+  have hc : 0 < C := ha.trans_le (le_max_left _ _)
+  refine ⟨C, hc, ?_⟩
+  intro n hn
+  have large : N ≤ k*n := (Nat.le_succ N).trans (Nat.le_mul_of_pos_right k hn)
+  have small : n ≤ k*n := Nat.le_mul_of_pos_left n (Nat.succ_pos N)
+  have upper : b*(k*n) ≤ C*n := by
+    rw [← Nat.mul_assoc]
+    exact Nat.mul_le_mul_right n (le_max_right _ _)
+  have lower : n ≤ C*n/a := by
+    rw [Nat.le_div_iff_mul_le ha, Nat.mul_comm n]
+    exact Nat.mul_le_mul_right n (le_max_left _ _)
+  have big : N ≤ C*n :=
+    large.trans ((Nat.le_mul_of_pos_left (k*n) hb).trans upper)
+  exact ⟨(Beaver.S_mono lower).trans (bound _ big).1, perfect_le_max _,
+    (maxOrder_mono small).trans ((bound _ large).2.2.trans (Beaver.S_mono upper))⟩
+
 end ShortGroups

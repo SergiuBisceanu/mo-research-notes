@@ -4,12 +4,12 @@ import Mathlib.Algebra.Algebra.ZMod
 
 /-!
 The small set of Steinberg relations used for a free associative algebra over
-the two-element field. Only monomials of degree at most two occur.
+the two-element field. Only monomials of degree at most one occur.
 -/
 
 namespace ShortGroups.Steinberg
 
-abbrev ShortWord (A : Type) := {w : List A // w.length ≤ 2}
+abbrev ShortWord (A : Type) := {w : List A // w.length ≤ 1}
 
 noncomputable def monomial {A : Type} (w : ShortWord A) :=
   (w.val.map (FreeAlgebra.ι (ZMod 2))).prod
@@ -21,7 +21,7 @@ structure ShortFamily (A G : Type) [Group G] (extra : ℕ := 0) where
   commute : ∀ p q, p.col ≠ q.row → p.row ≠ q.col →
     ∀ u v, x p u * x q v = x q v * x p u
   prod : ∀ i j k (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k) (u v : ShortWord A)
-    (h : u.val.length + v.val.length ≤ 2),
+    (h : u.val.length + v.val.length ≤ 1),
     x ⟨i,j,ij⟩ u * x ⟨j,k,jk⟩ v =
       x ⟨i,k,ik⟩ ⟨u.val ++ v.val, by simpa using h⟩ * (x ⟨j,k,jk⟩ v * x ⟨i,j,ij⟩ u)
 

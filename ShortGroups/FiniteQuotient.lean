@@ -56,8 +56,7 @@ theorem finite_quotient [Fintype A] (S : Set R) (h : S.Finite) :
       Nonempty (St 5 (TwoSidedIdeal.span S).ringCon.Quotient ≃* groupOf p) := by
   classical
   obtain ⟨m,U,d,_,hs⟩ := finite_circuit h.toFinset
-  have base := free (A := A) (fun f => ⟨f.extend,f.extend_x⟩) short_hom_ext
-  have built := Paper.compile h.toFinset base d hs le_rfl
+  have built := circuit_presentation h.toFinset d hs le_rfl
   rw [Set.Finite.coe_toFinset] at built
   exact ⟨_,built⟩
 

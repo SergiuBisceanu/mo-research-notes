@@ -2,6 +2,7 @@ import ShortGroups.Length
 import ShortGroups.Diagonal
 import ShortGroups.Conclusion
 import ShortGroups.FixedRules
+import ShortGroups.BeaverDegree
 import ShortGroups.Balls
 import ShortGroups.Congruence
 import ShortGroups.Palette

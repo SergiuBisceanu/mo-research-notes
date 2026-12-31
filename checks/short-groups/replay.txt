@@ -1,4 +1,4 @@
-Build completed successfully (7653 jobs).
+Build completed successfully (7655 jobs).
 'ShortGroups.Sampling.stride_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Sampling.encode_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Sampling.stride_stable' depends on axioms: [propext, Quot.sound]
@@ -46,6 +46,7 @@ Build completed successfully (7653 jobs).
 'ShortGroups.Steinberg.finite_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Steinberg.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Steinberg.ShortFamily.extend_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.Paper.circuit_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Span.Presentation.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Span.Presentation.linear_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Search.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,6 +161,13 @@ Build completed successfully (7653 jobs).
 'ShortGroups.exponential_program_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.effective_program_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.Beaver.S_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.linear_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.read_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.Beaver.read_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.linear_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.Beaver.upper_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortGroups.beaver_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.perfect_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -336,6 +344,6 @@ Build completed successfully (7653 jobs).
 'ShortGroups.Kazhdan.all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.Kazhdan.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortGroups.not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 21366 declarations (14378 theorem declarations) in 302 modules
+Checked 21408 declarations (14411 theorem declarations) in 304 modules
 Axioms [propext, Quot.sound, Classical.choice]
-Kernel replay succeeded for 21366 declarations.
+Kernel replay succeeded for 21408 declarations.

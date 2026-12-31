@@ -71,7 +71,7 @@ theorem mem_short : w ∈ short d ↔ w.length ≤ 2 ∧ ∀ i ∈ w, i < d := b
   simp [short,Search.Raw.mem_lists]
 
 theorem short_typed (w : ShortWord (Fin d)) : w.val.map Fin.val ∈ short d :=
-  mem_short.mpr ⟨by simpa using w.property,by
+  mem_short.mpr ⟨by simpa using w.property.trans (by decide : 1 ≤ 2),by
     intro i hi
     obtain ⟨j,_,rfl⟩ := List.mem_map.mp hi
     exact j.isLt⟩
@@ -226,39 +226,55 @@ def read (g : Name → G) (h : ∀ r ∈ rows d s, value g r = 1) : ShortFamily 
     rwa [comparePair,if_pos ⟨h₁,h₂⟩,comm_ok] at e
   prod i j k ij jk ik u v huv := by
     have e := ((each_row.mp h) ⟨i,j,ij⟩).2.1 ⟨j,k,jk⟩ _ (short_typed u) _ (short_typed v)
-    rw [comparePair,if_neg (by simp),dif_pos ⟨rfl,ik,by simpa using huv⟩,product_ok] at e
+    rw [comparePair,if_neg (by simp),dif_pos ⟨rfl,ik,by simpa using huv.trans (by decide : 1 ≤ 2)⟩,product_ok] at e
     simpa only [List.map_append] using e
+
+include h in
+private theorem agree_typed (p : Pair) (w : ShortWord (Fin d)) :
+    interpret (read g h).extend (p,w.val.map Fin.val) = g (p,w.val.map Fin.val) := by
+  rw [interpret,term_word,(read g h).extend_x]
+  rfl
+
+include h in
+/-- Both the degree-two table and the suffix rows give this same product. -/
+private theorem agree_cons (p : Pair) {a : ℕ} (ha : a < d)
+    (tail : interpret (read g h).extend (rest p,w) = g (rest p,w))
+    (e : value g (link p (a::w)) = 1) :
+    interpret (read g h).extend (p,a::w) = g (p,a::w) := by
+  have head : interpret (read g h).extend (first p,[a]) = g (first p,[a]) :=
+    agree_typed g h (first p) ⟨[⟨a,ha⟩],by simp⟩
+  rw [link,product_ok,← head,← tail] at e
+  apply mul_right_cancel (b := _)
+  exact (e.symm.trans (by
+    simp only [interpret]
+    rw [show a::w = [a] ++ w by rfl,term_append]
+    exact (read g h).extend.prod _ _ _ (first p).ne (rest p).ne p.ne _ _)).symm
 
 include h in
 theorem agree_short {u : List ℕ} (hu : u ∈ short d) (p : Pair) :
     interpret (read g h).extend (p,u) = g (p,u) := by
-  obtain ⟨l,a⟩ := mem_short.mp hu
-  let v : List (Fin d) := List.ofFn fun i : Fin u.length => ⟨u.get i,a _ (u.get_mem i)⟩
-  have ev : v.map Fin.val = u := by
-    unfold v
-    rw [List.map_ofFn]
-    exact List.ofFn_get _
-  let w : ShortWord (Fin d) := ⟨v,by simpa [v] using l⟩
-  have e : w.val.map Fin.val = u := ev
-  rw [← e,interpret,term_word,(read g h).extend_x]
-  rfl
+  induction u generalizing p with
+  | nil => exact agree_typed g h p ⟨[],by simp⟩
+  | cons a w ih =>
+    obtain ⟨l,b⟩ := mem_short.mp hu
+    have ha := b a List.mem_cons_self
+    have hw : w ∈ short d := mem_short.mpr
+      ⟨(Nat.le_succ w.length).trans l,fun i hi => b i (List.mem_cons_of_mem _ hi)⟩
+    apply agree_cons g h p ha (ih hw (rest p))
+    have h₁ : [a] ∈ short d := mem_short.mpr ⟨by simp,by simpa using ha⟩
+    have e := ((each_row.mp h) (first p)).2.1 (rest p) _ h₁ _ hw
+    rw [comparePair,if_neg (by simp [first,rest]),
+      dif_pos ⟨rfl,p.ne,by simpa [Nat.add_comm] using l⟩] at e
+    exact e
 
 include h in
 theorem agree_suffix (hs : Well d s) {u : List ℕ} (hu : u ∈ suffixes s) (p : Pair) :
     interpret (read g h).extend (p,u) = g (p,u) := by
   induction u generalizing p with
-  | nil => exact agree_short g h (mem_short.mpr (by simp)) p
+  | nil => exact agree_typed g h p ⟨[],by simp⟩
   | cons a w ih =>
-    have ha : [a] ∈ short d :=
-      mem_short.mpr ⟨by simp,by simpa using suffix_valid hs hu a List.mem_cons_self⟩
-    have e := ((each_row.mp h) p).2.2.1 _ hu
-    rw [link,product_ok,← agree_short g h ha (first p),
-      ← ih (tail_mem hu) (rest p)] at e
-    apply mul_right_cancel (b := _)
-    exact (e.symm.trans (by
-      simp only [interpret]
-      rw [show a::w = [a] ++ w by rfl,term_append]
-      exact (read g h).extend.prod _ _ _ (first p).ne (rest p).ne p.ne _ _)).symm
+    exact agree_cons g h p (suffix_valid hs hu a List.mem_cons_self)
+      (ih (tail_mem hu) (rest p)) (((each_row.mp h) p).2.2.1 _ hu)
 
 include h in
 theorem agree (hs : Well d s) {a : Name} (ha : a ∈ names d s) :

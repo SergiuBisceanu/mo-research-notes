@@ -378,11 +378,11 @@ theorem named_presentation
   let x := fun a : A => letterVar k (a,a)
   obtain ⟨V,hV,hu,hx⟩ := add_sum build x (fun a => Or.inr ⟨.inl (a,a),rfl⟩)
     (by simp [S]) Finset.univ
-  have base : Paper.HasNames (20000 * (1 + Fintype.card ((A × A) ⊕ Fin k))^4)
+  have base : Paper.HasNames (20000 * (1 + Fintype.card ((A × A) ⊕ Fin k))^2)
       ((roots 5 (Free (A × A) k)).wire '' S) :=
     Paper.free (fun f => ⟨f.extend,f.extend_x⟩) short_hom_ext
   have bound :
-      20000 * (1 + Fintype.card ((A × A) ⊕ Fin k))^4 +
+      20000 * (1 + Fintype.card ((A × A) ⊕ Fin k))^2 +
       (gates (Fintype.card (A × A)) k + (Finset.univ : Finset A).card) * 100 +
         s.card * 20 + 3 ≤ b := by
     rw [Fintype.card_sum,Fintype.card_fin,← Nat.add_assoc,Finset.card_univ,add_mul,

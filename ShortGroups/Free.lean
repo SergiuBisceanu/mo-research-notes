@@ -3,7 +3,7 @@ import ShortGroups.Tietze
 import Mathlib.Tactic.Ring
 
 /-!
-The presentation on monomials of degree at most two, counted in signed
+The presentation on monomials of degree at most one, counted in signed
 letters. The extra symbol names the identity, so the zero input of a
 circuit has a name even before the first gate. A pair of symbols for
 which a relation does not apply contributes an empty word.
@@ -47,7 +47,7 @@ def rel : Index A → Word (Name A)
   | .inr (.inl (a,b)) =>
     if a.1.col ≠ b.1.row ∧ a.1.row ≠ b.1.col then comm (.inl a) (.inl b) else []
   | .inr (.inr (a,b)) =>
-    if h : a.1.col = b.1.row ∧ a.1.row ≠ b.1.col ∧ a.2.val.length + b.2.val.length ≤ 2
+    if h : a.1.col = b.1.row ∧ a.1.row ≠ b.1.col ∧ a.2.val.length + b.2.val.length ≤ 1
     then mult (.inl a) (.inl b) (.inl (⟨a.1.row,b.1.col,h.2.1⟩,
       ⟨a.2.val ++ b.2.val,by rw [List.length_append]; exact h.2.2⟩))
     else []
@@ -119,40 +119,35 @@ theorem present
       simpa [rel,value] using (ok (.inl (.inr ()))).symm
   unique φ ψ h := determine (fun p w => h (.inl (p,w)))
 
-def word : Unit ⊕ A ⊕ (A × A) → ShortWord A
+def word : Unit ⊕ A → ShortWord A
   | .inl _ => ⟨[],by simp⟩
-  | .inr (.inl a) => ⟨[a],by simp⟩
-  | .inr (.inr (a,b)) => ⟨[a,b],by simp⟩
+  | .inr a => ⟨[a],by simp⟩
 
 theorem word_onto : Function.Surjective (word (A := A)) := by
-  rintro ⟨(_|⟨a,(_|⟨b,(_|⟨c,t⟩)⟩)⟩),h⟩
+  rintro ⟨(_|⟨a,(_|⟨b,t⟩)⟩),h⟩
   · exact ⟨.inl (),rfl⟩
-  · exact ⟨.inr (.inl a),rfl⟩
-  · exact ⟨.inr (.inr (a,b)),rfl⟩
+  · exact ⟨.inr a,rfl⟩
   · simp at h
 
-private theorem numeric {d y : ℕ} (hy : y ≤ 20 * (1 + d)^2) :
-    (y + 1 + (y * y + y * y)) * 5 ≤ 20000 * (1 + d)^4 := by
-  have h₁ : 1 ≤ (1+d)^2 := Nat.one_le_pow _ _ (by omega)
-  have h₂ : (1+d)^2 ≤ (1+d)^4 := Nat.pow_le_pow_right (by omega) (by decide)
-  have h₃ : y * y ≤ 400 * (1+d)^4 :=
+private theorem numeric {d y : ℕ} (hy : y ≤ 20 * (1 + d)) :
+    (y + 1 + (y * y + y * y)) * 5 ≤ 20000 * (1 + d)^2 := by
+  have h₁ : 1 + d ≤ (1+d)^2 := Nat.le_pow (by decide)
+  have h₂ : y * y ≤ 400 * (1+d)^2 :=
     (Nat.mul_le_mul hy hy).trans (by ring_nf; exact le_rfl)
   omega
 
 variable [Fintype A]
 
 theorem budget [Fintype (ShortWord A)] :
-    Fits (rel (A := A)) (20000 * (1 + Fintype.card A)^4) := by
-  have hw : Fintype.card (ShortWord A) ≤ (1 + Fintype.card A)^2 := by
-    apply (Fintype.card_le_of_surjective word word_onto).trans
-    simp only [Fintype.card_sum,Fintype.card_unit,Fintype.card_prod]
-    ring_nf
-    omega
-  have hc : Fintype.card (Code A) ≤ 20 * (1 + Fintype.card A)^2 := by
+    Fits (rel (A := A)) (20000 * (1 + Fintype.card A)^2) := by
+  have hw : Fintype.card (ShortWord A) ≤ 1 + Fintype.card A := by
+    simpa only [Fintype.card_sum,Fintype.card_unit] using
+      Fintype.card_le_of_surjective _ (word_onto (A := A))
+  have hc : Fintype.card (Code A) ≤ 20 * (1 + Fintype.card A) := by
     unfold Code
     rw [Fintype.card_prod,root_count]
     exact Nat.mul_le_mul_left 20 hw
-  have hi : Fintype.card (Index A) * 5 ≤ 20000 * (1 + Fintype.card A)^4 := by
+  have hi : Fintype.card (Index A) * 5 ≤ 20000 * (1 + Fintype.card A)^2 := by
     simpa only [Index,Name,Fintype.card_sum,Fintype.card_unit,Fintype.card_prod]
       using numeric hc
   constructor
@@ -174,7 +169,7 @@ theorem free [Fintype A]
     (determine : ∀ {D : Type} [Group D] {φ ψ : St 5 R →* D},
       (∀ p w, φ ((roots 5 R).x p (monomial w)) = ψ ((roots 5 R).x p (monomial w))) →
       φ = ψ) :
-    HasNames (20000 * (1 + Fintype.card A)^4)
+    HasNames (20000 * (1 + Fintype.card A)^2)
       ((roots 5 R).wire '' ({0,1} ∪ Set.range (FreeAlgebra.ι (ZMod 2) (X := A)))) := by
   classical
   letI : Fintype (ShortWord A) := Fintype.ofSurjective Short.word Short.word_onto

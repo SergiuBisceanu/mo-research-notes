@@ -68,6 +68,18 @@ theorem time_le {m k : ℕ} (t : Table m) (hm : m ≤ n) (e : time t = some k) :
   unfold S
   exact le_trans (by simp [p,e]) (Finset.le_sup (Finset.mem_univ p))
 
+/-- Enlarging the state budget retains every smaller transition table. -/
+theorem S_mono : Monotone S := by
+  intro m n h
+  conv_lhs => unfold S
+  refine Finset.sup_le ?_
+  rintro ⟨i, t⟩ _
+  change (time t).getD 0 ≤ S n
+  cases ht : time t with
+  | none => exact Nat.zero_le _
+  | some k =>
+    exact time_le t ((Nat.le_of_lt_succ i.isLt).trans h) ht
+
 section Decoder
 
 private def count (p : List Bool) := p.foldr (fun b i => bif b then i+1 else 0) 0

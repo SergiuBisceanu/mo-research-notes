@@ -1,8 +1,8 @@
 import ShortGroups.Circuits
 
 /-!
-Cost of one common period for the entire input budget. The free group
-presentation costs at most 20000 (1+r+k)^4, each gate costs at most 100
+Cost of one common period for the entire input budget. The presentation for the free
+algebra costs at most 20000 (1+r+k)^2, each gate costs at most 100
 letters, and each required zero costs at most 20. The estimate below
 only concerns these explicit numerical charges.
 -/
@@ -14,24 +14,24 @@ open Selector
 variable {k n : ℕ}
 
 def charge (r k : ℕ) : ℕ :=
-  20000 * (1+r+k)^4 + 100 * gates r k + 20 * outputs r k
+  20000 * (1+r+k)^2 + 100 * gates r k + 20 * outputs r k
 
 def coefficient (r : ℕ) : ℕ :=
-  20000 * (2+r)^4 + 220 * ordinary r 1 + 220 * r
+  20000 * (2+r)^2 + 220 * ordinary r 1 + 220 * r
 
-def scale (r : ℕ) : ℕ := 4 * (256 * coefficient r + 2800 * r)
+def scale (r : ℕ) : ℕ := 4 * (21 * coefficient r + 2800 * r)
 
-private theorem fifth_power (hk : 4 ≤ k) : k^5 ≤ 256 * 2^k := by
-  by_cases h : k < 7
-  · have : k = 4 ∨ k = 5 ∨ k = 6 := by omega
-    rcases this with rfl | rfl | rfl <;> decide
-  have h₇ := Nat.le_of_not_gt h
+private theorem fourth_power (hk : 4 ≤ k) : k^4 ≤ 21 * 2^k := by
+  by_cases h : k < 6
+  · have : k = 4 ∨ k = 5 := by omega
+    rcases this with rfl | rfl <;> decide
+  have h₆ := Nat.le_of_not_gt h
   clear hk h
-  induction k, h₇ using Nat.le_induction with
+  induction k, h₆ using Nat.le_induction with
   | base => decide
   | succ k hk ih =>
-    have hh := Nat.pow_le_pow_left (show 7*(k+1) ≤ 8*k by omega) 5
-    rw [mul_pow, mul_pow, show 7^5 = 16807 by decide, show 8^5 = 32768 by decide] at hh
+    have hh := Nat.pow_le_pow_left (show 6*(k+1) ≤ 7*k by omega) 4
+    rw [mul_pow, mul_pow, show 6^4 = 1296 by decide, show 7^4 = 2401 by decide] at hh
     rw [pow_succ 2 k]
     omega
 
@@ -47,31 +47,31 @@ private theorem ordinary_bound (r : ℕ) (hk : 4 ≤ k) :
   omega
 
 private theorem polynomial_bound (r : ℕ) (hk : 4 ≤ k) :
-    k * charge r k ≤ coefficient r * k^5 + 100*r*(k * budget (k-low k) (low k)) := by
+    k * charge r k ≤ coefficient r * k^4 + 100*r*(k * budget (k-low k) (low k)) := by
   have hr := Nat.le_mul_of_pos_right r (show 0 < k by omega)
-  have hsize := Nat.pow_le_pow_left (show 1+r+k ≤ (2+r)*k by rw [add_mul]; omega) 4
+  have hsize := Nat.pow_le_pow_left (show 1+r+k ≤ (2+r)*k by rw [add_mul]; omega) 2
   have ho := Nat.mul_le_mul (ordinary_bound r hk) (show 100*(k+4)+20 ≤ 220*k by omega)
   have hm := Nat.mul_le_mul_left r (show 100*(k+2)+20 ≤ 220*k by omega)
-  have h₄ := Nat.pow_le_pow_right (n := k) (by omega) (by decide : 4 ≤ 5)
-  have h₂ := Nat.pow_le_pow_right (n := k) (by omega) (by decide : 2 ≤ 5)
+  have h₃ := Nat.pow_le_pow_right (n := k) (by omega) (by decide : 3 ≤ 4)
+  have h₂ := Nat.pow_le_pow_right (n := k) (by omega) (by decide : 2 ≤ 4)
   let d := budget (k-low k) (low k)
   calc
-    _ = k * (20000*(1+r+k)^4 + ordinary r k*(100*(k+4)+20) + r*(100*(k+2)+20))
+    _ = k * (20000*(1+r+k)^2 + ordinary r k*(100*(k+4)+20) + r*(100*(k+2)+20))
         + 100*r*(k*d) := by unfold charge gates outputs d; ring
-    _ ≤ k * (20000*((2+r)*k)^4 + (ordinary r 1*k^2)*(220*k) + r*(220*k))
+    _ ≤ k * (20000*((2+r)*k)^2 + (ordinary r 1*k^2)*(220*k) + r*(220*k))
         + 100*r*(k*d) :=
       Nat.add_le_add_right (Nat.mul_le_mul_left k
         (Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_left _ hsize) ho) hm)) _
-    _ = (20000*(2+r)^4*k^5 + 220*ordinary r 1*k^4 + 220*r*k^2) + 100*r*(k*d) := by ring
-    _ ≤ (20000*(2+r)^4*k^5 + 220*ordinary r 1*k^5 + 220*r*k^5) + 100*r*(k*d) :=
-      Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add_left (Nat.mul_le_mul_left _ h₄) _)
+    _ = (20000*(2+r)^2*k^3 + 220*ordinary r 1*k^4 + 220*r*k^2) + 100*r*(k*d) := by ring
+    _ ≤ (20000*(2+r)^2*k^4 + 220*ordinary r 1*k^4 + 220*r*k^4) + 100*r*(k*d) :=
+      Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add_right (Nat.mul_le_mul_left _ h₃) _)
         (Nat.mul_le_mul_left _ h₂)) _
     _ = _ := by unfold coefficient d; ring
 
 theorem charge_bound (r : ℕ) (hk : 4 ≤ k) :
-    k * charge r k ≤ (256 * coefficient r + 2800*r) * 2^k := by
+    k * charge r k ≤ (21 * coefficient r + 2800*r) * 2^k := by
   apply (polynomial_bound r hk).trans
-  apply (Nat.add_le_add (Nat.mul_le_mul_left _ (fifth_power hk))
+  apply (Nat.add_le_add (Nat.mul_le_mul_left _ (fourth_power hk))
     (Nat.mul_le_mul_left _ (budget_bound hk))).trans
   exact le_of_eq (by ring)
 

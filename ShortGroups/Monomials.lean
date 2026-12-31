@@ -2,7 +2,7 @@ import ShortGroups.MonomialRoots
 import ShortGroups.Triangular
 
 /-!
-Degree-two presentation of the Steinberg group of a free associative algebra
+Degree-one presentation of the Steinberg group of a free associative algebra
 over the two-element field. We first sum the commuting word values within a
 single root. The remaining relations extend by distributivity.
 -/

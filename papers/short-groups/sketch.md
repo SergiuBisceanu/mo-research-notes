@@ -6,7 +6,7 @@ $$
  S(n)\le f(Cn),\qquad f(n)\le S(Cn).
 $$
 
-Both functions have Turing degree $\mathbf 0'$. Both comparisons hold also if we restrict to perfect groups. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [State bounds in Lean](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L256-L278) · [Turing equivalence in Lean](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/BeaverDegree.lean#L127-L165)
+Each function computes the other. In fact each has Turing degree $\mathbf 0'$. Its values let us decide which programs halt, and knowing which programs halt lets us compute its values. Both comparisons still hold for the maximum over perfect groups. [Paper](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/papers/short-groups/paper.pdf) · [State bounds in Lean](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/FixedRules.lean#L256-L278) · [Turing equivalence in Lean](https://github.com/SergiuBisceanu/mo-research-notes/blob/main/ShortGroups/BeaverDegree.lean#L127-L179)
 
 **One long word.** Take an $n$-state machine $p$. As [Hamkins observed](https://mathoverflow.net/questions/480631/function-related-to-length-of-group-presentations-is-it-computable#comment1251342_480631), we would like a presentation in $Cn$ letters such that
 

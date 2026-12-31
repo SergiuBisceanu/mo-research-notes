@@ -125,20 +125,30 @@ open Search
 /-- One value at a linearly larger argument suffices, even if it is replaced
 by an arbitrary upper bound. All remaining computation is primitive recursive. -/
 theorem linear_queries :
-    ∃ C : ℕ, 0 < C ∧ ∃ a b : ℕ → ℕ → ℕ, Primrec₂ a ∧ Primrec₂ b ∧
+    ∃ C : ℕ, 0 < C ∧ ∃ a b b' : ℕ → ℕ → ℕ, Primrec₂ a ∧ Primrec₂ b ∧ Primrec₂ b' ∧
       ∀ n : ℕ, 0 < n →
-        (∀ t, maxOrder (C*n) ≤ t → a n t = Beaver.S n) ∧
-        (∀ t, Beaver.S (C*n) ≤ t → b n t = maxOrder n) := by
+        (∀ t, perfectOrder (C*n) ≤ t → a n t = Beaver.S n) ∧
+        (∀ t, Beaver.S (C*n) ≤ t → b n t = maxOrder n ∧ b' n t = perfectOrder n) := by
   obtain ⟨c, hc, bound⟩ := linear_comparison
   obtain ⟨a, ha, time⟩ := Beaver.read_time
-  obtain ⟨d, _, b, hb, order⟩ := read_order
-  refine ⟨max c d, hc.trans_le (le_max_left _ _), a, b, ha, hb, ?_⟩
+  obtain ⟨d, hd, b, hb, order⟩ := read_order
+  obtain ⟨e, _, b', hb', perfect⟩ := read_perfect_order
+  let k := max d e
+  have hk : 0 < k := hd.trans_le (le_max_left _ _)
+  have le : k ≤ c*k := Nat.le_mul_of_pos_left k hc
+  refine ⟨c*k, Nat.mul_pos hc hk, a, b, b', ha, hb, hb', ?_⟩
   intro n hn
-  have h := bound n hn
-  have h₁ := maxOrder_mono (Nat.mul_le_mul_right n (le_max_left c d))
-  have h₂ := Beaver.S_mono (Nat.mul_le_mul_right n (le_max_right c d))
-  exact ⟨fun t ht => time n t ((h.1.trans h.2.1).trans (h₁.trans ht)),
-    fun t ht => order n hn t (h₂.trans ht)⟩
+  constructor
+  · intro t ht
+    apply time
+    have lower := (bound (k*n) (Nat.mul_pos hk hn)).1
+    rw [← Nat.mul_assoc] at lower
+    exact (Beaver.S_mono (Nat.le_mul_of_pos_left n hk)).trans (lower.trans ht)
+  · intro t ht
+    have enough : ∀ r ≤ k, Beaver.S (r*n) ≤ t :=
+      fun r hr => (Beaver.S_mono (Nat.mul_le_mul_right n (hr.trans le))).trans ht
+    exact ⟨order n hn t (enough d (le_max_left _ _)),
+      perfect n hn t (enough e (le_max_right _ _))⟩
 
 private theorem from_query {f g : ℕ → ℕ} {a : ℕ → ℕ → ℕ} {C : ℕ}
     (ha : Primrec₂ a) (h : ∀ n : ℕ, 0 < n → ∀ t, g (C*n) ≤ t → a n t = f n) :
@@ -157,9 +167,16 @@ private theorem from_query {f g : ℕ → ℕ} {a : ℕ → ℕ → ℕ} {C : �
 
 theorem beaver_degree :
     TuringEquivalent (fun n => Part.some (maxOrder n)) (fun n => Part.some (Beaver.S n)) := by
-  obtain ⟨_, _, a, b, ha, hb, recover⟩ := linear_queries
-  exact ⟨from_query hb (fun n hn => (recover n hn).2),
-    from_query ha (fun n hn => (recover n hn).1)⟩
+  obtain ⟨C, _, a, b, _, ha, hb, _, recover⟩ := linear_queries
+  refine ⟨from_query (C := C) hb ?_, from_query (C := C) ha ?_⟩
+  · exact fun n hn t ht => ((recover n hn).2 t ht).1
+  · exact fun n hn t ht => (recover n hn).1 t ((perfect_le_max _).trans ht)
+
+theorem perfect_beaver_degree :
+    TuringEquivalent (fun n => Part.some (perfectOrder n)) (fun n => Part.some (Beaver.S n)) := by
+  obtain ⟨C, _, a, _, b', ha, _, hb', recover⟩ := linear_queries
+  exact ⟨from_query (C := C) hb' (fun n hn t ht => ((recover n hn).2 t ht).2),
+    from_query (C := C) ha (fun n hn => (recover n hn).1)⟩
 
 theorem Beaver.upper_degree : Relative halts Beaver.S :=
   beaver_degree.2.trans degree.1

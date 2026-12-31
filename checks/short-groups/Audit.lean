@@ -167,10 +167,12 @@ import Lean.Util.CollectAxioms
 #print axioms ShortGroups.Beaver.S_mono
 #print axioms ShortGroups.linear_comparison
 #print axioms ShortGroups.read_order
+#print axioms ShortGroups.read_perfect_order
 #print axioms ShortGroups.Beaver.read_time
 #print axioms ShortGroups.linear_queries
 #print axioms ShortGroups.Beaver.upper_degree
 #print axioms ShortGroups.beaver_degree
+#print axioms ShortGroups.perfect_beaver_degree
 #print axioms ShortGroups.bits
 #print axioms ShortGroups.degree
 #print axioms ShortGroups.perfect_degree
@@ -529,10 +531,12 @@ run_cmd do
       `ShortGroups.Beaver.S_mono,
       `ShortGroups.linear_comparison,
       `ShortGroups.read_order,
+      `ShortGroups.read_perfect_order,
       `ShortGroups.Beaver.read_time,
       `ShortGroups.linear_queries,
       `ShortGroups.Beaver.upper_degree,
       `ShortGroups.beaver_degree,
+      `ShortGroups.perfect_beaver_degree,
       `ShortGroups.bits,
       `ShortGroups.degree,
       `ShortGroups.perfect_degree,

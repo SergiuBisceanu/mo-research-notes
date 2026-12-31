@@ -79,9 +79,8 @@ Here \(a^4\) costs four letters and \(b^{-1}\) costs one.
 Write \(f_{\mathrm{perf}}(n)\) for the maximum over perfect groups.
 
 Sipo\textcommabelow{s}~\cite{S} asks whether \(f\) is computable.
-From a presentation known to define a finite group we can compute its
-order (\S\ref{finish}). From the length alone there is no computable
-upper bound for that order.
+Given a presentation of a finite group we can compute its order
+(\S\ref{finish}). Its length alone gives no computable upper bound.
 
 Let \(\steps(n)\) be the longest finite run from a blank tape of a
 two-symbol machine with at most \(n\) working states. Each step,
@@ -93,8 +92,9 @@ Logarithms are to base two.
 
 \principalresult
 \begin{theorem}
-The functions \(f\), \(f_{\mathrm{perf}}\) and \(\steps\) all have Turing degree \(\mathbf 0'\).
-There are an integer \(C>0\) and a real \(c>0\) such that
+The functions \(f\), \(f_{\mathrm{perf}}\) and \(\steps\) have Turing degree \(\mathbf 0'\).
+Each decides the halting problem and a halting oracle computes
+all three. For some integer \(C>0\) and real \(c>0\) we have
 \[
  \steps(n)\ \le\ f_{\mathrm{perf}}(Cn)\ \le\ f(Cn),
  \qquad f(n)\ \le\ \steps(Cn)
@@ -797,23 +797,25 @@ apply them at \(n_0n\) and use monotonicity on the left. Increasing
 \(C\) once therefore suffices for every \(n\ge1\).
 
 \section{One query}\label{degree}
-We can recover either function at \(n\ge1\) from a single
-\emph{upper bound} for the other at \(Cn\). In fact there are primitive
-recursive functions \(a,b\) such that
+Two functions have the same Turing degree if each can be
+computed given the values of the other. In general the algorithm
+can ask for many values, at arguments of its choice. Here one
+\emph{upper bound} suffices. For suitable primitive recursive functions
+\(a,b\) and all \(n\ge1\),
 \[
   \begin{aligned}
-     T\ge f(Cn)&\quad\Longrightarrow\quad a(n,T)=\steps(n),\\
-     T\ge\steps(Cn)&\quad\Longrightarrow\quad b(n,T)=f(n).
+     T\ge f_{\mathrm{perf}}(Cn)&\quad\Longrightarrow\quad a(n,T)=\steps(n),\\
+     T\ge\steps(Cn)&\quad\Longrightarrow\quad b(n,T)=(f(n),f_{\mathrm{perf}}(n)).
   \end{aligned}
 \]
 For \(a\), run all machines with at most \(n\) states for \(T\) steps
 and take the latest halt. For \(b\), run all the table searches of
-\S\ref{finish} for \(T\) steps, printing included, and take the largest
-order found. Every successful search has finished by then. Up to
-renaming there are only finitely many presentations to try. Listing
-them and simulating a prescribed number of steps are primitive
-recursive. The same argument works for \(f_{\mathrm{perf}}\), keeping
-the tables in which the commutators generate the group.
+\S\ref{finish} for \(T\) steps, printing included. Every successful search
+has finished by then. Take the largest order found, both overall
+and among tables in which the commutators generate the group.
+Up to renaming there are only finitely many presentations to try.
+Listing them and simulating a prescribed number of steps are
+primitive recursive.
 
 A halting oracle identifies the halting machines and hence computes
 \(\steps\). Conversely, compute a budget \(n\) for \(G_p\). For any

@@ -129,15 +129,15 @@ Here each element has order a power of two. We deduce A in
 \S\S\ref{finite}--\ref{cuts}. The proof of B starts in \S\ref{rauzy}.
 
 \section{Word length and running time}\label{wordclock}
-As \commentlink{1251342}{Hamkins} observed, to decide halting with
-an oracle for \(f\) it suffices to compute from \(p\) a presentation of \(G_p\) with
+\commentlink{1251342}{Hamkins} proposed the following reduction.
+Given \(p\), construct a short presentation of a group \(G_p\) such that
 \[
              U(p)\text{ halts at time }t
              \quad\Longrightarrow\quad t\le |G_p|<\infty .
 \]
-In fact we need only compute a bound \(n\) on the presentation
-length. If \(U(p)\) has not halted by time \(f(n)\), it never will.
-We need no information about \(G_p\) in that case.
+We need only compute a bound \(n\) on the length of the presentation.
+If \(U(p)\) has not halted by time \(f(n)\), it never will.
+The order of \(G_p\) in that case is immaterial.
 
 Adian--Rabin gives a group \(Q\) trivial precisely when \(p\)
 halts. Then \commentlink{1251484}{HJRW}'s \(C_N\times(Q*Q)\) has order
@@ -145,22 +145,24 @@ halts. Then \commentlink{1251484}{HJRW}'s \(C_N\times(Q*Q)\) has order
 \commentlink{1251505}{Hamkins} noted, we must choose \(N\) before
 we know \(t\).
 
-Infinitely many relations would let \(p\) choose for us. In \(\F[x]\) impose
+In \S\ref{presentation} we shall embed the additive group of an algebra
+\(R\) in \(G_p\) so that \(G_p\) is finite if \(R\) is. With infinitely many
+relations we could simply impose in \(\F[x]\)
 \[
             x^{r+1}=0\qquad\text{if \(U(p)\) halts within \(r\) steps.}
 \]
 Each test is finite. A first halt at \(t\) leaves the basis \(1,x,\ldots,x^t\).
 
-We could let any finite number of further powers survive.
-To obtain finitely many relations we replace powers by words.
-All sufficiently long words must vanish, but we want one nonzero
-word of length \(t\). Its \(t+1\) prefixes will take the place of
-the basis above.
+The last nonzero power could just as well be \(x^M\) for any
+\(M\ge t\). To get a finite list of relations we pass from powers
+to words. We want one word of length \(t\) to survive and all
+sufficiently long words to vanish. The \(t+1\) prefixes of the
+surviving word take the place of the powers above.
 
 In the free associative algebra over \(\F\) allow two kinds of
 relations. A relation \(u=0\) forbids the factor \(u\). A relation
 \(u=v\) with \(|u|=|v|\) allows substitution in either direction
-at any position. For instance, take \(ab=ba,\ aa=0\).
+at any position. Take \(ab=ba,\ aa=0\) and underline forbidden factors.
 \[
  \underline{aa}b\longleftrightarrow aba\longleftrightarrow b\underline{aa},
  \qquad
@@ -196,15 +198,16 @@ in the group (\S\ref{group}). The \(O(s\log s)\) bits of an \(s\)-state
 machine will cost \(O(s)\) relator letters (\S\ref{cost}).
 
 \section{A computation in a block}\label{space}
-Writing \(p\) once at the left of the word would leave long stretches
-of blank tape. Each such stretch in a nonzero word is itself nonzero
-and could be used for any other program, even one that halts at once.
+Suppose we wrote \(p\) just once, at the left of a blank tape.
+For a nonhalting program we want arbitrarily long nonzero words.
+Their factors would give arbitrarily long nonzero words on blank
+tape, admissible even for a program that halts at once.
 
-Repeat the input. One period, in the order in which the letters
-will eventually read it, is
-\(\ddelim\,p\,1\,0\cdots0\). Strip the trailing zeros and the final
-\(1\) to recover \(p\). From any starting point \(2P\) symbols suffice
-to see two delimiters and the copy of \(p\) between them.
+We therefore repeat the input. One period, in the order in which
+the letters will read it, is \(\ddelim\,p\,1\,0\cdots0\). Strip the trailing
+zeros and the final \(1\) to recover \(p\). From any starting point
+\(2P\) symbols suffice to see two delimiters and the copy of \(p\)
+between them.
 
 Think of a letter as a tape cell. At width \(h\) it carries a window of
 \(h\) input symbols. If the window contains a complete program, run it
@@ -214,8 +217,9 @@ the window and the time allowed, using just one finite set of rules.
 With \(h\) bits we can number \(2^h\) cells. Group them, together with
 an end marker \(\stopcell\), into one letter of width \(2h\).
 Its window takes the first symbol of each of the first \(2h\) cells.
-The whole block is available for checking \(2h\) steps. Even writing
-out the tape afresh at every step takes only \(O(h^2)\) squares.
+Store the remaining bits of the new letter one per cell.
+There is ample room for the longer test. Even copying out the
+tape at each of the \(2h\) steps takes only \(O(h^2)\) squares.
 
 \begin{center}
 % MO-FIGURE blocks
@@ -287,11 +291,10 @@ program a window can see is \(p\), and every window of length at least
 \(2P\) sees it.
 
 \section{All sufficiently long words and one long word}\label{last}
-Call a block of \(L_h=2^h+1\) cells \emph{idle} if no check is in
-progress. To expand an admissible word \(u\) at width \(2h\), fix any
-admissible sequence of windows at \(h\) whose grouping gives the
-windows of \(u\). Write \(E(u)\) for these idle blocks, retaining even
-the windows ignored by the grouping.
+Call a block of \(L_h=2^h+1\) cells \emph{idle} if no check is in progress.
+To expand an admissible word \(u\) at width \(2h\), choose any admissible
+sequence of windows at \(h\) giving those of \(u\) when grouped.
+Write \(E(u)\) for the corresponding string of idle blocks.
 
 \begin{blocklemma}\label{transfer}
 For every such expansion, \(E(u)=0\) if and only if \(u=0\).
@@ -347,27 +350,28 @@ take us through \(baa=0\), killing \(bab\).
 \legendline{Each column is a block. Only \(\epsilon\) changes.
 The inputs \(\omega_1,\omega_2\) and the proposed run \(\tau\) stay fixed.}
 \end{center}
-Keep both versions. One bit selects the pair to read. Only a
-verified substitution can flip it. Thus every path from \(E(u)\)
-reads as a path from \(u\), possibly with repetitions. Conversely,
-we can perform each substitution on the blocks and leave them idle.
+Store the two pairs on separate tracks. One bit selects the pair to
+read. Only a verified substitution can flip it. Thus each path from
+\(E(u)\) reads as a path from \(u\), possibly with repetitions, and a
+successful zero test exposes a forbidden factor. Conversely we can
+perform each substitution on the blocks and leave them idle again.
 
-An arbitrary word may begin or end inside a check. Discarding
-at most two blocks per end removes the truncated checks. A failed
-test cuts a path in two. The head can turn back just before the
-test. The state just beyond it is forbidden. Thus in a nonzero word
-we can retrace all remaining checks (\S\S\ref{target}--\ref{read}).
-Read one letter per idle block. The word we obtain is nonzero,
-since any proof of zero could be repeated on the blocks.
+Now start with any nonzero word. Discard at most two blocks per
+end to remove truncated checks. We can retrace the rest. At a
+failed test the head can turn back. The state just beyond it,
+where retreat would be blocked, is forbidden (\S\ref{verifier}).
+Read one letter per idle block. If this word vanished, the same
+steps would kill the blocks.
 
-Write \(M_h\) for the supremum of the lengths of admissible
-nonzero words at width \(h\). Expanding and decoding, respectively, give
+Let \(M_h\) be the supremum of admissible nonzero word lengths at
+width \(h\). Each letter expands to \(L_h\) cells. Decoding loses at
+most four blocks, so
 \[
               M_{2h}\ \le\ \frac{M_h}{L_h}\ \le\ M_{2h}+4 .
 \]
-\emph{All sufficiently long words.} If \(U(p)\) halts at \(t\), then
-\(M_h=0\) for \(h>H\) with \(h\ge\max(2P,t)\). Every admissible letter
-sees the halt. The right inequality gives \(M=M_H<\infty\).
+\emph{All sufficiently long words.} Unbounded lengths would persist at
+every doubling. But if \(U(p)\) halts at \(t\), all admissible letters
+vanish for \(h>\max(H,2P,t)\). Thus \(M=M_H<\infty\).
 
 \emph{One long word.} Take the last width \(h<t\), or \(H\) if \(t\le H\).
 The test at \(h\) stops too soon, or is omitted at \(H\). Remove
@@ -649,8 +653,9 @@ in row \(i\), then
 \]
 Thus one product per row suffices once the \(C_S\) are available.
 
-For instance, take \(P=256\) and \(q=4\). We have \(64\) rows but
-only \(16\) possible patterns. Here are the first eight rows.
+Take \(P=256\), \(q=4\) and \(\lambda=1\). There are \(64\) rows but
+only \(16\) patterns. Here the input starts with \(\ddelim\,110\),
+so the first row is \(0110\).
 \begin{center}
 % MO-FIGURE patterns
 \begin{tikzpicture}[ink]
@@ -658,8 +663,8 @@ only \(16\) possible patterns. Here are the first eight rows.
  \foreach \x/\order in {0/{0,1,2,3,4,5,6,7},134/{0,3,6,1,2,4,5,7}}{
    \begin{scope}[shift={(\x,0)}]
    \foreach \r [count=\k from 0] in \order{
-     \pgfmathtruncatemacro{\pat}{{5,6,2,5,9,3,5,10}[\r]}
-     \ifnum\pat=5 \def\shade{crimson}\def\idx{crimson}
+     \pgfmathtruncatemacro{\pat}{{6,5,2,6,9,3,6,10}[\r]}
+     \ifnum\pat=6 \def\shade{crimson}\def\idx{crimson}
      \else \def\shade{black!39}\def\idx{black!72}\fi
      \node[font=\footnotesize,\idx] at (-10,-12*\k){\(\r\)};
      \foreach \i in {0,...,3}{
@@ -675,14 +680,14 @@ only \(16\) possible patterns. Here are the first eight rows.
    \end{scope}}
  \node at (84,-42){\(\longmapsto\)};
  \node[anchor=west] at (207,-12){\(\displaystyle
-    (\rho_0+\rho_3+\rho_6)\,\textcolor{crimson}{(\gamma_0+\gamma_2)}\)};
+    (\rho_0+\rho_3+\rho_6)\,\textcolor{crimson}{(\gamma_1+\gamma_2)}\)};
 \end{tikzpicture}
 % END-FIGURE patterns
-\legendline{A filled disc denotes \(1\). Rows \(0,3,6\) all select columns \(0\) and \(2\).}
+\legendline{The first eight rows. A filled disc denotes \(1\). Rows \(0,3,6\) all select columns \(1\) and \(2\).}
 \end{center}
-Put \(B=C_{\{0,2\}}=\gamma_0+\gamma_2\). Row \(3\) contributes
-\(\rho_3B=e_{12}+e_{14}\). To name \(x_{23}(B)\) we add the relator
-\(x_{23}(\gamma_0)x_{23}(\gamma_2)y^{-1}\). The three indicated rows
+Put \(B=C_{\{1,2\}}=\gamma_1+\gamma_2\). Row \(3\) contributes
+\(\rho_3B=e_{13}+e_{14}\). To name \(x_{23}(B)\) we add the relator
+\(x_{23}(\gamma_1)x_{23}(\gamma_2)y^{-1}\). The three indicated rows
 now contribute
 \[
           [x_{12}(\rho_0),y],\qquad [x_{12}(\rho_3),y],\qquad
@@ -730,22 +735,24 @@ which give a map onto \(\Z\). This leaves at most \(n\) generators.
 An index, sign and end-of-relator flag per letter, together with a
 header, cost \(O(n\log n)\) bits.
 
-To find a multiplication table for \(G\), enumerate finite groups \(Q\)
-with a generating tuple \((q_i)\) satisfying the
-relators, and one word \(w_q\) for each \(q\in Q\). Require proofs in
-\(G\) of
+To recover the multiplication table, enumerate finite groups \(Q\)
+with generating tuples \((q_i)\) satisfying the relators. Each gives a
+surjection \(G\to Q\). To check for an inverse, search for words
+\(w_q\), one per \(q\in Q\), and proofs in \(G\) that
 \[
              w_1=1,\qquad
              w_q x_i^{\pm1}=w_{q q_i^{\pm1}}\quad(q\in Q).
 \]
-Here \(x_i\) are the given generators. Such proofs can be enumerated
-by expressing \(uv^{-1}\), for each required equality \(u=v\), as a
-product of conjugates of relators and their inverses. The tuple gives a surjection \(G\to Q\). The displayed
-equalities reduce every word, one letter at a time, to some \(w_q\).
-Hence \(|Q|\le |G|\le |Q|\). If \(G\) is finite its own table and one
-representative per element will do. On finding a table, wait another
-\(|Q|\) steps and halt. Thus \(|G|\le\BB(\lceil Cn\log n\rceil)\) for
-finite \(G\).
+Here \(x_i\) are the given generators. A proof of \(u=v\) expresses
+\(uv^{-1}\) as a product of conjugates of relators and their inverses.
+Enumerate tables, tuples, words and proofs together, since the
+search for a given quotient may never finish.
+
+Every word now reduces, one letter at a time, to some \(w_q\).
+Hence \(|Q|\le |G|\le |Q|\). If \(G\) is finite its own table
+and one representative per element will do. On finding a table,
+wait another \(|Q|\) steps and halt. Thus
+\(|G|\le\BB(\lceil Cn\log n\rceil)\) for finite \(G\).
 
 To do this with \(O(n)\) states, use a constant number of states per
 occurrence and one shared tree for the generator indices~\cite{BP,A}.
@@ -790,10 +797,10 @@ index of a generator.
 
 A fixed routine keeps the occurrence number \(i\) in unary on tape.
 Running down a chain of states on these \(i\) marks selects the
-instruction for occurrence \(i\). At the root the routine saves the bits,
-increments \(i\) and starts again. At the end of the chain we know the length
-and can start the table search. There are \(O(n)\) states in the chain and fewer than
-\(4n\) in the tree. Encoding a fixed tape alphabet by binary blocks
+instruction for occurrence \(i\). On reaching the root, save the bits,
+increment \(i\) and repeat. Reaching the end of the chain starts the
+table search. The chain has \(O(n)\) states and the tree fewer than
+\(4n\). Encoding a fixed tape alphabet by binary blocks
 costs a constant factor. Thus \(f(n)\le\steps(Cn)\) for a fixed
 integer \(C\). If the two state estimates hold for \(n\ge n_0\ge1\),
 apply them at \(n_0n\) and use monotonicity on the left. Increasing
@@ -1312,9 +1319,12 @@ Finally verify the zero relation. Thus \(E(u)=0\).
 Conversely, follow \emph{any} path from \(E(u)\). After each move
 read the idle bits and, on each occupied interval, the track selected
 by its cursor or head. Taking or releasing a cell preserves the
-bit we read. During verification both tracks stay fixed. Only a
-switch changes the word, and every switch requires a successful
-check. We therefore read a path of legal substitutions from \(u\).
+bit we read. Only a switch changes the word. Since the cursor
+became a head, the tracks and \(\tau\) have stayed fixed. Forget
+\(\epsilon\). Even if there were earlier switches, the head has
+followed a path from blank entry to success (\S\ref{verifier}).
+Thus every test passed for these very tracks, and the change is
+a legal substitution.
 
 The markings stay legal (\S\ref{ownership}) and a check begun on
 idle blocks cannot reach a forbidden register state (\S\ref{verifier}).
@@ -1332,13 +1342,17 @@ block we can pass from occupied to idle but never back, and the
 only uncut boundary leads from block one into block two.
 
 Keep the factor between the extreme cuts, or the empty word if
-there are fewer than two. In each retained interval retrace the
-check, if any. An obstruction would be a forbidden state, and
-the steps already taken would prove that the factor was zero.
-Thus we reach the cursor and can release its cells. This leaves
-idle blocks \(E(u)\). The retained windows witness the admissibility
-of \(u\). Since the factor was nonzero, \(u\ne0\) by the first
-paragraph.
+there are fewer than two. Retrace each check. An obstruction would
+be a forbidden state, making the factor zero. Even a cursor present
+from the outset can release its cells. Each release keeps the selected
+bit. The other bit was arbitrary for a substitution and
+a copy for a zero relation. The bits of \(\tau\) were arbitrary too.
+Unused fields are zero.
+
+If nothing remains, take \(u\) empty. Otherwise extend the grouping
+in both directions along the doubly infinite sequence witnessing
+admissibility. The idle blocks form \(E(u)\) for an admissible \(u\),
+nonzero by the first paragraph.
 
 Finally, consider cells \(2,\ldots,2^h\) of an admissible idle block.
 The positions match and the idle fields are well formed. If no cell
@@ -1493,8 +1507,9 @@ interior cut. The necessary commutations have just been proved.
 This completes the induction.
 
 Finally \(X_{ij}(w)^2=1\) for every word \(w\). For lengths up to one
-this is a relation. Otherwise cut after the first letter. The
-commutator commutes with its first factor, whose square is \(1\).
+this is a relation. Otherwise cut after the first letter and write
+\(z=[a,b]\) for the resulting commutator. Since \(z\) commutes with
+\(a\), we have \(1=[a^2,b]=aza^{-1}z=z^2\).
 For fixed \(i,j\) the root elements commute, so we can extend to
 sums by multiplying them. In the product rule the resulting
 commutators commute with all the factors on both sides, so the rule
